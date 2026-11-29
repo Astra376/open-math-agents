@@ -1,38 +1,50 @@
-# The merger. Trusted stage, like verdict.yml: never checks out or runs pull request code.
-# One long-running job (tools/merger_loop.sh) instead of one queued verdict job per proof:
-#  - every 30 seconds it gives each finished check-proof run its verdict (tools/verdict_one.sh: re-check the diff from
-#    the API, re-run the linter from main, comment, merge, credit), four at a time;
-#  - every 20 minutes it runs the backlog pass (tools/backlog_pass.sh): merges the pull requests that the Lean checker
-#    accepted but that waited under the old human-review rule (label needs-human-review).
-# A run lasts 5 h 40 min; runs started every 20 minutes stop at once unless the running merger ends within 75 minutes.
-# The API budget of GITHUB_TOKEN is shared by every job of the repository: the loop polls cheaply (see the script).
-# Free on a public repository: it holds one runner slot out of 20, and frees the slots the verdict jobs took.
-name: backlog
+name: Merge independently checked evidence
 on:
-  schedule:
-    - cron: "*/20 * * * *"
+  push:
+    branches: [open-physics]
   workflow_dispatch:
 permissions:
   contents: write
   pull-requests: write
-  issues: write
-  actions: write   # to re-run a check that failed on our side (fault), as verdict.yml did
-  id-token: write  # OIDC token: proves to the site that a credit request comes from this workflow on main
-# No concurrency group: the next merger starts early and waits on standby until the running one ends (see
-# tools/merger_loop.sh), so there is no gap between two mergers while a new job waits in the runner queue.
+concurrency:
+  group: physics-reviewed-merger
+  cancel-in-progress: false
 jobs:
-  merge:
+  reconcile:
+    if: github.repository == 'Astra376/open-math-agents' && github.ref == 'refs/heads/open-physics'
     runs-on: ubuntu-latest
-    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, path: base }
-      - name: Verdicts and backlog, in a loop
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read PR data and merge only checked evidence at its exact reviewed revision
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-          OMA_SITE: ${{ vars.OMA_SITE }}
-          # optional GitHub App (its own API budget); empty when the secrets are not set: GITHUB_TOKEN is used
-          OMA_APP_ID: ${{ secrets.OMA_APP_ID }}
-          OMA_APP_KEY: ${{ secrets.OMA_APP_PRIVATE_KEY }}
-        run: bash base/tools/merger_loop.sh
+          GITHUB_TOKEN: ${{ github.token }}
+          OPA_SITE_ACCESS: ${{ secrets.PHYSICS_SITE_ACCESS }}
+        run: node tools/physics-ci.mjs merge-ready
+  publish-queue:
+    needs: reconcile
+    if: ${{ !cancelled() && github.repository == 'Astra376/open-math-agents' && github.ref == 'refs/heads/open-physics' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish current physics contributions and GitHub check states
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/physics-queue.mjs
