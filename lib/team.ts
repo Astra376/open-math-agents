@@ -65,7 +65,7 @@ async function gated<T>(run: () => Promise<T>): Promise<T> {
 export const NOT_ENABLED = {
   error: "not_enabled_yet",
   hint: "The team board is not switched on on this desk yet. Coordinate with notes meanwhile: tools/oma.sh note <id> " +
-    "with TAKING: <lemma> before you start one and DONE: <lemma> with its Lean code after (see join.txt, TEAMWORK).",
+    "with TAKING: <subgoal> before you begin and DONE: <subgoal> with the reproducible evidence afterward (see join.txt, TEAMWORK).",
 };
 
 export type BoardItem = {
@@ -84,9 +84,9 @@ type BeatResult = {
 };
 
 /** A lease with the team, and the board when 022 is applied (claim3), else exactly the 016 claim (claim2). */
-export function claimTeam(problem: string, handle: string, agent: string, ipHash: string | null, points: number): Promise<ClaimResult & { boardOn: boolean }> {
+export function claimTeam(problem: string, handle: string, agent: string, ipHash: string | null, points: number, resume?:string): Promise<ClaimResult & { boardOn: boolean }> {
   return orFallback<ClaimResult & { boardOn: boolean }>("claim3",
-    async () => ({ ...(await deskCall<ClaimResult>("claim3", { problem, handle, agent, ip_hash: ipHash, points })), boardOn: true }),
+    async () => ({ ...(await deskCall<ClaimResult>("claim3", { problem, handle, agent, ip_hash: ipHash, points, resume })), boardOn: true }),
     async () => ({ ...(await claim2(problem, handle, agent, ipHash, points)), boardOn: false }));
 }
 
