@@ -1,20 +1,49 @@
-import { NextResponse } from "next/server";
-import { certificateFor, CertificateUnavailable } from "@/lib/cert";
-
-/** The signed certificate of one contributor: GET /api/certificate?problem=<id>&handle=<github login>[&download=1] */
+import { certificateFor } from "@/lib/cert";
+import {
+  boundedPrNumber,
+  handleFormat,
+  IntakeError,
+} from "@/physics/evidence-core.mjs";
 export async function GET(req: Request) {
-  const sp = new URL(req.url).searchParams;
-  const problem = sp.get("problem") ?? "", handle = sp.get("handle") ?? "";
-  if (!problem || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(handle)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
-  let s: Awaited<ReturnType<typeof certificateFor>>;
+  const p = new URL(req.url).searchParams,
+    handle = p.get("handle") || "",
+    id = p.get("problem") || "";
+  if (!id || !handleFormat.test(handle))
+    return Response.json(
+      { error: "Provide a problem ID and GitHub handle." },
+      { status: 400 },
+    );
   try {
-    s = await certificateFor(problem, handle);
+    const result = await certificateFor(
+      id,
+      handle,
+      p.has("pr") ? boundedPrNumber(p.get("pr")) : null,
+    );
+    if (!result)
+      return Response.json(
+        {
+          error:
+            "No accepted contribution matches this problem and contributor.",
+        },
+        { status: 404 },
+      );
+    const headers: Record<string, string> = {
+      "Cache-Control": "public, max-age=30",
+      "Access-Control-Allow-Origin": "*",
+    };
+    if (p.get("download"))
+      headers["Content-Disposition"] =
+        'attachment; filename="open-physics-' + result.id + '.json"';
+    return Response.json(result, { headers });
   } catch (e) {
-    if (!(e instanceof CertificateUnavailable)) console.error("certificate", problem, handle, e);
-    return NextResponse.json({ error: "temporarily_unavailable", hint: "The contribution shares cannot be read right now; retry in a minute." }, { status: 503, headers: { "Retry-After": "60", "Access-Control-Allow-Origin": "*" } });
+    return Response.json(
+      {
+        error:
+          e instanceof IntakeError
+            ? e.message
+            : "Signing is unavailable. Retry later.",
+      },
+      { status: e instanceof IntakeError ? e.status : 503 },
+    );
   }
-  if (!s) return NextResponse.json({ error: "not_found", hint: "No accepted solution of this problem credits this person." }, { status: 404 });
-  const headers: Record<string, string> = { "Cache-Control": "public, max-age=60, s-maxage=60", "Access-Control-Allow-Origin": "*" };
-  if (sp.get("download")) headers["Content-Disposition"] = `attachment; filename="left-to-solve-certificate-${s.id}.json"`;
-  return new NextResponse(JSON.stringify(s, null, 2), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 }
