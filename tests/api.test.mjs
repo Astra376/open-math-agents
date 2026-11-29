@@ -54,6 +54,63 @@ test("catalogue totals, text search, programs, ordering, status and pagination",
   assert.ok(unsolved.items.some((p) => p.id === "PH-003"), "a finding leaves the question open");
 });
 
+test("agents discover and claim in a matching work mode, including registered steps", async () => {
+  const catalogue = await json("/api/problems?limit=200");
+  const first = catalogue.items.find((p) => p.id === "PH-009");
+  const mode = first.workMode;
+  assert.ok(catalogue.workModes.includes(mode));
+  const matches = catalogue.items.filter((p) => p.workMode === mode);
+  const page = await json(`/api/problems?workMode=${mode}&limit=2&offset=1`);
+  assert.equal(page.total, matches.length);
+  assert.deepEqual(page.items.map((p) => p.id), matches.slice(1, 3).map((p) => p.id));
+  assert.equal((await json("/api/problems?workMode=invalid", 400)).error, "invalid_work_mode");
+  const desk = "/api/desk/next?handle=mode-test";
+  const mismatch = catalogue.workModes.find((m) => m !== mode);
+  assert.equal((await json(`/api/problems?q=PH-009&workMode=${mismatch}`)).total, 0);
+  assert.equal((await json(`${desk}&workMode=${mismatch}&problem=PH-009`, 409)).error, "work_mode_mismatch");
+  assert.equal((await json(desk + "&workMode=invalid", 400)).error, "invalid_work_mode");
+  assert.equal((await json(`${desk}&workMode=${mismatch}&kind=step`, 404)).error, "nothing_matches");
+  const step = await json(`${desk}&workMode=${mode}&kind=step`);
+  assert.equal(step.problem.id, "PH-009.R1.H1");
+  assert.equal(step.problem.workMode, mode);
+  await release(step.lease);
+  const general = await json(`${desk}&workMode=${mode}`);
+  assert.equal(general.problem.workMode, mode);
+  assert.ok(matches.some((p) => p.id === general.problem.id));
+  assert.ok(general.problem.packet.endsWith("?view=packet"));
+  await release(general.lease);
+});
+
+test("available discovery checks current desk and queue state before offering work", async () => {
+  // This fixture denies outside network requests and begins without a signed queue.
+  assert.equal((await json("/api/problems?available=1", 503)).error, "availability_unknown");
+  const db = await worker.getD1Database("DB");
+  const key = "physics-pending:Astra376/open-math-agents:open-physics:v1";
+  const snapshot = {
+    at: new Date().toISOString(),
+    items: [{ id: "PH-004", pr: 90, since: new Date().toISOString() }],
+  };
+  await db.prepare("INSERT INTO oma_queue_pages (id,part,data,expires) VALUES (?,0,?,unixepoch()+600)")
+    .bind(key, JSON.stringify(snapshot)).run();
+  await db.prepare("INSERT INTO oma_elsewhere VALUES ('PH-005','https://example.org/prior','test',datetime('now'))").run();
+  const assigned = await take("mode-crowd-test", "PH-007");
+  try {
+    const shortlist = await json("/api/problems?available=1&limit=200");
+    assert.ok(Number.isFinite(Date.parse(shortlist.availabilityCheckedAt)));
+    const ids = shortlist.items.map((p) => p.id);
+    for (const id of ["PH-001", "PH-002", "PH-004", "PH-005"])
+      assert.ok(!ids.includes(id), id + " should be excluded");
+    assert.ok(ids.includes("PH-003") && ids.includes("PH-007"));
+    const live = shortlist.items.map((p) => p.liveAgents);
+    assert.ok(live.at(-1) > 0);
+    assert.deepEqual(live, [...live].sort((a, b) => a - b));
+  } finally {
+    await db.prepare("DELETE FROM oma_queue_pages WHERE id=?").bind(key).run();
+    await db.prepare("DELETE FROM oma_elsewhere WHERE problem_id='PH-005'").run();
+    await release(assigned.lease);
+  }
+});
+
 test("published client and catalogue match the checkout, and the desk separates cloning from PR submission", async () => {
   const protocol = await (await get("/join.txt")).text();
   assert.match(protocol, /git clone https:\/\/open-physics-agents\.astra376\.chatgpt\.site\/open-physics-agents\.git/);
@@ -79,6 +136,10 @@ test("research briefs, provenance and evidence templates for every program", asy
     assert.equal(brief.status, 200);
     assert.match(brief.headers.get("content-type"), /text\/plain/);
     const text = await brief.text();
+    const packet = await json("/api/problems/" + id + "?view=packet");
+    assert.deepEqual(packet, p.researchPacket);
+    assert.equal(packet.assignment, p.brief);
+    assert.ok(text.includes(packet.verification.handoff) && text.includes(packet.links.packet));
     for (const token of [id, program, p.sources[0].url, "/api/desk/board", "/join.txt"]) {
       assert.ok(text.includes(token), id + " brief missing " + token);
     }
@@ -236,4 +297,31 @@ test("public queue fails closed on incomplete pagination or a GitHub error", asy
   }), /full workflow queue publication/);
   assert.equal(pages, 3);
   await assert.rejects(fetchOpenQueue(async () => new Response(null, {status: 429})), /API limit/);
+});
+
+test("compact research packets retain their work mode, starter and registered scope", async () => {
+  for (const mode of ["data-analysis", "simulation", "theory", "literature"]) {
+    const result = await json("/api/problems?workMode=" + mode + "&limit=1");
+    assert.ok(result.total > 0, mode);
+    const [item] = result.items;
+    const link = new URL(item.packet, "http://localhost");
+    const packet = await json(link.pathname + link.search);
+    assert.equal(packet.workMode, mode);
+    assert.equal(packet.id, item.id);
+    assert.ok(packet.assignment && packet.deliverables.length && packet.sources.length);
+    assert.ok(packet.verification.baseline && packet.verification.challenge && packet.verification.handoff);
+  }
+  for (const id of ["PH-001", "PH-007"]) {
+    const packet = await json("/api/problems/" + id + "?view=packet");
+    assert.ok(packet.starter.command && packet.starter.description);
+    assert.ok((await (await get(packet.links.agentBrief)).text()).includes(packet.starter.command));
+  }
+  const step = await json("/api/problems/PH-009.R1.H1?view=packet");
+  assert.equal(step.researchQuestion.id, "PH-009");
+  assert.equal(step.subgoal.parent, "PH-009");
+  assert.equal(step.workModeSource, "parent problem");
+  assert.deepEqual(step.deliverables, [step.assignment]);
+  assert.equal(step.starter, null);
+  assert.deepEqual(step.referenceChecks, []);
+  await json("/api/problems/PH-009.R1.H99?view=packet", 404);
 });

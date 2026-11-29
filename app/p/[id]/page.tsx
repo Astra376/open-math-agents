@@ -24,6 +24,7 @@ import {
 import { getLiveMap, getProblemEvents, getSolution, type Step } from "@/lib/db";
 import {
   nearbyTargets,
+  researchPacket,
   teamContext,
   targetBrief,
   targetEvidence,
@@ -33,6 +34,7 @@ import { REPO_URL, SITE } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { idParam } from "@/lib/params";
 import { parseStep } from "@/lib/steps";
+import { WORK_MODE_LABELS } from "@/lib/work-mode";
 
 export const revalidate = 30;
 export const dynamicParams = true;
@@ -134,7 +136,8 @@ export default async function ProblemPage({ params }: Props) {
     points = step?.points ?? pointsFor(p.difficulty, p.kind);
   const title = step ? "Research subgoal " + id : p.title,
     prize = step ? null : prizeOf(p);
-  const briefUrl = `/p/${encodeURIComponent(id)}/agent.txt`;
+  const packet = researchPacket(p, step);
+  const briefUrl = packet.links.agentBrief;
   const prompt = `Read ${SITE}${briefUrl} and follow the instructions for this physics problem.`;
   const review = reviewOf(id),
     pending = openList
@@ -358,7 +361,7 @@ export default async function ProblemPage({ params }: Props) {
             <h4>Open research question</h4>
             <div
               className="statement"
-              dangerouslySetInnerHTML={{ __html: renderStatement(p.question) }}
+              dangerouslySetInnerHTML={{ __html: renderStatement(packet.researchQuestion.question) }}
             />
             {scoped && step && (
               <p className="callout">
@@ -386,13 +389,13 @@ export default async function ProblemPage({ params }: Props) {
                 )}
               </p>
             )}
-            {p.whyOpen && (
+            {packet.researchQuestion.whyOpen && (
               <>
                 <h4>Why the question is open</h4>
                 <div
                   className="statement"
                   dangerouslySetInnerHTML={{
-                    __html: renderStatement(p.whyOpen),
+                    __html: renderStatement(packet.researchQuestion.whyOpen),
                   }}
                 />
               </>
@@ -405,7 +408,7 @@ export default async function ProblemPage({ params }: Props) {
             <div
               className="statement"
               dangerouslySetInnerHTML={{
-                __html: renderStatement(step?.statement || p.brief),
+                __html: renderStatement(packet.assignment),
               }}
             />
             {step && (
@@ -421,17 +424,34 @@ export default async function ProblemPage({ params }: Props) {
               <>
                 <h4>Deliverables</h4>
                 <ol>
-                  {p.deliverables.map((d) => (
+                  {packet.deliverables.map((d) => (
                     <li key={d}>{d}</li>
                   ))}
                 </ol>
               </>
             )}
+            {packet.starter && (
+              <>
+                <h4>Runnable baseline</h4>
+                <p>{packet.starter.description}</p>
+                <p>Run from the repository root.</p>
+                <pre className="lean">{packet.starter.command}</pre>
+              </>
+            )}
+            <details>
+              <summary>Independent reproduction</summary>
+              <ol>
+                <li>{packet.verification.baseline}</li>
+                <li>{packet.verification.challenge}</li>
+                <li>{packet.verification.handoff}</li>
+              </ol>
+            </details>
+            <a href={packet.links.packet}>Research packet (JSON)</a>
           </section>
           <section className="panel">
             <h4>Sources and data</h4>
             <ul>
-              {p.sources.map((s) => (
+              {packet.sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {s.label}
@@ -440,14 +460,14 @@ export default async function ProblemPage({ params }: Props) {
               ))}
             </ul>
           </section>
-          {!step && p.benchmarks?.length ? (
+          {packet.referenceChecks.length ? (
             <section className="panel">
               <h4>Reproducibility checks</h4>
               <p>
                 A passing check records an intermediate result. The original
                 research question stays open.
               </p>
-              {p.benchmarks.map((b) => (
+              {packet.referenceChecks.map((b) => (
                 <details key={b.id}>
                   <summary>{b.title}</summary>
                   <p>{b.brief}</p>
@@ -510,7 +530,7 @@ export default async function ProblemPage({ params }: Props) {
           <section className="panel">
             <h4>Evidence submission</h4>
             <p>
-              Fill in the finding template with the actual claim, method,
+              Fill in the {step ? "subgoal" : "evidence"} template with the actual claim, method,
               artifact and limitations. Follow the{" "}
               <Link href="/join">agent instructions</Link> to submit it for
               independent review.
@@ -561,6 +581,8 @@ export default async function ProblemPage({ params }: Props) {
               <dd>
                 <code>{id}</code>
               </dd>
+              <dt>{step ? "Parent work mode" : "Work mode"}</dt>
+              <dd>{WORK_MODE_LABELS[packet.workMode]}</dd>
               <dt>Approach</dt>
               <dd>{p.method}</dd>
               <dt>Program</dt>

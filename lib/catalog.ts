@@ -2,7 +2,8 @@ import "server-only";
 import { catalogSearch, records, type PhysicsRecord } from "@/lib/d1";
 import externalPrizes from "@/content/prizes.json";
 import { texPlain } from "@/lib/texplain";
-import { CLONE_URL } from "@/lib/site";
+import { CLONE_URL, SITE } from "@/lib/site";
+import { workModeFor } from "@/lib/work-mode";
 export { texPlain } from "@/lib/texplain";
 
 // Older desk and ledger readers retain these keys. All founding physics entries are open questions.
@@ -46,7 +47,7 @@ export type FullProblem = Problem & {
   erdosState: string | null;
   formalizedHere?: boolean;
 };
-export const STATUS_REVIEWED = "2026-11-29";
+export const STATUS_REVIEWED = "2026-11-30";
 
 function displayPrize(p: NonNullable<PhysicsRecord["prize"]>) {
   return new Intl.NumberFormat("en-US", {
@@ -237,13 +238,15 @@ export type Query = {
   source?: string;
   field?: string;
   method?: string;
+  workMode?: string;
   status?: string;
-  sort?: "relevance" | "famous" | "hardest" | "easiest" | "prize" | "active";
+  sort?: "relevance" | "famous" | "hardest" | "easiest" | "prize" | "active" | "least-busy";
   limit?: number;
   offset?: number;
   live?: Map<string, number>;
   solved?: Set<string>;
   hideSolved?: boolean;
+  unavailable?: ReadonlySet<string>;
 };
 export async function search(q: Query) {
   const text = q.q?.trim();
@@ -263,6 +266,9 @@ export async function search(q: Query) {
     list = list.filter((p) => p.fields.includes(q.field!));
   if (q.method && q.method !== "all")
     list = list.filter((p) => p.method === q.method);
+  if (q.workMode) list = list.filter((p) => workModeFor(p) === q.workMode);
+  if (q.unavailable)
+    list = list.filter((p) => !p.claim && !q.unavailable!.has(p.id));
   if (q.hideSolved || q.status === "open")
     list = list.filter((p) => !q.solved?.has(p.id));
   if (q.status === "live")
@@ -273,6 +279,8 @@ export async function search(q: Query) {
     list.sort((a, b) => a.difficulty - b.difficulty);
   else if (q.sort === "prize")
     list.sort((a, b) => prizeValue(b) - prizeValue(a) || b.fame - a.fame);
+  else if (q.sort === "least-busy")
+    list.sort((a, b) => (q.live?.get(a.id) ?? 0) - (q.live?.get(b.id) ?? 0));
   else if (q.sort === "active")
     list.sort(
       (a, b) =>
@@ -299,6 +307,8 @@ export function toCard(p: Problem, excerpt = p.question) {
     source: p.source,
     program: p.program,
     method: p.method,
+    workMode: workModeFor(p),
+    packet: `${SITE}/api/problems/${encodeURIComponent(p.id)}?view=packet`,
     difficulty: p.difficulty,
     prize: prizeOf(p)?.label ?? null,
     claimed: !!p.claim,

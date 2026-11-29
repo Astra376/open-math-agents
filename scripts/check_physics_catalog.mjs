@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { evidenceCatalog } from "../physics/evidence-catalog.mjs";
 
+import workModes from "../physics/work-modes.json" with { type: "json" };
+
 const ids = new Set();
 const text = value => typeof value === "string" && value.trim().length > 0;
 const https = value => URL.canParse(value) && new URL(value).protocol === "https:";
@@ -10,6 +12,7 @@ assert.ok(evidenceCatalog.length, "The physics catalogue is empty.");
 for (const row of evidenceCatalog) {
   const check = (condition, field) => assert.ok(condition, `${row.id || "Unnamed problem"}: invalid ${field}`);
   for (const field of ["id", "title", "question", "brief", "summary", "program", "method"]) check(text(row[field]), field);
+  if (!row.proposer || row.workMode !== undefined) check(Object.hasOwn(workModes, row.workMode), "workMode");
   check(!ids.has(row.id), "duplicate ID");
   ids.add(row.id);
   for (const field of ["fields", "deliverables"]) {

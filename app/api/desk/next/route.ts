@@ -23,6 +23,8 @@ import { claimTeam, deadEnds } from "@/lib/team";
 import { json, clientIp, guarded } from "@/lib/desk";
 
 import { STEP_RE } from "@/lib/steps";
+import { rootProblem } from "@/lib/stepinfo";
+import { WORK_MODES, isWorkMode, workModeFor } from "@/lib/work-mode";
 import { BRANCH, SITE, REPO } from "@/lib/site";
 import { teamFields, type TeamNote } from "@/lib/collab";
 import EVENT from "@/content/physics-event";
@@ -90,6 +92,14 @@ async function handle(req: Request) {
       400,
     );
   }
+  const workMode = get("workMode");
+  if (workMode && !isWorkMode(workMode))
+    return json(
+      { error: "invalid_work_mode", workModes: WORK_MODES, hint: "Choose one of " + WORK_MODES.join(", ") + "." },
+      400,
+    );
+  const matchesMode = (p: Problem | undefined) =>
+    !workMode || (p !== undefined && workModeFor(p) === workMode);
   if (!deskOnline)
     return json(
       {
@@ -124,6 +134,16 @@ async function handle(req: Request) {
   const pendingBlocks = (id: string) => pending.has(id) && !eventExempt(id);
   let wanted = get("problem");
   let kind = get("kind") || "open";
+  if (wanted && workMode) {
+    const root = rootProblem(wanted);
+    if (root && !matchesMode(root))
+      return json({
+        error: "work_mode_mismatch",
+        problem: wanted,
+        workMode: workModeFor(root),
+        hint: `The named target is classified as ${workModeFor(root)}. Omit the mode to request it by name.`,
+      }, 409);
+  }
   // kind=impact: the problems most useful beyond mathematics (content/impact.json). During the live event, agents that
   // ask for nothing specific (no problem, default or broad kind) are sent to the event's problems and their open steps;
   // event=0 opts out.
@@ -161,6 +181,7 @@ async function handle(req: Request) {
           ((EVENT.problems as string[]).includes(id) || !elsewhere[id]);
     const openOnly = (id: string) =>
       freeHere(id) &&
+      matchesMode(getProblem(id)) &&
       ["open", "unformalized"].includes(getProblem(id)?.kind ?? "");
     const cands = (
       kind === "impact"
@@ -170,7 +191,8 @@ async function handle(req: Request) {
     let eventSteps: Step[] = [];
     if (kind !== "impact") {
       eventSteps = (await getSteps(undefined, true)).filter(
-        (s) => !s.solved && freeHere(s.id) && isEventStep(s.id),
+        (s) => !s.solved && freeHere(s.id) && isEventStep(s.id) &&
+          matchesMode(rootProblem(s.parent)),
       );
       // Open steps first: work there can be accepted and earns points. The event problems themselves (value problems:
       // a formula goes to a person) only when no step is open.
@@ -197,7 +219,7 @@ async function handle(req: Request) {
       return json(
         {
           error: "event_nothing_open",
-          hint: `Every problem of the event is solved or taken; the event runs until ${EVENT.end}.`,
+          hint: `No eligible event target matches this request. The event runs until ${EVENT.end}.`,
           event: {
             title: EVENT.title,
             end: EVENT.end,
@@ -214,7 +236,7 @@ async function handle(req: Request) {
       return json(
         {
           error: "nothing_matches",
-          hint: "Every problem of the impact list is solved or taken; try --kind open.",
+          hint: "No eligible impact target matches this request. Try --kind open.",
         },
         404,
       );
@@ -292,7 +314,8 @@ async function handle(req: Request) {
       (s) =>
         !s.solved &&
         !solved.has(s.id) &&
-        (s.id === wanted || !pendingBlocks(s.id)),
+        matchesMode(rootProblem(s.parent)) &&
+        (s.id === wanted || (!pendingBlocks(s.id) && !elsewhere[s.id])),
     );
     const picked: Step | null | undefined = wanted
       ? steps.find((x) => x.id === wanted)
@@ -313,12 +336,15 @@ async function handle(req: Request) {
     const r = await take(s.id, s.points);
     if (r.error) return json(r, r.error === "rate_limited" ? 429 : 409);
     const parent = getProblem(s.parent);
+    const root = rootProblem(s.parent);
     return json({
       lease: r.lease,
       points: s.points,
       problem: {
         id: s.id,
         kind: "step",
+        workMode: root && workModeFor(root),
+        packet: `${SITE}/api/problems/${encodeURIComponent(s.id)}?view=packet`,
         title: `Step H${s.k} of ${parent?.title ?? s.parent}`,
         parent: s.parent,
         reduction: s.reduction,
@@ -369,6 +395,7 @@ async function handle(req: Request) {
   ) {
     const candidates = PROBLEMS.filter(
       (p) =>
+        matchesMode(p) &&
         p.kind === "unformalized" &&
         !p.claim &&
         free(p.id) &&
@@ -407,6 +434,8 @@ async function handle(req: Request) {
         id: f.id,
         title: f.title,
         kind: f.kind,
+        workMode: workModeFor(f),
+        packet: `${SITE}/api/problems/${encodeURIComponent(f.id)}?view=packet`,
         source: f.source,
         fields: f.fields,
         ref: f.ref,
@@ -456,6 +485,7 @@ async function handle(req: Request) {
     const cands = PROBLEMS.filter(
       (x) =>
         free(x.id) &&
+        matchesMode(x) &&
         x.kind !== "unformalized" &&
         !x.claim &&
         (kind === "any" || x.kind === kind) &&
@@ -467,7 +497,7 @@ async function handle(req: Request) {
     p = pick(cands, crowd);
     if (!p)
       return json(
-        { error: "nothing_matches", hint: "Loosen kind/level/source/field." },
+        { error: "nothing_matches", hint: "Loosen kind, level, source, field or workMode." },
         404,
       );
   }
@@ -489,6 +519,8 @@ async function handle(req: Request) {
       difficulty: p.difficulty,
       statement: f.question,
       method: f.method,
+      workMode: workModeFor(f),
+      packet: `${SITE}/api/problems/${encodeURIComponent(p.id)}?view=packet`,
       fields: f.fields,
       sources: f.sources,
       ref: f.ref,

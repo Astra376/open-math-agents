@@ -29,6 +29,10 @@
       {
         "label": "Planck Collaboration · 2018 cosmological parameters, Table 2",
         "url": "https://arxiv.org/abs/1807.06209"
+      },
+      {
+        "label": "Executable baseline · Pantheon+ distance-ladder and redshift-selection check",
+        "url": "https://github.com/Astra376/open-math-agents/blob/open-physics/tools/baselines/pantheon_ladder.py"
       }
     ],
     "deliverables": [
@@ -55,8 +59,33 @@
             "absTolerance": 0.001
           }
         ]
+      },
+      {
+        "id": "pantheon-flow-cut",
+        "title": "Check a redshift cut with the released covariance",
+        "brief": "From the pinned Pantheon+ files in the starter, hold Ωₘ = 0.3 and use generalized least squares with the released STAT+SYS covariance and Cepheid moduli. Compute H₀ using all released calibrators and the SH0ES Hubble-flow selection. Then require zHD ≥ 0.04 for the flow sample and report the cut-minus-full change. This is a conditional selection diagnostic.",
+        "quantities": [
+          {
+            "key": "baseline_H0",
+            "unit": "km/s/Mpc",
+            "expected": 73.52946,
+            "absTolerance": 0.002
+          },
+          {
+            "key": "cut_minus_full_H0",
+            "unit": "km/s/Mpc",
+            "expected": -0.15819,
+            "absTolerance": 0.002
+          }
+        ]
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "starter": {
+      "command": "python3 tools/baselines/pantheon_ladder.py",
+      "description": "Fixed flat ΛCDM (Ωₘ=0.3) generalized least squares on the released calibrator and Hubble-flow selections. Repeat with flow zHD ≥ 0.04; compare the offset with its paired uncertainty."
+    },
+    "whyOpen": "Cepheid-calibrated supernova distances and early-universe fits under flat ΛCDM give different expansion rates, and comparisons with independent distance indicators have yet to establish the cause."
   },
   {
     "id": "PH-002",
@@ -82,7 +111,9 @@
       "Provide Hamiltonian, sector, boundaries and disorder seeds.",
       "Publish per-size estimates, uncertainties and a held-out-size prediction.",
       "State the longest times and largest systems over which each interpretation remains consistent."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Long-lived memory in finite disordered chains is compatible with both stable localization and very slow thermalization triggered by rare regions as the chain grows."
   },
   {
     "id": "PH-003",
@@ -112,7 +143,9 @@
       "Record detector channels, data release, whitening and time reference.",
       "Show frequency and damping posteriors across a predeclared start-time grid.",
       "Use injections to quantify false preference for the extra mode."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Measured ringdown frequencies agree with Kerr predictions within their uncertainties, which still allow small departures and make weak additional modes sensitive to the analysis start time."
   },
   {
     "id": "PH-004",
@@ -132,13 +165,19 @@
       {
         "label": "APS Physics · The cuprates’ Fermi pockets",
         "url": "https://physics.aps.org/articles/v4/12"
+      },
+      {
+        "label": "Hashimoto et al. · Temperature-resolved Bi2201 spectra",
+        "url": "https://arxiv.org/abs/0911.0197"
       }
     ],
     "deliverables": [
       "Cite the original figure or data file and document any digitization.",
       "Compare fits at matched parameter counts or justify the penalty used.",
       "Specify a momentum, temperature or doping range where the models predict different outcomes."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Spectroscopy reveals a loss of low-energy electronic states above the superconducting transition, but pairing fluctuations, competing order and strong electronic correlations can produce overlapping signatures."
   },
   {
     "id": "PH-005",
@@ -162,13 +201,19 @@
       {
         "label": "Particle Data Group · Neutrino masses, mixing and oscillations",
         "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf"
+      },
+      {
+        "label": "JUNO Collaboration · Mass-ordering indication and oscillation fits",
+        "url": "https://arxiv.org/abs/2609.37895"
       }
     ],
     "deliverables": [
       "Publish the baseline, density profile, energy bins, priors and solver.",
       "Recover the vacuum limit and probability normalization.",
       "Compare orderings on the same simulated exposure and label all forecast assumptions."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Several oscillation analyses favor normal ordering, but the combined sensitivity has yet to settle whether the third mass eigenstate is the lightest or the heaviest."
   },
   {
     "id": "PH-006",
@@ -198,7 +243,9 @@
       "Publish coordinates, times, interpolation choice and sampling seed.",
       "Report uncertainty from spatially or temporally separated blocks.",
       "Compare direct slopes with slopes relative to the absolute third-order structure function."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Rare, intense velocity increments dominate higher-order statistics, and a predictive derivation of their inertial-range scaling exponents from the fluid equations remains elusive."
   },
   {
     "id": "PH-007",
@@ -222,6 +269,10 @@
       {
         "label": "McGaugh et al. · Radial acceleration relation",
         "url": "https://doi.org/10.1103/PhysRevLett.117.201101"
+      },
+      {
+        "label": "Executable baseline · SPARC inner rotation-curve residuals at matched outer speeds",
+        "url": "https://github.com/Astra376/open-math-agents/blob/open-physics/tools/baselines/sparc_inner_curves.py"
       }
     ],
     "deliverables": [
@@ -239,7 +290,7 @@
             "key": "acceleration_ratio",
             "unit": "dimensionless",
             "expected": 1.5819767068693265,
-            "absTolerance": 0.00001
+            "absTolerance": 1e-05
           },
           {
             "key": "model_acceleration",
@@ -248,8 +299,33 @@
             "absTolerance": 1e-14
           }
         ]
+      },
+      {
+        "id": "sparc-inner-residual",
+        "title": "Reproduce the matched-speed SPARC diagnostic",
+        "brief": "Use the two pinned SPARC tables and the quality, radial and velocity cuts documented in the starter. With an equal weight for each qualifying galaxy, return the median inner log acceleration residual at disk stellar mass-to-light ratios of 0.4 and 0.6 in solar units.",
+        "quantities": [
+          {
+            "key": "median_residual_disk_04",
+            "unit": "dex",
+            "expected": 0.0965745,
+            "absTolerance": 0.0002
+          },
+          {
+            "key": "median_residual_disk_06",
+            "unit": "dex",
+            "expected": -0.0052442,
+            "absTolerance": 0.0002
+          }
+        ]
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "starter": {
+      "command": "python3 tools/baselines/sparc_inner_curves.py",
+      "description": "Select quality 1–2 galaxies with Vflat between 100 and 150 km/s and at least two usable inner radii. Compare galaxy-weighted log acceleration residuals for stellar disk mass-to-light ratios 0.4, 0.5 and 0.6."
+    },
+    "whyOpen": "Galaxies with similar outer rotation speeds span a wide range of inner accelerations, and uncertainties in stellar mass, inclination and halo response can mimic differences among physical explanations."
   },
   {
     "id": "PH-008",
@@ -275,7 +351,9 @@
       "Record code distances, pulse axis, event count and decoder settings.",
       "Give uncertainty intervals for the same logical error metric under both channels.",
       "Identify parameter regions where finite sampling can mask the difference."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Coherent and Pauli noise can give similar thresholds in specific surface-code models while predicting different logical error rates, leaving the range of validity dependent on the noise, measurements and decoder."
   },
   {
     "id": "PH-009",
@@ -305,7 +383,9 @@
       "Specify timing release, fitted frequencies, priors and inference software.",
       "Publish the comparison statistic and sensitivity to dropping one pulsar or bin.",
       "Identify which population-level interpretations are compatible with the recovered spectrum."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "The correlations between pulsars support a gravitational-wave background, but the measured spectrum still admits different black-hole binary populations and possible contributions from other sources."
   },
   {
     "id": "PH-010",
@@ -335,7 +415,9 @@
       "Publish cluster graphs, boundary conditions, sectors and solver tolerances.",
       "Track observable drift against both size and aspect ratio.",
       "Compare the finite-size evidence to two published interpretations."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Near maximal frustration, calculations on finite clusters favor different combinations of magnetic order, valence-bond order and spin-liquid behavior when extrapolated to an infinite lattice."
   },
   {
     "id": "PH-011",
@@ -365,7 +447,9 @@
       "Supply beam model, response matrix, density assumptions and simulation inputs.",
       "Map degeneracies with a specified spectral distance or likelihood.",
       "Identify a second baseline or energy band that breaks one observed degeneracy."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Matter effects and uncertainty in the neutrino mass ordering can mimic part of the difference between neutrino and antineutrino appearance, leaving intrinsic CP violation unresolved."
   },
   {
     "id": "PH-012",
@@ -391,7 +475,9 @@
       "Release the extracted values, provenance and geometry labels.",
       "Evaluate out-of-sample predictions across experiments.",
       "State how restricting geometry or dropping the largest Rayleigh numbers changes the slope."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Over the accessible range of driving strengths, boundary-layer crossovers and logarithmic corrections can give similar heat-flux slopes for different proposed asymptotic laws."
   },
   {
     "id": "PH-013",
@@ -421,7 +507,9 @@
       "Document release IDs, covariance matrices, nuisance parameters and priors.",
       "Reproduce one published contour or tabulated statistic before changing the model.",
       "Report model comparison and parameter shifts with the data combinations written out."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Some combinations of galaxy distances and supernova measurements favor evolving dark energy, but the strength of that preference depends on the data combination and its calibration."
   },
   {
     "id": "PH-014",
@@ -447,7 +535,9 @@
       "Publish ensemble, measurement basis, boundary conditions, depths and seeds.",
       "Estimate trajectory uncertainty for a half-chain entanglement observable.",
       "Test finite-size drift of a crossing or scaling collapse with one size held out."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Transitions occur in several monitored-circuit models, but it remains unclear which changes in gate statistics or measurement dynamics preserve their critical scaling."
   },
   {
     "id": "PH-015",
@@ -477,7 +567,9 @@
       "Give the perturbation formula, units, frequency range and priors.",
       "Measure interval coverage on injections with zero and nonzero perturbations.",
       "Report the conditions under which the inferred bound can be interpreted physically."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Merger observations constrain frequency-dependent travel times, while small propagation effects can still be confused with phase shifts from the binary waveform or detector calibration."
   },
   {
     "id": "PH-016",
@@ -501,13 +593,19 @@
       {
         "label": "APS Physics · The cuprates’ Fermi pockets",
         "url": "https://physics.aps.org/articles/v4/12"
+      },
+      {
+        "label": "Legros et al. · Resistivity measurements in overdoped cuprates",
+        "url": "https://arxiv.org/abs/1805.02512"
       }
     ],
     "deliverables": [
       "Document sample, applied field, units and original data.",
       "Report residuals and a predictive comparison for identical fit windows.",
       "Quantify how endpoint selection changes the evidence for linearity."
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "An approximately linear resistivity can arise from different scattering mechanisms, and its temperature dependence alone leaves the microscopic origin of current relaxation unresolved."
   },
   {
     "id": "PH-017",
@@ -533,7 +631,9 @@
       "State data provenance or mark the spectrum explicitly as simulated.",
       "Provide generator, fitting likelihood, confidence construction and seeds.",
       "Report bias and coverage against the injected mass and nuisance settings."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Neutrino oscillations measure mass-squared differences, while direct beta-endpoint measurements still allow a range of effective electron-neutrino masses below their upper bound."
   },
   {
     "id": "PH-018",
@@ -559,7 +659,9 @@
       "Record forcing spectrum, drag, viscosity, grid and dealiasing method.",
       "Close the energy and enstrophy budgets at each resolution.",
       "Give the sign convention, averaging interval and range of approximately constant flux."
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "An inverse energy flux is well established, but finite domain size, forcing and drag all affect when energy accumulates in a persistent large-scale condensate."
   },
   {
     "id": "PH-031",
@@ -595,7 +697,9 @@
       "currency": "USD",
       "sponsor": "Clay Mathematics Institute",
       "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
-    }
+    },
+    "workMode": "theory",
+    "whyOpen": "Lattice calculations support a mass gap, but a construction of the interacting four-dimensional continuum theory with a rigorous positive gap in infinite volume is still missing."
   },
   {
     "id": "PH-032",
@@ -625,7 +729,9 @@
         "label": "SPARC · Photometry and rotation curves",
         "url": "https://astroweb.case.edu/SPARC/"
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Gravitational observations constrain where dark matter is distributed, while its microscopic constituents and any interactions beyond gravity remain unidentified."
   },
   {
     "id": "PH-033",
@@ -655,7 +761,9 @@
         "label": "Almheiri et al. · The entropy of Hawking radiation",
         "url": "https://arxiv.org/abs/2006.06872"
       }
-    ]
+    ],
+    "workMode": "theory",
+    "whyOpen": "Island calculations recover a Page curve in controlled models, while the microscopic mechanism that transfers information into radiation from a realistic evaporating black hole remains unresolved."
   },
   {
     "id": "PH-034",
@@ -684,8 +792,14 @@
       {
         "label": "CERN · Precision measurements of matter–antimatter asymmetry",
         "url": "https://home.cern/lhcb-tightens-precision-key-measurements-matter-antimatter-asymmetry/"
+      },
+      {
+        "label": "Buchmüller, Di Bari & Plümacher · Thermal leptogenesis rate equations",
+        "url": "https://arxiv.org/abs/hep-ph/0401240"
       }
-    ]
+    ],
+    "workMode": "simulation",
+    "whyOpen": "Different early-universe mechanisms can generate the observed matter excess, and laboratory measurements of CP violation have yet to establish which mechanism produced it."
   },
   {
     "id": "PH-035",
@@ -715,7 +829,9 @@
         "label": "Particle Data Group · Experimental listings",
         "url": "https://pdg.lbl.gov/2024/listings/rpp2024-list-double-beta-decay.pdf"
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Oscillation data are compatible with both Dirac and Majorana neutrinos, and searches for neutrinoless double-beta decay have yet to establish lepton-number violation."
   },
   {
     "id": "PH-036",
@@ -745,7 +861,9 @@
         "label": "Variational Monte Carlo study of stripes in the Hubbard model",
         "url": "https://arxiv.org/abs/2403.02073"
       }
-    ]
+    ],
+    "workMode": "literature",
+    "whyOpen": "Stripes and local pairing appear in calculations on finite systems, but whether long-range superconductivity survives alongside stripes depends on hopping, doping and the extrapolation to two dimensions."
   },
   {
     "id": "PH-037",
@@ -775,13 +893,15 @@
         "label": "Pierre Auger Collaboration · Fifteen years of observations",
         "url": "https://arxiv.org/abs/2309.01259"
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Arrival directions show a large-scale anisotropy, but uncertain nuclear composition and magnetic deflections prevent an unambiguous assignment of the highest-energy particles to particular accelerators."
   },
   {
     "id": "PH-038",
     "title": "The origins of fast radio bursts",
     "question": "Which source populations and emission mechanisms produce the observed diversity of repeating and apparently nonrepeating fast radio bursts?",
-    "brief": "Use the first CHIME/FRB catalogue to compare a named morphological observable between repeaters and apparent nonrepeaters. Test the effect of exposure, signal-to-noise and incomplete repeater identification.",
+    "brief": "Use the first CHIME/FRB catalogue to compare a named morphological observable between repeaters and apparent nonrepeaters. Test the effect of exposure, signal-to-noise and incomplete repeater identification. Repeat the same selection on the additional observations in the second catalogue after matching sources and the published completeness criteria.",
     "summary": "Which source populations and emission mechanisms produce the observed diversity of repeating and apparently nonrepeating fast radio bursts?",
     "program": "Cosmology",
     "fields": [
@@ -804,7 +924,1114 @@
       {
         "label": "The sources of fast radio bursts",
         "url": "https://arxiv.org/abs/2207.13241"
+      },
+      {
+        "label": "CHIME/FRB · First catalogue data and exposure",
+        "url": "https://chime-frb.ca/catalogs/catalog1"
+      },
+      {
+        "label": "CHIME/FRB · Second catalogue for an independent release check",
+        "url": "https://chime-frb.ca/catalogs/catalog2"
       }
-    ]
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Magnetars can produce radio bursts, but limited exposure can hide repetitions and the observed diversity still admits more than one source population or emission mechanism."
+  },
+  {
+    "id": "PH-041",
+    "title": "Did inflation produce measurable gravitational waves?",
+    "question": "How large a primordial tensor component can the microwave background contain once polarized Galactic dust, synchrotron emission and gravitational lensing are accounted for?",
+    "brief": "Use the BK18 release to reproduce the 95% posterior upper limit on the tensor-to-scalar ratio r at a pivot of 0.05 Mpc⁻¹. Integrate the tabulated marginalized likelihood under the paper’s prior, then run the supplied multifrequency likelihood with one change to its dust spectral-index prior. Use the baseline lensing spectrum in both runs. Predict a held-out frequency cross-spectrum to test whether the alternative foreground model fits independent data.",
+    "summary": "Polarized dust and primordial gravitational waves can both contribute to a B-mode polarization spectrum. Which frequencies distinguish them?",
+    "program": "Cosmology",
+    "fields": [
+      "Cosmic inflation",
+      "Microwave polarization"
+    ],
+    "difficulty": 92,
+    "fame": 99,
+    "method": "Multifrequency likelihood analysis",
+    "sources": [
+      {
+        "label": "BICEP/Keck Collaboration · BK18 analysis",
+        "url": "https://arxiv.org/abs/2110.00483"
+      },
+      {
+        "label": "NASA LAMBDA · BK18 likelihood, bandpowers, bandpasses and analysis code",
+        "url": "https://lambda.gsfc.nasa.gov/product/bicepkeck/bicepkeck_bk18_2021_doi.html"
+      }
+    ],
+    "deliverables": [
+      "Publish the likelihood integration, pivot, r prior and reproduced one-sided 95% bound.",
+      "Give the before-and-after r limits, dust-prior definitions and convergence diagnostics.",
+      "Show residuals for the held-out spectrum with their covariance and identify foreground assumptions the data can reject."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "BK18 gives an upper limit on the primordial tensor amplitude. A weaker signal could still be present, and the limit depends on how dust emission varies with frequency."
+  },
+  {
+    "id": "PH-042",
+    "title": "When did the first sources heat intergalactic hydrogen?",
+    "question": "At redshifts near eight and ten, which heating histories for mostly neutral hydrogen are compatible with the scale-dependent fluctuations allowed by 21-centimetre observations?",
+    "brief": "Start with HERA Phase I Data Release 1. Read the power-spectrum estimates and errors with the collaboration’s notebook and reproduce one published upper limit at each redshift. Compare two 21cmFAST histories differing in X-ray heating efficiency, using the same cosmology, source model and random seed. Match the observation’s wavenumber units, windows and foreground cuts before comparing predictions. Repeat with a new seed to measure finite-volume sensitivity.",
+    "summary": "The first galaxies could have heated neutral gas well before reionization finished. The thermal history changes the spatial pattern of the 21-centimetre signal.",
+    "program": "Cosmology",
+    "fields": [
+      "Cosmic dawn",
+      "21-centimetre cosmology"
+    ],
+    "difficulty": 89,
+    "fame": 93,
+    "method": "Forward simulation and observational limits",
+    "sources": [
+      {
+        "label": "HERA Collaboration · Phase I power-spectrum data, papers and working notebook",
+        "url": "https://reionization.org/science/public-data-release-1/"
+      },
+      {
+        "label": "HERA Collaboration · Guide to the released estimators and errors",
+        "url": "https://reionization.org/manual_uploads/Accessing_HERA_PhaseI_Limits_External.html"
+      },
+      {
+        "label": "21cmFAST · Open simulation code and version history",
+        "url": "https://github.com/21cmfast/21cmFAST"
+      }
+    ],
+    "deliverables": [
+      "Report the selected k bins in h Mpc⁻¹, both redshifts and the reproduced upper limits in mK².",
+      "Release the paired heating runs, code version, box size, seeds and windowed model bandpowers.",
+      "Identify which model exceeds which one-sided limit and how that comparison changes across seeds. State the assumed radio background and ionization history."
+    ],
+    "workMode": "simulation",
+    "whyOpen": "HERA’s first-release upper limits reject portions of the cold-gas model space. Several combinations of X-ray luminosity, neutral fraction and radio background still predict fluctuations below those limits."
+  },
+  {
+    "id": "PH-043",
+    "title": "The primordial lithium discrepancy",
+    "question": "Can stellar abundance measurements and their temperature calibration explain why old, metal-poor stars contain less lithium than standard primordial nucleosynthesis predicts?",
+    "brief": "Use the star-by-star measurements and alternative temperature scales in Sbordone et al. Compare like-for-like detections in the hotter, less metal-poor part of the sample across two of the published scales. Contrast the inferred plateau with the standard PRIMAT prediction at the cited baryon density. Treat abundance upper limits explicitly. Test the plateau on a reserved group of stars at lower metallicity to determine where a constant abundance fails.",
+    "summary": "Old stars preserve a record of primordial lithium, but their surface abundances can also change as the stars evolve.",
+    "program": "Cosmology",
+    "fields": [
+      "Big Bang nucleosynthesis",
+      "Stellar abundances"
+    ],
+    "difficulty": 87,
+    "fame": 94,
+    "method": "Paired stellar-abundance inference",
+    "sources": [
+      {
+        "label": "Sbordone et al. · Star-by-star lithium abundances and temperature scales",
+        "url": "https://arxiv.org/abs/1003.4510"
+      },
+      {
+        "label": "Pitrou et al. · Nuclear inputs and predicted primordial yields",
+        "url": "https://arxiv.org/abs/1801.08023"
+      },
+      {
+        "label": "LINX · Open code for independent primordial-abundance calculations",
+        "url": "https://linx.readthedocs.io/en/latest/"
+      }
+    ],
+    "deliverables": [
+      "Publish the star identifiers, selection boundaries, matched temperatures and treatment of nondetections.",
+      "Report the paired scale shift and the difference from the BBN prediction in A(Li) = 12 + log₁₀(Li/H), with uncertainties.",
+      "Test the inferred plateau on the held-out stars and quantify the residual depletion or calibration shift a reconciliation would require."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Primordial nucleosynthesis predicts more lithium than these stars show at their surfaces. The temperature scale shifts the inferred abundances, and the amount destroyed or transported below each photosphere is uncertain."
+  },
+  {
+    "id": "PH-044",
+    "title": "The spatial curvature of the universe",
+    "question": "How tightly can observations bound nonzero spatial curvature when the physical matter density and distance to last scattering are allowed to vary together?",
+    "brief": "Use the Planck 2018 release’s curved ΛCDM parameter grid. Reproduce the ΩK constraint from the primary temperature and polarization spectra. Examine the matching model chains with CMB lensing reconstruction and then with baryon acoustic oscillation distances. Keep the model, likelihood version and curvature prior fixed. Check whether the sign of any apparent curvature preference survives those independent geometric measurements.",
+    "summary": "Last-scattering distances can look alike in universes with different curvature. Lensing and galaxy distances can break that degeneracy.",
+    "program": "Cosmology",
+    "fields": [
+      "Cosmic geometry",
+      "Distance measurements"
+    ],
+    "difficulty": 87,
+    "fame": 97,
+    "method": "Posterior comparison",
+    "sources": [
+      {
+        "label": "Planck Collaboration · 2018 cosmological parameters, section on spatial curvature",
+        "url": "https://arxiv.org/abs/1807.06209"
+      },
+      {
+        "label": "NASA/IPAC IRSA · Planck cosmological parameter tables and R3.01 full chain grid",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/"
+      }
+    ],
+    "deliverables": [
+      "List the exact base_omegak chain names, priors, weights and effective sample sizes.",
+      "Plot the weighted ΩK–H₀ contours and tabulate the same credible interval for each likelihood combination.",
+      "Quantify how the posterior mass on either side of zero changes, with a chain-split convergence check."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Primary CMB spectra admit different combinations of curvature and distance. Lensing and BAO tighten the interval around flatness, leaving the magnitude and sign of any residual curvature unresolved."
+  },
+  {
+    "id": "PH-045",
+    "title": "How much ordinary matter lies between galaxy haloes?",
+    "question": "What part of the thermal pressure signal between galaxy pairs can be assigned to diffuse filament gas once the two host haloes and chance projections are accounted for?",
+    "brief": "Use the BOSS DR12 CMASS galaxy catalogues and the Planck Compton-y maps. Select one sky region and apply the pair cuts of de Graaff et al. Stack in pair-aligned coordinates and subtract the azimuthally averaged halo profiles. Apply exactly the same estimator to a control sample matched in projected separation and redshift but separated along the line of sight. Estimate errors by resampling sky patches rather than individual, overlapping pairs.",
+    "summary": "The faint gas joining galaxy haloes is hard to count. Its pressure leaves a measurable imprint on microwave photons.",
+    "program": "Cosmology",
+    "fields": [
+      "Cosmic web",
+      "Baryon census"
+    ],
+    "difficulty": 84,
+    "fame": 91,
+    "method": "Galaxy-pair stacking",
+    "sources": [
+      {
+        "label": "de Graaff et al. · Pair selection, halo subtraction and filament stack",
+        "url": "https://arxiv.org/abs/1709.10378"
+      },
+      {
+        "label": "NASA/IPAC IRSA · Planck NILC and MILCA Compton-y maps and masks",
+        "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/all-sky-maps/ysz_index.html"
+      },
+      {
+        "label": "Sloan Digital Sky Survey · BOSS large-scale structure galaxy catalogues",
+        "url": "https://www.sdss4.org/dr14/data_access/value-added-catalogs/?vac_id=large-scale-structure-galaxy-catalogs-"
+      }
+    ],
+    "deliverables": [
+      "Archive the pair list or deterministic selection, angular mask, sky region and map release.",
+      "Provide the aligned stack, halo model and dimensionless bridge y with a sky-patch covariance estimate.",
+      "Show the control-stack result and map-to-map change. State the temperature and geometry needed to translate pressure into a baryon mass."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "An average intergalaxy pressure signal has been reported. Halo outskirts can contribute to the measurement, and converting pressure to diffuse gas mass requires an independent temperature or density constraint."
+  },
+  {
+    "id": "PH-046",
+    "title": "Neutron-star matter under tidal deformation",
+    "question": "How strongly can the tidal response of merging neutron stars distinguish dense-matter equations of state once uncertainty in their spins and masses is included?",
+    "brief": "Use the released GW170817 binary-source posteriors and the collaboration’s tutorial. From the component masses and dimensionless tidal deformabilities, reproduce the effective tidal deformability distribution for one waveform model. Match the published prior on the effective parameter before comparing its low-spin and high-spin results. Test the predictive tidal curves of two named equations of state over the source-frame masses supported by the data.",
+    "summary": "Two stars of equal mass can deform differently if their interiors have different pressures. The inspiral waveform encodes this response.",
+    "program": "Gravitation",
+    "fields": [
+      "Dense matter",
+      "Neutron-star mergers"
+    ],
+    "difficulty": 91,
+    "fame": 97,
+    "method": "Gravitational-wave parameter inference",
+    "sources": [
+      {
+        "label": "LIGO/Virgo · GW170817 posterior files, tutorial and source-properties analysis",
+        "url": "https://dcc.ligo.org/LIGO-P1800061/public"
+      },
+      {
+        "label": "LIGO/Virgo · GW170817 and the neutron-star equation of state",
+        "url": "https://arxiv.org/abs/1805.11581"
+      }
+    ],
+    "deliverables": [
+      "Identify the posterior files, mass frame, spin bounds, waveform approximation and effective prior.",
+      "Reproduce a published tidal interval or upper limit using its stated interval convention, then report the change under the alternative spin prior.",
+      "Overlay both equation-of-state predictions at allowed mass ratios and identify which distinctions survive the prior choice."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "GW170817 constrains a mass-weighted tidal response. A range of pressure–density relations produces similar waveforms at these masses, and the inferred interval depends on the assumed spins."
+  },
+  {
+    "id": "PH-047",
+    "title": "How faithfully does the M87* emission ring trace its shadow?",
+    "question": "How much of the measured ring geometry around M87* reflects the black-hole spacetime, and how much can change with the brightness distribution of the emitting plasma?",
+    "brief": "Use one observing day of the 2017 EHT high- and low-band release. Fit an asymmetric circular ring to closure phases and log closure amplitudes. Compare it with a model that also allows ellipticity, keeping the sampling and thermal-error treatment fixed. Forward-simulate circular rings with the measured baseline coverage, then refit them to estimate spurious ellipticity. Test the resulting model on a different observing day.",
+    "summary": "The interferometer measures a bright ring of plasma. A controlled imaging test can separate resolved structure from distortions caused by sparse baselines.",
+    "program": "Gravitation",
+    "fields": [
+      "Black-hole imaging",
+      "Radio interferometry"
+    ],
+    "difficulty": 92,
+    "fame": 97,
+    "method": "Visibility-domain model comparison",
+    "sources": [
+      {
+        "label": "Event Horizon Telescope Collaboration · M87* ring geometry and mass inference",
+        "url": "https://arxiv.org/abs/1906.11243"
+      },
+      {
+        "label": "EHT and CyVerse · Calibrated 2017 M87 visibility data",
+        "url": "https://dc.cyverse.org/dataset/first_m87_eht_results_calibrated_data"
+      },
+      {
+        "label": "Chael et al. · eht-imaging software and synthetic observations",
+        "url": "https://github.com/achael/eht-imaging"
+      }
+    ],
+    "deliverables": [
+      "Record the day, bands, station cuts, independent closure quantities and their covariance treatment.",
+      "Report ring diameter in microarcseconds, ellipticity intervals and the false-ellipticity distribution for circular injections.",
+      "Show held-out-day residuals and identify what emission-model calibration is needed before interpreting an image distortion as a metric effect."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "The EHT resolved a bright ring. Its displacement and distortion relative to the theoretical shadow depend on plasma structure and the sparse interferometric coverage."
+  },
+  {
+    "id": "PH-048",
+    "title": "The origin of black holes in the pair-instability mass range",
+    "question": "Which features of the primary and secondary black-hole mass distributions distinguish a stellar pair-instability gap from a population filled in by earlier black-hole mergers?",
+    "brief": "Start with the released GWTC-4 gap analysis of Tong et al.. Reproduce the lower-gap-edge posterior in its published population model, recording whether the gap acts on primary masses, secondary masses or both. Compare one alternative model from the release with the same event sample and detection-efficiency treatment. Quantify the fraction of primary and secondary masses in a common, predeclared interval and check whether mock catalogues drawn from each fitted model reproduce the observed asymmetry.",
+    "summary": "Gravitational-wave data show evidence of a scarcity of secondary black holes in part of the mass spectrum. Its edges and the origin of objects within it remain uncertain.",
+    "program": "Gravitation",
+    "fields": [
+      "Stellar black holes",
+      "Population inference"
+    ],
+    "difficulty": 90,
+    "fame": 95,
+    "method": "Selection-corrected hierarchical inference",
+    "sources": [
+      {
+        "label": "Tong et al. · GWTC-4 evidence for a pair-instability gap",
+        "url": "https://www.nature.com/articles/s41586-026-10359-0"
+      },
+      {
+        "label": "Tong · Released gap-analysis data products, notebooks and posteriors",
+        "url": "https://zenodo.org/records/18222409"
+      },
+      {
+        "label": "Authors’ implementation · GWTC-4 mass-gap population models",
+        "url": "https://github.com/HuiTong5/PISN_mass_gap_GWTC-4"
+      }
+    ],
+    "deliverables": [
+      "Publish the model identifiers, event cuts, source-frame mass convention, search selection function and data version.",
+      "Recover the reference edge and interval in solar masses and report the alternative model’s edge or absence of one.",
+      "Provide the primary-versus-secondary occupancy test with mock-catalogue intervals, including what remains degenerate with binary pairing."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "GWTC-4 supports a depletion in secondary masses. The inferred gap edges, the pairing preferences of black holes, and the fraction formed through earlier mergers still depend on the population model."
+  },
+  {
+    "id": "PH-049",
+    "title": "Universal free fall for strongly self-gravitating stars",
+    "question": "Do a neutron star and a white dwarf accelerate identically toward their outer companion, and how much could correlated pulsar timing noise conceal a difference?",
+    "brief": "Use the Archibald et al. timing release for PSR J0337+1715. Starting at the published orbital solution, use the residuals, measurement weights and parameter derivatives to reproduce the local fit for a differential-acceleration parameter. Marginalize over the fitted timing directions. Inject a known perturbation in the released differential-acceleration template and vary the time-block length used to propagate correlated residuals. Use the high-precision .tim file for any full timing refit.",
+    "summary": "A pulsar in a stellar triple tests whether gravity accelerates strongly bound matter in the same way as the much less tightly bound companion star.",
+    "program": "Gravitation",
+    "fields": [
+      "Strong equivalence principle",
+      "Pulsar timing"
+    ],
+    "difficulty": 91,
+    "fame": 93,
+    "method": "Timing residual and injection analysis",
+    "sources": [
+      {
+        "label": "Archibald et al. · Orbital free-fall test with the pulsar triple",
+        "url": "https://www.nature.com/articles/s41586-018-0265-1"
+      },
+      {
+        "label": "Authors’ Zenodo release · Pulse arrival times, residuals, errors and derivatives",
+        "url": "https://zenodo.org/records/1241122"
+      },
+      {
+        "label": "Voisin et al. · Independent timing analysis of the same system",
+        "url": "https://arxiv.org/abs/2005.01388"
+      }
+    ],
+    "deliverables": [
+      "Document the timing release, derivative convention, fitted nuisance parameters and time standard.",
+      "Report a dimensionless differential-acceleration estimate and interval for the baseline noise model and a time-correlated alternative.",
+      "Publish injected-versus-recovered offsets, including the zero-signal case, and state the range in which the linearized fit is valid."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Pulse arrivals in this triple bound differential acceleration. Correlated timing structure and orbital-parameter covariances set the sensitivity to a smaller violation."
+  },
+  {
+    "id": "PH-050",
+    "title": "Where do pulsar glitches store their angular momentum?",
+    "question": "Can a neutron star’s crust supply the angular momentum seen in Vela’s abrupt spin increases, or do some stellar models require a participating superfluid in the core?",
+    "brief": "Select an explicitly bounded observation interval for PSR J0835−4510 from the Jodrell Bank glitch catalogue and its observing references. Use the monitoring span and spin-down rate to estimate the cumulative fractional glitch activity and the resulting lower bound on the reservoir’s moment of inertia relative to the coupled component. Test the bound against published crust models under two stated entrainment assumptions. Repeat after omitting the largest glitch and after changing the time window.",
+    "summary": "Long-term spin-down loads an internal reservoir. The cumulative sizes of sudden spin increases constrain how much angular momentum it can supply.",
+    "program": "Gravitation",
+    "fields": [
+      "Pulsar glitches",
+      "Neutron-star superfluidity"
+    ],
+    "difficulty": 86,
+    "fame": 89,
+    "method": "Angular-momentum budget",
+    "sources": [
+      {
+        "label": "Jodrell Bank Centre for Astrophysics · Published pulsar glitch catalogue",
+        "url": "https://www.jb.man.ac.uk/pulsar/glitches.html"
+      },
+      {
+        "label": "ATNF via NASA · Pulsar catalogue and timing parameters",
+        "url": "https://data.nasa.gov/dataset/atnf-pulsar-catalog"
+      },
+      {
+        "label": "Andersson et al. · Crustal entrainment and the Vela angular-momentum budget",
+        "url": "https://arxiv.org/abs/1207.0633"
+      }
+    ],
+    "deliverables": [
+      "Publish the glitch epochs and fractional spin jumps, timing ephemeris, monitoring span and event-completeness assumptions.",
+      "Give the activity per year and the dimensionless reservoir bound, including sensitivity to the observation window.",
+      "Compare the bound with two explicit crust/entrainment assumptions and identify which combinations of stellar mass and model it excludes."
+    ],
+    "workMode": "data-analysis",
+    "whyOpen": "Glitch timing sets a lower bound on exchanged angular momentum. How much the crust can store depends on stellar structure, entrainment of its superfluid and how much of the core couples during a glitch."
+  },
+  {
+    "id": "PH-051",
+    "title": "Can all entangled Werner states with a negative partial transpose yield singlets?",
+    "question": "Do any bipartite Werner states have a negative partial transpose yet remain undistillable from arbitrarily many copies under local operations and classical communication?",
+    "brief": "Build the two-qutrit state ρ = (I + βF)/(9 + 3β), where F swaps the two qutrits. At β = −1/2, check its partial transpose and the one-copy Schmidt-rank-two bound analytically. For three copies, search for a negative expectation over normalized vectors of Schmidt rank at most two across all of Alice’s systems versus all of Bob’s. Use tensor contractions to avoid constructing a dense many-copy operator.",
+    "summary": "Can three copies provide a distillation witness where one and two copies cannot?",
+    "program": "Quantum physics",
+    "fields": [
+      "Quantum entanglement",
+      "Distillation"
+    ],
+    "difficulty": 92,
+    "fame": 81,
+    "method": "Theoretical investigation",
+    "workMode": "theory",
+    "sources": [
+      {
+        "label": "DiVincenzo et al. · Werner states and the finite-copy test",
+        "url": "https://arxiv.org/abs/quant-ph/9910026"
+      },
+      {
+        "label": "Fu et al. · Two-copy theorem, preprint",
+        "url": "https://arxiv.org/abs/2607.21367"
+      },
+      {
+        "label": "QuTiP · Open-source quantum operator tools",
+        "url": "https://qutip.org/"
+      }
+    ],
+    "deliverables": [
+      "Publish the partial-transpose convention, the one-copy spectrum and the sharp minimum over normalized Schmidt-rank-two vectors.",
+      "Supply search seeds, the best three-copy vector, its two Schmidt coefficients and a high-precision check of its expectation with a numerical error bound.",
+      "A certified negative expectation witnesses distillability at this copy number. Report the search domain and best upper bound on the minimum when the search finds none. An all-copy undistillability claim requires a proof uniform in copy number."
+    ],
+    "benchmarks": [
+      {
+        "id": "qutrit-werner-one-copy",
+        "title": "Check the one-copy witness boundary",
+        "brief": "Use the normalized state above with β = −1/2. Compute the smallest eigenvalue of its partial transpose and its minimum expectation on a normalized Schmidt-rank-two vector.",
+        "quantities": [
+          {
+            "key": "smallest_eigenvalue",
+            "unit": "dimensionless",
+            "expected": -0.06666666666666667,
+            "absTolerance": 1e-07
+          },
+          {
+            "key": "rank_two_minimum",
+            "unit": "dimensionless",
+            "expected": 0,
+            "absTolerance": 1e-07
+          }
+        ]
+      }
+    ],
+    "whyOpen": "The cited two-copy theorem fixes the distillability boundary for one and two copies. A larger number of copies allows collective protocols outside that theorem, so the all-copy question remains open."
+  },
+  {
+    "id": "PH-052",
+    "title": "How many qubits can a noisy optical attenuator transmit?",
+    "question": "What is the unassisted quantum capacity of the single-mode thermal attenuator at a fixed mean input energy, including parameter regimes with a gap between achievable rates and upper bounds?",
+    "brief": "Mix a signal with a thermal environment on a beam splitter of transmissivity 0.8. Set the mean bath occupation to 0.1 and allow one input photon on average per channel use. Compute the coherent information of a thermal input and one explicitly specified non-Gaussian input. Purify the bath before computing the complementary entropy. Increase the photon-number cutoff until both entropies converge.",
+    "summary": "At the same photon budget, which tested optical encoding gives the largest certified achievable rate?",
+    "program": "Quantum physics",
+    "fields": [
+      "Bosonic channels",
+      "Quantum communication"
+    ],
+    "difficulty": 91,
+    "fame": 77,
+    "method": "Numerical simulation",
+    "workMode": "simulation",
+    "sources": [
+      {
+        "label": "Noh, Pirandola and Jiang · Energy-constrained coding rates",
+        "url": "https://arxiv.org/abs/1811.06988"
+      },
+      {
+        "label": "Mele et al. · Beyond the thermal threshold, preprint",
+        "url": "https://arxiv.org/abs/2607.27449"
+      },
+      {
+        "label": "QuTiP · Open-source Fock-state simulation",
+        "url": "https://qutip.org/"
+      }
+    ],
+    "deliverables": [
+      "Publish both input states, their mean energies, the beam-splitter convention and a reproducible cutoff sweep.",
+      "Report the coherent information in qubits per channel use with a truncation-error estimate. Check the zero-temperature result before comparing the noisy inputs.",
+      "Compare the largest valid achievable rate with a named upper bound at the same parameters. A complete capacity claim must close this gap for arbitrary codes under the stated energy constraint."
+    ],
+    "benchmarks": [
+      {
+        "id": "pure-loss-control",
+        "title": "Reproduce the pure-loss control",
+        "brief": "For a zero-temperature bath, a thermal input of mean photon number one and transmissivity 0.8, compute g(0.8) − g(0.2), with g(x) = (x+1) log₂(x+1) − x log₂ x.",
+        "quantities": [
+          {
+            "key": "coherent_information",
+            "unit": "qubits/use",
+            "expected": 1.0039100017307752,
+            "absTolerance": 1e-06
+          }
+        ]
+      }
+    ],
+    "whyOpen": "Known codes give achievable rates, and converse bounds limit those rates. Even the improved non-Gaussian constructions leave the general finite-loss, finite-temperature capacity undetermined."
+  },
+  {
+    "id": "PH-053",
+    "title": "Can gravitationally mediated entanglement be isolated in a tabletop test?",
+    "question": "Can a two-mass interference measurement distinguish an entangling gravitational interaction from decoherence and residual nongravitational coupling at the sensitivity of the proposed experiment?",
+    "brief": "Prepare each of two model masses in an equal superposition of two paths. For a one-second hold, evaluate the four Newtonian phases Gm²t/(ℏr) for masses of 10⁻¹⁴ kg, centre separation 400 μm and path splitting 100 μm along the line of centres. Trace the effect of independent path dephasing on the smallest eigenvalue of the partial transpose. Then allow an additional differential phase from a residual interaction.",
+    "summary": "How much dephasing or uncontrolled interaction would erase the predicted entanglement signature?",
+    "program": "Quantum physics",
+    "fields": [
+      "Quantum foundations",
+      "Matter-wave interferometry"
+    ],
+    "difficulty": 90,
+    "fame": 87,
+    "method": "Numerical simulation",
+    "workMode": "simulation",
+    "sources": [
+      {
+        "label": "Bose et al. · Two-mass spin entanglement witness",
+        "url": "https://arxiv.org/abs/1707.06050"
+      },
+      {
+        "label": "Marletto and Vedral · Assumptions of the mediator test",
+        "url": "https://arxiv.org/abs/1707.06036"
+      },
+      {
+        "label": "Van de Kamp et al. · Casimir screening in the proposed experiment",
+        "url": "https://doi.org/10.1103/PhysRevA.102.062807"
+      }
+    ],
+    "deliverables": [
+      "Release the four branch distances, phases, density matrix and uncertainty from the specified geometry.",
+      "Give the dephasing strength at which the partial-transpose witness vanishes under your explicit noise convention. Show the control result when the interaction is switched off.",
+      "Report the nuisance-phase envelope capable of mimicking the signal. A model sensitivity estimate becomes experimental evidence only with measured spin correlations and independent limits on competing interactions."
+    ],
+    "benchmarks": [
+      {
+        "id": "two-path-hold",
+        "title": "Calculate the ideal two-path signal",
+        "brief": "Take G = 6.67430 × 10⁻¹¹ SI and ℏ = 1.054571817 × 10⁻³⁴ SI. For branch distances (400,500,300,400) μm in LL, LR, RL, RR order, compute Δ = φLL + φRR − φLR − φRL and the ideal pure-state concurrence |sin(Δ/2)|.",
+        "quantities": [
+          {
+            "key": "conditional_phase",
+            "unit": "radians",
+            "expected": -0.021096397901,
+            "absTolerance": 2e-08
+          },
+          {
+            "key": "concurrence",
+            "unit": "dimensionless",
+            "expected": 0.010548003345,
+            "absTolerance": 2e-08
+          }
+        ]
+      }
+    ],
+    "whyOpen": "Published experiments are proposals for a conditional gravitational phase. An observed spin witness would also need independent controls on decoherence and on other forces that could generate a conditional phase."
+  },
+  {
+    "id": "PH-054",
+    "title": "Does mass-dependent spontaneous collapse add measurable force noise?",
+    "question": "Which collapse rates and spatial correlation lengths remain compatible with the observed differential acceleration of nominally free-falling test masses?",
+    "brief": "Select a publicly documented noise run from the LISA Pathfinder archive and identify the calibrated differential-acceleration channel and its sampling history. Estimate its one-sided power spectrum over 0.7–3 mHz. Use the mass-proportional continuous spontaneous localization model and the published two-test-mass geometry to convert excess acceleration power to a bound on the collapse rate at a correlation length of 100 nm.",
+    "summary": "What upper limit follows from one flight interval after calibration and noise uncertainty are propagated?",
+    "program": "Quantum physics",
+    "fields": [
+      "Wave-function collapse",
+      "Precision measurement"
+    ],
+    "difficulty": 84,
+    "fame": 73,
+    "method": "Observational inference",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "ESA · LISA Pathfinder Legacy Archive",
+        "url": "https://lpf.esac.esa.int/lpfsa/"
+      },
+      {
+        "label": "Carlesso et al. · Collapse-noise geometry and bounds",
+        "url": "https://doi.org/10.1103/PhysRevD.94.124036"
+      },
+      {
+        "label": "Armano et al. · Pathfinder system calibration",
+        "url": "https://doi.org/10.1103/PhysRevD.97.122002"
+      },
+      {
+        "label": "Carlesso et al. · Status of non-interferometric collapse tests",
+        "url": "https://www.nature.com/articles/s41567-021-01489-5"
+      }
+    ],
+    "deliverables": [
+      "Record the archive product, UTC start and stop, gap handling, window, effective degrees of freedom and spectral-density units.",
+      "Report a conservative one-sided rate bound with an uncertainty level and reproduce the corresponding published calculation with its original noise input.",
+      "Repeat in a second flight interval and quantify the effect of any instrumental-background subtraction. Identification of a collapse signal would require its predicted geometry or mass scaling in independent measurements."
+    ],
+    "whyOpen": "Existing flight and laboratory data put upper bounds on the phenomenological collapse parameters. Instrumental forces can produce excess noise in the same frequency band, and the remaining parameter space permits much weaker effects."
+  },
+  {
+    "id": "PH-055",
+    "title": "When do atomic details break Efimov universality?",
+    "question": "Which two- and three-body properties predict where the lowest Efimov trimer crosses the three-atom threshold across broad, intermediate and narrow resonances?",
+    "brief": "Build a resonance-by-resonance comparison of the seven potassium-39 measurements reported by Roy et al. and the precision result of Chapurin et al. Match the isotope, spin channel, magnetic-field location and Efimov branch before combining observations. Convert the reported negative threshold scattering length a₋ to a₋/r_vdW using the same van der Waals radius convention throughout.",
+    "summary": "Once the same resonance and Efimov branch are matched, how much of the measured shift remains unexplained?",
+    "program": "Quantum physics",
+    "fields": [
+      "Ultracold atoms",
+      "Few-body physics"
+    ],
+    "difficulty": 82,
+    "fame": 72,
+    "method": "Model comparison",
+    "workMode": "literature",
+    "sources": [
+      {
+        "label": "Roy et al. · Seven potassium-39 Feshbach resonances",
+        "url": "https://arxiv.org/abs/1303.3843"
+      },
+      {
+        "label": "Chapurin et al. · Precision test of few-body universality",
+        "url": "https://doi.org/10.1103/PhysRevLett.123.233402"
+      },
+      {
+        "label": "Van de Kraats et al. · Broad-to-narrow potential calculation",
+        "url": "https://doi.org/10.1103/PhysRevA.107.023301"
+      }
+    ],
+    "deliverables": [
+      "Release a table with figure or table coordinates, spin state, resonance strength where available, radius convention, threshold uncertainty and shared calibration sources.",
+      "Fit a common scaled threshold and assess residuals by resonance strength. Repeat with each distinct resonance withheld, preserving repeated measurements of the same resonance as a group.",
+      "Identify a held-out threshold that differentiates the common-ratio and finite-range descriptions, or give the precision needed to do so. A successful potassium fit alone cannot establish a cross-species law."
+    ],
+    "whyOpen": "Experiments found approximate van der Waals scaling at several potassium resonances, while a precision measurement resolved a deviation. A predictive relation across resonance widths, spin channels and species still requires testing."
+  },
+  {
+    "id": "PH-056",
+    "title": "What is the symmetry of the superconducting state in strontium ruthenate?",
+    "question": "Which order parameters can jointly explain the measured strain response and the low-energy excitations of Sr₂RuO₄?",
+    "brief": "Extract T_c versus applied shear strain from one symmetry channel in the Mattoni et al. experiment. Retain positive and negative strain and use the authors’ strain calibration. Fit a smooth quadratic response and a response with a rounded |strain| cusp, allowing for a residual zero-strain offset and finite transition width. Assess whether the data bound the linear splitting expected in a specified two-component model.",
+    "summary": "How large a shear-induced cusp could the measured transition have concealed?",
+    "program": "Condensed matter",
+    "fields": [
+      "Unconventional superconductivity",
+      "Strain response"
+    ],
+    "difficulty": 88,
+    "fame": 84,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "Mattoni et al. · Direct shear-strain measurements",
+        "url": "https://arxiv.org/abs/2509.10215"
+      },
+      {
+        "label": "Hassinger et al. · Thermal-transport constraints on gap nodes",
+        "url": "https://doi.org/10.1103/PhysRevX.7.011032"
+      }
+    ],
+    "deliverables": [
+      "Publish the extracted strain and T_c values, temperature units, transition criterion and strain-axis calibration.",
+      "Report a confidence interval on the cusp coefficient with and without strain rounding. Test the detection threshold by injecting a cusp into synthetic data with the measured sampling.",
+      "State which model parameters the bound excludes and one additional observable that separates the surviving gap symmetries. A small strain coupling alone cannot identify the pairing state."
+    ],
+    "whyOpen": "Direct shear measurements strongly constrain the coupling predicted by several two-component pairing models. Those bounds and evidence for low-energy nodes still allow multiple microscopic gap structures."
+  },
+  {
+    "id": "PH-057",
+    "title": "What stabilizes the fractional quantum Hall state at filling five-halves?",
+    "question": "Which microscopic description of a GaAs quantum well reproduces both the topological thermal response at ν = 5/2 and the inferred structure of its low-energy edge modes?",
+    "brief": "Reconstruct one published GaAs ν = 5/2 thermal Hall estimate from the directional heat-transport measurements of Paul et al. Work in units of κ₀T with κ₀ = π²k_B²/(3h), retain the two filled integer Landau levels and propagate the uncertainty of the subtraction. Compare the measurement with the predictions of three candidate edge theories under their stated equilibration assumptions.",
+    "summary": "Which edge predictions survive the measured directional heat balance, and what would distinguish their microscopic origins?",
+    "program": "Condensed matter",
+    "fields": [
+      "Fractional quantum Hall effect",
+      "Topological phases"
+    ],
+    "difficulty": 90,
+    "fame": 88,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "Paul et al. · Directional thermal Hall measurements",
+        "url": "https://doi.org/10.1103/PhysRevLett.133.076601"
+      },
+      {
+        "label": "Luo et al. · Landau-level mixing in GaAs",
+        "url": "https://arxiv.org/abs/2404.03185"
+      },
+      {
+        "label": "Mishmash et al. · Numerical tests of particle-hole Pfaffian trial states",
+        "url": "https://arxiv.org/abs/1804.01107"
+      }
+    ],
+    "deliverables": [
+      "Publish the source panel, temperature range, subtraction sign, charge filling and treatment of shared temperature calibration.",
+      "Compare the extracted coefficient and its interval with 7/2, 3/2 and 5/2 for the ideal equilibrated Pfaffian, anti-Pfaffian and particle-hole Pfaffian edges, respectively.",
+      "Identify a bulk observable that would test a proposed microscopic stabilization mechanism after the thermal constraint is applied. Agreement with a single edge coefficient cannot determine that mechanism."
+    ],
+    "whyOpen": "Directional thermal measurements favour a particle-hole Pfaffian edge in the studied samples. How a realistic GaAs Hamiltonian stabilizes that order remains sensitive to the treatment of Landau-level mixing and interactions."
+  },
+  {
+    "id": "PH-058",
+    "title": "Is there an equilibrium ideal-glass transition in three dimensions?",
+    "question": "Does configurational entropy vanish at a finite reduced pressure in a three-dimensional glass-forming hard-sphere liquid, or only as pressure becomes unbounded?",
+    "brief": "Use the published three-dimensional polydisperse hard-sphere data of Berthier et al. Work in the authors’ reduced pressure Z = P/(ρk_BT). Extract a thermodynamic estimate of configurational entropy over the equilibrated pressure range and reserve the highest-pressure points before fitting. Compare a positive zero at finite 1/Z with a smooth decay that reaches zero only at 1/Z = 0.",
+    "summary": "Can the most compressed equilibrated samples distinguish two different extrapolations of configurational entropy?",
+    "program": "Condensed matter",
+    "fields": [
+      "Glass transition",
+      "Configurational entropy"
+    ],
+    "difficulty": 89,
+    "fame": 89,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "Berthier et al. · Four estimates in a three-dimensional glass former",
+        "url": "https://arxiv.org/abs/1704.08257"
+      },
+      {
+        "label": "Berthier et al. · Review of configurational entropy measurements",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31042883/"
+      }
+    ],
+    "deliverables": [
+      "Publish the extracted values, the estimator definition, the pressure and entropy normalization, and the held-out pressure interval.",
+      "Report out-of-sample error for both extrapolations and how the finite-pressure zero shifts under plausible changes in fit range.",
+      "Repeat the trend test using a second published estimator, allowing for its own scale. Distinguishing a thermodynamic singularity requires equilibrium and size dependence beyond an extrapolated fit."
+    ],
+    "whyOpen": "Equilibrated three-dimensional simulations find a steep loss of configurational entropy over the accessible pressure range. The location and even existence of an equilibrium singularity beyond that range still depend on the extrapolation."
+  },
+  {
+    "id": "PH-059",
+    "title": "What orders below 17.5 kelvin in URu₂Si₂?",
+    "question": "What microscopic order parameter explains the sharp thermodynamic transition in URu₂Si₂ and the polarization-selective electronic excitations that develop below it?",
+    "brief": "Extract the low-energy Raman feature in the A₂g channel from the independent studies of Kung et al. and Buhot et al. Select spectra at comparable reduced temperature T/T₀ and applied field. Convert wavenumbers and meV consistently, record the instrumental resolution, and identify whether each spectrum displays raw intensity or an already Bose-corrected electronic response.",
+    "summary": "Do independent polarization-resolved Raman measurements agree on the energy and symmetry of the hidden-order excitation?",
+    "program": "Condensed matter",
+    "fields": [
+      "Heavy fermions",
+      "Raman spectroscopy"
+    ],
+    "difficulty": 86,
+    "fame": 79,
+    "method": "Observational inference",
+    "workMode": "literature",
+    "sources": [
+      {
+        "label": "Kung et al. · Polarization-resolved spectra and a proposed order",
+        "url": "https://arxiv.org/abs/1410.6398"
+      },
+      {
+        "label": "Buhot et al. · Symmetry of the electronic excitations",
+        "url": "https://arxiv.org/abs/1407.4651"
+      },
+      {
+        "label": "Physical Society of Japan · Competing microscopic interpretations",
+        "url": "https://jpsht.jps.jp/article/4-001/"
+      }
+    ],
+    "deliverables": [
+      "Provide paired spectrum references, temperatures and fields, the polarization-channel construction, the energy conversion and the background convention.",
+      "Fit the peak energy and linewidth with resolution broadening. Report a cross-study difference with uncertainties and a polarization control where the peak is expected to weaken.",
+      "List the candidate-order assumptions that this selection rule actually tests and name a second symmetry probe that yields opposite predictions for two surviving models. A mode’s symmetry alone does not fix the static order parameter."
+    ],
+    "whyOpen": "The transition and its symmetry-selective excitations are reproducible. Several distinct proposals can produce compatible excitations, and identifying the microscopic order requires a further discriminating observation."
+  },
+  {
+    "id": "PH-060",
+    "title": "Which solid structure precedes the dissociation of dense hydrogen?",
+    "question": "At low temperature, which molecular crystal is stable immediately before dense hydrogen dissociates, and how does the inferred transition pressure depend on proton quantum motion?",
+    "brief": "Use the open Materials Cloud structures and enthalpy curves in Monacelli et al. Select one molecular phase and the atomic phase over their overlapping pressure interval. Digitize or read their relative enthalpy per atom on a common reference, locate a crossing if the curves bracket one, and repeat for the nuclear-motion treatments the authors report. Keep molecular metallization and dissociation as separate observables.",
+    "summary": "How far does the predicted molecular-to-atomic boundary move when quantum nuclear corrections are included?",
+    "program": "Condensed matter",
+    "fields": [
+      "High-pressure matter",
+      "Quantum nuclei"
+    ],
+    "difficulty": 90,
+    "fame": 87,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "Monacelli et al. · Quantum phase diagram and enthalpy predictions",
+        "url": "https://arxiv.org/abs/2202.05740"
+      },
+      {
+        "label": "Materials Cloud · Downloadable hydrogen structures",
+        "url": "https://archive.materialscloud.org/record/2022.27"
+      },
+      {
+        "label": "Cambridge repository · Independent molecular-hydrogen calculations",
+        "url": "https://www.repository.cam.ac.uk/items/fd8cedcc-379a-425d-97b5-8dc29bcf505e"
+      },
+      {
+        "label": "Ji et al. · High-pressure crystallographic measurements",
+        "url": "https://www.nature.com/articles/s41586-025-08936-w"
+      }
+    ],
+    "deliverables": [
+      "Record each structure label, isotope, temperature, electronic and nuclear treatment, energy reference and pressure grid.",
+      "Report the crossing and its uncertainty, or a pressure bracket with no resolved crossing. Test its sensitivity to interpolation, digitization and energy errors.",
+      "Specify one structural or vibrational signature that separates the candidate molecular crystal from an atomic metal. A metallic optical response alone cannot establish dissociation."
+    ],
+    "whyOpen": "Quantum simulations predict distinct pressures for molecular metallization and dissociation. The structural assignment near dissociation and the correction to its pressure from proton motion still need direct experimental validation."
+  },
+  {
+    "id": "PH-061",
+    "title": "The two-pion input to the muon magnetic moment",
+    "question": "Can a single calibration or normalization shift reconcile the pion form factors measured by KLOE and CMD-3 across the rho resonance?",
+    "brief": "Use the KLOE combined form-factor data and covariance and the CMD-3 values in Table 5. Match the vacuum-polarization and final-state-radiation conventions before comparing. Across 0.60–0.88 GeV, fit a relative normalization with the published normalization priors. Predict the residuals in one contiguous energy interval withheld from the fit. Repeat with one energy-scale nuisance constrained by the reported calibration.",
+    "summary": "Test whether the difference between two measurements has the shape of an energy calibration error.",
+    "program": "Particle physics",
+    "fields": [
+      "Muon magnetic moment",
+      "Hadronic vacuum polarization"
+    ],
+    "difficulty": 83,
+    "fame": 88,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "KLOE · Combined form factors and covariance matrices",
+        "url": "https://www.lnf.infn.it/kloe/ppg/ppg_2017/ppg_2017.html"
+      },
+      {
+        "label": "CMD-3 · Energy calibration, form-factor definition and Table 5",
+        "url": "https://arxiv.org/abs/2302.08834"
+      }
+    ],
+    "deliverables": [
+      "Archive the energy grids, conventions, interpolation rule and treatment of correlated systematic uncertainties.",
+      "Report the fitted parameters, their allowed calibration ranges and the held-out residuals with uncertainties.",
+      "Identify any energy interval where both constrained models fail. If missing correlations change the conclusion, give the range of outcomes."
+    ],
+    "whyOpen": "KLOE and CMD-3 provide precise energy-dependent measurements, but they disagree in the rho region, which carries substantial weight in the two-pion contribution to the muon magnetic moment. A comparison of integrated values loses the shape information needed to diagnose the difference."
+  },
+  {
+    "id": "PH-062",
+    "title": "Lepton universality in semileptonic B decays",
+    "question": "Can one common change in the tau decay amplitude account for both R(D) and R(D*) across independent measurements?",
+    "brief": "Use the LHCb Run 1 pair of measurements, its total correlation of −0.43 and one specified pair of Standard Model predictions from HFLAV. Start with the published central values and covariance ellipse. A common amplitude change multiplies both predicted rate ratios by the same positive factor. Fit this factor to R(D*) and predict R(D), retaining the correlation when evaluating the prediction error. Apply the same contrast to one independent experiment listed by HFLAV.",
+    "summary": "Do the two charm final states require different shifts in the tau-to-light-lepton rate?",
+    "program": "Particle physics",
+    "fields": [
+      "Flavor physics",
+      "Charged-current decays"
+    ],
+    "difficulty": 77,
+    "fame": 81,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "LHCb · Paired R(D⁰) and R(D*) measurements and their correlation",
+        "url": "https://arxiv.org/abs/2302.02886"
+      },
+      {
+        "label": "HFLAV · ICHEP 2026 measurement inputs, correlations and theory comparisons",
+        "url": "https://hflav-eos.web.cern.ch/hflav-eos/semi/ichep26/html/RDsDsstar/RDRDs.html"
+      }
+    ],
+    "deliverables": [
+      "Quote each denominator, isospin assumption, common theory prediction and covariance in a fixed observable order.",
+      "Give the predicted and measured R(D), the correlated residual and its interval for each independent sample.",
+      "State whether the data distinguish a common scale from a channel-dependent change at the stated precision."
+    ],
+    "whyOpen": "Combining the measured decay ratios constrains a departure from lepton universality; the relative shifts of the two channels carry additional information about its possible origin. Form-factor uncertainties and the covariance between the measurements limit that comparison."
+  },
+  {
+    "id": "PH-063",
+    "title": "The high-x shape of the proton’s light antiquark sea",
+    "question": "Over the range accessible to SeaQuest, does the excess of down antiquarks over up antiquarks flatten or turn over as the target momentum fraction increases?",
+    "brief": "Use the final SeaQuest release alone. Reproduce the highest three x₂ bins of the measured proton–deuteron to twice proton–proton cross-section ratio from Table I. Fit a constant to those bins, compare with a linear slope, and vary the correlation assigned to the reported systematic uncertainties wherever a full covariance is unavailable. Compare the allowed slopes with the trend in the collaboration’s extracted antiquark ratio, which also depends on parton distributions and acceptance.",
+    "summary": "Measure how well the final Drell–Yan data distinguish a high-x slope from a plateau.",
+    "program": "Particle physics",
+    "fields": [
+      "Proton structure",
+      "Drell–Yan scattering"
+    ],
+    "difficulty": 74,
+    "fame": 71,
+    "method": "Observational inference",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "SeaQuest · Final cross sections and antiquark extractions, Tables I–III",
+        "url": "https://arxiv.org/abs/2512.17564"
+      },
+      {
+        "label": "SeaQuest · Earlier analysis and parton-distribution extraction procedure",
+        "url": "https://arxiv.org/abs/2212.12160"
+      }
+    ],
+    "deliverables": [
+      "Publish the three bin boundaries, effective x₂ values, ratios and uncertainties from the final sample.",
+      "Report the fitted slope, its interval and the sensitivity to correlated systematics and dropping the largest-x₂ bin.",
+      "State which declining or rising slopes the measured ratio excludes, and what additional model enters an antiquark interpretation."
+    ],
+    "whyOpen": "The final SeaQuest result strengthens the evidence for an asymmetric light-antiquark sea. The decreasing event yield toward the largest accessible momentum fractions still permits different shapes there, and mapping a cross-section ratio to a parton ratio requires a model."
+  },
+  {
+    "id": "PH-064",
+    "title": "The angular reach of jet energy loss",
+    "question": "How does the angular scale over which a jet recovers energy change with the density of the quark–gluon plasma?",
+    "brief": "Use CMS HIN-18-014, which publishes the double ratio R_AA(R)/R_AA(0.2) at 5.02 TeV. Choose one published jet transverse-momentum interval shared by central and peripheral events. Use the measured double ratios directly and test a constant value of one across two larger radii. Compare the central and peripheral patterns using the uncertainty decomposition supplied for the ratios.",
+    "summary": "Test whether widening the jet cone recovers proportionally more energy in central collisions.",
+    "program": "Particle physics",
+    "fields": [
+      "Quark–gluon plasma",
+      "Jet quenching"
+    ],
+    "difficulty": 79,
+    "fame": 76,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "CMS · Radius scan, figures and HEPData link",
+        "url": "https://cms-results.web.cern.ch/cms-results/public-results/publications/HIN-18-014/index.html"
+      },
+      {
+        "label": "CMS · Published analysis and systematic uncertainties",
+        "url": "https://arxiv.org/abs/2102.13080"
+      }
+    ],
+    "deliverables": [
+      "Record the radius, centrality, momentum and rapidity selections and the identifiers of the double-ratio tables.",
+      "Plot the measured ratios against one. Give uncertainty bounds for at least two plausible correlation treatments if joint covariance is unavailable.",
+      "State the momentum and centrality interval in which radius independence is excluded or remains consistent with the data."
+    ],
+    "whyOpen": "The measured cone-size dependence constrains how a jet interacts with the medium, but different energy-loss models and the medium’s response can produce similar suppression. Comparing the same momentum interval across centralities tests one part of this ambiguity."
+  },
+  {
+    "id": "PH-065",
+    "title": "Charm baryon formation in high-multiplicity collisions",
+    "question": "Does increasing event activity change the momentum distribution of charm baryons relative to charm mesons through more than an overall normalization?",
+    "brief": "Use the ALICE 13 TeV proton–proton release for prompt Λc⁺/D⁰. Select the highest and lowest published multiplicity classes for one estimator and keep their common momentum bins. Fit a single high-to-low scale factor on the upper half of those bins. Test its prediction in the lower half, propagating the uncertainties on the published ratios. Repeat with the alternative multiplicity estimator where the release permits the same comparison.",
+    "summary": "Distinguish a change in the shape of charm hadron production from a common rate increase.",
+    "program": "Particle physics",
+    "fields": [
+      "Heavy-quark hadronization",
+      "Charm baryons"
+    ],
+    "difficulty": 73,
+    "fame": 68,
+    "method": "Model comparison",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "ALICE · Multiplicity-dependent charm hadron production",
+        "url": "https://arxiv.org/abs/2111.11948"
+      },
+      {
+        "label": "HEPData · ALICE spectra, ratios and supplementary tables",
+        "url": "https://doi.org/10.17182/hepdata.128718.v1"
+      }
+    ],
+    "deliverables": [
+      "Publish the estimator, multiplicity selections, matched momentum bins and the uncertainty components that cancel.",
+      "Report the fitted factor and held-out residuals with correlated uncertainty bounds.",
+      "State whether a momentum-independent enhancement survives the test, and whether changing the estimator changes that conclusion."
+    ],
+    "whyOpen": "ALICE established that the differential baryon-to-meson ratio depends on event activity. The relative roles of momentum redistribution and a change in the overall probability for a charm quark to form a baryon remain under study."
+  },
+  {
+    "id": "PH-066",
+    "title": "Finite lifetimes in transitional plane Couette flow",
+    "question": "How sensitive is the apparent survival of turbulence between moving plates to the spanwise size of a periodic domain near transition?",
+    "brief": "Use Channelflow's plane Couette solver with the Reynolds number defined by half-gap and wall speed. Verify the laminar solution first. At one fixed transitional Reynolds number, run a small ensemble in two spanwise box widths with matched physical grid spacing and a fixed observation time. Use independent initial disturbances with the same perturbation-energy density and correlation length. Classify decay by a preregistered sustained drop in perturbation energy.",
+    "summary": "Test whether doubling the width changes the probability of remaining turbulent over a fixed time.",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Transition to turbulence",
+      "Wall-bounded flows"
+    ],
+    "difficulty": 82,
+    "fame": 73,
+    "method": "Numerical simulation",
+    "workMode": "simulation",
+    "sources": [
+      {
+        "label": "Channelflow · Public channel and plane Couette solver",
+        "url": "https://github.com/epfl-ecps/channelflow"
+      },
+      {
+        "label": "Manneville and Rolland · Resolution dependence of transitional Couette simulations",
+        "url": "https://arxiv.org/abs/1010.2125"
+      }
+    ],
+    "deliverables": [
+      "Record nondimensionalization, box sizes, seeds, grid spacings and time step. Check a subset at higher wall-normal resolution.",
+      "Publish energy traces and survival fractions with binomial intervals at the common observation time. Treat surviving runs as right-censored.",
+      "Compare the survival difference with its uncertainty and quote the maximum box-size effect compatible with a null result."
+    ],
+    "whyOpen": "A turbulent patch can decay, persist or spread in the transitional regime. Near onset, finite domains and finite run times make it difficult to determine how the behavior of a simulated patch scales to a wider system."
+  },
+  {
+    "id": "PH-067",
+    "title": "The viscous crossover during capillary pinch-off",
+    "question": "At what resolved neck scale does a small liquid viscosity alter the thinning law of a freely pinching cylindrical thread?",
+    "brief": "Reproduce the inviscid Basilisk Plateau–Rayleigh example and its minimum-radius scaling with time to breakup. Add a specified small viscosity to the liquid, keep the density and outer-fluid properties fixed, and repeat at two finer mesh limits. Compare the local thinning exponent with the inviscid value of 2/3. Estimate the breakup time independently at each resolution and repeat the fit after removing the last few resolved samples.",
+    "summary": "Separate a physical change in thread thinning from the apparent change that occurs as a neck reaches the mesh scale.",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Free surfaces",
+      "Capillary singularities"
+    ],
+    "difficulty": 76,
+    "fame": 70,
+    "method": "Numerical simulation",
+    "workMode": "simulation",
+    "sources": [
+      {
+        "label": "Basilisk · Axisymmetric Plateau–Rayleigh pinch-off test and reference slopes",
+        "url": "https://basilisk.fr/src/test/plateau.c"
+      },
+      {
+        "label": "Li and Sprittles · Similarity regimes and their transitions during capillary breakup",
+        "url": "https://arxiv.org/abs/1604.03440"
+      }
+    ],
+    "deliverables": [
+      "Report the Ohnesorge number, exterior viscosity, initial disturbance and smallest resolved radius at each mesh limit.",
+      "Plot radius and local exponent against time to breakup, with intervals induced by the breakup-time fit.",
+      "Count a crossover only if its radius converges in physical units and stays resolved under refinement. Otherwise report the smallest tested scale."
+    ],
+    "whyOpen": "Similarity laws describe limiting thinning regimes, yet the radius and time interval over which a crossover can be resolved depend on viscosity, geometry and the surrounding fluid. Numerical loss of resolution can mimic a transition in the final stages."
+  },
+  {
+    "id": "PH-068",
+    "title": "Competing power laws in wind-wave spectra",
+    "question": "Can a single power law describe the high-frequency wind-wave spectrum across different sea states at the same deep-water buoy?",
+    "brief": "Take one complete year from NDBC buoy 46005 and match spectral density to wind and peak-wave measurements by timestamp. In single-peaked wind seas, compare frequency exponents of −4 and −5 over the same frequency band above the peak. Set the usable band from peak separation and the buoy's documented frequency limits before fitting. Estimate a free amplitude in each training sea state, and compare spectral shapes in a held-out block of time using normalized spectra.",
+    "summary": "Measure which wind and wave conditions distinguish two proposed spectral laws within the buoy’s resolved frequency range.",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Surface gravity waves",
+      "Ocean observations"
+    ],
+    "difficulty": 67,
+    "fame": 64,
+    "method": "Observational inference",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "NOAA NDBC · Station 46005 spectral-density files by year",
+        "url": "https://dods.ndbc.noaa.gov/thredds/catalog/data/swden/46005/catalog.html"
+      },
+      {
+        "label": "NOAA NDBC · Matching meteorological records",
+        "url": "https://dods.ndbc.noaa.gov/thredds/catalog/data/stdmet/46005/catalog.html"
+      },
+      {
+        "label": "Forristall · Observations of the equilibrium and saturated spectral ranges",
+        "url": "https://doi.org/10.1029/JC086iC09p08075"
+      }
+    ],
+    "deliverables": [
+      "Publish the station year, quality flags, frequency range, wind-sea selection and number of independent weather events.",
+      "Compare held-out spectral-shape residuals with storm-block uncertainty and repeat after trimming the uppermost frequency bins.",
+      "Identify sea states that distinguish the exponents, and report an inconclusive result where the usable band is too narrow."
+    ],
+    "whyOpen": "Measurements support different spectral slopes in different frequency ranges. Their transition varies with wind forcing and sea state, and a buoy samples only part of the short-wave spectrum."
+  },
+  {
+    "id": "PH-069",
+    "title": "Loss of memory in turbulent particle-pair dispersion",
+    "question": "When does turbulent relative dispersion lose its dependence on the initial particle separation at a finite Reynolds number?",
+    "brief": "Advect tracer pairs through the time-resolved Johns Hopkins isotropic1024coarse velocity data. Use two initial separations within the resolved inertial range, multiple orientations and several start times. First check the short-time ballistic prediction for the mean squared change in the separation vector, using the initial relative velocities. Then test whether the mean squared separation itself admits a common Richardson t³ interval for both ensembles.",
+    "summary": "Look for a time interval in which two tracer-pair ensembles with different starting distances follow the same dispersion law.",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Lagrangian turbulence",
+      "Relative dispersion"
+    ],
+    "difficulty": 83,
+    "fame": 74,
+    "method": "Observational inference",
+    "workMode": "data-analysis",
+    "sources": [
+      {
+        "label": "Johns Hopkins · Time-resolved isotropic turbulence dataset and time coverage",
+        "url": "https://turbulence.pha.jhu.edu/forced_isotropic_turbulence.aspx"
+      },
+      {
+        "label": "Yu et al. · Tracer integration and temporal interpolation in the public database",
+        "url": "https://turbulence.pha.jhu.edu/papers/getposition-yuetal2012-preprint.pdf"
+      },
+      {
+        "label": "Bitane et al. · Time scales of turbulent relative dispersion",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23214642/"
+      }
+    ],
+    "deliverables": [
+      "Publish seeds, initial separations, interpolation and integration tolerances, and the treatment of periodic crossings.",
+      "Show the short-time check and the compensated mean squared separation for both ensembles. Quantify dependence on time step and start-time blocks.",
+      "Require an overlapping plateau with compatible amplitudes before claiming loss of memory. Report the tested time range if the data do not resolve one."
+    ],
+    "whyOpen": "Richardson scaling predicts that the initial separation eventually loses its influence in the inertial range. At finite Reynolds number, the ballistic and large-eddy regimes can leave too little time between them to identify a common scaling interval."
+  },
+  {
+    "id": "PH-070",
+    "title": "Finite-width selection of double-diffusive fingers",
+    "question": "How much of the apparent dependence of salt-finger growth on domain size can be predicted from the discrete modes admitted by a finite layer?",
+    "brief": "Linearize the example's Boussinesq equations about the uniform temperature and composition gradients, with no-slip walls and fixed scalar perturbations at the top and bottom. Derive the vertical eigenvalue problem for a horizontal Fourier mode. At fixed layer depth and diffusivities, find the fastest-growing mode as the horizontal wavenumber varies continuously, then restrict the wavenumber to those admitted by a periodic box. For two unstable density ratios, find where the box changes the predicted growth rate by more than 5%.",
+    "summary": "Derive a box-width criterion for the initial growth of salt fingers and test it against a small-amplitude calculation.",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Double-diffusive instability",
+      "Linear stability"
+    ],
+    "difficulty": 77,
+    "fame": 62,
+    "method": "Analytical derivation",
+    "workMode": "theory",
+    "sources": [
+      {
+        "label": "Oishi · Fingering-convection example and model equations",
+        "url": "https://github.com/jsoishi/double_diffusive_examples/tree/master/python/fingering_convection"
+      },
+      {
+        "label": "Traxler, Garaud and Stellmach · Transport laws in fingering convection",
+        "url": "https://arxiv.org/abs/1011.3461"
+      },
+      {
+        "label": "Garaud and Brummell · Dimensionality and domain constraints on fingering convection",
+        "url": "https://doi.org/10.1088/0004-637X/815/1/42"
+      }
+    ],
+    "deliverables": [
+      "Give the nondimensionalization, linear operator, boundary conditions and selected wavelengths. Check convergence with the order of the vertical discretization.",
+      "Publish growth rates versus box width at fixed diffusivities and show recovery of the continuous optimum.",
+      "Compare one predicted rate with the measured early exponential stage at small amplitude. Report whether the discrepancy survives refinement and distinguish initial growth from saturated transport."
+    ],
+    "whyOpen": "Bulk fingering models relate mixing to the fastest-growing instability, but finite width and vertical walls can select different modes before nonlinear saturation. A wall-bounded growth-rate calculation gives a quantitative check on that source of bias."
   }
 ]

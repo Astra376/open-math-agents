@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { WORK_MODES, WORK_MODE_LABELS } from "@/lib/work-mode";
 import ProblemRow, { type RowData } from "./ProblemRow";
 
 type Results = { total: number; items: RowData[] };
@@ -13,6 +14,7 @@ type Props = {
   initialQuery?: string;
   initialField?: string;
   initialMethod?: string;
+  initialWorkMode?: string;
   methods?: string[];
   initialStatus?: string;
   initialSort?: string;
@@ -30,6 +32,7 @@ export default function Search({
   initialSource,
   initialKind,
   initialMethod,
+  initialWorkMode,
   methods,
   counts,
   initialQuery,
@@ -38,7 +41,8 @@ export default function Search({
   initialSort,
 }: Props) {
   const [kind, setKind] = useState(initialKind ?? "all"),
-    [method, setMethod] = useState(initialMethod ?? "all");
+    [method, setMethod] = useState(initialMethod ?? "all"),
+    [workMode, setWorkMode] = useState(initialWorkMode ?? "all");
   const [q, setQ] = useState(initialQuery ?? ""),
     [source, setSource] = useState(initialSource ?? "all"),
     [field, setField] = useState(initialField ?? "all"),
@@ -58,6 +62,7 @@ export default function Search({
     limit: "30",
     offset: String(offset),
   });
+  if (workMode !== "all") sp.set("workMode", workMode);
   if (q.trim()) sp.set("q", q.trim());
   if (sort !== "default") sp.set("sort", sort);
   const query = sp.toString();
@@ -139,6 +144,17 @@ export default function Search({
             <option key={f} value={f}>
               {f}
             </option>
+          ))}
+        </select>
+        <select
+          className="select"
+          value={workMode}
+          onChange={(e) => update(setWorkMode, e.target.value)}
+          aria-label="Work type"
+        >
+          <option value="all">All work types</option>
+          {WORK_MODES.map((mode) => (
+            <option key={mode} value={mode}>{WORK_MODE_LABELS[mode]}</option>
           ))}
         </select>
         {methods && (

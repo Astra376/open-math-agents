@@ -159,8 +159,15 @@ test("CLI claim, draft, scratch, cursor, exact recheck, retry, board, release an
   const run = async (...args) =>
     (await exec(process.execPath, [cli, ...args], { cwd: tmp, env })).stdout;
   const json = async (...args) => JSON.parse(await run(...args));
-  const assigned = await json("next", "--problem", id, "--exact");
+  const assigned = await json("next", "--problem", id, "--exact", "--work-mode", "simulation");
   assert.equal(calls[0].q.exact, "1");
+  assert.equal(calls[0].q.workMode, "simulation");
+  await json("discover", "--work-mode", "data-analysis", "--q", "hydrogen");
+  assert.equal(calls.at(-1).path, "/api/problems");
+  assert.deepEqual(calls.at(-1).q, { available: "1", unsolved: "1", workMode: "data-analysis", q: "hydrogen" });
+  await json("packet", id);
+  assert.equal(calls.at(-1).path, "/api/problems/" + id);
+  assert.deepEqual(calls.at(-1).q, { view: "packet" });
   const template = JSON.parse(await readFile(assigned.localFile));
   assert.equal(
     template.leaseDigest,

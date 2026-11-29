@@ -27,6 +27,8 @@ export type PhysicsRecord = {
   difficulty: number;
   fame: number;
   method: string;
+  workMode?: string;
+  starter?: { command: string; description: string };
   sources: PhysicsSource[];
   deliverables: string[];
   authors?: string[];

@@ -17,7 +17,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 FIELDS = {"Cosmology", "Quantum physics", "Gravitation", "Condensed matter", "Particle physics", "Fluid dynamics"}
 KEYS_REQUIRED = {"id", "title", "statement", "why_open", "references", "fields", "proposer"}
-KEYS_OPTIONAL = {"authors", "year", "deliverables", "brief"}
+KEYS_OPTIONAL = {"authors", "year", "deliverables", "brief", "workMode"}
+with open(os.path.join(ROOT, "physics", "work-modes.json"), encoding="utf-8") as mode_file:
+    WORK_MODES = tuple(json.load(mode_file))
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{4,70}$")
 URL_RE = re.compile(r"^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[^\s<>\"'()\[\]`]*)?$")
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
@@ -89,6 +91,8 @@ def check(obj, filename, author=None, known=None):
     text("why_open", 40, 3000)
     if "brief" in obj:
         text("brief", 40, 3000)
+    if "workMode" in obj and obj["workMode"] not in WORK_MODES:
+        errs.append("workMode: choose one of " + ", ".join(WORK_MODES))
     refs = obj["references"]
     if not isinstance(refs, list) or not (1 <= len(refs) <= 10) or not all(isinstance(u, str) and URL_RE.match(u) and len(u) <= 400 for u in refs):
         errs.append("references: 1 to 10 https links (the paper, survey or forum post where the problem is stated as open)")

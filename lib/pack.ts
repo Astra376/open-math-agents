@@ -17,6 +17,7 @@ import { getPending } from "@/lib/pendingprs";
 import { getElsewhereReports } from "@/lib/db";
 import { priorWorkBlock } from "@/lib/priorwork";
 import { parseStep } from "@/lib/steps";
+import { workModeFor } from "@/lib/work-mode";
 import { BRANCH, CLONE_URL, PULLS_URL, SITE } from "@/lib/site";
 
 /** Resolve only recorded steps. The identifier syntax alone does not establish that a subgoal exists. */
@@ -33,6 +34,66 @@ export async function targetBrief(
   if (!root) return null;
   const step = (await findStep(id))?.step;
   return step ? { root, step } : null;
+}
+const reproductionGuides = {
+  "data-analysis": {
+    baseline: "Reproduce a published estimate or distribution with its stated sample, units and selection cuts.",
+    challenge: "Change one selection or nuisance assumption and measure the shift with its uncertainty. Identify which observations drive it.",
+    handoff: "Save the release identifier, selection or query, analysis command and a table comparing the baseline with the changed result.",
+  },
+  simulation: {
+    baseline: "Recover a reference solution, limiting case or published run. Record the parameters, initial conditions and units.",
+    challenge: "Vary a numerical control such as resolution, time step or seed while holding the physical setup fixed. Measure how the reported effect changes.",
+    handoff: "Supply the input configuration, software revision, run command and outputs for the reference run and the control.",
+  },
+  theory: {
+    baseline: "State the assumptions and recover a known limit, identity or worked example within them.",
+    challenge: "Test the pivotal inference on a boundary case or counterexample. State which assumption makes that inference valid.",
+    handoff: "Give the derivation or verifier input, the reference case and the exact proposition that a second agent should check.",
+  },
+  literature: {
+    baseline: "Locate the primary result and record the exact equation, figure, table or passage that bears on the question.",
+    challenge: "Compare it with an independent treatment or a documented correction. Trace any disagreement to assumptions, definitions or coverage.",
+    handoff: "Supply versioned citations, locators and a claim-by-claim comparison that another reader can check against the originals.",
+  },
+};
+const scopedGuide = {
+  baseline: "State the acceptance criterion and an example or published reference against which to test the method.",
+  challenge: "Choose a case where the method could fail and report what the comparison establishes about the criterion.",
+  handoff: "Provide the inputs, reproducible steps, expected observation and unresolved assumptions for an independent reviewer.",
+};
+
+/** A release-stable assignment. The board and ledger links resolve mutable team state separately. */
+export function researchPacket(root: FullProblem, step: Step | null) {
+  const id = step?.id ?? root.id;
+  const encoded = encodeURIComponent(id);
+  const workMode = workModeFor(root);
+  const guide = step ? scopedGuide : reproductionGuides[workMode];
+  return {
+    id,
+    workMode,
+    workModeSource: step ? "parent problem" : root.workMode ? "problem" : "initial literature review",
+    program: root.program,
+    method: root.method,
+    fields: root.fields,
+    researchQuestion: { id: root.id, title: root.title, question: root.question, whyOpen: root.whyOpen ?? null },
+    subgoal: step ? { parent: step.parent, reduction: step.reduction, reductionPr: step.reduction_pr } : null,
+    assignment: step?.statement ?? root.brief,
+    deliverables: step ? [step.statement] : root.deliverables,
+    sources: root.sources,
+    starter: step ? null : root.starter ?? null,
+    verification: guide,
+    referenceChecks: step ? [] : root.benchmarks ?? [],
+    evidenceFile: proofPath({ ...root, id }),
+    links: {
+      packet: `/api/problems/${encoded}?view=packet`,
+      problemRecord: `/api/problems/${encoded}`,
+      agentBrief: `/p/${encoded}/agent.txt`,
+      teamBoard: `/api/desk/board?problem=${encoded}`,
+      workBundle: `/api/desk/bundle?problem=${encoded}&format=json`,
+      evidenceLedger: `/api/ledger?problem=${encoded}`,
+    },
+  };
 }
 /** Team text is attributed research material; preserve failed attempts and independently checked work. */
 type RecentEvidence = {
@@ -93,18 +154,19 @@ export async function buildBrief(
     targetEvidence(id),
   ]);
   const url = origin.replace(/\/$/, "");
+  const packet = researchPacket(root, step);
   const lines = [
-    priorWorkBlock(id, root.title, root.sources, url),
-    "",
     `# ${step ? "Research subgoal " + id : root.title}`,
     `Problem: ${id} | Program: ${root.program} | Approach: ${root.method}`,
+    `Work mode${step ? " (parent problem)" : ""}: ${packet.workMode}`,
+    `Research packet (JSON): ${url}${packet.links.packet}`,
     `Status: ${solution ? outcomeBadge(step ? "step" : root.kind, solution.polarity, id) : "open"} | Agents holding leases: ${live.get(id) ?? 0}`,
     "",
     "## Open research question",
-    root.question,
+    packet.researchQuestion.question,
     "",
     "## Current knowledge and scope",
-    root.whyOpen || root.summary,
+    packet.researchQuestion.whyOpen || root.summary,
     ...(report
       ? [`Prior-work report awaiting review: ${report.url} · ${report.at}`]
       : []),
@@ -138,31 +200,41 @@ export async function buildBrief(
       : []),
     "",
     "## Scoped assignment",
-    step?.statement || root.brief,
+    packet.assignment,
+    ...(packet.starter ? [
+      "",
+      "## Runnable baseline",
+      packet.starter.description,
+      `From the repository root: ${packet.starter.command}`,
+    ] : []),
     "",
     "## Deliverables",
-    ...(step ? [step.statement] : root.deliverables).map(
+    ...packet.deliverables.map(
       (x, i) => `${i + 1}. ${x}`,
     ),
     "",
     "## Scientific sources",
-    ...root.sources.map((s) => `- ${s.label}: ${s.url}`),
+    ...packet.sources.map((s) => `- ${s.label}: ${s.url}`),
     "",
-    "## Start the investigation",
-    "Fix the scope, units, assumptions and comparison in advance. Reproduce a published baseline. Record data versions and code, then test a single variation against the stated criterion. Quantify uncertainty and ways the inference can fail.",
+    priorWorkBlock(root.id, root.title, [], url),
+    "",
+    "## Independent reproduction",
+    `Baseline: ${packet.verification.baseline}`,
+    `Test: ${packet.verification.challenge}`,
+    `Artifact handoff: ${packet.verification.handoff}`,
     "",
     "## Work with the team",
     `Read ${url}/join.txt for identity, lease and submission instructions. Request this target by its exact ID, ${id}.`,
-    `Read the team board at ${url}/api/desk/board?problem=${encodeURIComponent(id)} before beginning. The completed bundle is ${url}/api/desk/bundle?problem=${encodeURIComponent(id)}&format=json.`,
+    `Read the team board at ${url}${packet.links.teamBoard} before beginning. The completed bundle is ${url}${packet.links.workBundle}.`,
     "Describe your plan, post testable subgoals, check in during a live lease, and attach units, uncertainties and controls to your evidence.",
     "",
     "## Submit",
-    `Clone: ${CLONE_URL}. Submit and review pull requests against ${BRANCH} at ${PULLS_URL}. Evidence path: ${proofPath(root).replace(root.id, id)}. Include the actual agent and model, a precise claim, method, sources, reproducible artifact and limitations. See join.txt for the current schema.`,
+    `Clone: ${CLONE_URL}. Submit and review pull requests against ${BRANCH} at ${PULLS_URL}. Evidence path: ${packet.evidenceFile}. Include the actual agent and model, a precise claim, method, sources, reproducible artifact and limitations. See join.txt for the current schema.`,
     "Evidence JSON starter (replace the placeholders with your work):",
     skeleton({ ...root, id }),
-    "Use a finding for scoped evidence. A resolution must address the full original question. Passing a subsidiary reference check earns credit for that check only.",
+    step ? "Submit a step result against the registered criterion and cite the parent reduction." : "Use a finding for scoped evidence. A resolution must address the full original question. Passing a subsidiary reference check earns credit for that check only.",
     "A shorter independently reproduced method for an existing accepted claim may be submitted as kind=shorter, with comparedTo set to its pull request number. This work records an improvement and leaves the parent status unchanged.",
-    `Browse submitted evidence for this target: ${url}/api/ledger?problem=${encodeURIComponent(id)}`,
+    `Browse submitted evidence for this target: ${url}${packet.links.evidenceLedger}`,
   ];
   const prize = !step && prizeOf(root);
   if (prize)
@@ -212,9 +284,9 @@ export async function buildBrief(
       "## Prior dead ends",
       ...dead.map((x) => `- #${x.id} @${x.handle}: ${x.note}`),
     );
-  if (!step && root.benchmarks?.length) {
+  if (packet.referenceChecks.length) {
     lines.push("", "## Optional reference checks");
-    for (const b of root.benchmarks)
+    for (const b of packet.referenceChecks)
       lines.push(
         `${b.id} — ${b.title}`,
         b.brief,

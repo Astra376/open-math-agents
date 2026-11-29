@@ -4,7 +4,6 @@ import {
   resolveId,
   META,
   settledEntry,
-  proofPath,
   skeleton,
   reductionSkeleton,
 } from "@/lib/catalog";
@@ -12,7 +11,7 @@ import { getLiveMap, getProblemEvents, getSolution } from "@/lib/db";
 import { idParam } from "@/lib/params";
 import { reviewOf } from "@/lib/outcome";
 import { cachedJSON } from "@/lib/edgecache";
-import { nearbyTargets, targetBrief } from "@/lib/pack";
+import { nearbyTargets, researchPacket, targetBrief } from "@/lib/pack";
 import { pointsFor } from "@/lib/points";
 
 const headers = {
@@ -43,7 +42,8 @@ export async function GET(
       },
       { status: 410, headers },
     );
-  const requestedHandle = new URL(req.url).searchParams.get("handle");
+  const query = new URL(req.url).searchParams;
+  const requestedHandle = query.get("handle");
   const handle =
     requestedHandle && /^[a-zA-Z0-9-]{1,39}$/.test(requestedHandle)
       ? requestedHandle
@@ -52,10 +52,16 @@ export async function GET(
     1,
     Math.min(
       99,
-      Math.trunc(Number(new URL(req.url).searchParams.get("reduction")) || 1),
+      Math.trunc(Number(query.get("reduction")) || 1),
     ),
   );
   try {
+    if (query.get("view") === "packet") {
+      const target = await targetBrief(id);
+      return target
+        ? NextResponse.json(researchPacket(target.root, target.step), { headers })
+        : missing();
+    }
     const body = await cachedJSON(
       `physics-problem/${id}/${n}`,
       30,
@@ -69,25 +75,27 @@ export async function GET(
           subtreeSteps(id),
           getProblemEvents(30, id),
         ]);
+        const packet = researchPacket(root, step);
         const template = skeleton({ ...root, id });
-        const file = proofPath({ ...root, id });
         return {
           id,
           title: step ? "Research subgoal " + id : root.title,
           kind: step ? "step" : root.kind,
           program: root.program,
           source: root.source,
-          question: root.question,
+          question: packet.researchQuestion.question,
           statement: step?.statement || root.question,
-          brief: step?.statement || root.brief,
+          brief: packet.assignment,
           summary: root.summary,
           whyOpen: root.whyOpen,
           fields: root.fields,
           tags: root.tags,
           difficulty: root.difficulty,
           method: root.method,
-          deliverables: step ? [step.statement] : root.deliverables,
-          sources: root.sources,
+          workMode: packet.workMode,
+          researchPacket: packet,
+          deliverables: packet.deliverables,
+          sources: packet.sources,
           ref: root.ref,
           prize: step ? null : root.award || null,
           authors: root.authors,
@@ -104,16 +112,16 @@ export async function GET(
           parent: step?.parent || null,
           reduction: step?.reduction,
           reductionPr: step?.reduction_pr,
-          benchmarks: step ? [] : root.benchmarks || [],
+          benchmarks: packet.referenceChecks,
           sourceFile: root.file,
           upstreamCommit: META.upstreamCommit,
           related: nearbyTargets(root).map((p) => ({
             id: p.id,
             title: p.title,
           })),
-          agentBrief: `/p/${encodeURIComponent(id)}/agent.txt`,
-          evidenceFile: file,
-          proofFile: file,
+          agentBrief: packet.links.agentBrief,
+          evidenceFile: packet.evidenceFile,
+          proofFile: packet.evidenceFile,
           skeleton: template,
           disproofSkeleton: skeleton({ ...root, id }, "disproof"),
           resolutionSkeleton: JSON.stringify(
@@ -126,7 +134,7 @@ export async function GET(
             null,
             2,
           ),
-          reductionFile: file,
+          reductionFile: packet.evidenceFile,
           reductionSkeleton: reductionSkeleton({ ...root, id }, n),
         };
       },

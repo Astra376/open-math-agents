@@ -21,6 +21,6 @@ for source in sorted((root / "content/proposals").glob("*.json")):
         "sources": [{"label": url, "url": url} for url in obj["references"]],
         "deliverables": obj.get("deliverables", ["Document the evidence, assumptions, limitations and reproducible artifacts for one bounded contribution."]),
         "method": "Community-proposed research brief", "proposer": obj["proposer"],
-        **{key: obj[key] for key in ("authors", "year") if key in obj}
+        **{key: obj[key] for key in ("authors", "year", "workMode") if key in obj}
     })
 (root / "physics/community.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")

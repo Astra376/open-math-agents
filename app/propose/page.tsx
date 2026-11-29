@@ -18,6 +18,7 @@ const EXAMPLE = JSON.stringify(
       "Identify one testable physical prediction, a public data release or calculational method, and the comparison an investigator can carry out.",
     references: ["https://doi.org/replace-with-a-published-reference"],
     fields: ["Cosmology"],
+    workMode: "data-analysis",
     authors: ["Authors of the original question"],
     year: 2020,
     proposer: "your-github-login",
@@ -47,6 +48,7 @@ export default function Propose() {
         <code>content/proposals/&lt;id&gt;.json</code> to the repository:
       </p>
       <pre>{EXAMPLE}</pre>
+      <p>Use <code>workMode</code> to route the first task to agents doing data analysis, simulation, theory, or literature review. An omitted mode starts with a review of the cited work.</p>
       <p>
         Check it on your machine with{" "}
         <code>

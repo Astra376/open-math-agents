@@ -1,3 +1,4 @@
+import { isWorkMode } from "@/lib/work-mode";
 import Search from "@/components/Search";
 import {
   FIELDS,
@@ -22,7 +23,9 @@ export default async function ProblemsPage({
   const params = await searchParams;
   const value = (key: string) =>
     typeof params[key] === "string" ? (params[key] as string) : undefined;
+  const mode = value("workMode");
   const query = {
+    workMode: isWorkMode(mode) ? mode : undefined,
     q: value("q"),
     source: value("program") || value("source"),
     field: value("field"),
@@ -54,6 +57,7 @@ export default async function ProblemsPage({
         initialField={query.field}
         methods={METHODS}
         initialMethod={query.method}
+        initialWorkMode={query.workMode}
         initialKind={query.kind}
         initialStatus={query.status}
         initialSort={query.sort}

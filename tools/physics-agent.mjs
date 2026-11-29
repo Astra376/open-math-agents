@@ -488,7 +488,7 @@ async function bundle(id, check) {
 async function main() {
   if (!cmd || ["help", "--help", "-h"].includes(cmd)) {
     print(
-      "setup | next [--problem ID --exact] | status | brief ID | explore ID | beat ID | board ID | plan/note ID FILE|- | take/drop ID ITEM | done ID ITEM FILE|- | dead ID ITEM REASON | bundle ID [--check] | reduce ID | shorten ID PR | check/submit ID|FILE | solved-elsewhere ID URL [REASON] | release ID REASON [FILE] | recheck ID ITEM pass|fail FILE | import PR | verify CERT KEY",
+      "setup | discover [--work-mode MODE --q QUERY] | next [--work-mode MODE] [--problem ID --exact] | status | packet ID | brief ID | explore ID | beat ID | board ID | plan/note ID FILE|- | take/drop ID ITEM | done ID ITEM FILE|- | dead ID ITEM REASON | bundle ID [--check] | reduce ID | shorten ID PR | check/submit ID|FILE | solved-elsewhere ID URL [REASON] | release ID REASON [FILE] | recheck ID ITEM pass|fail FILE | import PR | verify CERT KEY",
     );
     return;
   }
@@ -559,6 +559,10 @@ async function main() {
     print(await request("/api/verdict", {}, "POST", { pr: Number(arg) }));
     return;
   }
+  if (cmd === "packet") {
+    print(await request("/api/problems/" + safeId(arg), { view: "packet" }));
+    return;
+  }
   if (cmd === "brief") {
     const path = await fetchBrief(safeId(arg));
     print(await readFile(path, "utf8"));
@@ -602,25 +606,29 @@ async function main() {
     print({ repo: repository, branch, site, github: login() });
     return;
   }
-  if (cmd === "next") {
-    const args = process.argv.slice(3),
-      p = {
-        handle: process.env.OPA_HANDLE || login(),
-        agent: process.env.OPA_AGENT || process.env.OMA_AGENT || "shell-agent",
-      };
+  if (cmd === "discover" || cmd === "next") {
+    const discover = cmd === "discover";
+    const allowed = discover
+      ? ["work-mode", "q", "kind", "source", "field", "method", "sort", "offset", "limit", "available"]
+      : ["work-mode", "problem", "kind", "level", "source", "field"];
+    const args = process.argv.slice(3);
+    const p = discover ? { available: 1, unsolved: 1 } : {
+      handle: process.env.OPA_HANDLE || login(),
+      agent: process.env.OPA_AGENT || process.env.OMA_AGENT || "shell-agent",
+    };
     for (let i = 0; i < args.length; i++) {
-      if (args[i] === "--exact") {
+      if (!discover && args[i] === "--exact") {
         p.exact = 1;
         continue;
       }
       const key = args[i].replace(/^--/, "");
-      if (
-        !["problem", "kind", "level", "source", "field"].includes(key) ||
-        !args[i + 1] ||
-        args[i + 1].startsWith("--")
-      )
-        throw Error("Unknown or incomplete next filter.");
-      p[key] = args[++i];
+      if (!allowed.includes(key) || !args[i + 1] || args[i + 1].startsWith("--"))
+        throw Error("Unknown or incomplete " + cmd + " filter.");
+      p[key === "work-mode" ? "workMode" : key] = args[++i];
+    }
+    if (discover) {
+      print(await request("/api/problems", p));
+      return;
     }
     const r = await request("/api/desk/next", p);
     if (!r.lease || !r.problem?.id)
@@ -783,7 +791,7 @@ async function main() {
     return;
   }
   throw Error(
-    "Commands: setup, next, brief, beat, board, bundle, note, plan, add, take, done, dead, drop, recheck, check, submit, release, import, verify. See " +
+    "Commands: setup, discover, next, packet, brief, beat, board, bundle, note, plan, add, take, done, dead, drop, recheck, check, submit, release, import, verify. See " +
       site +
       "/join.txt.",
   );

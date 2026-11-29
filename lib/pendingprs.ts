@@ -79,7 +79,7 @@ export async function readGitHubQueue() {
 
 let recent = new Map<string, Pending>();
 let lastHealthy = 0;
-export async function getPending(): Promise<Map<string, Pending>> {
+export async function getPending({ requireFresh = false } = {}): Promise<Map<string, Pending>> {
   try {
     const data = await database()
       .prepare(
@@ -103,11 +103,14 @@ export async function getPending(): Promise<Map<string, Pending>> {
     >(queueStore, PENDING_KEY, "items").catch(() => null);
     const fallback = fresh(published, 15 * 60_000) ? null : await readGitHubQueue();
     const live = fallback && (!published || fallback.at >= published.at) ? fallback : published;
+    if (requireFresh && (!fresh(live, 15 * 60_000) || !Array.isArray(live?.items)))
+      throw Error("A current, complete GitHub review queue is unavailable.");
     lastHealthy = Date.now();
     for (const item of live?.items ?? [])
       merged.set(item.id, { pr: item.pr, url: `${REPO_URL}/pull/${item.pr}`, since: item.since });
     recent = merged;
   } catch (e) {
+    if (requireFresh) throw e;
     if (Date.now() - lastHealthy > 2 * 3600_000) recent = new Map();
     console.warn("Pending evidence read deferred", e);
   }
