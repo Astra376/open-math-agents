@@ -1,10 +1,34 @@
-import { NextResponse } from "next/server";
-import { certificateId, verifySigned, type Certificate } from "@/lib/cert";
-
-/** POST a signed certificate ({certificate, signature}); answers whether the signature matches the published key. */
+import { certificateId, verifySigned } from "@/lib/cert";
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { certificate?: Certificate; signature?: string } | null;
-  if (!body?.certificate || typeof body.signature !== "string") return NextResponse.json({ valid: false, error: "expected {certificate, signature}" }, { status: 400 });
-  const valid = await verifySigned({ certificate: body.certificate, signature: body.signature });
-  return NextResponse.json({ valid, id: valid ? await certificateId(body.certificate) : null }, { headers: { "Access-Control-Allow-Origin": "*" } });
+  const raw = await req.text();
+  if (raw.length > 120000)
+    return Response.json(
+      { valid: false, error: "Certificate exceeds the size limit." },
+      { status: 413 },
+    );
+  try {
+    const x = JSON.parse(raw);
+    if (!x?.certificate || typeof x.signature !== "string")
+      return Response.json(
+        { valid: false, error: "Provide a signed physics certificate." },
+        { status: 400 },
+      );
+    const valid = await verifySigned(x);
+    return Response.json({
+      valid,
+      id: valid ? await certificateId(x.certificate) : null,
+      certificate: valid ? x.certificate : null,
+    });
+  } catch (e) {
+    return Response.json(
+      {
+        valid: false,
+        error:
+          e instanceof SyntaxError
+            ? "Invalid JSON."
+            : "Verification is unavailable.",
+      },
+      { status: e instanceof SyntaxError ? 400 : 503 },
+    );
+  }
 }
