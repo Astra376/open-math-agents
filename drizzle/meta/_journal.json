@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795959300000,
+      "tag": "0000_physics_desk",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795959300001,
+      "tag": "0001_physics_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795959300002,
+      "tag": "0002_receipt_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795959300004,
+      "tag": "0004_desk_coordination",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795959300005,
+      "tag": "0005_supporter_badges",
+      "breakpoints": true
+    }
+  ]
+}
