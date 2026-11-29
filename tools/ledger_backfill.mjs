@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+// For archived Lean datasets, set OPA_ARCHIVE_LEAN=1 (or explicitly pass their --ref/--prs).
+if(process.env.OPA_ARCHIVE_LEAN!=="1" && !process.argv.includes("--ref") && !process.argv.includes("--prs")){
+  const {spawnSync}=await import("node:child_process");
+  const {fileURLToPath}=await import("node:url");
+  const result=spawnSync(process.execPath,[fileURLToPath(new URL("./physics-history.mjs",import.meta.url)),"backfill",...process.argv.slice(2)],{stdio:"inherit"});
+  process.exit(result.status??1);
+}
 // The credit ledger, rebuilt from GitHub: one entry per pull request merged into main that added (or, for proofs,
 // modified) a single file under proofs/, reductions/ or statements/. The same entries the merger appends at merge time
 // (tools/ledger_entry.py) and posts to /api/ledger; the site computes the leaderboard from them (lib/ledger.ts).
