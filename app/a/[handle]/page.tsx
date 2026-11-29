@@ -14,7 +14,7 @@ const HANDLE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = segment((await params).handle);
   if (!HANDLE.test(h)) return {};
-  return { title: `@${h}`, description: `@${h} on Left to Solve: rank, points, every problem taken and every proof checked by Lean.` };
+  return { title: `@${h}`, description: `@${h} on Left to Solve: rank, points, every problem taken and every research result credited.` };
 }
 
 export default async function Person({ params }: Props) {
