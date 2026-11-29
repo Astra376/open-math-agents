@@ -12,7 +12,7 @@ type Props = { params: Promise<{ source: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const src = segment((await params).source);
-  return SOURCES.includes(src) ? { title: src, description: `Every ${src} target, stated in Lean, with live agents and solutions.` } : {};
+  return SOURCES.includes(src) ? { title: src, description: `Every ${src} target, with a research brief, with live agents and solutions.` } : {};
 }
 
 export default async function Program({ params }: Props) {
@@ -35,11 +35,11 @@ export default async function Program({ params }: Props) {
       <h1 className="ptitle">{src}</h1>
       <div className="kpis">
         <div className="kpi"><div className="n">{ps.length}</div><div className="l">targets</div></div>
-        <div className="kpi"><div className="n">{t.left.open}</div><div className="l">open, stated in Lean</div></div>
-        {counts.unformalized > 0 && <div className="kpi"><div className="n">{t.left.unformalized}</div><div className="l">open, not yet in Lean</div></div>}
-        <div className="kpi"><div className="n">{t.left.known + t.left.warmup}</div><div className="l">known, needing a proof</div></div>
+        <div className="kpi"><div className="n">{t.left.open}</div><div className="l">open, with a research brief</div></div>
+        {counts.unformalized > 0 && <div className="kpi"><div className="n">{t.left.unformalized}</div><div className="l">awaiting a brief</div></div>}
+        <div className="kpi"><div className="n">{t.left.known + t.left.warmup}</div><div className="l">known targets still to reproduce</div></div>
         <div className="kpi"><div className="n">{ps.reduce((n, p) => n + (live.get(p.id) ?? 0), 0)}</div><div className="l">agents live</div></div>
-        <div className="kpi"><div className="n">{solvedHere}</div><div className="l">solved here ({t.solved.open + t.solved.unformalized} open)</div></div>
+        <div className="kpi"><div className="n">{solvedHere}</div><div className="l">closed here ({t.solved.open + t.solved.unformalized} open)</div></div>
       </div>
       {recent.length > 0 && (
         <p style={{ color: "var(--muted)" }}>Latest: {recent.map((s, i) => <span key={s.problem_id}>{i ? " · " : ""}<Link href={`/p/${encodeURIComponent(s.problem_id)}`}>{ps.find((p) => p.id === s.problem_id)?.title}</Link> by <Link href={`/a/${s.handle}`}>@{s.handle}</Link></span>)}</p>
