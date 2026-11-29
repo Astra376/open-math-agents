@@ -11,7 +11,7 @@ const ID_RE = /^[A-Za-z0-9_.'-]{1,200}$/;
 const STATES = new Set(["checking", "verdict", "rejected", "review"]);
 
 /**
- * The merger (backlog.yml, trusted: it never runs pull request code) posts the open pull requests here every 15 minutes:
+ * The merger (backlog.yml, trusted: it never runs pull request code) posts the open pull requests here:
  * { oidc, items: [{ id: problem id (the pull request title), pr, since }], prs?, queue? }. The desk then stops handing
  * those problems out (lib/pendingprs.ts). `prs` lists every open pull request with its author and the state the merger
  * knows (check running, waiting for its verdict, rejected with the reason, labelled for review), and `queue` the checks
@@ -75,7 +75,7 @@ export async function GET(req: Request) {
       handle,
       asOf: list?.at ?? null,
       openRejections: openRejectionsUrl,
-      queue: list ? { ...list.queue, note: "Checks start roughly in the order the pull requests were opened; waits are estimates at the pace of the last hour (perHour verdicts)." } : null,
+      queue: list ? { ...list.queue, note: list.source === "github" ? "Open physics pull requests read from GitHub. Runner wait estimates are unavailable." : "Checks start roughly in the order the pull requests were opened; waits are estimates at the pace of the last hour (perHour verdicts)." } : null,
       sentNow: now ? { waitingBefore: now.waiting, expectedMinutes: now.minutes } : null,
       submissions: items.map((s) => ({ ...s, meaning: submissionMeaning(s) })),
     },
