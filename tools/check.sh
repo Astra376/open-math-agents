@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# The input type explicitly selects the checker. Physics records are never compiled as source.
+case "${1:-}" in
+  *.lean) ;;
+  *)
+    set -euo pipefail
+    tools_dir="$(cd "$(dirname "$0")" && pwd)"
+    if [[ -n "${2:-}" ]]; then node "$tools_dir/physics-agent.mjs" check "${1:?provide an input}" > "$2"
+    else exec node "$tools_dir/physics-agent.mjs" check "${1:?provide an input}"; fi
+    exit 0
+    ;;
+esac
 # Compile one submitted proof against the pinned formal-conjectures and audit its axioms.
 # Usage: tools/check.sh proofs/<id>.lean [verdict.json]
 # Needs OMA_FC = a formal-conjectures checkout at the commit in data/catalog.json, with the Mathlib cache.
