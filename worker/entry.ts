@@ -13,7 +13,7 @@ type ExecutionContext = { waitUntil(p: Promise<unknown>): void; passThroughOnExc
 type Handler = { fetch(req: Request, env: unknown, ctx: ExecutionContext): Promise<Response> };
 const inner = handler as unknown as Handler;
 const SKIP = /^\/(api|_next|__|cdn-cgi)(\/|$)/;
-const ORIGIN = "https://lefttosolve.com";
+import { SITE as ORIGIN } from "../lib/site";
 // Fingerprint of the client build: every script and stylesheet a page links to (hashed file names). It is part of the
 // cache key, because a deploy that changes those files removes the old ones (404): a page stored before it would load
 // no script and possibly no styles. A deploy that leaves them as they were (catalogue, proofs) keeps the stored pages.
