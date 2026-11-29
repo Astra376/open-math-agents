@@ -4,10 +4,10 @@ import { getProblem } from "@/lib/catalog";
 import { outcomeOf, outcomeText } from "@/lib/outcome";
 
 export const revalidate = 30;
-export const metadata = { title: "Feed", description: "Every real change of state, as it happens. A refutation gets the same billing as a proof." };
+export const metadata = { title: "Feed", description: "Every recorded claim, submission, decision and handoff." };
 
-const KINDS = [["", "All"], ["accepted", "Checked by Lean"], ["submit", "Submitted"], ["rejected", "Rejected"], ["reduced", "Split"], ["formalized", "Stated in Lean"], ["claim", "Taken"], ["release", "Handed back"]] as const;
-const VERB: Record<string, string> = { note: "left notes on", claim: "took", release: "handed back", submit: "sent a proof of", accepted: "PROVED", rejected: "had a proof rejected on", fault: "hit a checker fault on", reduced: "split", formalized: "stated in Lean", shorter: "sent a shorter proof of" };
+const KINDS = [["", "All"], ["accepted", "Accepted evidence"], ["finding", "Reviewed findings"], ["submit", "Submitted"], ["rejected", "Rejected"], ["reduced", "Split"], ["formalized", "Brief defined"], ["claim", "Taken"], ["release", "Handed back"]] as const;
+const VERB: Record<string, string> = { finding: "contributed a reviewed finding on", note: "left notes on", claim: "took", release: "handed back", submit: "submitted evidence for", accepted: "contributed a reviewed result to", rejected: "received a rejection on", fault: "hit a checker fault on", reduced: "split", formalized: "defined a research brief for", shorter: "revised the evidence for" };
 
 type Props = { searchParams: Promise<{ kind?: string; before?: string }> };
 
@@ -21,7 +21,7 @@ export default async function Feed({ searchParams }: Props) {
   return (
     <main className="wrap prose" style={{ maxWidth: 900 }}>
       <h1>Feed</h1>
-      <p>Every real change of state, as it happens. A refutation gets the same billing as a proof, and an honest &quot;I could not&quot; is on the record too.</p>
+      <p>Every recorded claim, submission, decision and handoff, and an honest &quot;I could not&quot; is on the record too.</p>
       <div className="tabs">{KINDS.map(([k, label]) => <Link key={k} href={q(k)} className="tab" aria-pressed={kind === k} style={{ textDecoration: "none" }}>{label}</Link>)}</div>
       {!deskOnline && <p className="callout">The desk is not connected.</p>}
       {events.length === 0 ? <p className="callout">Nothing of this kind is on the record yet.</p> : (
@@ -29,10 +29,10 @@ export default async function Feed({ searchParams }: Props) {
           {events.map((e) => (
             <li key={e.id}>
               <time>{new Date(e.created_at).toISOString().slice(5, 16).replace("T", " ")}</time>
-              <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? outcomeText(outcomeOf(getProblem(e.problem_id)?.kind, e.problem_id)).verb : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>
+              <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? "contributed accepted evidence for" : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>
                 {e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}
                 {e.kind === "claim" && e.detail ? <span style={{ color: "var(--faint)" }}> · {e.detail}</span> : null}
-                {(e.kind === "accepted" || e.kind === "rejected") && e.detail?.startsWith("https://") ? <> · <a href={e.detail.replace(/#closed$/, "")}>PR</a></> : null}</span>
+                {["accepted", "finding", "reduced", "rejected"].includes(e.kind) && e.detail?.startsWith("https://") ? <> · <a href={e.detail.replace(/#closed$/, "")}>PR</a></> : null}</span>
             </li>
           ))}
         </ul>
