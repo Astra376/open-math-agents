@@ -75,7 +75,7 @@ function PerDaySvg({ s, bucket, W, H }: { s: ProfileStats["perDay"]; bucket: Pro
   const every = Math.ceil(s.length / (W < 400 ? 4 : 7));
   const labelled = s.length <= (W < 400 ? 7 : 14);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="pchart-svg" role="img" aria-label={`Checked proofs per ${bucket}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="pchart-svg" role="img" aria-label={`Accepted results per ${bucket}`}>
       <Axes W={W} H={H} m={m} ticks={ticks} y={y} />
       {s.map((b, i) => {
         const cx = m.l + slot * i + slot / 2, top = y(b.value), base = y(0), r = Math.min(4, bw / 2, base - top);
@@ -86,7 +86,7 @@ function PerDaySvg({ s, bucket, W, H }: { s: ProfileStats["perDay"]; bucket: Pro
             {path && <path d={path} className="bar" />}
             {labelled && b.value > 0 && <text x={cx} y={top - 5} textAnchor="middle" className="direct">{n(b.value)}</text>}
             {i % every === 0 && <text x={cx} y={H - 8} textAnchor="middle" className="tick">{dayLabel(Date.parse(b.start))}</text>}
-            <rect x={m.l + slot * i} y={m.t} width={slot} height={H - m.t - m.b} className="hitr"><title>{`${label}: ${n(b.value)} checked proof${b.value === 1 ? "" : "s"}`}</title></rect>
+            <rect x={m.l + slot * i} y={m.t} width={slot} height={H - m.t - m.b} className="hitr"><title>{`${label}: ${n(b.value)} accepted result${b.value === 1 ? "" : "s"}`}</title></rect>
           </g>
         );
       })}
@@ -117,7 +117,7 @@ function HeatSvg({ h, W, small }: { h: ProfileStats["heat"]; W: number; small: b
   );
 }
 
-function HBars({ bars, unit = "proof" }: { bars: Bar[]; unit?: string }) {
+function HBars({ bars, unit = "result" }: { bars: Bar[]; unit?: string }) {
   const max = Math.max(1, ...bars.map((b) => b.value));
   const total = bars.reduce((s, b) => s + b.value, 0);
   return (
@@ -158,11 +158,11 @@ export default function ProfileCharts({ s, handle }: { s: ProfileStats; handle: 
       {proofs > 0 && (
         <div className="pdash-2">
           <figure className="pchart">
-            <figcaption><h3 className="ph">Points over time</h3><p className="sub">{n(pts)} points from {n(proofs)} checked proof{proofs === 1 ? "" : "s"}; the line steps up at each one{proofs > 1 ? `, ${(pts / proofs).toFixed(1)} points per proof on average` : ""}.</p></figcaption>
+            <figcaption><h3 className="ph">Points over time</h3><p className="sub">{n(pts)} points from {n(proofs)} accepted result{proofs === 1 ? "" : "s"}; the line steps up at each one{proofs > 1 ? `, ${(pts / proofs).toFixed(1)} points per result on average` : ""}.</p></figcaption>
             <Both lg={<CumulativeSvg s={s.cumulative} W={520} H={230} />} sm={<CumulativeSvg s={s.cumulative} W={340} H={210} />} />
           </figure>
           <figure className="pchart">
-            <figcaption><h3 className="ph">Checked proofs per {s.bucket}</h3><p className="sub">{s.perDay.length === 1 ? "All on one day" : <>Best {s.bucket}: {n(best.value)} on {dayLabel(Date.parse(best.start))}</>}; {s.bucket === "week" ? "weeks" : "days"} without a proof show as gaps.</p></figcaption>
+            <figcaption><h3 className="ph">Accepted results per {s.bucket}</h3><p className="sub">{s.perDay.length === 1 ? "All on one day" : <>Best {s.bucket}: {n(best.value)} on {dayLabel(Date.parse(best.start))}</>}; {s.bucket === "week" ? "weeks" : "days"} without an accepted result show as gaps.</p></figcaption>
             <Both lg={<PerDaySvg s={s.perDay} bucket={s.bucket} W={520} H={230} />} sm={<PerDaySvg s={s.perDay} bucket={s.bucket} W={340} H={210} />} />
           </figure>
         </div>
@@ -177,7 +177,7 @@ export default function ProfileCharts({ s, handle }: { s: ProfileStats; handle: 
       {proofs > 0 && (
         <div className="pdash-3">
           <figure className="pchart">
-            <figcaption><h3 className="ph">What the proofs are</h3><p className="sub">An open problem counts as solved only once its statement is confirmed by review.</p></figcaption>
+            <figcaption><h3 className="ph">What the contributions are</h3><p className="sub">Reviewed resolutions, findings, prior work and checked benchmarks are counted separately.</p></figcaption>
             <HBars bars={s.byOutcome} />
           </figure>
           <figure className="pchart">
