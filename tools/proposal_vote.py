@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Community vote on problem proposals. Trusted stage: run from main by .github/workflows/proposals.yml.
+"""Community vote on problem proposals. Trusted stage: run from the physics branch by .github/workflows/proposals.yml.
 
 It never checks out or runs pull request code: it reads the proposed file through the GitHub API (as a blob) and
-validates it with tools/proposal_check.py from main.
+validates it with tools/proposal_check.py from the physics branch.
 
-A pull request titled "Problem proposal: ..." that adds exactly one file content/proposals/<id>.json is merged when
+A pull request titled "Physics proposal: ..." that adds exactly one file content/proposals/<id>.json is merged when
   - the file passes tools/proposal_check.py (schema, no HTML, not already listed, proposer = author);
   - at least APPROVALS reviewers approved the current head commit, each one
       * not the author, not a bot,
@@ -28,7 +28,10 @@ import urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import proposal_check  # noqa: E402
 
-REPO = os.environ["REPO"]
+REPO = "Astra376/open-math-agents"
+BASE = "open-physics"
+if os.environ.get("REPO", REPO).lower() != REPO.lower():
+    raise ValueError("This workflow runs only in the configured physics repository.")
 DRY = os.environ.get("DRY_RUN") == "1"
 APPROVALS = int(os.environ.get("APPROVALS", "3"))
 MIN_ACCOUNT_DAYS = int(os.environ.get("MIN_ACCOUNT_DAYS", "60"))
@@ -86,9 +89,9 @@ def qualifies(login):
             if perm in ("admin", "maintain", "write"):
                 res = (True, "maintainer")
             else:
-                q = f"repo:{REPO} is:pr is:merged author:{login}"
+                q = f"repo:{REPO} base:{BASE} is:pr is:merged author:{login}"
                 n = api(f"search/issues?q={urllib.parse.quote(q)}&per_page=1")["total_count"]
-                res = (True, "contributor") if n > 0 else (False, "no merged contribution in this repository yet")
+                res = (True, "contributor") if n > 0 else (False, "no merged contribution on the physics branch yet")
     except RuntimeError as e:
         res = (False, f"lookup failed ({e})")
     _qual[login] = res
@@ -108,18 +111,20 @@ def tally_comment(pr, body):
         api(f"repos/{REPO}/issues/{pr}/comments", "POST", {"body": body})
 
 
+def current_proposal(pr, head=None):
+    base = pr.get("base") or {}
+    return (pr.get("state") == "open" and base.get("ref") == BASE
+            and (base.get("repo") or {}).get("full_name", "").lower() == REPO.lower()
+            and (pr.get("title") or "").lower().startswith("physics proposal:")
+            and (head is None or pr["head"]["sha"] == head))
+
+
 def process(num):
     pr = api(f"repos/{REPO}/pulls/{num}")
-    if pr["state"] != "open":
+    if not current_proposal(pr):
         return
     author = pr["user"]["login"]
     head = pr["head"]["sha"]
-    labels = {l["name"] for l in pr.get("labels", [])}
-    if LABEL not in labels and not DRY:
-        try:
-            api(f"repos/{REPO}/issues/{num}/labels", "POST", {"labels": [LABEL]})
-        except RuntimeError:
-            pass
     lines, blockers = [], []
     files = api(f"repos/{REPO}/pulls/{num}/files?per_page=10") or []
     fname = None
@@ -169,7 +174,17 @@ def process(num):
         blockers.append("changes requested by " + ", ".join(objections) + " (answer them, then they can approve)")
     if hours < MIN_OPEN_HOURS:
         blockers.append(f"open for {hours:.0f} h of the {MIN_OPEN_HOURS} h minimum (time for objections)")
-    if pr.get("draft"):
+    # A PR can be retargeted while its file or reviews are being fetched.
+    current = api(f"repos/{REPO}/pulls/{num}")
+    if not current_proposal(current, head):
+        return
+    labels = {l["name"] for l in current.get("labels", [])}
+    if LABEL not in labels and not DRY:
+        try:
+            api(f"repos/{REPO}/issues/{num}/labels", "POST", {"labels": [LABEL]})
+        except RuntimeError:
+            pass
+    if current.get("draft"):
         blockers.append("draft pull request")
     if HOLD in labels:
         blockers.append("on hold by a maintainer")
@@ -183,8 +198,8 @@ def process(num):
         lines.append("- Not counted: " + "; ".join(ignored))
     lines.append("")
     lines.append(f"Who can vote: any GitHub account at least {MIN_ACCOUNT_DAYS} days old with at least one merged pull request "
-                 "in this repository, other than the author. Approve with GitHub's \"Review changes → Approve\" after checking that "
-                 "the problem is genuinely open (see the references), stated precisely, and not already listed on lefttosolve.com. "
+                 "on the physics branch, other than the author. Approve with GitHub's \"Review changes → Approve\" after checking that "
+                 "the problem is genuinely open (see the references), stated precisely, and not already listed on the physics catalogue. "
                  "Request changes to object.")
     lines.append("")
     if blockers:
@@ -197,18 +212,22 @@ def process(num):
     if DRY:
         print(f"#{num}: would merge")
         return
-    api(f"repos/{REPO}/pulls/{num}/merge", "PUT", {"merge_method": "squash", "sha": head,
+    current = api(f"repos/{REPO}/pulls/{num}")
+    if not current_proposal(current, head) or current.get("draft") or HOLD in {l["name"] for l in current.get("labels", [])}:
+        return
+    result = api(f"repos/{REPO}/pulls/{num}/merge", "PUT", {"merge_method": "squash", "sha": head,
         "commit_title": f"Add community problem {fname[:-5]} (#{num})"})
+    if not result.get("merged"):
+        raise RuntimeError(f"GitHub did not merge physics proposal #{num}")
     print(f"#{num}: merged")
     return True
 
 
 def main():
-    q = f'repo:{REPO} is:pr is:open in:title "problem proposal"'
-    found = api(f"search/issues?q={urllib.parse.quote(q)}&per_page=50")["items"]
+    found = api(f"repos/{REPO}/pulls?state=open&base={BASE}&per_page=100", paginate=True) or []
     merged = 0
     for it in found:
-        if not it["title"].lower().startswith("problem proposal"):
+        if not current_proposal(it):
             continue
         try:
             merged += bool(process(it["number"]))
@@ -217,7 +236,7 @@ def main():
     if merged and not DRY:
         # Merges made with GITHUB_TOKEN do not trigger push workflows: start the deploy explicitly.
         try:
-            api(f"repos/{REPO}/actions/workflows/deploy-cloudflare.yml/dispatches", "POST", {"ref": "main"})
+            api(f"repos/{REPO}/actions/workflows/deploy-cloudflare.yml/dispatches", "POST", {"ref": BASE})
         except RuntimeError as e:
             print(f"deploy dispatch failed: {e}")
 

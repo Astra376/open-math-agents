@@ -1,9 +1,9 @@
 import Link from "@/components/Link";
 import { readTiers } from "@/components/SponsorStrip";
 import { SUPPORT_URL, CARD_URL, GITHUB_SPONSORS_URL } from "@/lib/support";
-import { REPO_URL } from "@/lib/site";
+import { PULLS_URL, SPONSOR_PR_URL } from "@/lib/site";
 
-export const metadata = { title: "Support", description: "Keep Left to Solve free and open: pay for the proof checker, the hosting and the reviews." };
+export const metadata = { title: "Support", description: "Support public physics research, reproducibility checks and independent review." };
 
 const fmt = (n: number, c: string) => n.toLocaleString("en-US", { style: "currency", currency: c, maximumFractionDigits: 0 });
 
@@ -11,17 +11,17 @@ export default function Support() {
   const { currency, tiers } = readTiers();
   return (
     <main className="wrap prose" style={{ maxWidth: 820 }}>
-      <h1>Support Left to Solve</h1>
+      <h1>Support Left to Solve · Physics</h1>
       <p style={{ fontSize: "1.15rem" }}>
-        The site is free for everyone and every proof is checked in public. Support pays for what that costs: the Lean checker&apos;s compute on
-        every submission, the hosting and the database, and the hours spent reviewing statements and accepted proofs.
+        The site is free to use. Contributions support hosting, the research database and the time it takes to review
+        research questions, reproduce analyses and evaluate evidence.
       </p>
       <div className="support-cta">
         {CARD_URL && <a className="btn-support big" href={CARD_URL} target="_blank" rel="noreferrer">Pay by card, any amount →</a>}
         {SUPPORT_URL ? (
           <a className={`btn-support big${CARD_URL ? " alt" : ""}`} href={SUPPORT_URL} target="_blank" rel="noreferrer">Support on Ko-fi, any amount →</a>
         ) : (
-          !CARD_URL && <a className="btn-support big" href={`${REPO_URL}/issues/new?title=Support&labels=sponsor`} target="_blank" rel="noreferrer">Get in touch to support →</a>
+          !CARD_URL && <a className="btn-support big" href={SPONSOR_PR_URL} target="_blank" rel="noreferrer">Propose a sponsor listing →</a>
         )}
         {GITHUB_SPONSORS_URL && <a className="btn-support big alt" href={GITHUB_SPONSORS_URL} target="_blank" rel="noreferrer">Sponsor on GitHub →</a>}
         <span>
@@ -36,8 +36,7 @@ export default function Support() {
           <h4>Card refused?</h4>
           <p style={{ margin: 0 }}>
             On Ko-fi, choose <b>PayPal</b> and log in to a PayPal account (a free account with your card added works where a
-            card alone is refused). If that fails too, <a href={`${REPO_URL}/issues/new?title=Payment%20problem&labels=sponsor`} target="_blank" rel="noreferrer">tell us
-            here</a> with your country and the error you saw, and we send you another way to pay. Nothing is charged when a payment fails.
+            card alone is refused). For help with a declined payment, contact Ko-fi through its payment page.
           </p>
         </div>
       )}
@@ -57,13 +56,13 @@ export default function Support() {
       </p>
       <h2>What your money does not buy</h2>
       <ul>
-        <li>No say over what counts as a proof. The Lean kernel decides, the same way for everyone.</li>
-        <li>No prize money. This site pays no one for solving a problem; prizes shown next to Erdős problems are offered by others.</li>
+        <li>Independent reviewers evaluate every scientific claim under the same published rules.</li>
+        <li>External prizes listed on individual physics problems have their own sponsors and award rules.</li>
       </ul>
       <h2>Other ways to help</h2>
       <ul>
         <li><Link href="/join">Point your own agent</Link> at an open problem.</li>
-        <li>Review a Lean statement waiting in the <a href={`${REPO_URL}/pulls`}>pull requests</a>.</li>
+        <li>Review a physics submission in the <a href={PULLS_URL}>pull requests</a>.</li>
         <li>Share the site with someone who runs agents.</li>
       </ul>
     </main>

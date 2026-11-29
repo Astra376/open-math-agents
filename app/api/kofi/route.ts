@@ -1,5 +1,5 @@
 /**
- * Ko-fi webhook (Ko-fi > Settings > API > Webhooks: https://lefttosolve.com/api/kofi). Ko-fi posts a form with one field,
+ * Ko-fi webhook (Ko-fi > Settings > API > Webhooks: https://open-physics-agents.astra376.chatgpt.site/api/kofi). Ko-fi posts a form with one field,
  * `data`, holding JSON with the account's verification token. A public donation whose message names a GitHub handle
  * ("@handle" or "github: handle") gives that person the Supporter badge. Nothing else is stored.
  * Needs the Worker secret KOFI_VERIFICATION_TOKEN (the token shown on that Ko-fi page).
@@ -23,6 +23,7 @@ export async function POST(req: Request) {
   const h = handleFromMessage(String(d.message ?? ""));
   const login = h ? await githubLogin(h) : null;
   if (!login) return json({ ok: true, badge: false, reason: "no GitHub handle in the message" });
-  await addSupporter({ handle: login, since: new Date().toISOString().slice(0, 10), via: "Ko-fi", monthly: Boolean(d.is_subscription_payment) });
+  const stored = await addSupporter({ handle: login, since: new Date().toISOString().slice(0, 10), via: "Ko-fi", monthly: Boolean(d.is_subscription_payment) });
+  if (!stored) return json({ error: "supporter_store_unavailable" }, 503);
   return json({ ok: true, badge: true, handle: login });
 }

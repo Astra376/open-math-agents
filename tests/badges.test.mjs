@@ -6,7 +6,7 @@ import { computeBadges, rankOf, tierOf, claimedHours } from "../lib/badges.ts";
 import { profileStats, topBars } from "../lib/profilestats.ts";
 
 const KIND = { o1: "open", o2: "open", o3: "open", k1: "known", k2: "known", w1: "warmup", p1: "pending" };
-const FIELD = { o1: "Number Theory", o2: "Combinatorics", o3: "Geometry", k1: "Algebra", k2: "Number Theory", w1: "Logic", p1: "Analysis" };
+const FIELD = { o1: "Cosmology", o2: "Gravitation", o3: "Quantum physics", k1: "Condensed matter", k2: "Cosmology", w1: "Fluid dynamics", p1: "Particle physics" };
 const info = (id) => (KIND[id] ? { outcome: KIND[id], fields: [FIELD[id]], source: "Src" } : null);
 const at = (d, h = 0) => `2026-11-${String(d).padStart(2, "0")}T${String(h).padStart(2, "0")}:00:00Z`;
 const base = {
@@ -16,12 +16,12 @@ const base = {
     { handle: "carol", points: 500, solved: 1, disproofs: 2 },
   ],
   records: [
-    { problem_id: "o1", handle: "alice", polarity: "proof", created_at: at(1) },
-    { problem_id: "o2", handle: "alice", polarity: "disproof", created_at: at(2) },
-    { problem_id: "o3", handle: "bob", polarity: "proof", created_at: at(3), contributors: ["bob", "carol"] },
-    { problem_id: "k1", handle: "bob", polarity: "proof", created_at: at(4) },
-    { problem_id: "p1", handle: "carol", polarity: "proof", created_at: at(5) },
-    { problem_id: "w1", handle: "carol", polarity: "proof", created_at: at(6) },
+    { problem_id: "o1", handle: "alice", polarity: "resolution", created_at: at(1) },
+    { problem_id: "o2", handle: "alice", polarity: "resolution", created_at: at(2) },
+    { problem_id: "o3", handle: "bob", polarity: "resolution", created_at: at(3), contributors: ["bob", "carol"] },
+    { problem_id: "k1", handle: "bob", polarity: "prior-art", created_at: at(4) },
+    { problem_id: "p1", handle: "carol", polarity: "finding", created_at: at(5) },
+    { problem_id: "w1", handle: "carol", polarity: "benchmark", created_at: at(6) },
   ],
   solutions: [],
   events: [],
@@ -57,6 +57,10 @@ test("open problems: only outcome 'open' counts; contributors count, first solve
   assert.equal(c.first, undefined); // contributor, not first solver; p1 pending
   assert.equal(a.first.value, 2);
   assert.equal(of("bob").first.value, 1);
+  const duplicate = { ...base.records[0], created_at: at(7) };
+  const repeated = of("alice", { records: [...base.records, duplicate] });
+  assert.equal(repeated.first.value, 2);
+  assert.equal(repeated.open.value, 2);
 });
 
 test("pioneer: order of first checked proof", () => {
@@ -64,14 +68,14 @@ test("pioneer: order of first checked proof", () => {
   assert.equal(of("alice").pioneer.tier, "gold");
   assert.equal(of("carol").pioneer.rank, 3);
   // a newcomer with one proof after everyone
-  const d = of("dave", { solutions: [{ problem_id: "k2", polarity: "proof", created_at: at(20) }] });
+  const d = of("dave", { solutions: [{ problem_id: "k2", polarity: "prior-art", created_at: at(20) }] });
   assert.equal(d.pioneer.rank, 4);
   assert.equal(d.pioneer.title, "Pioneer · first 10");
 });
 
 test("marathon by distinct days, polymath from five fields", () => {
   const ids = ["o1", "o2", "o3", "k1", "w1"];
-  const sol = ids.map((id, i) => ({ problem_id: id, polarity: "proof", created_at: at(i + 10) }));
+  const sol = ids.map((id, i) => ({ problem_id: id, polarity: "resolution", created_at: at(i + 10) }));
   const z = of("zed", { solutions: sol });
   assert.equal(z.marathon.value, 5);
   assert.equal(z.marathon.rank, 1);
@@ -94,9 +98,9 @@ test("claimed hours: claim to release or submit, per problem", () => {
 test("chart series: cumulative points, per-day buckets with gaps, breakdowns, heatmap", () => {
   const s = profileStats({
     solutions: [
-      { problem_id: "o1", polarity: "proof", points: 50, created_at: at(1, 9) },
-      { problem_id: "k1", polarity: "proof", points: 5, created_at: at(3, 9) },
-      { problem_id: "zz", polarity: "proof", points: 2, created_at: at(3, 22) },
+      { problem_id: "o1", polarity: "resolution", points: 50, created_at: at(1, 9) },
+      { problem_id: "k1", polarity: "prior-art", points: 5, created_at: at(3, 9) },
+      { problem_id: "zz", polarity: "resolution", points: 2, created_at: at(3, 22) },
     ],
     events: [{ kind: "claim", problem_id: "o1", created_at: at(1, 8) }, { kind: "accepted", problem_id: "o1", created_at: at(1, 9) }, { kind: "claim", problem_id: "k1", created_at: at(3, 9) }],
     info,
@@ -104,7 +108,7 @@ test("chart series: cumulative points, per-day buckets with gaps, breakdowns, he
   assert.deepEqual(s.cumulative.map((c) => c.total), [50, 55, 57]);
   assert.deepEqual(s.perDay.map((d) => d.value), [1, 0, 2]);
   assert.equal(s.bucket, "day");
-  assert.deepEqual(s.byOutcome.map((b) => [b.label, b.value]), [["Open problem solved", 1], ["Known result formalized", 1], ["Reduction step", 1]]);
+  assert.deepEqual(s.byOutcome.map((b) => [b.label, b.value]), [["Reviewed resolution", 1], ["Prior art", 1], ["Research step", 1]]);
   assert.equal(s.heat.mode, "date");
   assert.equal(s.heat.rows.length, 3);
   assert.equal(s.heat.cells[0][8] + s.heat.cells[0][9], 2);

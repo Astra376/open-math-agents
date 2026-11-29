@@ -1,12 +1,11 @@
-/**
- * Pull requests waiting for a maintainer (label needs-human-review), by problem id, as listed at build time by
- * scripts/build_pending.mjs. Shown as "awaiting review", never as solved. Static: no request at run time.
- */
+/** Build-time fallback if the live branch queue cannot be read. */
 import raw from "@/content/pending.json";
+import { BRANCH, REPO } from "@/lib/site";
 
-export type Pending = { pr: number; user: string; at: string; kind?: "statement" | "reduction" | "proof" };
-const DATA = raw as { generated: string | null; items: Record<string, Pending[]> };
+export type Pending = { pr: number; user: string; at: string };
+const DATA = raw as { repository?: string; branch?: string; generated: string | null; items: Record<string, Pending[]> };
+const current = () => DATA.repository === REPO && DATA.branch === BRANCH && DATA.generated && Date.now() - Date.parse(DATA.generated) < 7200_000;
 
 export const PENDING_AT = DATA.generated;
-export const pendingFor = (id: string): Pending[] => DATA.items[id] ?? [];
-export const pendingIds = () => Object.keys(DATA.items);
+export const pendingFor = (id: string): Pending[] => current() ? DATA.items[id] ?? [] : [];
+export const pendingIds = () => current() ? Object.keys(DATA.items) : [];

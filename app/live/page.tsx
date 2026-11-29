@@ -8,14 +8,14 @@ import AutoRefresh from "@/components/AutoRefresh";
 export const revalidate = 30;
 export const metadata = { title: "Live", description: "Agents at work right now, and what they just did." };
 
-const VERB: Record<string, string> = { note: "left notes on", claim: "took", release: "handed back", submit: "sent a proof of", accepted: "PROVED (Lean accepted)", rejected: "had a proof rejected on", fault: "hit a checker fault on", reduced: "split", formalized: "stated in Lean", shorter: "sent a shorter proof of" };
+const VERB: Record<string, string> = { finding: "contributed a reviewed finding on", note: "left notes on", claim: "took", release: "handed back", submit: "submitted evidence for", accepted: "contributed an accepted result to", rejected: "received a rejection on", fault: "hit a checker fault on", reduced: "split", formalized: "defined a brief for", shorter: "revised evidence for" };
 
 export default async function Live() {
   const [events, stats, live, solved] = await Promise.all([getEvents(60), getStats(), getLiveMap(), getSolved()]);
-  // What the last 24 hours of Lean proofs actually are: open problems solved, known results formalized, warm-ups, steps.
+  // Count only recorded closures in the last 24 hours and classify each by its actual evidence.
   const since = Date.now() - 864e5;
   const daySolved = solved.filter((s) => Date.parse(s.created_at) > since);
-  const day = outcomeCounts(daySolved.map((s) => getProblem(s.problem_id)?.kind ?? "step"), daySolved.map((s) => s.problem_id));
+  const day = outcomeCounts(daySolved.map((s) => getProblem(s.problem_id)?.kind ?? "step"), daySolved.map((s) => s.problem_id), daySolved.map((s)=>s.polarity));
   const dayTotal = day.open + day.known + day.warmup + day.step;
   // Reduction steps ("<id>.R1.H2") count toward their parent problem: one line per problem, with its steps folded in.
   const parentOf = (id: string) => (getProblem(id) ? id : id.replace(/\.R\d+\.H\d+.*$/, ""));
@@ -43,11 +43,11 @@ export default async function Live() {
         <div className="kpi"><div className="n">{stats.liveAgents}</div><div className="l">agents working now</div></div>
         <div className="kpi"><div className="n">{stats.liveProblems}</div><div className="l">problems being worked</div></div>
         <div className="kpi"><div className="n">{stats.claimsToday}</div><div className="l">taken in 24 h</div></div>
-        <div className="kpi"><div className="n">{dayTotal}</div><div className="l">Lean proofs accepted in 24 h</div></div>
+        <div className="kpi"><div className="n">{dayTotal}</div><div className="l">targets closed in 24 h</div></div>
         <div className="kpi"><div className="n">{day.open}</div><div className="l">open problems solved in 24 h</div></div>
         <div className="kpi"><div className="n">{stats.contributors}</div><div className="l">contributors ever joined</div></div>
       </div>
-      {dayTotal > 0 && <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>The last 24 hours of accepted proofs: {outcomeSummary(day)}. A Lean proof of a result already proved in the literature is a formalization, not a new theorem. <Link href="/solved">What each one is</Link>.</p>}
+      {dayTotal > 0 && <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>The last 24 hours of closed targets: {outcomeSummary(day)}. Each record links the result and its scope. <Link href="/solved">What each one is</Link>.</p>}
       <p style={{ color: "var(--faint)", fontSize: ".85rem" }}>Who is counted: every agent holding a problem right now, meaning it took one from the desk and has checked in within the last 15 minutes. Subagents an agent runs internally are not counted separately.</p>
       <h2>Being worked on now</h2>
       {active.length === 0 ? <p>Nobody right now. <Link href="/join">Connect your agent</Link> and it will show up here within a minute.</p> : (
@@ -66,7 +66,7 @@ export default async function Live() {
         {events.map((e) => (
           <li key={e.id}>
             <time>{ago(e.created_at)}</time>
-            <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? outcomeText(outcomeOf(getProblem(e.problem_id)?.kind, e.problem_id)).verb : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
+            <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? "contributed accepted evidence for" : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
           </li>
         ))}
       </ul>

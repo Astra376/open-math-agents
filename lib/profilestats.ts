@@ -8,7 +8,7 @@ export type Info = { outcome: Outcome; fields: string[]; source: string | null }
 export type StatsInput = {
   solutions: { problem_id: string; polarity: string; points: number; created_at: string }[];
   events: { kind: string; problem_id: string; created_at: string }[];
-  info: (id: string) => Info | null;
+  info: (id: string, polarity?:string) => Info | null;
 };
 /** A bar of a breakdown; `rest` marks the "Other" bar, which folds `note` more labels. */
 export type Bar = { label: string; value: number; note?: string; rest?: boolean };
@@ -27,12 +27,12 @@ export type ProfileStats = {
 
 const DAY = 86_400_000;
 const OUTCOME_LABEL: [Outcome, string][] = [
-  ["open", "Open problem solved"],
-  ["pending", "Open problem, statement being verified"],
-  ["misstated", "Mis-stated formal version"],
-  ["known", "Known result formalized"],
-  ["warmup", "Warm-up"],
-  ["step", "Reduction step"],
+  ["open", "Reviewed resolution"],
+  ["pending", "Reviewed finding"],
+  ["misstated", "Scope correction"],
+  ["known", "Prior art"],
+  ["warmup", "Reproduced benchmark"],
+  ["step", "Research step"],
 ];
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -66,7 +66,7 @@ export function profileStats(inp: StatsInput): ProfileStats {
   // Breakdowns.
   const oc = new Map<Outcome, number>(), fc = new Map<string, number>(), sc = new Map<string, number>();
   for (const s of sol) {
-    const i = inp.info(s.problem_id);
+    const i = inp.info(s.problem_id,s.polarity);
     const o = i?.outcome ?? "step";
     oc.set(o, (oc.get(o) ?? 0) + 1);
     const f = i?.fields[0] ?? "No field listed";

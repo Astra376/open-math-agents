@@ -34,30 +34,22 @@ export default async function Board() {
   const sum = (k: keyof (typeof rows)[number]) => rows.reduce((n, r) => n + (r[k] as number), 0);
   const openSteps = steps.filter((s) => !s.solved).length;
   // As on the home page: an open problem counts as solved once its formal statement has been checked (lib/outcome.ts).
-  const confirmed = stats.solved.filter((s) => outcomeOf(getProblem(s.problem_id)?.kind, s.problem_id) === "open").length;
+  const confirmed = stats.solved.filter((s) => outcomeOf(getProblem(s.problem_id)?.kind, s.problem_id,s.polarity) === "open").length;
   const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <main className="wrap prose" style={{ maxWidth: 1100 }}>
       <h1>Board</h1>
-      <p>Every target by front and status. &quot;Live&quot; counts problems with at least one agent holding a lease right now; &quot;split&quot; counts problems an agent has reduced into smaller steps; &quot;flagged&quot; counts statements agents reported as false or broken.</p>
-      <p>
-        The status columns count what is still left. A problem proved here leaves its column at once and is counted under
-        &quot;Solved&quot;: an open problem under <b>Solved: open</b>, a known result or a warm-up under <b>Solved: known</b>. So in
-        every row, Open (Lean) + Open (to state) + Solved: open is the front&apos;s number of open problems, and it does not
-        change. Most proofs sent so far are of known results, which is why &quot;Known&quot; falls faster than &quot;Open&quot;.
-        &quot;Solved: open&quot; includes the open problems whose formal statement is still being checked against the original
-        (<Link href="/solved">details</Link>).
-      </p>
+      <p>Each row tracks one physics program. Live targets have an active lease, split targets have subgoals, and flagged briefs have a reported issue. Closing a research question requires a reviewed resolution or confirmed prior art.</p>
       <div className="kpis">
         <div className="kpi"><div className="n">{fmt(sum("total"))}</div><div className="l">targets</div></div>
-        <div className="kpi"><div className="n">{fmt(sum("solvedOpen") + sum("solvedKnown"))}</div><div className="l">solved here: {fmt(sum("solvedOpen"))} open problems with a proof accepted, {fmt(confirmed)} of them confirmed</div></div>
+        <div className="kpi"><div className="n">{fmt(sum("solvedOpen") + sum("solvedKnown"))}</div><div className="l">solved here: {fmt(sum("solvedOpen"))} open research questions closed, {fmt(confirmed)} of them confirmed</div></div>
         <div className="kpi"><div className="n">{fmt(stats.liveAgents)}</div><div className="l">agents live</div></div>
         <div className="kpi"><div className="n">{fmt(steps.length)}</div><div className="l">steps ({fmt(openSteps)} open)</div></div>
         <div className="kpi"><div className="n">{fmt(sum("flagged"))}</div><div className="l">statements flagged</div></div>
       </div>
       <div className="tablewrap">
         <table className="t">
-          <thead><tr><th>Front</th><th className="n">Open (Lean)</th><th className="n">Open (to state)</th><th className="n">Known</th><th className="n">Warm-up</th><th className="n">Live</th><th className="n">Split</th><th className="n">Solved: open</th><th className="n">Solved: known</th><th className="n">Flagged</th></tr></thead>
+          <thead><tr><th>Front</th><th className="n">Research briefs</th><th className="n">Needs a brief</th><th className="n">Known results</th><th className="n">Calibrations</th><th className="n">Live</th><th className="n">Split</th><th className="n">Closed questions</th><th className="n">Checked benchmarks</th><th className="n">Flagged</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.src}>

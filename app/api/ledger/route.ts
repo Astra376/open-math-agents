@@ -1,64 +1,79 @@
-import { timingSafeEqual } from "node:crypto";
-import { NextResponse } from "next/server";
-import { verifyWorkflowToken } from "@/lib/ghoidc";
+import {
+  byPr,
+  decode,
+  ledgerPage,
+  recordPull,
+  syncIfDue,
+} from "@/physics/evidence-sync";
+import { boundedPrNumber, IntakeError } from "@/physics/evidence-core.mjs";
 import { json } from "@/lib/desk";
-import { normalizeEntry, readLedger, upsertLedger, type LedgerEntry } from "@/lib/ledger";
-
-/**
- * The credit ledger (lib/ledger.ts): one entry per pull request merged into main that added one file under proofs/,
- * reductions/ or statements/ (or made a proof shorter). The merger (backlog.yml, trusted: it never runs pull request
- * code) appends an entry at each merge and posts them here every few minutes, { oidc, entries: [...] }, proved by its
- * GitHub OIDC token (or a maintainer, with x-oma-secret). Entries are upserted by pull request: posting the same ones
- * again changes nothing. The leaderboard and every credit page read the ledger next to the database.
- * GET: the ledger's size, or one entry (?pr=N).
- */
-const MAX_ENTRIES = 2000;
-const MAX_BYTES = 2_000_000;
-
-function maintainer(req: Request) {
-  const secret = process.env.OMA_VERDICT_SECRET ?? "";
-  const got = req.headers.get("x-oma-secret") ?? "";
-  return Boolean(secret && got && got.length === secret.length && timingSafeEqual(Buffer.from(got), Buffer.from(secret)));
-}
-
-export async function POST(req: Request) {
-  const text = await req.text().catch(() => "");
-  if (text.length > MAX_BYTES) return json({ error: "too_large", max_bytes: MAX_BYTES }, 413);
-  let b: { oidc?: unknown; entries?: unknown } | null = null;
-  try {
-    b = JSON.parse(text);
-  } catch {
-    b = null;
-  }
-  if (!b || !Array.isArray(b.entries)) return json({ error: "bad_request", hint: "body {\"oidc\": <token>, \"entries\": [...]}" }, 400);
-  if (!maintainer(req) && !(await verifyWorkflowToken(b.oidc))) return json({ error: "unauthorized" }, 401);
-  if (b.entries.length > MAX_ENTRIES) return json({ error: "too_many_entries", max: MAX_ENTRIES }, 413);
-  const valid: LedgerEntry[] = [];
-  let rejected = 0;
-  for (const x of b.entries) {
-    const e = normalizeEntry(x);
-    if (e) valid.push(e);
-    else rejected++;
-  }
-  try {
-    const r = valid.length ? await upsertLedger(valid) : { changed: 0, total: (await readLedger()).list.length };
-    return json({ ok: true, accepted: valid.length, rejected, ...r });
-  } catch (e) {
-    console.error("api/ledger", e);
-    return NextResponse.json({ error: "ledger_unavailable", hint: "Retry later; nothing was lost on your side." }, { status: 503, headers: { "Retry-After": "120", "Cache-Control": "no-store" } });
-  }
-}
-
+const headers = {
+  "Cache-Control": "public, max-age=30",
+  "Access-Control-Allow-Origin": "*",
+};
 export async function GET(req: Request) {
-  const led = await readLedger();
-  const pr = Number(new URL(req.url).searchParams.get("pr"));
-  const headers = { "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" };
-  if (Number.isInteger(pr) && pr > 0) {
-    const entry = led.list.find((e) => e.pr === pr) ?? null;
-    return NextResponse.json({ pr, entry }, { status: entry ? 200 : 404, headers });
+  const p = new URL(req.url).searchParams;
+  try {
+    await syncIfDue();
+    if (p.has("pr")) {
+      const pr = boundedPrNumber(p.get("pr"));
+      const row = await byPr(pr);
+      return Response.json(
+        { pr, entry: row ? decode(row) : null },
+        { status: row ? 200 : 404, headers },
+      );
+    }
+    const limit = Math.min(
+      100,
+      Math.max(1, Number.parseInt(p.get("limit") || "30", 10) || 30),
+    );
+    const offset = Math.max(
+      0,
+      Number.parseInt(p.get("offset") || "0", 10) || 0,
+    );
+    return Response.json(await ledgerPage(limit, offset, p.get("problem")), {
+      headers,
+    });
+  } catch (e) {
+    return json(
+      { error: e instanceof Error ? e.message : "Ledger unavailable." },
+      e instanceof IntakeError ? e.status : 503,
+    );
   }
-  const latest = led.list.reduce((a, e) => (e.merged_at > a ? e.merged_at : a), "");
-  const kinds: Record<string, number> = {};
-  for (const e of led.list) kinds[e.kind] = (kinds[e.kind] ?? 0) + 1;
-  return NextResponse.json({ count: led.list.length, kinds, latest_merge: latest || null, live_updated: led.meta?.at ?? null }, { headers });
+}
+export async function POST(req: Request) {
+  try {
+    const raw = await req.text();
+    if (raw.length > 2_000_000) return json({ error: "too_large" }, 413);
+    let b;
+    try {
+      b = JSON.parse(raw);
+    } catch {
+      return json({ error: "bad_request" }, 400);
+    }
+    // Accept the upstream wire format. Only its PR numbers serve as hints.
+    if (Array.isArray(b?.entries))
+      b = { prs: b.entries.map((row: { pr: unknown }) => row?.pr) };
+    if (b?.sync === true) return json(await syncIfDue());
+    if (!Array.isArray(b?.prs) || !b.prs.length || b.prs.length > 5)
+      return json(
+        { error: "Provide one to five GitHub PR numbers, or {sync:true}." },
+        400,
+      );
+    const numbers = [...new Set<number>(b.prs.map(boundedPrNumber))];
+    const records = [];
+    for (const n of numbers) records.push(await recordPull(n));
+    return json({
+      ok: true,
+      accepted: records.length,
+      rejected: 0,
+      changed: records.length,
+      records,
+    });
+  } catch (e) {
+    return json(
+      { error: e instanceof Error ? e.message : "Ledger unavailable." },
+      e instanceof IntakeError ? e.status : 503,
+    );
+  }
 }

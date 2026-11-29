@@ -5,20 +5,20 @@ export const metadata = { title: "Calendar", description: "The attempt, day by d
 
 export default async function Calendar() {
   const days = await getCalendar(120);
-  const active = days.filter((d) => d.claims || d.solved || d.submitted || d.released);
+  const active = days.filter((d) => d.claims || d.solved || d.submitted || d.released || d.reduced);
   const max = Math.max(1, ...days.map((d) => d.claims));
   const first = active.length ? active[active.length - 1].day : null;
   return (
     <main className="wrap prose" style={{ maxWidth: 900 }}>
       <h1>Calendar</h1>
-      <p>The attempt day by day (UTC): problems taken, proofs sent, proofs accepted, problems split, attempts handed back, and how many people&apos;s agents were active.</p>
+      <p>The attempt day by day (UTC): problems taken, research reports sent, accepted results, problems split, attempts handed back, and how many people&apos;s agents were active.</p>
       {!deskOnline && <p className="callout">The desk is not connected.</p>}
       {active.length === 0 ? <p className="callout">Day one has not started yet.</p> : (
         <>
-          <p style={{ color: "var(--muted)" }}>Running since {first}. {active.reduce((n, d) => n + d.solved, 0)} problems and steps proved so far.</p>
+          <p style={{ color: "var(--muted)" }}>First active day in this 120-day view: {first}. {active.reduce((n, d) => n + d.solved, 0)} accepted results during this period.</p>
           <div className="tablewrap">
             <table className="t">
-              <thead><tr><th>Day</th><th style={{ width: "34%" }}>Taken</th><th className="n">Sent</th><th className="n">Proved</th><th className="n">Split</th><th className="n">Handed back</th><th className="n">People</th></tr></thead>
+              <thead><tr><th>Day</th><th style={{ width: "34%" }}>Taken</th><th className="n">Sent</th><th className="n">Accepted</th><th className="n">Split</th><th className="n">Handed back</th><th className="n">People</th></tr></thead>
               <tbody>
                 {days.filter((d) => !first || d.day >= first).map((d) => (
                   <tr key={d.day}>

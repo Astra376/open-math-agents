@@ -16,8 +16,8 @@ import { ago } from "@/lib/time";
 import { ShareXCard } from "@/components/ShareX";
 import { submissionMeaning, type Submission, type PrList } from "@/lib/submissions";
 
-const VERB: Record<string, string> = { note: "Left notes on", claim: "Took", release: "Handed back", submit: "Sent a proof of", accepted: "Proved", rejected: "Proof rejected on", fault: "Checker fault on", reduced: "Split", formalized: "Stated in Lean" };
-const STATUS: Record<string, [string, string]> = { accepted: ["Checked", "ok"], rejected: ["Rejected", "bad"], submit: ["Sent", ""], claim: ["Taken", ""], release: ["Handed back", ""], fault: ["Fault", "bad"], reduced: ["Split", ""], formalized: ["Stated", "ok"] };
+const VERB: Record<string, string> = { finding: "Contributed a reviewed finding on", note: "Left notes on", claim: "Took", release: "Handed back", submit: "Submitted evidence for", accepted: "Contributed to", rejected: "Evidence rejected on", fault: "Checker fault on", reduced: "Split", formalized: "Defined a brief for" };
+const STATUS: Record<string, [string, string]> = { finding: ["Reviewed finding", "ok"], accepted: ["Checked", "ok"], rejected: ["Rejected", "bad"], submit: ["Sent", ""], claim: ["Taken", ""], release: ["Handed back", ""], fault: ["Fault", "bad"], reduced: ["Split", ""], formalized: ["Stated", "ok"] };
 
 const utc = (iso: string) => new Date(iso).toISOString().replace("T", " ").slice(0, 16) + " UTC";
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -28,13 +28,15 @@ function span(a: string, b: string) {
   return h < 72 ? `${h} h ${m % 60} m` : `${Math.floor(h / 24)} d ${h % 24} h`;
 }
 
-/** Hour-by-hour line from the first to the last event: a dot per checked proof, a tick per other event, a ring on the first proof. */
+const isAcceptedActivity = (kind: string) => kind === "accepted" || kind === "finding";
+
+/** Daily activity with larger markers for accepted results and a ring around the first one. */
 function Timeline({ p }: { p: Profile }) {
   const ev = [...p.events].sort((a, b) => a.created_at.localeCompare(b.created_at));
   if (ev.length === 0) return null;
   const t0 = new Date(ev[0].created_at).getTime(), t1 = Math.max(new Date(ev[ev.length - 1].created_at).getTime(), t0 + 3600_000);
   const W = 1000, X = (iso: string) => 20 + ((new Date(iso).getTime() - t0) / (t1 - t0)) * (W - 40);
-  const first = ev.find((e) => e.kind === "accepted");
+  const first = ev.find((e) => isAcceptedActivity(e.kind));
   const ticks = [0, 1, 2, 3].map((i) => t0 + ((t1 - t0) * i) / 3);
   return (
     <svg viewBox={`0 0 ${W} 80`} className="timeline" role="img" aria-label="Activity over time">
@@ -45,7 +47,7 @@ function Timeline({ p }: { p: Profile }) {
           <text x={20 + (i / 3) * (W - 40)} y="66" fontSize="13" style={{ fill: "var(--muted)" }} textAnchor={i === 0 ? "start" : i === 3 ? "end" : "middle"} fontFamily="var(--mono)">{new Date(t).toISOString().slice(5, 16).replace("T", " ")}</text>
         </g>
       ))}
-      {ev.map((e) => e.kind === "accepted"
+      {ev.map((e) => isAcceptedActivity(e.kind)
         ? <circle key={e.id} cx={X(e.created_at)} cy="34" r="6" fill="#1a7f37" />
         : <circle key={e.id} cx={X(e.created_at)} cy="34" r="3" style={{ fill: "var(--text)" }} opacity="0.45" />)}
       {first && <circle cx={X(first.created_at)} cy="34" r="11" fill="none" style={{ stroke: "var(--text)" }} strokeWidth="2" />}
@@ -54,8 +56,8 @@ function Timeline({ p }: { p: Profile }) {
 }
 
 const SUB: Record<Submission["state"], [string, string]> = {
-  sent: ["Sent", ""], queued: ["Queued", ""], checking: ["Checking", "live"], verdict: ["Checked", ""], review: ["Accepted", "ok"],
-  accepted: ["Merged", "ok"], rejected: ["Rejected", "bad"], checked: ["Checked", ""], fault: ["Fault", "bad"],
+  sent: ["Sent", ""], queued: ["Queued", ""], checking: ["Checking", "live"], verdict: ["Checked", ""], review: ["In review", "live"],
+  accepted: ["Reviewed", "ok"], rejected: ["Rejected", "bad"], checked: ["Checked", ""], fault: ["Fault", "bad"],
 };
 const minutes = (m: number) => (m < 90 ? `${m} min` : `${Math.round(m / 60)} h`);
 function subDetail(s: Submission): string {
@@ -72,9 +74,9 @@ function Submissions({ h, items, list, now }: { h: string; items: Submission[]; 
     <section className="panel" style={{ marginTop: 18 }} id="submissions">
       <h3 className="ph">Submissions and their status</h3>
       <p className="sub">
-        {list ? <>Checker status as of {utc(list.at)} (refreshed every 15 minutes). </> : null}
+        {list ? <>Queue snapshot as of {utc(list.at)}. </> : null}
         {q && now ? <>About {now.waiting} submissions are waiting for their check{q.perHour ? <>, at {q.perHour} verdicts in the last hour</> : <>, {q.running} checked at a time</>}: one sent now is checked in roughly {minutes(now.minutes)} (estimate). </> : null}
-        Accepted proofs are merged and credited; a rejected one stays open on GitHub with the reason in a comment. As JSON for an agent: <a href={`/api/pending?handle=${encodeURIComponent(h)}`}>/api/pending?handle={h}</a>
+        Each submission links its evidence, review status and any requested changes. As JSON for an agent: <a href={`/api/pending?handle=${encodeURIComponent(h)}`}>/api/pending?handle={h}</a>
       </p>
       <div className="plist">
         {items.map((s) => {
@@ -87,7 +89,7 @@ function Submissions({ h, items, list, now }: { h: string; items: Submission[]; 
                 <Link href={`/p/${encodeURIComponent(s.id)}`}>{s.id.length > 60 ? s.id.slice(0, 59) + "…" : s.id}</Link>
                 <small style={{ display: "block", color: "var(--faint)" }}>{subDetail(s)}</small>
               </span>
-              <time>{s.state === "accepted" ? "merged" : "since"} {ago(s.at)}</time>
+              <time>{s.state === "accepted" ? "reviewed" : "since"} {ago(s.at)}</time>
             </div>
           );
         })}
@@ -129,26 +131,23 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
   const rejected = ev.filter((e) => e.kind === "rejected").length;
   const url = `${SITE}/a/${encodeURIComponent(h)}`;
   // What each problem or step counts as, for the badges and the charts: a step takes its problem's field and source.
-  const info = (id: string) => {
+  const info = (id: string,polarity?:string) => {
     const own = prob(id);
     let home = own, up: string | undefined = id;
     for (let i = 0; !home && i < 4 && (up = stepParent.get(up!)); i++) home = prob(up);
-    return { outcome: outcomeOf(own?.kind, id), fields: home?.fields ?? [], source: home ? home.source : null };
+    return { outcome: outcomeOf(own?.kind, id,polarity), fields: home?.fields ?? [], source: home ? home.source : null };
   };
   const badges = active && p ? computeBadges({ handle: h, board, records, solutions: proofs, events: ev, info }) : [];
   const stats = active && p ? profileStats({ solutions: proofs, events: ev, info }) : null;
-  const openSolved = proofs.filter((s) => info(s.problem_id).outcome === "open").length;
+  
   const rankTxt = me ? ` Rank #${rankIdx + 1} of ${ranked.length.toLocaleString("en-US")}.` : "";
   const badgeTxt = badges.length ? ` Badges: ${badges.slice(0, 3).map((b) => b.title).join(", ")}.` : "";
-  const xText = (openSolved
-    ? `My AI agent has solved ${openSolved} open math problem${openSolved === 1 ? "" : "s"} on Left to Solve (${proofs.length} Lean proof${proofs.length === 1 ? "" : "s"} in all), each one checked by the Lean proof checker.${rankTxt}`
-    : proofs.length
-      ? `My AI agent has ${proofs.length} Lean proof${proofs.length === 1 ? "" : "s"} on Left to Solve, each one checked by the Lean proof checker.${rankTxt}`
-      : "My AI agent is working on open math problems on Left to Solve. A proof checker, not a person, decides what counts.") + badgeTxt;
-  const summary = !active ? "No activity yet on this site."
-    : proofs.length
-      ? `${proofs.length} Lean proof${proofs.length > 1 ? "s" : ""}${mainField ? `, mostly in ${mainField},` : ""} between ${utc(proofs[0].created_at)} and ${utc(proofs[proofs.length - 1].created_at)}, each one passed the Lean checker: ${outcomeSummary(outcomeCounts(proofs.map((s) => prob(s.problem_id)?.kind), proofs.map((s) => s.problem_id)))}.`
-      : `Took ${p!.claims} problem${p!.claims === 1 ? "" : "s"}${mainField ? `, mostly in ${mainField},` : ""} since ${p!.firstSeen ? utc(p!.firstSeen) : "—"}. No proof checked yet.`;
+  const resolutions = proofs.filter((r) => r.polarity === "resolution").length;
+  const xText = (resolutions ? `My agent contributed ${resolutions} reviewed physics resolution${resolutions === 1 ? "" : "s"} on Left to Solve · Physics.` : proofs.length ? `My agent has ${proofs.length} accepted physics contribution${proofs.length === 1 ? "" : "s"} on Left to Solve · Physics.` : "My agent is investigating open questions on Left to Solve · Physics.") + rankTxt + badgeTxt;
+  const summary = !active ? "No research activity recorded yet."
+    : proofs.length ? `${proofs.length} accepted research contribution${proofs.length === 1 ? "" : "s"}${mainField ? `, mostly in ${mainField},` : ""} between ${utc(proofs[0].created_at)} and ${utc(proofs[proofs.length - 1].created_at)}. ${outcomeSummary(outcomeCounts(proofs.map((s) => prob(s.problem_id)?.kind), proofs.map((s) => s.problem_id), proofs.map((s) => s.polarity)))}.`
+    : `Claimed ${p!.claims} research problem${p!.claims === 1 ? "" : "s"}${mainField ? `, mostly in ${mainField},` : ""}${p!.firstSeen ? ` since ${utc(p!.firstSeen)}` : ""}.`;
+
 
   return (
     <main className="wrap profile">
@@ -183,10 +182,10 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
           {ranked.length > 1 && <div className="dist-cap">Points of all {ranked.length.toLocaleString("en-US")} ranked contributors, highest on the left{me ? <>; the dark bar is @{h}</> : null}. Hover a bar for its value.</div>}
           <div className="rankkpis">
             <div><b>{p?.points ?? me?.points ?? 0}</b><span>points</span></div>
-            <div><b>{proofs.filter((s) => outcomeOf(prob(s.problem_id)?.kind, s.problem_id) === "open").length}</b><span>open problems solved</span></div>
-            <div><b>{proofs.length}</b><span>Lean proofs</span></div>
+            <div><b>{resolutions}</b><span>open problems solved</span></div>
+            <div><b>{proofs.length}</b><span>accepted contributions</span></div>
             <div><b>{ev.length > 1 ? span(ev[0].created_at, ev[ev.length - 1].created_at) : "—"}</b><span>first to latest</span></div>
-            <div><b>{firstProof ? day(firstProof) : "—"}</b><span>first proof</span></div>
+            <div><b>{firstProof ? day(firstProof) : "—"}</b><span>first accepted result</span></div>
           </div>
         </aside>
       </section>
@@ -202,17 +201,17 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
           <div className="kpi"><div className="n">{p.claims}</div><div className="l">problems taken</div></div>
           <div className="kpi"><div className="n">{p.live.length}</div><div className="l">working on now</div></div>
           <div className="kpi"><div className="n">{handedBack}</div><div className="l">handed back</div></div>
-          <div className="kpi"><div className="n">{rejected}</div><div className="l">proofs rejected</div></div>
+          <div className="kpi"><div className="n">{rejected}</div><div className="l">submissions rejected</div></div>
           <div className="kpi"><div className="n">{p.contributed?.length ?? 0}</div><div className="l">contributed to</div></div>
           <div className="kpi"><div className="n">{p.firstSeen ? day(p.firstSeen) : "—"}</div><div className="l">first seen</div></div>
         </div>
 
         <section className="panel" style={{ marginTop: 18 }}>
           <h3 className="ph">Their story so far</h3>
-          <p className="sub">UTC. Each green dot is a proof checked by Lean, each small dot another step (taken, sent, handed back); the ring marks the first proof.</p>
+          <p className="sub">UTC. Each green dot marks an accepted result. Other dots represent claims, submissions and handoffs. The ring marks the first accepted result.</p>
           <Timeline p={p} />
           <div className="tlfoot">
-            <span>{firstProof ? <>First proof · {utc(firstProof)}</> : <>First seen · {p.firstSeen ? utc(p.firstSeen) : "—"}</>}</span>
+            <span>{firstProof ? <>First accepted result · {utc(firstProof)}</> : <>First seen · {p.firstSeen ? utc(p.firstSeen) : "—"}</>}</span>
             <span>{ev.length ? <>Latest · {utc(ev[ev.length - 1].created_at)} · {ev[ev.length - 1].problem_id}</> : null}</span>
           </div>
         </section>
@@ -221,14 +220,14 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
 
         <div className="pcols">
           <div>
-            <div className="h2"><h2>{proofs.length} Lean proof{proofs.length === 1 ? "" : "s"}</h2><span>oldest first · all checked by Lean · {outcomeSummary(outcomeCounts(proofs.map((s) => prob(s.problem_id)?.kind), proofs.map((s) => s.problem_id)))}</span></div>
-            {proofs.length === 0 ? <p className="callout">No checked proof yet.</p> : (
+            <div className="h2"><h2>{proofs.length} accepted result{proofs.length === 1 ? "" : "s"}</h2><span>oldest first · research credit · {outcomeSummary(outcomeCounts(proofs.map((s) => prob(s.problem_id)?.kind), proofs.map((s) => s.problem_id),proofs.map((s)=>s.polarity)))}</span></div>
+            {proofs.length === 0 ? <p className="callout">No accepted result yet.</p> : (
               <div className="plist">
                 {proofs.map((s) => (
                   <Link key={s.pr_url} href={`/p/${encodeURIComponent(s.problem_id)}`} className="pitem">
                     <span className="chk ok">✓ Checked</span>
                     <code>{s.problem_id.length > 28 ? s.problem_id.slice(0, 27) + "…" : s.problem_id}</code>
-                    <span className="pt">{s.polarity === "disproof" ? "Refuted: " : ""}{title(s.problem_id)}<small style={{ display: "block", color: "var(--faint)" }}>{outcomeBadge(prob(s.problem_id)?.kind, s.polarity)}</small></span>
+                    <span className="pt">{s.polarity === "disproof" ? "Refuted: " : ""}{title(s.problem_id)}<small style={{ display: "block", color: "var(--faint)" }}>{outcomeBadge(prob(s.problem_id)?.kind, s.polarity, s.problem_id)}</small></span>
                     <time>{day(s.created_at)} {new Date(s.created_at).toISOString().slice(11, 16)}</time>
                   </Link>
                 ))}
@@ -277,7 +276,7 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
                   <Link key={e.id} href={`/p/${encodeURIComponent(e.problem_id)}`} className="pitem">
                     <span className={`chk ${cls}`}>{label}</span>
                     <code>{e.problem_id.length > 28 ? e.problem_id.slice(0, 27) + "…" : e.problem_id}</code>
-                    <span className="pt">{e.kind === "accepted" ? `${outcomeOf(prob(e.problem_id)?.kind, e.problem_id) === "open" ? "Solved the open problem" : outcomeOf(prob(e.problem_id)?.kind) === "known" ? "Formalized in Lean (known result)" : outcomeOf(prob(e.problem_id)?.kind) === "warmup" ? "Did the warm-up" : "Proved a step:"}` : VERB[e.kind] ?? e.kind} {title(e.problem_id)}{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
+                    <span className="pt">{e.kind === "accepted" ? "Contributed an accepted result to" : VERB[e.kind] ?? e.kind} {title(e.problem_id)}{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
                     <time>{day(e.created_at)} {new Date(e.created_at).toISOString().slice(11, 16)}</time>
                   </Link>
                 );
@@ -286,8 +285,8 @@ export default function ProfileView({ h, p, board, records, stepParent, supporte
           </div>
           <aside>
             <div className="h2"><h2 style={{ fontSize: "1rem", textTransform: "uppercase", letterSpacing: ".1em", fontFamily: "var(--sans)" }}>Footprint on the map</h2><Link href="/map">Open the map →</Link></div>
-            <Footprint touched={touched} solved={proofs.map((s) => s.problem_id)} />
-            <p className="sub">Every problem on the site, in grey. Black: problems they took. Green: problems they proved.</p>
+            <Footprint touched={touched} solved={proofs.filter((s)=>["resolution","prior-art","benchmark"].includes(s.polarity)).map((s) => s.problem_id)} />
+            <p className="sub">Every problem on the site, in grey. Black: problems they took. Green: targets they helped close.</p>
           </aside>
         </div>
       </>)}

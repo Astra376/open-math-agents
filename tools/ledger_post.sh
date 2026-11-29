@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+# Physics receipts are reconstructed from each PR; archived Lean jobs may opt into the older KV transport.
+if [[ "${OPA_ARCHIVE_LEAN:-0}" != 1 ]]; then
+  set -euo pipefail
+  tools_dir="$(cd "$(dirname "$0")" && pwd)"
+  if [[ "${1:-once}" == loop ]]; then
+    while [[ "$(cat "$(dirname "${LEDGER_FILE:?}")/ledger_loop.id" 2>/dev/null)" == "${2:?provide a loop id}" ]]; do
+      node "$tools_dir/physics-history.mjs" post
+      sleep 120
+    done
+  else
+    exec node "$tools_dir/physics-history.mjs" post
+  fi
+  exit 0
+fi
 # Sends the credit ledger to the site: the lines credit.sh appended to $LEDGER_FILE (tools/ledger_entry.py, one per
 # merged pull request) go to /api/ledger with the workflow's OIDC token. Started by the merger (tools/merger_loop.sh);
 # trusted, never runs pull request code, and never in the way of the verdicts (it runs in the background).

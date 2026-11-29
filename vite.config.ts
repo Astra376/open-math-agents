@@ -1,20 +1,20 @@
 import { defineConfig } from "vite";
+import { physicsWorker } from "./cloudflare.config";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { sites } from "./scripts/vite/sites-vite-plugin";
+import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 
+configureToolEnvironment(process.cwd());
 export default defineConfig({
-  // Fonts stay separate files, loaded only by pages whose text needs them: inlined, the small ones (under 4 KB, such
-  // as app/fonts/*-hu.woff2) would add their base64 to the stylesheet every page waits for.
-  build: { assetsInlineLimit: (file: string) => (file.endsWith(".woff2") ? false : undefined) },
+  server: { host: "0.0.0.0", allowedHosts: ["terminal.local"] },
+  build: { assetsInlineLimit: (file: string) => file.endsWith(".woff2") ? false : undefined },
   plugins: [
-    // No Workers Cache adapter: with Workers Cache on, every request (static files and the internal render call included)
-    // is billed. Pages are cached by worker/entry.ts in the Cache API instead, which is not billed.
-    vinext(),
+    vinext(), sites({mockAuth: false}),
     cloudflare({
-      viteEnvironment: {
-        name: "rsc",
-        childEnvironments: ["ssr"],
-      },
-    }),
-  ],
+      inspectorPort: false,
+      viteEnvironment: {name:"rsc",childEnvironments:["ssr"]},
+      config: physicsWorker,
+    })
+  ]
 });

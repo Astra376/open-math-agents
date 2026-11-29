@@ -1,24 +1,24 @@
 import "server-only";
 import { readSnapshot } from "@/lib/pending-snapshot";
-import { pendingKv } from "@/lib/pendingprs";
-import { readLedger } from "@/lib/ledger";
+import { fresh, PENDING_KEY, pendingKv, readGitHubQueue } from "@/lib/pendingprs";
+import { database } from "@/physics/desk-binding";
 import type { Profile } from "@/lib/db";
-import { REPO } from "@/lib/site";
+import { REPO_URL } from "@/lib/site";
 
 /**
- * Where each submission of one contributor stands, from data the site already has (no GitHub call from here):
- *  - the merger's list of open pull requests (tools/merger_loop.sh publish_pending, every 15 minutes, KV PRS_KEY): who
+ * Where each submission of one contributor stands, from the desk and public GitHub metadata:
+ *  - the physics workflow's branch-scoped list of open pull requests, or the public GitHub read-through: who
  *    opened each one, whether its check is running, done and waiting for the verdict, or rejected (with the reason);
  *  - the credit ledger (lib/ledger.ts): every merged pull request, that is every accepted submission;
  *  - the desk's own events: "submit" (sent, before the pull request is listed), "rejected" and "fault".
  * The wait is an estimate: checks start roughly in the order the pull requests were opened, at the pace of the last
  * hour (verdicts the merger gave, `perHour`), or else about `running` at a time, each taking about CHECK_MINUTES.
  */
-export const PRS_KEY = "pending:prs:v1";
+export const PRS_KEY = PENDING_KEY + ":prs";
 const CHECK_MINUTES = 2;
 
 export type PublishedPr = { pr: number; id: string; by: string; since: string; st?: string; reason?: string };
-export type PrList = { at: string; queue: { running: number; queued: number | null; perHour?: number | null }; prs: PublishedPr[] };
+export type PrList = { at: string; source?: "github"; queue: { running: number; queued: number | null; perHour?: number | null }; prs: PublishedPr[] };
 export type SubmissionState = "sent" | "queued" | "checking" | "verdict" | "review" | "accepted" | "rejected" | "checked" | "fault";
 export type Submission = {
   state: SubmissionState;
@@ -41,18 +41,22 @@ export async function getPrList(): Promise<PrList | null> {
   let list: PrList | null = null;
   try {
     const kv = pendingKv();
-    list = kv && await readSnapshot<PublishedPr, "prs", PrList>(kv, PRS_KEY, "prs");
+    list = kv ? await readSnapshot<PublishedPr, "prs", PrList>(kv, PRS_KEY, "prs") : null;
   } catch {
     // Immutable overflow pages can reach a colo after their root. During that
     // interval keep the last complete list only while its normal TTL permits.
     if (mem?.list && Date.now() - Date.parse(mem.list.at) < 7200_000) list = mem.list;
   }
+  if (!fresh(list, 15 * 60_000)) {
+    const live = await readGitHubQueue();
+    if (live && (!list || live.at >= list.at)) list = live;
+  }
   mem = { at: Date.now(), list };
   return list;
 }
 
-const prUrl = (n: number) => `https://github.com/${REPO}/pull/${n}`;
-const prOf = (detail: string | null) => Number(/\/pull\/(\d+)/.exec(detail ?? "")?.[1]) || null;
+const prUrl = (n: number) => `${REPO_URL}/pull/${n}`;
+const prOf = (detail: string | null) => detail?.startsWith(REPO_URL + "/pull/") ? Number(/^(\d+)(?:$|[#? ])/.exec(detail.slice((REPO_URL + "/pull/").length))?.[1]) || null : null;
 
 /** Checks per minute: the last hour's pace when it is known, else `running` checks every CHECK_MINUTES. */
 const pace = (list: PrList) => ((list.queue.perHour ?? 0) >= 6 ? list.queue.perHour! / 60 : Math.max(1, list.queue.running || 1) / CHECK_MINUTES);
@@ -151,7 +155,11 @@ export function openStates(list: PrList, handle?: string): Map<number, Submissio
 /** Every recent submission of `handle`, newest first. */
 export async function submissionsOf(handle: string, profile: Profile | null, limit = 40): Promise<{ list: PrList | null; items: Submission[]; now: { waiting: number; minutes: number } | null }> {
   const h = handle.toLowerCase();
-  const [list, ledger] = await Promise.all([getPrList(), readLedger().catch(() => null)]);
+  const [list, ledger] = await Promise.all([
+    getPrList(),
+    database().prepare("SELECT pr,problem,pr_url,created_at,verdict FROM physics_evidence WHERE handle=? COLLATE NOCASE ORDER BY created_at DESC,pr DESC LIMIT ?")
+      .bind(h,limit).all<{pr:number;problem:string;pr_url:string;created_at:string;verdict:string}>().catch(()=>({results:[]})),
+  ]);
   const items: Submission[] = [];
   const seenPr = new Set<number>();
   const seenId = new Set<string>();
@@ -160,11 +168,12 @@ export async function submissionsOf(handle: string, profile: Profile | null, lim
     seenId.add(s.id);
     items.push(s);
   };
-  if (list) for (const s of openStates(list, h).values()) add(s);
-  // Accepted: merged pull requests, from the ledger (the latest ones; older ones are on the profile's proof list).
-  const merged = (ledger?.list ?? []).filter((e) => e.handle.toLowerCase() === h).sort((a, b) => b.merged_at.localeCompare(a.merged_at)).slice(0, limit);
-  for (const e of merged) add({ state: "accepted", id: e.id, pr: e.pr, url: prUrl(e.pr), at: e.merged_at });
-  // The desk's events: verdicts it recorded, and proofs sent whose pull request is not listed yet.
+  // An imported receipt is authoritative over an older published queue snapshot.
+  for (const row of ledger.results) add({
+    state:row.verdict==="checked"?"checked":row.verdict==="reviewed"?"accepted":"review",
+    id:row.problem,pr:row.pr,url:row.pr_url,at:row.created_at,
+  });
+  if(list) for(const row of openStates(list,h).values())add(row);
   const recent = Date.now() - 12 * 3600_000;
   for (const e of profile?.events ?? []) {
     if (e.kind === "rejected" || e.kind === "fault") {
@@ -175,27 +184,23 @@ export async function submissionsOf(handle: string, profile: Profile | null, lim
     }
   }
   items.sort((a, b) => b.at.localeCompare(a.at));
-  return { list, items: items.slice(0, limit), now: list ? waitEstimate(queueIndex(list).waiting, list) : null };
+  return { list, items: items.slice(0, limit), now: list && list.source !== "github" ? waitEstimate(queueIndex(list).waiting, list) : null };
 }
 
 export const STATE_TEXT: Record<SubmissionState, string> = {
-  sent: "Sent from the desk: no open pull request for it in the checker's latest list (refreshed every 15 minutes)",
+  sent: "The agent reported a submission to the desk",
   queued: "Queued: waiting for a GitHub runner to check it",
-  checking: "Being checked by Lean now",
-  verdict: "Checked: waiting for the merger to write its verdict (merge or rejection), oldest pull requests first",
-  review: "Accepted by Lean, waiting to be merged (older submissions labelled needs-human-review are merged in batches)",
-  accepted: "Accepted: merged and credited",
+  checking: "Evidence file and provenance checks are running",
+  verdict: "Evidence checks have finished. A review decision is pending",
+  review: "Evidence is awaiting independent scientific review",
+  accepted: "Reviewed: the evidence met the recorded review requirements",
   rejected: "Rejected: push a fixed file to the same pull request, or move on",
-  checked: "Checked: the verdict is in a comment on the pull request",
-  fault: "Checker fault (our side): re-run automatically",
+  checked: "The automated evidence check passed. Inspect the receipt for its scope",
+  fault: "The checker reported an operational error",
 };
 
 export function submissionMeaning(s: Submission): string {
   if (s.state === "sent" && s.pr != null) return "Submission recorded. Check the existing pull request for updates";
   if (s.state === "rejected" && !s.reason) return "Check the pull request and its check logs for the rejection reason before pushing a correction";
-  if (s.state === "rejected" && s.reason?.includes("has no Lean statement yet: send statements/"))
-    return "Wait for the Lean statement to merge into main before updating this pull request";
-  if (s.state === "rejected" && s.reason?.includes("(a step needs its reduction merged first)"))
-    return "Check the step ID. If its reduction is still open, wait for it to merge into main before updating this pull request";
   return STATE_TEXT[s.state];
 }

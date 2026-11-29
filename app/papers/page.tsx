@@ -6,7 +6,7 @@ export default function Papers() {
   return (
     <main className="wrap prose">
       <h1>Papers</h1>
-      <p>A Lean proof convinces a computer; a paper explains it to a person. Every notable solution gets a write-up here. <Link href="/papers/how">How papers are written →</Link></p>
+      <p>Research papers explain the data, methods, results and limitations behind a reviewed contribution. <Link href="/papers/how">How papers are written →</Link></p>
       <DocList docs={listDocs("papers")} base="/papers" empty="No paper yet: the first one will follow the first notable checked solution." />
     </main>
   );

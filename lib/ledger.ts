@@ -1,155 +1,453 @@
-import "server-only";
-import { env as cfEnv } from "cloudflare:workers";
-import { getProblem } from "@/lib/catalog";
-import { REPO } from "@/lib/site";
-import { computeWorld, LEDGER_SHARD, sameEntry, upsertEntry, type LedgerEntry, type World } from "@/lib/ledgercore";
+// The upstream credit-ledger entry point, adapted to atomic physics evidence receipts in D1.
+import { database } from "@/physics/desk-binding";
+import { inspectPull, closedPulls } from "@/physics/github-evidence.mjs";
+import { branch, repository, boundedPrNumber, IntakeError } from "@/physics/evidence-core.mjs";
+import type { PullReceipt } from "@/physics/github-evidence.mjs";
+import { pointsFor } from "@/lib/points";
+import { evidenceCatalog as catalog } from "@/physics/evidence-catalog.mjs";
 
-export * from "@/lib/ledgercore";
-
-/**
- * The credit ledger in Workers KV (DESK_KV): one entry per merged pull request (lib/ledgercore.ts). Two families of
- * keys, sharded by pull request number (1000 per key, value {v, list}), each with a meta listing its shards and their
- * version, so a reader fetches again only the shards that changed:
- *  - live: "ledger:v1:s<k>" and "ledger:v1:meta", written only by this site (POST /api/ledger, from the merger);
- *  - backfill: "ledger:v1:b<k>" and "ledger:v1:bmeta", written only by a maintainer's import of
- *    tools/ledger_backfill.mjs (Cloudflare API), never by the site: the two never overwrite each other's writes
- *    (KV has no transactions, and an import racing the merger's posts on the same key lost entries).
- * The reader takes the union by pull request (upsertEntry: the earliest merge time seen).
- */
-export const LEDGER_META = "ledger:v1:meta";
-export const ledgerShardKey = (k: number) => `ledger:v1:s${k}`;
-export const LEDGER_BACKFILL_META = "ledger:v1:bmeta";
-const backfillShardKey = (k: number) => `ledger:v1:b${k}`;
-export type LedgerMeta = { v: 1; shards: Record<string, { n: number; v: string }>; count: number; at: string };
-type Shard = { v: string; list: LedgerEntry[] };
-type KV = { get(k: string, o?: { type: "json"; cacheTtl?: number }): Promise<unknown>; put(k: string, v: string): Promise<void> };
-
-function kv(): KV | null {
-  try {
-    return ((cfEnv as unknown as { DESK_KV?: KV }).DESK_KV) ?? null;
-  } catch {
-    return null;
-  }
-}
-
-const SHARDS = new Map<string, Shard>();
-/** Every shard up to the highest one listed: pull request numbers are dense, so shards 0..max all exist. */
-const shardRange = (meta: LedgerMeta | null) => {
-  const ks = Object.keys(meta?.shards ?? {}).map(Number).filter(Number.isInteger);
-  return ks.length ? Array.from({ length: Math.min(Math.max(...ks), 9999) + 1 }, (_, i) => i) : [];
+export type Credit = {
+  handle: string;
+  note?: number;
+  notes?: number[];
+  roles?: { role: string; item: string; pr: string }[];
+  points: number;
+  share: number;
 };
-type Ledger = { at: number; list: LedgerEntry[]; version: string; meta: LedgerMeta | null };
-let LEDGER: Ledger | null = null;
-let READING: Promise<Ledger> | null = null;
-const TTL = 60_000;
+export type EvidenceRow = {
+  pr: number;
+  problem: string;
+  kind: string;
+  verdict: string;
+  handle: string;
+  agent: string;
+  model: string;
+  points: number;
+  closed: number;
+  created_at: string;
+  pr_url: string;
+  merge_sha: string;
+  receipt: string;
+  helpers: string;
+};
+const canonicalPullUrl = (pr: number) => `https://github.com/${repository}/pull/${pr}`;
+const accepted = "('checked','reviewed')";
+const binds = (q: string, ...args: unknown[]) =>
+  database()
+    .prepare(q)
+    .bind(...args);
+export const byPr = (n: number) =>
+  binds(
+    "SELECT * FROM physics_evidence WHERE pr=?",
+    boundedPrNumber(n),
+  ).first<EvidenceRow>();
+export const decode = (r: EvidenceRow) => ({
+  ...r,
+  receipt: JSON.parse(r.receipt),
+  helpers: (JSON.parse(r.helpers) as Credit[]).map((h) =>
+    r.points ? h : { ...h, points: 0 },
+  ),
+});
 
-/** One family's shards, each fetched again only when its meta lists a new version (or does not list it). */
-async function readFamily(store: KV, metaKey: string, key: (k: number) => string): Promise<{ list: LedgerEntry[]; version: string; meta: LedgerMeta | null }> {
-  const meta = (await store.get(metaKey, { type: "json", cacheTtl: 60 })) as LedgerMeta | null;
-  const keys = shardRange(meta);
-  await Promise.all(keys.map(async (k) => {
-    // A shard the meta does not list (two writes raced on it): read again every time until a write lists it.
-    const want = meta?.shards?.[k]?.v;
-    if (want && SHARDS.get(key(k))?.v === want) return;
-    const got = (await store.get(key(k), { type: "json", cacheTtl: 60 })) as Shard | null;
-    // A copy older than the meta (another data centre's cache): kept, and asked again at the next read.
-    if (got && Array.isArray(got.list)) SHARDS.set(key(k), got);
-  }));
-  return {
-    list: keys.flatMap((k) => SHARDS.get(key(k))?.list ?? []),
-    version: keys.map((k) => `${k}:${SHARDS.get(key(k))?.v ?? "-"}`).join(","),
-    meta,
+async function faceValue(found: PullReceipt) {
+  const e = found.evidence;
+  if (e.leaseDigest) {
+    const candidates = await binds(
+      "SELECT id,points FROM oma_leases WHERE handle=? COLLATE NOCASE AND problem_id=? AND created_at<=? ORDER BY created_at DESC",
+      found.handle,
+      e.problem,
+      found.submitted_at,
+    ).all<{ id: string; points: number }>();
+    for (const lease of candidates.results) {
+      const bytes = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(lease.id),
+      );
+      const hex = Array.from(new Uint8Array(bytes), (v) =>
+        v.toString(16).padStart(2, "0"),
+      ).join("");
+      if (hex === e.leaseDigest && lease.points > 0) return lease.points;
+    }
+  }
+  const target = catalog.find((p) => p.id === e.problem);
+  if (target) return pointsFor(target.difficulty, "open");
+  const step = await binds(
+    "SELECT points FROM oma_steps WHERE id=?",
+    e.problem,
+  ).first<{ points: number }>();
+  if (!step)
+    throw new IntakeError("This subgoal is no longer registered.", 409);
+  return step.points;
+}
+async function noteCredits(
+  found: PullReceipt,
+  points: number,
+): Promise<Credit[]> {
+  const uses = found.evidence.uses.slice(0, 12);
+  if (!uses.length) return [];
+  const attested = new Map(
+    found.attestations.flatMap((a) =>
+      a.notes.map((n) => [n, a.handle.toLowerCase()] as const),
+    ),
+  );
+  const verified = await binds(
+    `SELECT e.id,e.handle FROM oma_events e
+    LEFT JOIN oma_leases h ON h.id=e.lease_id
+    WHERE e.problem_id=? AND e.kind='note' AND e.detail LIKE 'DONE:%' AND e.created_at<=?
+      AND e.id IN (${uses.map(() => "?").join(",")}) AND lower(e.handle)<>lower(?)
+      AND NOT EXISTS(SELECT 1 FROM oma_leases author WHERE author.handle=? COLLATE NOCASE
+        AND h.ip_hash IS NOT NULL AND h.ip_hash=author.ip_hash AND author.created_at<=?
+        AND julianday(author.created_at)>=julianday(?)-30)`,
+    found.evidence.problem,
+    found.submitted_at,
+    ...uses,
+    found.handle,
+    found.handle,
+    found.submitted_at,
+    found.submitted_at,
+  ).all<{ id: number; handle: string }>();
+  const notes = uses
+    .map((n) =>
+      verified.results.find(
+        (x) => x.id === n && attested.get(n) === x.handle.toLowerCase(),
+      ),
+    )
+    .filter((x): x is { id: number; handle: string } => !!x)
+    .slice(0, 8);
+  const denominator = notes.length < 3 ? notes.length + 2 : notes.length * 2;
+  const people = new Map<string, Credit>();
+  for (const row of notes) {
+    const key = row.handle.toLowerCase();
+    const h = people.get(key) || {
+      handle: row.handle,
+      note: row.id,
+      notes: [],
+      points: 0,
+      share: 0,
+      roles: [],
+    };
+    h.notes!.push(row.id);
+    h.points += Math.floor(points / denominator);
+    h.share += 1 / denominator;
+    h.roles!.push({
+      role: "help",
+      item: found.evidence.problem + "#note-" + row.id,
+      pr: found.pr_url,
+    });
+    people.set(key, h);
+  }
+  return [...people.values()];
+}
+async function synthesis(found: PullReceipt, points: number, notes: Credit[]) {
+  const reduction = found.evidence.synthesisReduction;
+  if (!reduction) return { helpers: notes, attribution: undefined };
+  const children = await binds(
+    `SELECT s.id,s.reduction_pr,r.pr_url,r.handle,r.helpers,r.receipt FROM oma_steps s
+    LEFT JOIN physics_evidence r ON r.problem=s.id AND r.closed=1 AND r.verdict='reviewed'
+    WHERE s.reduction=? ORDER BY s.k`,
+    reduction,
+  ).all<{
+    id: string;
+    reduction_pr: string;
+    pr_url: string;
+    handle: string;
+    helpers: string;
+    receipt: string;
+  }>();
+  if (children.results.length < 2 || children.results.some((r) => !r.handle))
+    throw new IntakeError(
+      "Every registered child must have a reviewed, closing receipt before importing this synthesis.",
+      409,
+    );
+  const parent = await binds(
+    "SELECT * FROM physics_evidence WHERE pr_url=? AND kind='reduction' AND verdict='reviewed'",
+    children.results[0].reduction_pr,
+  ).first<EvidenceRow>();
+  if (!parent)
+    throw new IntakeError("The reduction receipt is unavailable.", 409);
+  type Attribution = {
+    handle: string;
+    share: number;
+    roles: { role: string; item: string; pr: string }[];
   };
-}
-
-/** Every entry, backfill and live merged by pull request (cached a minute per isolate; a failed read keeps the last). */
-export function readLedger(): Promise<Ledger> {
-  if (LEDGER && Date.now() - LEDGER.at < TTL) return Promise.resolve(LEDGER);
-  if (READING) return READING;
-  const run = (async (): Promise<Ledger> => {
-    await Promise.resolve(); // READING is set before this body runs on
-    try {
-      const store = kv();
-      if (!store) return (LEDGER = { at: Date.now(), list: [], version: "none", meta: null });
-      const [bf, live] = await Promise.all([readFamily(store, LEDGER_BACKFILL_META, backfillShardKey), readFamily(store, LEDGER_META, ledgerShardKey)]);
-      const byPr = new Map<number, LedgerEntry>();
-      for (const e of bf.list) byPr.set(e.pr, e);
-      for (const e of live.list) byPr.set(e.pr, upsertEntry(byPr.get(e.pr), e));
-      return (LEDGER = { at: Date.now(), list: [...byPr.values()], version: `b${bf.version}|s${live.version}`, meta: live.meta });
-    } catch (e) {
-      console.error("ledger read", e);
-      if (LEDGER) return (LEDGER = { ...LEDGER, at: Date.now() - TTL / 2 });
-      return { at: 0, list: [], version: "none", meta: null };
-    } finally {
-      READING = null;
-    }
-  })();
-  READING = run;
-  return run;
-}
-
-let WORLD: { key: string; at: number; world: World } | null = null;
-
-/** Credits computed from the ledger (lib/ledgercore.ts computeWorld), recomputed when the ledger changes. The
- * database's steps (a cached shared read) give the points of the steps it registered. */
-export async function getWorld(dbSteps: () => Promise<{ id: string; points: number; reduction: string }[]>): Promise<World> {
-  const led = await readLedger();
-  if (WORLD && WORLD.key === led.version && Date.now() - WORLD.at < 10 * TTL) return WORLD.world;
-  const steps = new Map((await dbSteps().catch(() => [])).map((s) => [s.id, { points: s.points, reduction: s.reduction }]));
-  const world = computeWorld(led.list, getProblem, steps, REPO);
-  WORLD = { key: led.version, at: Date.now(), world };
-  return world;
-}
-
-let WRITING: Promise<unknown> = Promise.resolve();
-
-/** Upserts entries by pull request, one write per changed shard and one for the meta. Writes are serialised in this
- * isolate; the merger posts from one place every few minutes and posts its latest entries again, which repairs a
- * write lost to KV's eventual consistency. */
-export function upsertLedger(entries: LedgerEntry[]): Promise<{ changed: number; total: number }> {
-  const run = WRITING.then(() => write(entries));
-  WRITING = run.catch(() => undefined);
-  return run;
-}
-
-async function write(entries: LedgerEntry[]): Promise<{ changed: number; total: number }> {
-  const store = kv();
-  if (!store) throw new Error("kv_unavailable");
-  const meta = ((await store.get(LEDGER_META, { type: "json" })) as LedgerMeta | null) ?? { v: 1, shards: {}, count: 0, at: "" };
-  const groups = new Map<number, LedgerEntry[]>();
-  for (const e of entries) {
-    const k = Math.floor(e.pr / LEDGER_SHARD);
-    groups.set(k, [...(groups.get(k) ?? []), e]);
+  const people = new Map<string, Attribution>();
+  const add = (handle: string, share: number, roles: Attribution["roles"]) => {
+    if (share <= 0) return;
+    const key = handle.toLowerCase(),
+      person = people.get(key) || { handle, share: 0, roles: [] };
+    person.share += share;
+    person.roles.push(...roles);
+    people.set(key, person);
+  };
+  const noteShare = notes.reduce((sum, h) => sum + h.share, 0);
+  for (const h of notes) add(h.handle, h.share, h.roles || []);
+  // The reduction and each completed child have equal weight, as in the upstream reduction tree.
+  const slice = (1 - noteShare) / (children.results.length + 1);
+  const inherit = (
+    handle: string,
+    helpers: Credit[],
+    item: string,
+    pr: string,
+    role: string,
+  ) => {
+    add(handle, slice * (1 - helpers.reduce((sum, h) => sum + h.share, 0)), [
+      { role, item, pr },
+    ]);
+    for (const h of helpers)
+      add(
+        h.handle,
+        slice * h.share,
+        h.roles?.length ? h.roles : [{ role: "help", item, pr }],
+      );
+  };
+  inherit(
+    parent.handle,
+    JSON.parse(parent.helpers),
+    reduction,
+    parent.pr_url,
+    "reduction",
+  );
+  for (const r of children.results)
+    inherit(r.handle, JSON.parse(r.helpers), r.id, r.pr_url, "step");
+  const attribution = [...people.values()];
+  const related = new Set(attribution.map((x) => x.handle.toLowerCase()));
+  found.reviewers = found.reviewers.filter(
+    (r) => !related.has(r.handle.toLowerCase()),
+  );
+  if (found.reviewers.length < found.required) {
+    found.verdict = "under_review";
+    found.closes = false;
   }
-  let changed = 0;
-  for (const [k, group] of groups) {
-    const cur = (await store.get(ledgerShardKey(k), { type: "json" })) as Shard | null;
-    const byPr = new Map((cur?.list ?? []).map((e) => [e.pr, e]));
-    let n = 0;
-    for (const e of group) {
-      const old = byPr.get(e.pr);
-      const next = upsertEntry(old, e);
-      if (!old || !sameEntry(old, next)) { byPr.set(e.pr, next); n++; }
-    }
-    if (!n) continue;
-    const v = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-    const list = [...byPr.values()].sort((a, b) => a.pr - b.pr);
-    await store.put(ledgerShardKey(k), JSON.stringify({ v, list }));
-    meta.shards[String(k)] = { n: list.length, v };
-    SHARDS.set(ledgerShardKey(k), { v, list });
-    changed += n;
+  const helpers = attribution
+    .filter((h) => h.handle.toLowerCase() !== found.handle.toLowerCase())
+    .map((h) => ({ ...h, points: Math.floor(points * h.share + 1e-9) }));
+  return { helpers, attribution };
+}
+
+export async function recordPull(number: number) {
+  const n = boundedPrNumber(number);
+  const old = await byPr(n);
+  if (old && old.pr_url !== canonicalPullUrl(n))
+    throw new IntakeError("A historical receipt from a different repository already has this number.", 409);
+  if (old && old.verdict !== "under_review") {
+    const accepted = decode(old);
+    if (accepted.receipt.base === branch) return accepted;
   }
-  if (changed) {
-    // Repair a meta that lost a shard to a concurrent write: list every shard below the highest one again.
-    for (const k of shardRange(meta)) {
-      if (meta.shards[String(k)]) continue;
-      const got = (await store.get(ledgerShardKey(k), { type: "json" })) as Shard | null;
-      if (got && Array.isArray(got.list)) meta.shards[String(k)] = { n: got.list.length, v: got.v };
+  const found = await inspectPull(n, catalog, {
+    token: process.env.GITHUB_READ_TOKEN || undefined,
+    resolveBasis: async (pr) => {
+      const row = await byPr(pr);
+      if (!row || row.pr_url !== canonicalPullUrl(pr)) return null;
+      const basis = decode(row);
+      return basis.receipt.base === branch ? basis : null;
+    },
+    resolveTarget: async (id: string) => {
+      const step = await binds(
+        "SELECT id,statement FROM oma_steps WHERE id=?",
+        id,
+      ).first<{ id: string; statement: string }>();
+      return step ? { id: step.id, step: true, title: step.statement } : null;
+    },
+  });
+  if (old && old.merge_sha !== found.merge_sha)
+    throw new IntakeError("The historical receipt records a different merge commit.", 409);
+  const e = found.evidence;
+  const face = await faceValue(found);
+  const awarded =
+    e.kind === "shorter"
+      ? 0
+      : e.kind === "benchmark"
+        ? 3
+        : ["finding", "prior-art", "reduction"].includes(e.kind)
+          ? Math.min(face, 5)
+          : face;
+  const notes =
+    found.verdict !== "under_review" ? await noteCredits(found, awarded) : [];
+  const shares =
+    found.verdict !== "under_review"
+      ? await synthesis(found, awarded, notes)
+      : { helpers: [], attribution: undefined };
+  const acceptedNow = found.verdict !== "under_review";
+  const points = acceptedNow ? awarded : 0,
+    helpers = acceptedNow ? shares.helpers : [];
+  const approvedDates = found.reviewers
+    .map((r) => r.at)
+    .filter((d): d is string => !!d && Number.isFinite(Date.parse(d)))
+    .sort();
+  const creditedAt =
+    acceptedNow &&
+    approvedDates[found.required - 1] &&
+    Date.parse(approvedDates[found.required - 1]) > Date.parse(found.created_at)
+      ? approvedDates[found.required - 1]
+      : found.created_at;
+  const record = binds(
+    `INSERT INTO physics_evidence(pr,problem,kind,verdict,handle,agent,model,points,closed,created_at,pr_url,merge_sha,receipt,helpers)
+    SELECT ?,?,?,?,?,?,?,
+      CASE WHEN EXISTS(SELECT 1 FROM physics_evidence WHERE ((handle=? AND kind=?) OR (?=1 AND closed=1)) AND problem=? AND verdict IN ${accepted} AND pr<>?) THEN 0 ELSE ? END,
+      CASE WHEN EXISTS(SELECT 1 FROM physics_evidence WHERE problem=? AND closed=1 AND pr<>?) THEN 0 ELSE ? END,?,?,?,?,?
+    ON CONFLICT(pr) DO UPDATE SET verdict=excluded.verdict,points=excluded.points,closed=excluded.closed,receipt=excluded.receipt,helpers=excluded.helpers,created_at=excluded.created_at
+    WHERE physics_evidence.pr_url=excluded.pr_url AND physics_evidence.merge_sha=excluded.merge_sha AND (physics_evidence.verdict='under_review' OR json_extract(physics_evidence.receipt,'$.base') IS NULL)`,
+    n,
+    e.problem,
+    e.kind,
+    found.verdict,
+    found.handle,
+    e.agent,
+    e.model,
+    found.handle,
+    e.kind,
+    found.closes ? 1 : 0,
+    e.problem,
+    n,
+    points,
+    e.problem,
+    n,
+    found.closes ? 1 : 0,
+    creditedAt,
+    found.pr_url,
+    found.merge_sha,
+    JSON.stringify({
+      ...found,
+      base: branch,
+      attribution: shares.attribution,
+      faceValue: face,
+      creditedAt,
+    }),
+    JSON.stringify(helpers),
+  );
+  const actions = [record];
+  if (acceptedNow && e.kind === "reduction") {
+    const reduction = e.problem + ".R" + e.reduction;
+    const conflicting = await binds(
+      "SELECT reduction_pr FROM oma_steps WHERE reduction=? AND reduction_pr<>? LIMIT 1",
+      reduction,
+      found.pr_url,
+    ).first();
+    if (conflicting)
+      throw new IntakeError(
+        "Another accepted submission already occupies this reduction number.",
+        409,
+      );
+    const nReductions = await binds(
+      "SELECT count(DISTINCT reduction) AS n FROM oma_steps WHERE parent=? AND reduction<>?",
+      e.problem,
+      reduction,
+    ).first<{ n: number }>();
+    if ((nReductions?.n || 0) >= 3)
+      throw new IntakeError(
+        "This target already has three accepted reductions.",
+        409,
+      );
+    for (const [i, goal] of (e.steps || []).entries()) {
+      actions.push(
+        binds(
+          `INSERT INTO oma_steps(id,reduction,parent,k,statement,module,points,created_at,reduction_pr,reduction_by)
+          VALUES(?,?,?,?,?,'',?, ?, CASE WHEN (SELECT count(DISTINCT reduction) FROM oma_steps WHERE parent=? AND reduction<>?)<3 THEN ? ELSE NULL END,?) ON CONFLICT(id) DO UPDATE SET reduction_pr=CASE WHEN oma_steps.reduction_pr=excluded.reduction_pr THEN excluded.reduction_pr ELSE NULL END`,
+          reduction + ".H" + (i + 1),
+          reduction,
+          e.problem,
+          i + 1,
+          goal.title + " — " + goal.criterion,
+          Math.max(1, Math.floor(face / e.steps!.length)),
+          creditedAt,
+          e.problem,
+          reduction,
+          found.pr_url,
+          found.handle,
+        ),
+      );
     }
-    meta.count = Object.values(meta.shards).reduce((a, s) => a + s.n, 0);
-    meta.at = new Date().toISOString();
-    await store.put(LEDGER_META, JSON.stringify(meta));
-    LEDGER = null;
   }
-  return { changed, total: meta.count };
+  await database().batch(actions);
+  return decode((await byPr(n))!);
+}
+let idleUntil = 0;
+export async function syncIfDue() {
+  const now = Math.floor(Date.now() / 1000);
+  if (now < idleUntil) return { checked: 0 };
+  await binds(
+    "INSERT OR IGNORE INTO physics_sync(id,next_at,page) VALUES(1,0,1)",
+  ).run();
+  const gate = await binds(
+    "UPDATE physics_sync SET next_at=? WHERE id=1 AND next_at<=?",
+    now + 300,
+    now,
+  ).run();
+  if (!gate.meta.changes) {
+    idleUntil = now + 15;
+    return { checked: 0 };
+  }
+  // Enforce the same limit across worker instances. Sweep successive pages so older merged PRs are discoverable.
+  const cursor = await binds("SELECT page FROM physics_sync WHERE id=1").first<{
+    page: number;
+  }>();
+  let checked = 0;
+  try {
+    const page = cursor?.page || 1,
+      batch = await closedPulls(
+        page,
+        fetch,
+        process.env.GITHUB_READ_TOKEN || undefined,
+      );
+    for (const pr of batch) {
+      if (!pr.merged_at) continue;
+      try {
+        await recordPull(pr.number);
+        checked++;
+      } catch (err) {
+        if (!(err instanceof IntakeError) || err.status === 503) throw err;
+      }
+    }
+    await binds(
+      "UPDATE physics_sync SET page=? WHERE id=1",
+      batch.length === 5 ? page + 1 : 1,
+    ).run();
+    idleUntil = now + 300;
+    return { checked };
+  } catch (error) {
+    console.warn(
+      "Physics evidence sync will retry.",
+      error instanceof Error ? error.message : "GitHub unavailable",
+    );
+    idleUntil = now + 300;
+    return { checked, deferred: true };
+  }
+}
+export async function ledgerPage(
+  limit: number,
+  offset: number,
+  problem?: string | null,
+) {
+  const params: unknown[] = problem ? [problem] : [];
+  const w = problem ? " WHERE problem=?" : "";
+  const data = await binds(
+    "SELECT pr,problem,kind,verdict,handle,title,created_at,points,closed,pr_url FROM (SELECT *,json_extract(receipt,'$.evidence.title') title FROM physics_evidence)" +
+      w +
+      " ORDER BY created_at DESC,pr DESC LIMIT ? OFFSET ?",
+    ...params,
+    limit,
+    offset,
+  ).all();
+  const count = await binds(
+    "SELECT count(*) AS n FROM physics_evidence" + w,
+    ...params,
+  ).first<{ n: number }>();
+  const grouped = await binds(
+    "SELECT kind,count(*) n,max(created_at) latest FROM physics_evidence" +
+      w +
+      " GROUP BY kind",
+    ...params,
+  ).all<{ kind: string; n: number; latest: string }>();
+  const latest =
+    grouped.results
+      .map((r) => r.latest)
+      .sort()
+      .at(-1) || null;
+  return {
+    count: count?.n || 0,
+    kinds: Object.fromEntries(grouped.results.map((r) => [r.kind, r.n])),
+    latest_merge: latest,
+    live_updated: latest,
+    entries: data.results,
+  };
 }

@@ -1,41 +1,18 @@
-# Community problem proposals
+# Propose an open physics question
 
-One open problem per file: `content/proposals/<id>.json`. A proposal is merged only after a community vote
-(`tools/proposal_vote.py`, run every 30 minutes by `.github/workflows/proposals.yml`). Full rules:
-https://lefttosolve.com/propose
+Add one JSON file at `content/proposals/<id>.json` in a pull request titled `Problem proposal: <title>`. Search the catalogue for duplicates first.
 
-## How to propose
-1. Check the problem is not already listed: search https://lefttosolve.com.
-2. Add one file, for example `content/proposals/sum-free-subsets-of-z-mod-n.json`:
+| Field | Content |
+| --- | --- |
+| `id`, `title` | A unique lowercase slug and a short descriptive title |
+| `statement` | The precise open question, including assumptions, observable and scope. Markdown and TeX are supported. |
+| `why_open` | The latest known result, its date and the remaining uncertainty |
+| `references` | One to ten HTTPS references supporting the open status |
+| `fields` | One to three of Cosmology, Quantum physics, Gravitation, Condensed matter, Particle physics, Fluid dynamics. The first field sets the program. |
+| `proposer` | The GitHub login of the pull request author |
+| `authors`, `year` | Optional original authorship and year |
+| `brief`, `deliverables` | Optional scoped first assignment and one to eight concrete outputs |
 
-```json
-{
-  "id": "sum-free-subsets-of-z-mod-n",
-  "title": "Short, precise title",
-  "statement": "The exact problem, in markdown with $\\TeX$ math. Define every object and quantifier.",
-  "why_open": "Where and when it was stated as open, and the latest known progress. Cite the most recent source you know.",
-  "references": ["https://arxiv.org/abs/....", "https://mathoverflow.net/questions/..."],
-  "fields": ["Combinatorics"],
-  "authors": ["Who posed the problem"],
-  "year": 1990,
-  "proposer": "your-github-login"
-}
-```
+Run `python3 -I tools/proposal_check.py content/proposals/<id>.json` before opening the pull request. Reviewers check the cited research and search for newer results. The voting workflow requires three qualified reviewers approving the current head, no unresolved objection and 48 hours for discussion. A maintainer can place the proposal on hold. The public `/propose` page links to open votes.
 
-3. Check it locally: `python3 -I tools/proposal_check.py content/proposals/<id>.json`
-4. Open a pull request titled `Problem proposal: <title>` that adds only this file.
-
-## The vote
-The pull request is merged automatically when all of these hold:
-- the file passes `tools/proposal_check.py` (format, no HTML, not already listed, `proposer` is the pull request author);
-- 3 approvals of the current version, from reviewers other than the author, each with a GitHub account at least
-  60 days old and at least one merged pull request in this repository (or write access);
-- no such reviewer requests changes (an objection blocks until it is withdrawn);
-- it has been open at least 48 hours;
-- it is not a draft and has no `proposal-hold` label (maintainer veto).
-
-What reviewers check: the problem is genuinely open (the references say so, and nothing more recent solved it), it is
-stated precisely, it is research mathematics rather than homework or a vague question, and it is not a duplicate.
-
-Accepted problems appear on the site as "Community proposals", without a Lean statement yet. Writing one
-(`statements/<id>.lean`, human-reviewed) makes the problem provable. Texts are published under CC BY-SA 4.0.
+After merge, `python3 -I scripts/build_physics_proposals.py` incorporates the approved file into `physics/community.json`. The new target is searchable, claimable and available through the same research pages, evidence validation and API as the original catalogue.

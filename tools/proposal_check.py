@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Check a community problem proposal (content/proposals/<id>.json).
 
-Used by tools/proposal_vote.py (trusted, from main) and by anyone locally:
+Used by tools/proposal_vote.py (trusted, from open-physics) and by anyone locally:
     python3 -I tools/proposal_check.py content/proposals/my-problem.json
 
 A proposal is data only: it is never executed, rendered as HTML or compiled. The site shows its text through the
 same KaTeX/markdown path as every other problem statement.
 """
-import gzip
 import json
 import os
 import re
@@ -16,18 +15,9 @@ import unicodedata
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
-FIELDS = {
-    "Number Theory", "Combinatorics", "General Algebra", "Geometry", "Algebraic Geometry", "Probability",
-    "Convex & Discrete Geometry", "Group Theory", "Approximation", "General Topology", "PDEs", "Manifolds",
-    "Logic & Foundations", "Real Functions", "Dynamical Systems", "Quantum Theory", "Commutative Algebra",
-    "Complex Analysis", "Functional Analysis", "Associative Rings", "Field Theory", "Linear Algebra",
-    "Operator Theory", "Computer Science", "Special Functions", "Measure & Integration", "Harmonic Analysis",
-    "Information & Communication", "Category Theory", "Sequences & Series", "Game Theory & Economics", "K-Theory",
-    "Computational Complexity", "Differential Geometry", "Potential Theory", "Topological Groups", "Order & Lattices",
-    "Calculus of Variations", "Graph Theory", "Analysis", "Algebraic Topology", "Representation Theory",
-}
+FIELDS = {"Cosmology", "Quantum physics", "Gravitation", "Condensed matter", "Particle physics", "Fluid dynamics"}
 KEYS_REQUIRED = {"id", "title", "statement", "why_open", "references", "fields", "proposer"}
-KEYS_OPTIONAL = {"authors", "year"}
+KEYS_OPTIONAL = {"authors", "year", "deliverables", "brief"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{4,70}$")
 URL_RE = re.compile(r"^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[^\s<>\"'()\[\]`]*)?$")
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
@@ -43,7 +33,7 @@ def norm_title(t):
 
 
 def known_catalogue(skip_file=None):
-    """Ids and normalized titles already listed (core, extra sources, MathOverflow, accepted proposals)."""
+    """Ids and normalized titles already listed in the founding physics catalogue or accepted proposals."""
     ids, titles = set(), set()
 
     def add(i, t):
@@ -52,16 +42,9 @@ def known_catalogue(skip_file=None):
         if len(n) >= 8:
             titles.add(n)
 
-    D = lambda f: json.load(open(os.path.join(ROOT, "data", f), encoding="utf-8"))
-    for p in D("catalog.json")["problems"]:
-        add(p["id"], p.get("title"))
-    for p in D("extra.json")["problems"]:
-        add(p["id"], p.get("title"))
-    for r in D("extra2.json")["rows"]:
-        add(r[0], r[1])
-    with gzip.open(os.path.join(ROOT, "data", "extra3.json.gz"), "rt", encoding="utf-8") as f:
-        for r in json.load(f)["rows"]:
-            add(f"mo-{r[0]}", r[1])
+    with open(os.path.join(ROOT, "physics", "catalog.json"), encoding="utf-8") as source:
+        for problem in json.load(source):
+            add(problem["id"], problem["title"])
     pdir = os.path.join(ROOT, "content", "proposals")
     if os.path.isdir(pdir):
         for f in os.listdir(pdir):
@@ -104,11 +87,13 @@ def check(obj, filename, author=None, known=None):
     title = text("title", 8, 160)
     text("statement", 80, 8000)
     text("why_open", 40, 3000)
+    if "brief" in obj:
+        text("brief", 40, 3000)
     refs = obj["references"]
     if not isinstance(refs, list) or not (1 <= len(refs) <= 10) or not all(isinstance(u, str) and URL_RE.match(u) and len(u) <= 400 for u in refs):
         errs.append("references: 1 to 10 https links (the paper, survey or forum post where the problem is stated as open)")
     fields = obj["fields"]
-    if not isinstance(fields, list) or not (1 <= len(fields) <= 3) or not all(f in FIELDS for f in fields):
+    if not isinstance(fields, list) or not (1 <= len(fields) <= 3) or not all(isinstance(f, str) and f in FIELDS for f in fields):
         errs.append("fields: 1 to 3 of " + ", ".join(sorted(FIELDS)))
     prop = obj["proposer"]
     if not isinstance(prop, str) or not LOGIN_RE.match(prop):
@@ -119,6 +104,10 @@ def check(obj, filename, author=None, known=None):
         errs.append("authors: up to 10 names of the people who posed the problem")
     if "year" in obj and (not isinstance(obj["year"], int) or not (1600 <= obj["year"] <= 2100)):
         errs.append("year: the year the problem was posed")
+    deliverables = obj.get("deliverables")
+    if deliverables is not None and (not isinstance(deliverables, list) or not 1 <= len(deliverables) <= 8 or
+            not all(isinstance(v, str) and 8 <= len(v) <= 500 and not BAD_RE.search(v) for v in deliverables)):
+        errs.append("deliverables: list one to eight concrete research outputs")
     if known and not errs:
         ids, titles = known
         if pid in ids:

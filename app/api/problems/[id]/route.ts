@@ -1,83 +1,150 @@
+import { subtreeSteps } from "@/lib/stepinfo";
 import { NextResponse } from "next/server";
-import { getFull, skeleton, reductionSkeleton, proofPath, META, resolveId, settledEntry } from "@/lib/catalog";
-import { getLiveMap, getSolution, getStats, getSteps } from "@/lib/db";
-import { pointsFor } from "@/lib/points";
-import { STEP_RE, stepSkeleton, reductionNamespace } from "@/lib/steps";
-import { findStep } from "@/lib/stepinfo";
-import { cachedJSON } from "@/lib/edgecache";
+import {
+  resolveId,
+  META,
+  settledEntry,
+  proofPath,
+  skeleton,
+  reductionSkeleton,
+} from "@/lib/catalog";
+import { getLiveMap, getProblemEvents, getSolution } from "@/lib/db";
 import { idParam } from "@/lib/params";
+import { reviewOf } from "@/lib/outcome";
+import { cachedJSON } from "@/lib/edgecache";
+import { nearbyTargets, targetBrief } from "@/lib/pack";
+import { pointsFor } from "@/lib/points";
 
-const H = { "Cache-Control": "public, s-maxage=15", "Vercel-CDN-Cache-Control": "max-age=15", "Access-Control-Allow-Origin": "*" };
-
-export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
-  // Not an id (a Lean statement, a URL, anything over 300 characters): 404 at once, no read, no cache entry.
-  const id = idParam((await ctx.params).id);
-  if (!id) {
+const headers = {
+  "Cache-Control": "public, max-age=15",
+  "Access-Control-Allow-Origin": "*",
+};
+export async function GET(
+  req: Request,
+  ctx: { params: Promise<{ id: string }> },
+) {
+  const raw = idParam((await ctx.params).id);
+  const id = raw && (resolveId(raw) || raw);
+  const missing = () =>
+    NextResponse.json(
+      { error: "unknown_problem", hint: "Search /api/problems?q=<words>." },
+      { status: 404, headers },
+    );
+  if (!id) return missing();
+  const settled = settledEntry(id);
+  if (settled)
     return NextResponse.json(
-      { error: "unknown_problem", hint: "Pass a problem id (letters, digits, . _ ' -), e.g. from /api/problems?q=<words>." },
-      { status: 404, headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" } },
+      {
+        error: "settled",
+        problem: id,
+        summary: settled.summary,
+        sources: settled.sources,
+        url: "/status#" + encodeURIComponent(settled.id),
+      },
+      { status: 410, headers },
+    );
+  const requestedHandle = new URL(req.url).searchParams.get("handle");
+  const handle =
+    requestedHandle && /^[a-zA-Z0-9-]{1,39}$/.test(requestedHandle)
+      ? requestedHandle
+      : null;
+  const n = Math.max(
+    1,
+    Math.min(
+      99,
+      Math.trunc(Number(new URL(req.url).searchParams.get("reduction")) || 1),
+    ),
+  );
+  try {
+    const body = await cachedJSON(
+      `physics-problem/${id}/${n}`,
+      30,
+      async () => {
+        const target = await targetBrief(id);
+        if (!target) return null;
+        const { root, step } = target;
+        const [live, solution, steps, events] = await Promise.all([
+          getLiveMap(),
+          getSolution(id),
+          subtreeSteps(id),
+          getProblemEvents(30, id),
+        ]);
+        const template = skeleton({ ...root, id });
+        const file = proofPath({ ...root, id });
+        return {
+          id,
+          title: step ? "Research subgoal " + id : root.title,
+          kind: step ? "step" : root.kind,
+          program: root.program,
+          source: root.source,
+          question: root.question,
+          statement: step?.statement || root.question,
+          brief: step?.statement || root.brief,
+          summary: root.summary,
+          whyOpen: root.whyOpen,
+          fields: root.fields,
+          tags: root.tags,
+          difficulty: root.difficulty,
+          method: root.method,
+          deliverables: step ? [step.statement] : root.deliverables,
+          sources: root.sources,
+          ref: root.ref,
+          prize: step ? null : root.award || null,
+          authors: root.authors,
+          proposer: root.proposer,
+          year: root.year,
+          claim: root.claim,
+          note: root.note,
+          scopeReview: reviewOf(id),
+          points: step?.points ?? pointsFor(root.difficulty, root.kind),
+          liveAgents: live.get(id) || 0,
+          solution,
+          steps,
+          events,
+          parent: step?.parent || null,
+          reduction: step?.reduction,
+          reductionPr: step?.reduction_pr,
+          benchmarks: step ? [] : root.benchmarks || [],
+          sourceFile: root.file,
+          upstreamCommit: META.upstreamCommit,
+          related: nearbyTargets(root).map((p) => ({
+            id: p.id,
+            title: p.title,
+          })),
+          agentBrief: `/p/${encodeURIComponent(id)}/agent.txt`,
+          evidenceFile: file,
+          proofFile: file,
+          skeleton: template,
+          disproofSkeleton: skeleton({ ...root, id }, "disproof"),
+          resolutionSkeleton: JSON.stringify(
+            { ...JSON.parse(template), kind: "resolution", scope: "" },
+            null,
+            2,
+          ),
+          priorArtSkeleton: JSON.stringify(
+            { ...JSON.parse(template), kind: "prior-art", scope: "" },
+            null,
+            2,
+          ),
+          reductionFile: file,
+          reductionSkeleton: reductionSkeleton({ ...root, id }, n),
+        };
+      },
+    );
+    return body
+      ? NextResponse.json({ ...body, creditHandle: handle }, { headers })
+      : missing();
+  } catch {
+    return NextResponse.json(
+      { error: "temporarily_unavailable", hint: "Retry shortly." },
+      {
+        status: 503,
+        headers: {
+          ...headers,
+          "Cache-Control": "no-store",
+          "Retry-After": "30",
+        },
+      },
     );
   }
-  const sp = new URL(req.url).searchParams;
-  const handle = /^[A-Za-z0-9-]{1,39}$/.test(sp.get("handle") ?? "") ? sp.get("handle")! : undefined;
-  const n = Math.min(99, Math.max(1, Number(sp.get("reduction") ?? 1) || 1));
-  // Agents fetch the same problem again and again: the same (problem, handle, reduction) is answered from the data
-  // centre's cache for 30 s (live counts at most 30 s old), instead of a D1 read and a fresh build every time.
-  let body: Record<string, unknown> | null;
-  try {
-    body = await cachedJSON(`problem?${id}&${handle ?? ""}&${n}`, 30, () => build(id, handle, n));
-  } catch (e) {
-    console.error("api/problems/[id]", id, e);
-    return NextResponse.json({ error: "temporarily_unavailable", hint: "Retry in a minute." }, { status: 503, headers: { "Retry-After": "60", "Access-Control-Allow-Origin": "*" } });
-  }
-  if (body) return NextResponse.json(body, { headers: H });
-  // Settled since, or a slightly wrong id (another case, erdos-142, a module name): say which, instead of a bare 404.
-  const settled = settledEntry(id);
-  const canonical = settled ? null : resolveId(id);
-  return NextResponse.json(
-    settled ? { error: "settled", problem: id, summary: settled.summary, sources: settled.sources, hint: "No longer listed: see https://lefttosolve.com/status" }
-      : canonical && canonical !== id ? { error: "not_found", did_you_mean: canonical, url: `https://lefttosolve.com/api/problems/${encodeURIComponent(canonical)}` }
-      : { error: "not_found", hint: "Search with /api/problems?q=<words>." },
-    { status: settled ? 410 : 404, headers: { "Access-Control-Allow-Origin": "*" } },
-  );
-}
-
-async function build(id: string, handle: string | undefined, n: number): Promise<Record<string, unknown> | null> {
-  const [live, stats, record] = await Promise.all([getLiveMap(), getStats(), getSolution(id)]);
-  // The solution of record (who, which pull request, agent, model, points), from the database or the credit ledger.
-  const solution = record ?? stats.solved.find((s) => s.problem_id === id) ?? null;
-
-  const p = await getFull(id);
-  if (p) {
-    return {
-      ...p,
-      upstreamCommit: META.upstreamCommit,
-      points: pointsFor(p.difficulty, p.kind),
-      liveAgents: live.get(p.id) ?? 0,
-      solution,
-      steps: await getSteps(p.id),
-      proofFile: proofPath(p),
-      skeleton: skeleton(p, "proof", handle),
-      disproofSkeleton: skeleton(p, "disproof", handle),
-      reductionFile: `reductions/${p.id}.R${n}.lean`,
-      reductionSkeleton: reductionSkeleton(p, n, handle),
-    };
-  }
-  if (STEP_RE.test(id)) {
-    const step = (await findStep(id))?.step;
-    if (step) {
-      const ns = "OMA.R_" + `${id}.R${n}`.replace(/[^A-Za-z0-9]/g, "_");
-      return {
-        ...step, kind: "step", liveAgents: live.get(id) ?? 0, solution,
-        proofFile: `proofs/${id}.lean`, skeleton: stepSkeleton(step, handle),
-        reductionFile: `reductions/${id}.R${n}.lean`,
-        reductionSkeleton: [
-          `import ${step.module}`, ``, `-- Reduction ${id}.R${n} of step ${id}`, `-- Credit: @${handle ?? "<your GitHub handle>"}`, ``,
-          `namespace ${ns}`, ``, `def H1 : Prop := sorry`, ``, `def H2 : Prop := sorry`, ``,
-          `theorem main : H1 → H2 → ${reductionNamespace(step.reduction)}.H${step.k} := by`, `  sorry`, ``, `end ${ns}`, ``,
-        ].join("\n"),
-      };
-    }
-  }
-  return null;
 }

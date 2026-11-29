@@ -46,6 +46,9 @@ sample() {
   PREV_T=$(( $(date +%s) - 15 )); PREV_RESET=$reset_value; PREV_REM=$1; unset BURN_AVG
   budget
 }
+# Capacity checks should depend on the selected fixture, including on small CI disks.
+FREE=16384
+df() { printf 'heading\nvolume 1 2 %s 4 /\n' "$FREE"; }
 echo 2 > busy
 sample 14000; [[ $(cat slots_cap) = 12 ]]
 MOCK_DOWN=1; sample 14000; [[ $(cat slots_cap) = 2 ]]; MOCK_DOWN=0
@@ -100,7 +103,7 @@ FREE=3100
 if can_prepare_review_slot 3; then exit 1; fi
 FREE=5000; can_prepare_review_slot 3
 if can_prepare_review_slot 4; then exit 1; fi
-unset -f df
+FREE=16384
 
 # Alternate two observed windows. A first or stale observation cannot grant
 # extra slots, and a healthy window cannot lift a restriction in another one.

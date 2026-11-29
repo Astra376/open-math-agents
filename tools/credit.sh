@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Live physics mode rehydrates the public receipt from its immutable PR.
+if [[ "${OPA_ARCHIVE_LEAN:-0}" != 1 ]]; then
+  tools_dir="$(cd "$(dirname "$0")" && pwd)"
+  exec node "$tools_dir/physics-agent.mjs" import "${1:?provide a merged PR number}"
+fi
 # Tells the site that pull request $1 was merged. Run only by the trusted verdict workflow (never on PR code).
 # It reads the pull request with the workflow's own GitHub token and sends it with an OIDC token that proves to the
 # site where the request comes from, so the site needs no GitHub API call of its own (anonymous calls are rate-limited).

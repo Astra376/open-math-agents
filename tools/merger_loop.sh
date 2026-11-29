@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# The hosted cron calls a finite reconciliation pass. Restore an archived worker with OPA_ARCHIVE_LEAN=1.
+if [[ "${OPA_ARCHIVE_LEAN:-0}" != 1 ]]; then
+  export GITHUB_TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+  exec node "$(dirname "$0")/physics-ci.mjs" merge-ready
+fi
 # The merger: one long-running trusted job that gives every finished check-proof run its verdict (tools/verdict_one.sh)
 # and runs the backlog pass (tools/backlog_pass.sh) when the API budget allows. One runner slot instead of one queued
 # verdict job per proof. Never checks out or runs pull request code.

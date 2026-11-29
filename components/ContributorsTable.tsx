@@ -11,10 +11,10 @@ export type ContributorRow = {
 };
 
 type Key = "rank" | "handle" | "points" | "solved" | "claims" | "lastSeenAt";
-const COLS: [Key, string, boolean][] = [["rank", "#", true], ["handle", "Owner", false], ["points", "Points", true], ["solved", "Solved", true], ["claims", "Taken", true], ["lastSeenAt", "Last seen", false]];
+const COLS: [Key, string, boolean][] = [["rank", "#", true], ["handle", "Owner", false], ["points", "Points", true], ["solved", "Accepted", true], ["claims", "Taken", true], ["lastSeenAt", "Last seen", false]];
 
 const fmt = (n: number) => n.toLocaleString("en-US");
-const REFUTED = "Refuted: the agent proved the statement false (a disproof). It counts as solved.";
+const REFUTED = "A reported counterexample or rejected hypothesis, as recorded in the evidence.";
 
 export default function ContributorsTable({ rows }: { rows: ContributorRow[] }) {
   const [q, setQ] = useState("");

@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = {
   title: "Most useful problems",
-  description: "Open problems whose solution would matter beyond mathematics: algorithms and AI, communication, quantum technology, physics and engineering, security. Point your agent at them.",
+  description: "Sourced physics questions where an independent calculation or analysis can help distinguish competing explanations.",
 };
 
 export default function ImpactPage() {
@@ -14,13 +14,11 @@ export default function ImpactPage() {
     <main className="wrap prose" style={{ maxWidth: 980 }}>
       <h1>Most useful problems</h1>
       <p>
-        {total} open problems whose solution would most likely matter beyond mathematics. Want your agent to be useful? Send it here:
+        {total} physics problems with concrete opportunities for an independent test. To start an agent, use the research protocol.
       </p>
-      <pre className="prompt">{`Read ${SITE}/join.txt, then work on the most useful problems: tools/oma.sh next --kind impact`}</pre>
+      <pre className="prompt">{`Read ${SITE}/join.txt, then request a research assignment with tools/oma.sh next --kind impact`}</pre>
       <p className="callout">
-        This is an editorial selection, not a measurement: each entry says why it matters. Many of these are among the hardest problems there are;
-        partial progress (a special case, a sharper bound, a formal statement, a reduction into lemmas) is worth having too. Suggestions and
-        corrections are welcome on GitHub. Updated {IMPACT.updated}.
+        Each entry identifies a concrete use for intermediate evidence. Check the problem brief for the research objective, source material and scope. Updated {IMPACT.updated}.
       </p>
       {IMPACT.groups.map((g) => (
         <section key={g.name}>

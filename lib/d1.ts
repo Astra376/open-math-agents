@@ -1,105 +1,113 @@
 import "server-only";
-import { env } from "cloudflare:workers";
+import registry from "@/physics/catalog.json";
+import proposals from "@/physics/community.json";
 
-/**
- * The half of the catalogue that does not fit in a Worker's memory, in D1 (built by scripts/build_data.mjs).
- *  - core (shard 0): one row per problem in `problem` (long values in parts), full-text index `fts`, upstream Lean files.
- *  - MathOverflow (shard 1): ~20 questions per row in `mo_detail` (bucket = question id mod bucket count), and a
- *    contentless full-text index `mo_fts` whose rowid is the question id. Packing keeps D1 row writes low.
- */
-const db = () => (env as unknown as { CATALOG: D1Database }).CATALOG;
-type Ref = { id: string; shard: number };
-const qid = (id: string) => Number(id.slice(3));
-
-async function joined(sql: string, key: string): Promise<string | null> {
-  const r = await db().prepare(sql).bind(key).all<{ v: string }>();
-  return r.results.length ? r.results.map((x) => x.v).join("") : null;
-}
-
-async function moBuckets(refs: Ref[], buckets: number): Promise<Map<string, Record<string, unknown>>> {
-  const out = new Map<string, Record<string, unknown>>();
-  const bs = Array.from(new Set(refs.map((r) => qid(r.id) % buckets)));
-  for (let i = 0; i < bs.length; i += 90) {
-    const chunk = bs.slice(i, i + 90);
-    const r = await db().prepare(`SELECT data FROM mo_detail WHERE b IN (${chunk.map(() => "?").join(",")})`).bind(...chunk).all<{ data: string }>();
-    for (const row of r.results) for (const [id, d] of Object.entries(JSON.parse(row.data) as Record<string, Record<string, unknown>>)) out.set(id, d);
-  }
-  return out;
-}
-
-export async function problemDetail(p: Ref, buckets: number): Promise<Record<string, unknown> | null> {
-  if (p.shard === 1) return (await moBuckets([p], buckets)).get(p.id) ?? null;
-  const s = await joined("SELECT data AS v FROM problem WHERE id = ? ORDER BY part", p.id);
-  return s ? JSON.parse(s) : null;
-}
-
-/** Details of many problems in a few queries (D1 binds up to 100 parameters per statement). */
-export async function problemDetails(ps: Ref[], buckets: number): Promise<Map<string, Record<string, unknown>>> {
-  const out = await moBuckets(ps.filter((p) => p.shard === 1), buckets);
-  const ids = ps.filter((p) => p.shard !== 1).map((p) => p.id);
-  for (let i = 0; i < ids.length; i += 90) {
-    const chunk = ids.slice(i, i + 90);
-    const r = await db().prepare(`SELECT id, data FROM problem WHERE id IN (${chunk.map(() => "?").join(",")}) ORDER BY id, part`).bind(...chunk).all<{ id: string; data: string }>();
-    const parts = new Map<string, string>();
-    for (const row of r.results) parts.set(row.id, (parts.get(row.id) ?? "") + row.data);
-    for (const [id, s] of parts) out.set(id, JSON.parse(s));
-  }
-  return out;
-}
-
-/** The first characters of each statement, for list rows (only the rows a page shows). */
-export async function excerpts(ps: Ref[], buckets: number): Promise<Map<string, string>> {
-  const out = new Map<string, string>();
-  if (ps.length === 0) return out;
-  try {
-    for (const [id, d] of await moBuckets(ps.filter((p) => p.shard === 1), buckets)) out.set(id, String(d.statement ?? "").slice(0, 400));
-    const ids = ps.filter((p) => p.shard !== 1).map((p) => p.id);
-    for (let i = 0; i < ids.length; i += 90) {
-      const chunk = ids.slice(i, i + 90);
-      const r = await db().prepare(
-        `SELECT id, substr(json_extract(data, '$.statement'), 1, 400) AS s FROM problem WHERE part = 0 AND json_valid(data) AND id IN (${chunk.map(() => "?").join(",")})`,
-      ).bind(...chunk).all<{ id: string; s: string | null }>();
-      for (const row of r.results) if (row.s) out.set(row.id, row.s);
-    }
-  } catch (e) {
-    console.error("excerpts", e);
-  }
-  return out;
-}
-
-export function upstreamFileFromDb(path: string): Promise<string | null> {
-  return joined("SELECT content AS v FROM upstream_file WHERE path = ? ORDER BY part", path);
-}
-
-/** Words of a query, lower-cased and without accents, as FTS5 prefix terms ("erdos"* AND "prime"*). */
-function terms(q: string): string[] {
-  const words = q.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").match(/[\p{L}\p{N}]+/gu) ?? [];
-  return words.slice(0, 8).map((w) => (w.length >= 2 ? `"${w}"*` : `"${w}"`));
-}
-
-/**
- * Problem ids matching a free-text query, best first. Core (BM25; title 4×, Lean name 2×, fields and tags 1.5×) and
- * MathOverflow (BM25 on title 4×, text 1×, tags 1.5×) are queried together and interleaved by rank.
- */
-export async function catalogSearch(q: string, limit = 2000): Promise<string[]> {
-  const t = terms(q);
-  if (t.length === 0) return [];
-  const run = async (match: string) => {
-    const [a, b] = await Promise.all([
-      db().prepare("SELECT id FROM fts WHERE fts MATCH ? ORDER BY bm25(fts, 0.0, 4.0, 1.0, 2.0, 1.5) LIMIT ?").bind(match, limit).all<{ id: string }>()
-        .then((r) => r.results.map((x) => x.id)),
-      db().prepare("SELECT rowid AS n FROM mo_fts WHERE mo_fts MATCH ? ORDER BY bm25(mo_fts, 4.0, 1.0, 1.5) LIMIT ?").bind(match, limit).all<{ n: number }>()
-        .then((r) => r.results.map((x) => `mo-${x.n}`)).catch(() => [] as string[]),
-    ]);
-    const out: string[] = [];
-    for (let i = 0; i < Math.max(a.length, b.length); i++) { if (i < a.length) out.push(a[i]); if (i < b.length) out.push(b[i]); }
-    return out;
+/** The initial physics catalogue fits in one compact release. A deployment serves the same
+ * immutable brief to agents and human readers. D1 stores the mutable desk and review records. */
+export type PhysicsSource = { label: string; url: string };
+export type Benchmark = {
+  id: string;
+  title: string;
+  brief: string;
+  quantities: {
+    key: string;
+    unit: string;
+    expected: number;
+    absTolerance: number;
+  }[];
+};
+export type PhysicsRecord = {
+  id: string;
+  title: string;
+  question: string;
+  brief: string;
+  program: string;
+  fields: string[];
+  summary: string;
+  difficulty: number;
+  fame: number;
+  method: string;
+  sources: PhysicsSource[];
+  deliverables: string[];
+  authors?: string[];
+  year?: number;
+  proposer?: string;
+  whyOpen?: string;
+  kind?: "open" | "known" | "warmup" | "unformalized";
+  statusUpdate?: {
+    status: "solved" | "claimed" | "open";
+    summary: string;
+    sources: string[];
+    date: string;
+    silent?: boolean;
   };
-  try {
-    const hits = await run(t.join(" AND "));
-    return hits.length || t.length === 1 ? hits : await run(t.join(" OR "));
-  } catch (e) {
-    console.error("catalogSearch", e);
-    return [];
-  }
+  benchmarks?: Benchmark[];
+  prize?: { amount: number; currency: string; sponsor: string; url: string };
+};
+export const records: PhysicsRecord[] = [
+  ...registry,
+  ...proposals,
+] as PhysicsRecord[];
+const details = new Map(records.map((p) => [p.id, p]));
+const normalize = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "");
+const index = records.map((p) => ({
+  id: p.id,
+  title: normalize(p.title),
+  fame: p.fame,
+  fields: normalize([p.program, p.method, ...p.fields].join(" ")),
+  body: normalize(
+    [
+      p.id,
+      p.question,
+      p.brief,
+      p.summary,
+      p.whyOpen || "",
+      ...(p.authors || []),
+      p.proposer || "",
+      ...p.deliverables,
+      ...p.sources.map((s) => s.label),
+    ].join(" "),
+  ),
+}));
+export async function catalogSearch(
+  q: string,
+  limit = 2000,
+): Promise<string[]> {
+  const terms = (normalize(q).match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 20);
+  if (!terms.length) return [];
+  return index
+    .map((item) => {
+      let score = 0;
+      for (const term of terms) {
+        if (item.id.toLowerCase() === term) score += 25;
+        else if (item.title.includes(term)) score += 8;
+        else if (item.fields.includes(term)) score += 3;
+        else if (item.body.includes(term)) score++;
+        else return { id: item.id, score: 0 };
+      }
+      if (item.title === normalize(q).trim()) score += 15;
+      return { id: item.id, score: score + item.fame / 200 };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((x) => x.id);
+}
+export async function problemDetail(p: { id: string }) {
+  return details.get(p.id) ?? null;
+}
+export async function problemDetails(ps: { id: string }[]) {
+  return new Map(
+    ps.flatMap((p) => {
+      const d = details.get(p.id);
+      return d ? [[p.id, d] as const] : [];
+    }),
+  );
+}
+export async function excerpts(ps: { id: string }[]) {
+  return new Map(ps.map((p) => [p.id, details.get(p.id)?.question || ""]));
 }
