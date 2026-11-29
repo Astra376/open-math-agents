@@ -1,6 +1,6 @@
 /**
  * Supporters: people who gave money to keep the site running. They get a "Supporter" badge on their profile and on the
- * leaderboard. Sources: content/supporters.json (by hand) and Workers KV, filled by the Ko-fi and GitHub Sponsors
+ * leaderboard. Sources: content/supporters.json (by hand) and the deployed desk database (or the original DESK_KV binding), filled by the Ko-fi and GitHub Sponsors
  * webhooks (app/api/kofi, app/api/github-sponsors). Only a GitHub handle, a date and the channel are kept: no amount,
  * no name, no email.
  */
@@ -31,11 +31,27 @@ export function workerSecret(name: string): string {
 
 let mem: { at: number; map: Map<string, Supporter> } | null = null;
 
-async function stored(): Promise<Supporter[]> {
+async function storedInKv(): Promise<Supporter[]> {
   try {
     return ((await kv()?.get(KEY, { type: "json", cacheTtl: 60 })) as Supporter[] | null) ?? [];
   } catch {
     return [];
+  }
+}
+
+function database(): D1Database | undefined {
+  return cfEnv.DB as D1Database | undefined;
+}
+
+async function stored(): Promise<Supporter[]> {
+  const db = database();
+  const legacy = await storedInKv();
+  if (!db) return legacy;
+  try {
+    const result = await db.prepare("SELECT handle, since, via, monthly FROM oma_supporters").all<Supporter>();
+    return [...legacy, ...result.results.map((row) => ({ ...row, monthly: Boolean(row.monthly) }))];
+  } catch {
+    return legacy;
   }
 }
 
@@ -54,13 +70,29 @@ export async function getSupporters(): Promise<Map<string, Supporter>> {
   return map;
 }
 
-/** Adds (or refreshes) a supporter in KV. */
+/** Keep the earliest contribution and monthly status across duplicate or concurrent deliveries. */
 export async function addSupporter(s: Supporter): Promise<boolean> {
+  if (!HANDLE_RE.test(s.handle)) return false;
+  const db = database();
+  if (db) {
+    try {
+      await db.prepare(`
+        INSERT INTO oma_supporters(handle, since, via, monthly) VALUES (?, ?, ?, ?)
+        ON CONFLICT(handle) DO UPDATE SET
+          via = CASE WHEN excluded.since < since THEN excluded.via ELSE via END,
+          since = min(since, excluded.since), monthly = max(monthly, excluded.monthly)
+      `).bind(s.handle, s.since, s.via, Number(Boolean(s.monthly))).run();
+      mem = null;
+      return true;
+    } catch {
+      return false;
+    }
+  }
   const store = kv();
-  if (!store || !HANDLE_RE.test(s.handle)) return false;
-  const list = await stored();
+  if (!store) return false;
+  const list = await storedInKv();
   const i = list.findIndex((x) => x.handle.toLowerCase() === s.handle.toLowerCase());
-  if (i >= 0) list[i] = { ...list[i], monthly: Boolean(list[i].monthly || s.monthly) };
+  if (i >= 0) list[i] = { ...(list[i].since <= s.since ? list[i] : s), monthly: Boolean(list[i].monthly || s.monthly) };
   else list.push(s);
   await store.put(KEY, JSON.stringify(list));
   mem = null;
