@@ -21,6 +21,11 @@ from urllib import error, parse, request
 from uuid import uuid4
 
 PROVIDERS = {
+    "hgca": ("Hipparcos–Gaia astrometric anomalies", "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"),
+    "corot_archive": (
+        "CoRoT N2-4.4 faint-star light curves",
+        "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+    ),
     "catalog_observations": (
         "Gaia and IRSA observation tables",
         "https://gea.esac.esa.int/tap-server/tap",
@@ -433,6 +438,10 @@ def observation(raw, target, provider):
             row[fld] = value
     if "start_mjd" in row or "end_mjd" in row:
         row["time_scale"] = str(raw.get("time_scale") or "MJD (archive metadata)")[:50]
+    if raw.get("source")=="Hipparcos–Gaia Catalog of Accelerations" and raw.get("hgca_measurement") and basis=="identifier" and category=="astrometry":
+        m=raw["hgca_measurement"]
+        row.update(status="analyzed",sha256=raw["source_sha256"],method="Calibrated HGCA constant-motion chi-square with 2 degrees of freedom and Gaia-minus-long-baseline motion vector.",
+                   note=f"HIP {m['hip']}, EDR3 {m['gaia_edr3']}. Constant-motion log10 tail {m['log10_null_tail']:.4g}; projected velocity difference {m['projected_velocity_difference_kms']} km/s. Companion interpretation requires independent evidence.")
     return row
 
 
@@ -784,7 +793,16 @@ def inspect(rows, target, cache, byte_limit=None, file_limit=None):
                 source_target = dict(
                     target, identifiers=[*(target.get("identifiers") or []), verified]
                 )
-            out = inspect_product(path, obs, source_target)
+            if obs.get("format") == "corot":
+                from corot_archive import read_product as read_corot
+
+                series, header = read_corot(path, obs, source_target)
+                out = {
+                    "type": "photometry",
+                    "series": [{"series": series, "header": header}],
+                }
+            else:
+                out = inspect_product(path, obs, source_target)
             row["sha256"] = digest
             if out.get("series"):
                 by_type = {}

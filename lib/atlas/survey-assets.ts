@@ -6,6 +6,10 @@ const ranges: Record<string, number[]> = list;
 
 /** Return the exact archived bytes of one release shard. Some asset hosts ignore Range. */
 export async function surveyAsset(path: string, origin: string) {
+  if (/^\/research\/corot\/hosts\/(?:0[0-9]|1[0-9])\.json\.gz$/.test(path)) {
+    const request = new Request(new URL(path, origin));
+    return env.ASSETS ? env.ASSETS.fetch(request) : fetch(request);
+  }
   const key = path.replace(/^\/discovery\//, "");
   if (!Object.hasOwn(ranges, key)) return new Response("Unknown release file", {status: 404});
   const [pack, start, bytes] = ranges[key];

@@ -21,7 +21,7 @@ try {
   let conn = new DatabaseSync(":memory:");
   conn.exec("PRAGMA foreign_keys=ON");
   for (const path of (await readdir("drizzle"))
-    .filter((s) => s.endsWith(".sql") && s < "0015")
+    .filter((s) => s.endsWith(".sql") && (s < "0015" || s.startsWith("0016")))
     .sort())
     conn.exec(await readFile(join("drizzle", path), "utf8"));
   const prepare = (query, args = []) => {
@@ -96,12 +96,23 @@ try {
       );
     },
   );
-  const sources = await desk.read("data_sources", { method: "transit", mode: "numerical", q: "KELT" });
-  assert.ok(sources.items.some(s => s.id === "kelt" && s.access_checks.length));
+  const sources = await desk.read("data_sources", {
+    method: "transit",
+    mode: "numerical",
+    q: "KELT",
+  });
+  assert.ok(
+    sources.items.some((s) => s.id === "kelt" && s.access_checks.length),
+  );
   const plan = await desk.read("data_plan", { target });
   assert.equal(plan.target.id, target);
   assert.match(plan.steps[0].url, /ground_progress/);
-  assert.ok(plan.source_groups.some(g => g.method === "transit" && g.sources.some(s => s.id === "superwasp")));
+  assert.ok(
+    plan.source_groups.some(
+      (g) =>
+        g.method === "transit" && g.sources.some((s) => s.id === "superwasp"),
+    ),
+  );
   const write = (op, body, name = "worker") =>
     desk.write(
       op,
@@ -136,6 +147,26 @@ try {
     { target, role: "Replication" },
     "peer",
   );
+  const v1 = "Ground photometry BLS v1; chronological locked-ephemeris holdout";
+  const v2 =
+    "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens";
+  const sparse = {
+    kind: "single_event",
+    epoch_archive_day: 2457000,
+    event_epochs: [2457000],
+    duration_hours: 2,
+    depth_ppm: 4200,
+    time_system: "archive BJD",
+    detail: "Synthetic isolated dip for the regression test.",
+  };
+  const periodic = {
+    ...sparse,
+    kind: "periodic",
+    period_days: 3,
+    holdout_events: 2,
+    holdout_event_score: 5,
+  };
+  delete periodic.event_epochs;
   const objects = archiveRows.map((row, i) => ({
     key: [id, row.kelt_orientation, "raw", "V01"].join("|"),
     object_id: id,
@@ -148,10 +179,11 @@ try {
       row.kelt_orientation +
       "_raw_lc.tbl",
     status: i ? "insufficient" : "lead",
-    samples: i ? 0 : 3000,
+    samples: i ? 3 : 3000,
     sha256: (i ? "1" : "0").repeat(64),
     period_days: 2.95,
-    method: "Held-out synthetic photometry fixture",
+    method: i ? v2 : v1,
+    ...(i ? { hypotheses: [sparse] } : {}),
     detail: "No accepted quality flags",
   }));
   const packet = {
@@ -248,6 +280,160 @@ try {
   assert.equal(final.progress.examined, 2);
   assert.equal(final.progress.insufficient, 1);
   assert.equal(final.progress.status, "enumerated_with_gaps");
+  const waitingRecheck = await desk.read("ground_rechecks", {
+    target,
+    status: "pending",
+  });
+  assert.equal(waitingRecheck.total, 1);
+  const remeasure = {
+    lease: resumed.lease,
+    sequence: 1,
+    objects: [{ ...objects[0], method: v2, hypotheses: [sparse, periodic] }],
+  };
+  await reject(
+    write(
+      "ground_recheck",
+      {
+        ...remeasure,
+        objects: [{ ...remeasure.objects[0], sha256: "f".repeat(64) }],
+      },
+      "second",
+    ),
+    409,
+  );
+  await reject(
+    write(
+      "ground_recheck",
+      {
+        ...remeasure,
+        objects: [
+          {
+            ...remeasure.objects[0],
+            hypotheses: [{ ...sparse, period_days: 2 }],
+          },
+        ],
+      },
+      "second",
+    ),
+    422,
+  );
+  const reanalysis = await write("ground_recheck", remeasure, "second");
+  assert.equal(reanalysis.duplicate, false);
+  assert.equal(
+    (await write("ground_recheck", remeasure, "second")).duplicate,
+    true,
+  );
+  assert.equal((await desk.read("ground_progress", { target })).examined, 2);
+  assert.equal(
+    (await desk.read("ground_rechecks", { target, status: "pending" })).total,
+    0,
+  );
+  assert.equal(
+    (
+      await desk.read("ground_rechecks", {
+        target,
+        sequence: 1,
+        status: "finished",
+      })
+    ).items[0].rechecked_objects[0].method,
+    v2,
+  );
+  let cases = await desk.read("anomaly_queue", { target: host.id });
+  assert.equal(cases.total, 2);
+  assert.equal(cases.items[0].kind, "periodic");
+  const anomaly = cases.items[1].id;
+  const sample = (await desk.read("anomaly_queue", { id: anomaly })).items[0];
+  assert.equal(sample.period_days, null);
+  assert.equal(sample.observation_count, 2);
+  assert.deepEqual(
+    sample.observations.map((o) => o.sha256).sort(),
+    objects.map((o) => o.sha256).sort(),
+  );
+  assert.equal(sample.observations.find((o) => o.recheck).method, v2);
+  assert.equal(sample.observations[0].evidence.kind, "single_event");
+  assert.ok(
+    (await desk.read("target", { target: host.id })).anomalies.items.some(
+      (c) => c.id === anomaly,
+    ),
+  );
+  const hostLease = await write(
+    "claim",
+    { role: "Follow-up", search_family: "anomaly_review" },
+    "triager",
+  );
+  assert.equal(hostLease.target, host.id);
+  assert.equal(hostLease.dossier.anomalies.total, 2);
+  assert.equal(
+    (await desk.read("anomaly_queue", { status: "claimed", target: host.id }))
+      .total,
+    2,
+  );
+  await reject(
+    write(
+      "claim",
+      { role: "Follow-up", search_family: "anomaly_review" },
+      "other",
+    ),
+    409,
+  );
+  const result = {
+    lease: hostLease.lease,
+    anomaly,
+    disposition: "needs_data",
+    reason: "No independent observation at this measured time.",
+    evidence_url: objects[0].data_url,
+    expected_revision: 0,
+  };
+  const review = await write("anomaly_review", result, "triager");
+  assert.equal(review.status, "waiting");
+  assert.equal(
+    (await write("anomaly_review", result, "triager")).duplicate,
+    true,
+  );
+  await reject(
+    write(
+      "anomaly_review",
+      { ...result, reason: "Conflict", expected_revision: 0 },
+      "triager",
+    ),
+    409,
+  );
+  const reopened = await write(
+    "anomaly_review",
+    {
+      ...result,
+      disposition: "reopen",
+      reason: "Additional exposure found.",
+      expected_revision: 1,
+    },
+    "triager",
+  );
+  assert.equal(reopened.revision, 2);
+  const closed = await write(
+    "anomaly_review",
+    {
+      ...result,
+      disposition: "instrumental",
+      reason: "A detector feature coincides with the dip.",
+      expected_revision: 2,
+    },
+    "triager",
+  );
+  assert.equal(closed.status, "resolved");
+  assert.equal(
+    (await desk.read("anomaly_queue", { id: anomaly })).items[0].reviews.length,
+    3,
+  );
+  await write(
+    "release",
+    { lease: hostLease.lease, reason: "Case review complete." },
+    "triager",
+  );
+  assert.equal(
+    (await desk.read("anomaly_queue", { status: "open", target: host.id }))
+      .total,
+    1,
+  );
   const paged = await desk.read("ground_progress", { target, limit: 1 });
   assert.equal(paged.next_after, 1);
   assert.deepEqual(
@@ -326,6 +512,18 @@ try {
   const seeded = await desk.read("ground_progress", { target });
   assert.equal(seeded.status, "complete");
   assert.equal(seeded.screened, 2);
+  const verifiedRechecks = await desk.read("ground_rechecks", {
+    status: "finished",
+  });
+  assert.equal(verifiedRechecks.total, 2);
+  assert.equal(
+    verifiedRechecks.items.reduce((n, r) => n + r.expected_products, 0),
+    10,
+  );
+  assert.equal(
+    (await desk.read("ground_rechecks", { status: "pending" })).total,
+    0,
+  );
   assert.equal(
     conn.prepare("SELECT COUNT(*) AS n FROM ground_checkpoints").get().n,
     2,

@@ -146,6 +146,16 @@ export default async function Sources({
           </a>
         </div>
       </div>
+      <div className={styles.paths}>
+        <div><h2>Search CoRoT and KMTNet</h2>
+          <p>Search all 26 faint-star runs in the CoRoT N2-4.4 log, or compare competing lens models on an archived KMTNet event.</p>
+          <a href="/programs/CoRoT">CoRoT stars</a> · <a href="/programs/KMTNet">KMTNet events</a> · <a href="/api/lens_results">Recorded lens fits</a>
+        </div>
+        <div><h2>Check independent evidence</h2>
+          <p>Test competing periods against a second instrument and inspect whether the host’s sky motion is consistent with a constant velocity.</p>
+          <a href="/research/cross-survey/kepler-1b.json">TrES-2 b timing test</a> · <a href="/research/hgca/tau-ceti.json">Tau Ceti astrometry</a> · <a href="/impact">Measured transit sensitivity</a>
+        </div>
+      </div>
       <h2>Archive directory</h2>
       <form className={styles.filters} method="get">
         {f.target && <input type="hidden" name="target" value={f.target} />}

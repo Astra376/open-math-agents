@@ -1,0 +1,78 @@
+{
+  "target": "kic-11446443",
+  "ra": 286.80847,
+  "dec": 49.316399,
+  "catalog_ids": {
+    "KIC 11446443": "assignment catalog ID",
+    "TIC 399860444": "TIC catalog exact KIC cross-ID",
+    "Gaia DR2 2131314401800665344": "TIC catalog Gaia DR2 cross-ID"
+  },
+  "nearby": [],
+  "sources": [
+    {
+      "name": "Source inventory, original report and coordinates",
+      "url": "/research/verification/kepler-1b-control.json",
+      "sha256": "4788caf49584c0d1194bb74a1ea27efb07fd3b96b39a6f0c98bb9422558bf0ac"
+    },
+    {
+      "name": "NASA native SuperWASP table query",
+      "queries": [
+        "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=201&QUERY=SELECT+TOP+201+sourceid%2Ctile%2Cra%2Cdec%2Chjdstart%2Chjdstop%2Cnpts+FROM+superwasptimeseries+WHERE+%28dec+BETWEEN+49.298899000000+AND+49.333899000000+AND+ra+BETWEEN+286.781624624860+AND+286.835315375140%29"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AKEPLER%2Furl%2Fmissions%2Fkepler%2Flightcurves%2F0114%2F011446443%2Fkplr011446443-2009131110544_slc.fits",
+      "filename": "kplr011446443-2009131110544_slc.fits",
+      "mission": "Kepler",
+      "segment": 0,
+      "expected_target": "KIC 11446443",
+      "pipeline": "Kepler",
+      "match_method": "assignment catalog ID",
+      "sha256": "59b07da04f518c15ac91f71504c4eaab743b996a0f45ab577a48f2c014644f61",
+      "start_bjd_tdb": 2454953.529242746,
+      "end_bjd_tdb": 2454963.2552627395,
+      "association": "catalog_identifier"
+    },
+    {
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3ATESS%2Fproduct%2Ftess2020160202036-s0026-0000000399860444-0188-s_lc.fits",
+      "filename": "tess2020160202036-s0026-0000000399860444-0188-s_lc.fits",
+      "mission": "TESS",
+      "segment": 26,
+      "expected_target": "TIC 399860444",
+      "pipeline": "SPOC",
+      "match_method": "TIC catalog exact KIC cross-ID",
+      "sha256": "75e1ac0e165dac191266eb5209ca23d346715d1de0c37746ae22605a8e3d2d87",
+      "start_bjd_tdb": 2459010.2690001046,
+      "end_bjd_tdb": 2459035.1361024715,
+      "association": "catalog_identifier"
+    },
+    {
+      "mission": "SuperWASP",
+      "row": {
+        "sourceid": "1SWASP J190714.03+491859.0",
+        "tile": "tile282138",
+        "ra": 286.808475,
+        "dec": 49.316406,
+        "hjdstart": 2453128.630764,
+        "hjdstop": 2454688.618681,
+        "npts": "11129"
+      },
+      "url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile282138/1SWASP_J190714.03+491859.0_lc.tbl"
+    },
+    {
+      "mission": "SuperWASP",
+      "row": {
+        "sourceid": "1SWASP J190713.87+491810.7",
+        "tile": "tile282138",
+        "ra": 286.807808,
+        "dec": 49.302978,
+        "hjdstart": 2453128.630764,
+        "hjdstop": 2454688.618681,
+        "npts": "10695"
+      },
+      "url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile282138/1SWASP_J190713.87+491810.7_lc.tbl"
+    }
+  ]
+}

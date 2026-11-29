@@ -10,6 +10,7 @@ export type GroundPartition = {
   expected_products: number;
   priority_products: number;
   inventory_version: string;
+  calibration_url: string;
   id_column: string;
   order_columns: string[];
   tap_url: string;
@@ -58,6 +59,29 @@ export function groundIdAt(key: string, rank: number): string | null {
   return fieldId(key, cells.getUint16(order.getUint16(2 * rank, true) * 6, true));
 }
 
+// Keep most ranked choices in the archive-quality order. Spread the remaining
+// choices across that order to sample fields outside the current preference.
+const explorationStride = 8;
+const offsets = new Map<number, number>();
+function relativelyPrimeStep(size: number) {
+  const cached = offsets.get(size);
+  if (cached !== undefined) return cached;
+  const gcd = (a:number, b:number):number => b ? gcd(b, a % b) : a;
+  let step = Math.max(1, Math.floor(size * (Math.sqrt(5) - 1) / 2));
+  while (gcd(step, size) !== 1) step++;
+  offsets.set(size, step);
+  return step;
+}
+
+export function groundQueueIdAt(key: string, index: number) {
+  if (!validRank(key, index)) return null;
+  const groups = Math.floor(inventory[key].total / explorationStride);
+  if ((index + 1) % explorationStride || !groups) return groundIdAt(key, index);
+  const block = Math.floor(index / explorationStride);
+  const scattered = (Math.floor(groups / 2) + block * relativelyPrimeStep(groups)) % groups;
+  return groundIdAt(key, (scattered + 1) * explorationStride - 1);
+}
+
 function targetAt(survey: Survey, index: number): GroundTarget {
   const meta = inventory[survey], view = data(survey).cells;
   const cell = view.getUint16(6 * index, true);
@@ -77,6 +101,7 @@ function targetAt(survey: Survey, index: number): GroundTarget {
     partition: {
       survey, table: meta.table, partition_key: id, predicate,
       expected_products: count, priority_products: priority, inventory_version: meta.inventory_version,
+      calibration_url: "/research/calibration/summary.json",
       id_column: spec.order[0], order_columns: [...spec.order], tap_url: tap,
       ra_min: ra, ra_max: ra + 1, dec_min: dec, dec_max: dec + 1,
     },

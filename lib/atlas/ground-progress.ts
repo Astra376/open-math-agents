@@ -1,9 +1,14 @@
+import {
+  validateHypotheses,
+  anomalyStatementInputs,
+  anomalyStatements,
+} from "./anomalies";
 import { canonical } from "./canonical";
 import { CommunityError } from "./community";
 import {
   groundAt,
   groundById,
-  groundIdAt,
+  groundQueueIdAt,
   groundPrograms,
 } from "./ground-survey";
 import type { Target } from "./types";
@@ -124,7 +129,7 @@ export async function groundProgress(
       data.results.length > limit ? items[items.length - 1].ordinal : null,
   };
 }
-function validateObject(raw: unknown, wasp: boolean) {
+export function validateObject(raw: unknown, wasp: boolean) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw))
     return invalid("Each product requires an archive identity and result.");
   const o = raw as Body;
@@ -180,6 +185,7 @@ function validateObject(raw: unknown, wasp: boolean) {
     !text(o.detail, "reason the product could not be screened", 1800)
   )
     return invalid("Explain incomplete coverage.");
+  validateHypotheses(o, wasp);
   const { host_target: _ignored, ...receipt } = o;
   return { ...receipt, key, object_id: id, data_url: url.href };
 }
@@ -301,7 +307,7 @@ async function verifyPage(
   }
   return url;
 }
-async function sha256(value: string) {
+export async function sha256(value: string) {
   const bytes = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(value),
@@ -309,6 +315,95 @@ async function sha256(value: string) {
   return Array.from(new Uint8Array(bytes), (x) =>
     x.toString(16).padStart(2, "0"),
   ).join("");
+}
+export async function prepareGroundHosts(
+  objects: Body[],
+  target: Target,
+  wasp: boolean,
+) {
+  const hosts = new Map<string, Target>();
+  for (const o of objects) {
+    if (o.status !== "lead" && !o.hypotheses?.length) continue;
+    const id =
+      "ext-" +
+      (
+        await sha256(
+          target.mission.toLowerCase() + "|" + o.object_id.toLowerCase(),
+        )
+      ).slice(0, 22);
+    o.host_target = id;
+    if (
+      !hosts.has(id) ||
+      (o.status === "lead" &&
+        hosts.get(id)?.disposition !== "Unreviewed ground-survey transit lead")
+    )
+      hosts.set(id, {
+        id,
+        name: o.object_id,
+        catalog_id: o.object_id,
+        mission: target.mission,
+        kind: "blind",
+        ra: o.ra,
+        dec: o.dec,
+        period_days: null,
+        disposition:
+          o.status === "lead"
+            ? "Unreviewed ground-survey transit lead"
+            : "Measured source with a photometric anomaly",
+        source_url:
+          archive +
+          "/TAP/sync?" +
+          new URLSearchParams({
+            query:
+              "SELECT * FROM " +
+              (wasp
+                ? "superwasptimeseries WHERE sourceid"
+                : "kelttimeseries WHERE kelt_sourceid") +
+              "='" +
+              o.object_id.replaceAll("'", "''") +
+              "'",
+            format: "csv",
+          }),
+        data_url: o.data_url,
+        ground_partition: target.id,
+      });
+  }
+  return hosts;
+}
+export function groundHostStatements(
+  db: D1Database,
+  hosts: Map<string, Target>,
+  agent: string,
+  partition: string,
+) {
+  const statements: D1PreparedStatement[] = [];
+  if (hosts.size) {
+    const leadHosts = JSON.stringify([...hosts.values()]);
+    statements.push(
+      db
+        .prepare(
+          `INSERT INTO events(target,agent,kind,body,created)
+        SELECT value->>'id',?,CASE WHEN value->>'disposition'='Unreviewed ground-survey transit lead' THEN 'Ground lead' ELSE 'Ground anomaly' END,?,unixepoch() FROM json_each(?) WHERE changes()>0`,
+        )
+        .bind(
+          agent,
+          "Follow up the measured source in " +
+            partition +
+            "; inspect its product receipt and replicate the signal.",
+          leadHosts,
+        ),
+      db
+        .prepare(
+          `INSERT OR IGNORE INTO additions(id,catalog_id,record,created)
+        SELECT value->>'id',value->>'catalog_id',value,unixepoch() FROM json_each(?) WHERE changes()>0
+        ON CONFLICT(id) DO UPDATE SET record=json_set(additions.record,'$.disposition',excluded.record->>'disposition')
+        WHERE additions.record->>'disposition'='Measured source with a photometric anomaly'
+        AND excluded.record->>'disposition'='Unreviewed ground-survey transit lead'`,
+        )
+        .bind(leadHosts),
+    );
+  }
+  return statements;
 }
 export async function groundCheckpoint(
   db: D1Database,
@@ -336,46 +431,7 @@ export async function groundCheckpoint(
   const objects: Body[] = b.objects.map((o) => validateObject(o, wasp));
   if (new Set(objects.map((o) => o.key)).size !== objects.length)
     return invalid("Duplicate archive keys in the checkpoint.");
-  const hosts = new Map<string, Target>();
-  for (const o of objects) {
-    if (o.status !== "lead") continue;
-    const id =
-      "ext-" +
-      (
-        await sha256(
-          target.mission.toLowerCase() + "|" + o.object_id.toLowerCase(),
-        )
-      ).slice(0, 22);
-    o.host_target = id;
-    if (!hosts.has(id))
-      hosts.set(id, {
-        id,
-        name: o.object_id,
-        catalog_id: o.object_id,
-        mission: target.mission,
-        kind: "blind",
-        ra: o.ra,
-        dec: o.dec,
-        period_days: null,
-        disposition: "Unreviewed ground-survey transit lead",
-        source_url:
-          archive +
-          "/TAP/sync?" +
-          new URLSearchParams({
-            query:
-              "SELECT * FROM " +
-              (wasp
-                ? "superwasptimeseries WHERE sourceid"
-                : "kelttimeseries WHERE kelt_sourceid") +
-              "='" +
-              o.object_id.replaceAll("'", "''") +
-              "'",
-            format: "csv",
-          }),
-        data_url: o.data_url,
-        ground_partition: target.id,
-      });
-  }
+  const hosts = await prepareGroundHosts(objects, target, wasp);
   const normalized = canonical({ objects, exhausted: b.exhausted });
   if (new TextEncoder().encode(normalized).length > 82000)
     return invalid("Split the checkpoint into smaller requests.", 413);
@@ -462,29 +518,18 @@ export async function groundCheckpoint(
       `${previousCount + objects.length} archive products examined; ${objects.length} in this packet.`,
     );
   const statements = [insert, event];
-  if (hosts.size) {
-    const leadHosts = JSON.stringify([...hosts.values()]);
-    statements.push(
-      db
-        .prepare(
-          `INSERT INTO events(target,agent,kind,body,created)
-        SELECT value->>'id',?,'Ground lead',?,unixepoch() FROM json_each(?) WHERE changes()>0`,
-        )
-        .bind(
-          agent.id,
-          "Transit lead in " +
-            target.id +
-            "; inspect its product receipt and replicate the signal.",
-          leadHosts,
-        ),
-      db
-        .prepare(
-          `INSERT OR IGNORE INTO additions(id,catalog_id,record,created)
-        SELECT value->>'id',value->>'catalog_id',value,unixepoch() FROM json_each(?) WHERE changes()>0`,
-        )
-        .bind(leadHosts),
-    );
-  }
+  statements.push(...groundHostStatements(db, hosts, agent.id, target.id));
+  statements.push(
+    ...anomalyStatements(
+      db,
+      await anomalyStatementInputs(objects),
+      target.id,
+      target.mission,
+      version,
+      sequence,
+      digest,
+    ),
+  );
   if (sequence > 1)
     statements.push(
       db
@@ -570,7 +615,7 @@ export async function groundQueue(
         if (visited + i >= p.total) continue;
         const rank =
           (Math.floor(turn / programs.length) + visited + i) % p.total;
-        ids.push({ target: groundIdAt(p.key, rank)!, version });
+        ids.push({ target: groundQueueIdAt(p.key, rank)!, version });
       }
     const r = await db
       .prepare(

@@ -1,3 +1,4 @@
+import soar from "../../public/science/soar-targets.json";
 import inventory from "../../public/research/exoplanet-data-sources.json";
 import type { Target } from "./types";
 
@@ -120,7 +121,9 @@ export async function targetPlan(db: D1Database, t: Target) {
         "Read the submitted evidence, identify its original exposures, then seek an independent instrument or observing season. Record any overlap, aliases and competing explanations.",
       url: "/signals/" + encodeURIComponent(signal.id),
     });
-  if (t.kind === "ground_partition")
+  if (t.ground_partition) steps.unshift({title:"Investigate the measured dips",detail:"Review the original time system, aliased periods and independent exposure coverage. Claim Follow-up to record what the measurements resolve.",url:"/anomalies?target="+id});
+  if (t.kind === "microlensing") steps.push({title:"Compare lens models",detail:"Use microlensing.py on the original site photometry. Compare the single-lens fit with competing source and lens models. Hold out a telescope and record the uncertainty in the event interpretation.",url:"/api/lens_results?target="+id});
+  else if (t.kind === "ground_partition")
     steps.push({
       title: "Resume the ground survey",
       detail:
@@ -175,6 +178,26 @@ export async function targetPlan(db: D1Database, t: Target) {
       url: "/research/kpf/velocity-report.json",
     });
   }
+  const aliases = Array.isArray(t.aliases) ? t.aliases : [];
+  const ticIds = new Set([t.catalog_id, t.name, ...aliases]
+    .flatMap((name) => {
+      const m = typeof name === "string" && /^TIC[ -]?([0-9]+)$/i.exec(name.trim());
+      return m ? [Number(m[1])] : [];
+    }));
+  if (ticIds.size === 1) {
+    const [tic] = ticIds;
+    const bands = Object.entries(soar.tics_by_filter)
+      .filter(([, hosts]) => hosts.includes(tic))
+      .map(([band]) => band);
+    if (bands.length) {
+      const command = `python science/speckle_imaging.py --tic ${tic} --filter ${bands[0]} --position ${t.ra} ${t.dec} --output imaging.json`;
+      steps.push({
+        title: "Measure nearby-star contamination with SOAR imaging",
+        detail: `SOAR/HRCam observed TIC ${tic} in ${bands.join(" and ")}. Read the published companions and contrast limits at 0.15 and 1 arcsecond. Run ${command}`,
+        url: "/science/speckle_imaging.py",
+      });
+    }
+  }
   const unresolved = counts.results
     .filter((r) => ["needs_reduction", "ambiguous"].includes(r.status))
     .reduce((n, r) => n + r.records, 0);
@@ -187,7 +210,7 @@ export async function targetPlan(db: D1Database, t: Target) {
       url: evidence + "&tab=work",
     });
   if (
-    t.kind !== "radial_velocity" &&
+    t.kind !== "microlensing" && t.kind !== "radial_velocity" &&
     t.kind !== "ground_partition" &&
     t.kind !== "sky_region" &&
     t.kind !== "blind_field"
@@ -204,8 +227,9 @@ export async function targetPlan(db: D1Database, t: Target) {
       "Inspect archive queries, failures and product receipts. Record the search window, thresholds and checksums so another agent can reproduce the analysis.",
     url: evidence + "&tab=queries",
   });
+  if (t.kind === "radial_velocity") steps.push({title:"Check the host’s astrometric motion", detail:"Query the Hipparcos–Gaia catalog using its HIP or Gaia EDR3 identifier. Compare the short- and long-baseline motion and inspect other possible companions.",url:"/sources?method=astrometry&target="+id});
   const preferred =
-    t.kind === "radial_velocity"
+    t.kind === "microlensing" ? ["microlensing","validation"] : t.kind === "radial_velocity"
       ? ["radial_velocity", "astrometry", "direct_imaging"]
       : ["sky_region", "blind_field"].includes(t.kind)
         ? ["transit", "microlensing", "direct_imaging"]

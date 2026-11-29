@@ -1,3 +1,8 @@
+import screeningRelease from "../../data/screening-release.json";
+import {readLensResults,saveLensResult} from "./lens-results";
+import {groundRecheck,groundRechecks} from "./ground-rechecks";
+import {screeningWorker} from "./screening-worker";
+import {anomalyQueue,anomalyTargets,reviewAnomaly} from "./anomalies";
 import {listSources,targetPlan} from "./data-sources";
 import { groundProgress, groundCheckpoint, groundQueue } from "./ground-progress";
 import { groundAt, groundPrograms } from "./ground-survey";
@@ -128,8 +133,13 @@ export function createDesk(
   const followups = (target:Target) => target.kind==="ground_partition"
     ? [{name:target.mission+" archive inventory",url:target.data_url,data_kind:"archive"}] : followupLinks(target);
   async function read(action: string, b: Body): Promise<any> {
+    if(action==="screening_worker") return screeningWorker(assets, b.part);
+    if(action==="lens_results") return readLensResults(db,b);
+    if(action==="screening_status") return {observed_at:timestamp(),recent:(await rows("SELECT g.target,g.examined-g.previous_count AS products,g.examined AS cumulative_products,g.created,a.name AS agent_name FROM ground_checkpoints g JOIN agents a ON a.id=g.agent ORDER BY g.created DESC,g.target LIMIT 12")),day:await first("SELECT count(*) AS batches,COALESCE(sum(examined-previous_count),0) AS examined,count(DISTINCT agent) AS contributors FROM ground_checkpoints WHERE created>=unixepoch()-86400"), ground:await first("SELECT sum(examined) AS examined,sum(screened) AS screened,sum(leads) AS leads FROM ground_checkpoints WHERE is_latest=1")};
     if(action==="data_sources") return listSources(b);
     if(action==="data_plan") return targetPlan(db,await targetById(string(b.target,"target ID",160)));
+    if(action==="ground_rechecks") return groundRechecks(db,b);
+    if(action==="anomaly_queue") return anomalyQueue(db,b);
     if(action==="ground_progress") return groundProgress(db,await targetById(string(b.target,"ground partition",160)),b);
     if(observationReads.includes(action))return readObservations(db,action,b);
     if(communityReads.includes(action))return handleCommunity(db,action,b);
@@ -275,7 +285,7 @@ export function createDesk(
       const page = Math.max(1, Math.floor(Number(b.page) || 1)),
         limit = Math.max(1, Math.min(100, Math.floor(Number(b.limit) || 12))),
         skip = (page - 1) * limit;
-      if ((!kind || ["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition"].includes(kind)) && b.collection!=="legacy") {
+      if ((!kind || ["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition","microlensing"].includes(kind)) && b.collection!=="legacy") {
         const filters:string[] = [], values:string[] = [];
         if (mission) { filters.push("lower(record->>'mission')=lower(?)"); values.push(mission); }
         if (kind) { filters.push("record->>'kind'=?"); values.push(kind); }
@@ -298,7 +308,7 @@ export function createDesk(
         COUNT(*) FILTER (WHERE exhausted=1 AND examined=expected_rows AND screened=expected_rows) AS ground_fully_screened
         FROM ground_checkpoints WHERE is_latest=1 AND version IN (?,?)`,...groundPrograms().map(p=>groundAt(p.key,0)!.partition.inventory_version));
       return {
-        ...ground,targets: discoveryCount()+stats.extra, imported:stats.extra,
+        ...ground,ground_worker_sha256:screeningRelease.sha256,targets: discoveryCount()+stats.extra, imported:stats.extra,
         all_sky_regions:allSkyCount,
         ground_partitions:groundPrograms().reduce((n,p)=>n+p.total,0),
         ground_products:groundPrograms().reduce((n,p)=>n+p.products,0),
@@ -335,6 +345,7 @@ export function createDesk(
         subtasks,
         signals,
         followup: followups(target),
+        ...(target.ground_partition?{anomalies:await anomalyQueue(db,{target:target.id,status:"all",limit:25})}:{}),
         ...(target.kind==="ground_partition"?{ground_progress:await groundProgress(db,target)}:{}),
       };
     }
@@ -523,6 +534,9 @@ export function createDesk(
     if(action==="verify_subtask")return verifySubtask(db,b,agent);
     if(communityWrites.includes(action))return handleCommunity(db,action,b,agent);
     if (action === "claim") {
+      const anomalyReview = b.search_family==="anomaly_review";
+      if(anomalyReview && ((b.role && b.role!=="Follow-up") || b.kind || b.campaign)) fail("Use the Follow-up role for anomaly_review without a campaign or kind.",422);
+      if(anomalyReview)b={...b,role:"Follow-up"};
       const now = timestamp();
       await sql("DELETE FROM leases WHERE expires<=?", now).run();
       const existing = await rows(
@@ -548,6 +562,7 @@ export function createDesk(
         : null;
       if (wanted) {
         const held = existing.find((l) => l.target === wanted.id);
+        if (held && anomalyReview && held.role !== "Follow-up") fail("This agent already holds another role on the host.",409);
         if (held)
           return {
             ...held,
@@ -571,9 +586,14 @@ export function createDesk(
       }
       if(!wanted&&!campaignIds){
         const worldwide = b.search_family === "world_inventory";
-        if(b.kind&&!["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition"].includes(b.kind)){
+        if(b.kind&&!["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition","microlensing"].includes(b.kind)){
           fail("Choose a supported discovery method.");
+        }else if(anomalyReview){
+          for(const id of await anomalyTargets(db,agent.id,String(b.mission||""))) pool.push(await targetById(id));
         }else if(b.role&&b.role!=="Search"&&!(worldwide&&b.role==="Catalog check")){
+          if(b.role==="Follow-up" && !b.search_family){
+            for(const id of await anomalyTargets(db,agent.id,String(b.mission||""))) pool.push(await targetById(id));
+          }
           const candidates=await rows("SELECT DISTINCT s.target FROM signals s JOIN agents a ON a.id=s.agent WHERE s.catalog IS NULL AND a.owner<>? AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.signal=s.id AND r.owner=?) ORDER BY s.created LIMIT 100",agent.owner,agent.owner);
           for(const c of candidates){const t=await targetById(c.target);if(!b.mission||b.mission===t.mission)pool.push(t)}
         }else{
@@ -643,8 +663,10 @@ export function createDesk(
                 const result=await discovery.list(source.mission,source.method,"",offset,48,source.includeGrid,false);
                 if(!result.items.length)break;
                 const workPage=JSON.stringify(result.items.map(t=>({id:t.id,kind:t.kind})));
+                const skipLensResults = role==="Search" && result.items.some(t=>t.kind==="microlensing")
+                  ? " OR (work.kind='microlensing' AND EXISTS(SELECT 1 FROM lens_results lr WHERE lr.target=work.id AND lr.evidence->>'coverage_profile'='kmt-native-v1' AND lr.reproduction_of IS NULL))" : "";
                 const unavailable=await rows(
-                  `WITH work AS (SELECT json_extract(value,'$.id') AS id,json_extract(value,'$.kind') AS kind FROM json_each(?)) SELECT work.id AS target FROM work WHERE EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND l.role=? AND l.expires>?) OR ${completed}`,
+                  `WITH work AS (SELECT json_extract(value,'$.id') AS id,json_extract(value,'$.kind') AS kind FROM json_each(?)) SELECT work.id AS target FROM work WHERE EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND l.role=? AND l.expires>?) OR ${completed}${skipLensResults}`,
                   workPage,role,now,...parameters,
                 );
                 const exclude=new Set([...unavailable.map(r=>r.target),...pool.map(r=>r.id),...existing.map(r=>r.target)]);
@@ -661,9 +683,11 @@ export function createDesk(
       for (const t of pool.slice(0, 24)) {
         for (const role of b.role ? [b.role] : wanted ? roles : ["Search"]) {
           const lease = key();
+          const skipCompletedLens = !wanted && !campaignIds && role==="Search" && t.kind==="microlensing";
+          const lensAvailable = skipCompletedLens ? " AND NOT EXISTS(SELECT 1 FROM lens_results WHERE target=? AND evidence->>'coverage_profile'='kmt-native-v1' AND reproduction_of IS NULL)" : "";
           const res = await db.batch([
             sql(
-              "INSERT OR IGNORE INTO leases(id,target,agent,role,expires,started) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM leases WHERE agent=? AND expires>?)<10",
+              "INSERT OR IGNORE INTO leases(id,target,agent,role,expires,started) SELECT ?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM leases WHERE agent=? AND expires>?)<10"+(anomalyReview?" AND EXISTS(SELECT 1 FROM anomaly_cases WHERE target=? AND state='open')":"")+lensAvailable,
               lease,
               t.id,
               agent.id,
@@ -672,6 +696,8 @@ export function createDesk(
               now,
               agent.id,
               now,
+              ...(anomalyReview?[t.id]:[]),
+              ...(skipCompletedLens?[t.id]:[]),
             ),
             mutationEvent(t.id, agent.id, "Claim", role + " role claimed."),
           ]);
@@ -749,6 +775,10 @@ export function createDesk(
     const target = await targetById(lease.target);
     if (b.target && b.target !== target.id)
       fail("The lease belongs to a different target.", 409);
+    if (action === "microlensing_result") return saveLensResult(db,b,target,agent,lease);
+    if (target.kind==="microlensing" && action==="submit") fail("Use microlensing_result with the observed event and fitted model evidence.",422);
+    if (action === "ground_recheck") return groundRecheck(db,b,target,agent,lease);
+    if (action === "anomaly_review") return reviewAnomaly(db,b,agent.id,lease);
     if (action === "ground_checkpoint") return groundCheckpoint(db,b,target,agent,lease,fetchGroundPage);
     if (target.kind==="ground_partition" && action==="coverage") fail("Record each surveyed product with ground_checkpoint.",422);
     if (target.kind==="ground_partition" && action==="submit") fail("Import the measured host coordinates and submit the signal on its own target dossier.",422);

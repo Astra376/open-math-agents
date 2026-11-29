@@ -1,0 +1,331 @@
+{
+  "schema": "kmt-microlensing/1",
+  "event": "KMT-2025-BLG-0001",
+  "method": "KMTNet microlensing model comparison v1",
+  "assessment": "no_supported_alternative_in_tested_models",
+  "measurements": 10531,
+  "products": [
+    {
+      "channel": "KMTA01",
+      "site": "A",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTA01_I.pysis",
+      "sha256": "067ff1afc74fc5246b16fef55165ce8769094e673ca9fb4b131a623ed3d3b215",
+      "reduction": "pysis",
+      "original_rows": 1286,
+      "usable": 1270,
+      "first": 10727.23089999985,
+      "last": 10964.92837999994,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    },
+    {
+      "channel": "KMTA41",
+      "site": "A",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTA41_I.pysis",
+      "sha256": "eb11f12b8adac2ec35b43517b0265228e30ab8ea9a1612404bb88ad2db9236ac",
+      "reduction": "pysis",
+      "original_rows": 1261,
+      "usable": 1245,
+      "first": 10727.246580000035,
+      "last": 10968.937930000015,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    },
+    {
+      "channel": "KMTC01",
+      "site": "C",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTC01_I.pysis",
+      "sha256": "635cdb0b3cd00b20a7656522dcb8b7024f90324b927f5c32aad831d574699b0b",
+      "reduction": "pysis",
+      "original_rows": 2744,
+      "usable": 2732,
+      "first": 10726.832419999875,
+      "last": 10964.555389999878,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    },
+    {
+      "channel": "KMTC41",
+      "site": "C",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTC41_I.pysis",
+      "sha256": "880dceed159a5f2093ba7d626db9e8ce42a46b84c980949e1d0feeeb05c8a7e4",
+      "reduction": "pysis",
+      "original_rows": 2622,
+      "usable": 2607,
+      "first": 10726.851249999832,
+      "last": 10969.545700000133,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    },
+    {
+      "channel": "KMTS01",
+      "site": "S",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTS01_I.pysis",
+      "sha256": "3942c1037cefd2103b1c8ad863afa607eaa6098c4be8b707ef9a2133e6890631",
+      "reduction": "pysis",
+      "original_rows": 1353,
+      "usable": 1348,
+      "first": 10729.606000000145,
+      "last": 10964.299209999852,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    },
+    {
+      "channel": "KMTS41",
+      "site": "S",
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/data/KB250001/pysis/KMTS41_I.pysis",
+      "sha256": "4ece70253e08865935a31b56a16fdf719f45a4fa5bdb54adff574c7814516132",
+      "reduction": "pysis",
+      "original_rows": 1338,
+      "usable": 1329,
+      "first": 10729.61231999984,
+      "last": 10970.276829999872,
+      "native_time_offset_removed": 2450000,
+      "photometry": "magnitude",
+      "quality_notes": [],
+      "used": true
+    }
+  ],
+  "failed_products": [],
+  "comparison": {
+    "point_lens_chi2_train": 49108.27154079909,
+    "alternative_chi2_train": 49058.39426247828,
+    "delta_chi2_train": 49.877278320811456,
+    "best_alternative": "binary_source",
+    "heldout_delta_chi2": 8.913660075350606,
+    "heldout_robust_loss_gain": 1.448394173852762,
+    "heldout_site": "S",
+    "heldout_measurements": 78
+  },
+  "models": [
+    {
+      "name": "point_lens",
+      "parameters": [
+        10748.420703469696,
+        0.8744035980208477,
+        9.456534959784296
+      ],
+      "prior_from_publication": false,
+      "training_chi2": 49108.27154079909,
+      "training_robust_loss": 17465.885285461492,
+      "heldout": {
+        "chi2": 408.70667995056056,
+        "robust_loss": 243.1891127454665,
+        "n": 78,
+        "channels": [
+          {
+            "channel": "KMTS01",
+            "wing_points": 133,
+            "scored": 37
+          },
+          {
+            "channel": "KMTS41",
+            "wing_points": 133,
+            "scored": 41
+          }
+        ]
+      }
+    },
+    {
+      "name": "binary_source",
+      "parameters": [
+        10748.284107397054,
+        0.8286866077432953,
+        9.60085399188831,
+        10757.449999534078,
+        0.2707133324008249,
+        0.005474279062507105
+      ],
+      "prior_from_publication": false,
+      "training_chi2": 49058.39426247828,
+      "training_robust_loss": 17454.194816055264,
+      "heldout": {
+        "chi2": 399.79301987520995,
+        "robust_loss": 241.74071857161374,
+        "n": 78,
+        "channels": [
+          {
+            "channel": "KMTS01",
+            "wing_points": 133,
+            "scored": 37
+          },
+          {
+            "channel": "KMTS41",
+            "wing_points": 133,
+            "scored": 41
+          }
+        ]
+      }
+    },
+    {
+      "name": "finite_source_single_lens",
+      "parameters": [
+        10748.420606691327,
+        0.8738167086030472,
+        9.477030543849178,
+        0.12725861884489098
+      ],
+      "prior_from_publication": false,
+      "training_chi2": 49108.33933011757,
+      "training_robust_loss": 17465.869847021015,
+      "heldout": {
+        "chi2": 408.81898310762455,
+        "robust_loss": 243.20686401923228,
+        "n": 78,
+        "channels": [
+          {
+            "channel": "KMTS01",
+            "wing_points": 133,
+            "scored": 37
+          },
+          {
+            "channel": "KMTS41",
+            "wing_points": 133,
+            "scored": 41
+          }
+        ]
+      }
+    },
+    {
+      "name": "binary_lens_low_q_seed",
+      "parameters": [
+        10748.409729001467,
+        0.950505388868633,
+        9.154395334832332,
+        0.8495543267874327,
+        0.00938349146718896,
+        -2.561552567816183,
+        0.09955105766343159
+      ],
+      "prior_from_publication": false,
+      "training_chi2": 49100.53199112244,
+      "training_robust_loss": 17464.453948047118,
+      "heldout": {
+        "chi2": 416.3343107789142,
+        "robust_loss": 245.12914224522063,
+        "n": 78,
+        "channels": [
+          {
+            "channel": "KMTS01",
+            "wing_points": 133,
+            "scored": 37
+          },
+          {
+            "channel": "KMTS41",
+            "wing_points": 133,
+            "scored": 41
+          }
+        ]
+      }
+    },
+    {
+      "name": "binary_lens_high_q_seed",
+      "parameters": [
+        10748.433590522725,
+        1.0143640395397024,
+        8.725911307195863,
+        1.3445671536287733,
+        0.02804812611321812,
+        -1.0193063285624606,
+        0.03436078586739387
+      ],
+      "prior_from_publication": false,
+      "training_chi2": 49078.20303621984,
+      "training_robust_loss": 17460.02899635704,
+      "heldout": {
+        "chi2": 401.1264633684724,
+        "robust_loss": 240.96979523880475,
+        "n": 78,
+        "channels": [
+          {
+            "channel": "KMTS01",
+            "wing_points": 133,
+            "scored": 37
+          },
+          {
+            "channel": "KMTS41",
+            "wing_points": 133,
+            "scored": 41
+          }
+        ]
+      }
+    }
+  ],
+  "binary_grid": {
+    "available": true,
+    "package": "5.7",
+    "trials": 128,
+    "fixed_grid_rho": 0.003,
+    "optimizer_max_nfev_per_seed": 22
+  },
+  "training_points": 7854,
+  "optimizer_points": 581,
+  "site_peak_counts": {
+    "A": 12,
+    "C": 171,
+    "S": 78
+  },
+  "event_url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/view.php?event=KMT-2025-BLG-0001",
+  "event_page_sha256": "5727d1a2108162ad88defd81ca455b9c55200dab1220063ef96c0059f3cea611",
+  "software_sha256": "0895c83e616d37a122d1873b1ac5df4b43a9901ae832172923860bc33c2223d0",
+  "elapsed_seconds": 3.051142563999747,
+  "checked_at": "2026-11-29T18:19:15.984562+00:00",
+  "control_reference": null,
+  "parameters": {
+    "point_lens": [
+      "t0",
+      "u0",
+      "tE_days"
+    ],
+    "annual_parallax_single_lens": [
+      "t0",
+      "u0",
+      "tE_days",
+      "pi_E_N",
+      "pi_E_E"
+    ],
+    "finite_source_single_lens": [
+      "t0",
+      "u0",
+      "tE_days",
+      "rho"
+    ],
+    "binary_source": [
+      "t0",
+      "u0",
+      "tE_days",
+      "t02",
+      "u02",
+      "source_flux_ratio"
+    ],
+    "binary_lens": [
+      "t0",
+      "u0",
+      "tE_days",
+      "s",
+      "q",
+      "alpha_rad",
+      "rho"
+    ]
+  },
+  "time": "Survey heliocentric dates rebased to HJD minus 2450000. The original numeric offset for each file is recorded. Absolute clock accuracy must be verified before precision timing.",
+  "selection": "One original I-band reduction per site/field. Native magnitude or DIA flux uncertainties, positive source flux and independent source/blend coefficients. Site selected on date coverage before comparing models. Entire site withheld during shape fitting. Only its wings (0.6 to 4 fitted Einstein times) calibrate source/blend amplitudes; central observations score predictions.",
+  "limitations": [
+    "Finite lens grid and local optimization can miss solutions.",
+    "Instrument systematics, error renormalization, terrestrial parallax, higher-order parallax beyond the bounded annual check, lens orbital motion, higher multiplicity and color-dependent binary sources require specialist follow-up.",
+    "Quoted errors and a heuristic held-out threshold are not a calibrated global false-alarm probability.",
+    "Verify prior literature, aliases, neighboring events and higher-quality reductions for each event.",
+    "Original event catalogue epoch/geometry guesses can contain observations from all sites; the station holdout is a conditional predictive check."
+  ],
+  "attribution": "Korea Microlensing Telescope Network; cite the event's season page, its acknowledgement and Kim et al. 2016. https://kmtnet.kasi.re.kr/~ulens/event"
+}

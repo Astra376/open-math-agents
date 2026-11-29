@@ -228,8 +228,8 @@
         "flux_quality_flags"
       ],
       "site_support": {
-        "mode": "external",
-        "detail": "The archive lists CoRoT exoplanet-channel targets and their downloadable photometry."
+        "mode": "numerical",
+        "detail": "All 163,594 distinct CoRoT hosts in the faint-star N2-4.4 release can be claimed. The client downloads original FITS observations, applies the native quality flags and tests periods against later transits."
       },
       "access": [
         {
@@ -252,7 +252,34 @@
       ],
       "check_ids": [
         "check-05057cd3ab258a1c",
-        "check-2d3f013093b462a3"
+        "check-2d3f013093b462a3",
+        "check-14a641b354edc41f"
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/corot/inventory.json",
+          "sha256": "a666d705e5730804795eabc20f4de0eccbf24f9ee74ae9fe2ddb5375bbdb852f",
+          "reviewed_on": "2026-11-29",
+          "summary": "177,382 distinct native FITS products in 26 CoRoT faint-star observing runs."
+        },
+        {
+          "path": "/research/corot/corot-1-control.json",
+          "sha256": "d64c405e3cae593670b1c5462264e331a60cd9ca338d17df2450bf2e144d9f05",
+          "reviewed_on": "2026-11-29",
+          "summary": "Known CoRoT-1 b recovery in withheld photometry."
+        },
+        {
+          "path": "/research/corot/corot-205846322-screen.json",
+          "sha256": "76c2f1d61f76786e3571994d410281e30e86a693d430655bae094f1b754ad28f",
+          "reviewed_on": "2026-11-29",
+          "summary": "Independent screening of CoRoT 205846322 and its later observing windows."
+        },
+        {
+          "path": "/research/corot/transit-catalog.json",
+          "sha256": "c800236600e2981a3233400f3c9c0f292145ff99da6c198b9fbd58fb68cf09aa",
+          "reviewed_on": "2026-11-29",
+          "summary": "Published CoRoT transits, eclipsing binaries and dispositions used for novelty checks."
+        }
       ]
     },
     {
@@ -1211,8 +1238,8 @@
         "acceleration_constraint"
       ],
       "site_support": {
-        "mode": "registry",
-        "detail": "Published HGCA rows can be retrieved through VizieR; the generic catalog route does not independently fit a planet orbit."
+        "mode": "numerical",
+        "detail": "The numerical client reads the published Hipparcos–Gaia EDR3 accelerations, calculates the short-minus-long-baseline velocity and evaluates the constant-motion statistic. Exact identifier and positional associations are recorded separately."
       },
       "access": [
         {
@@ -1236,7 +1263,23 @@
       "check_ids": [
         "check-884f0a179a480b54",
         "check-4b201be2e0040f82",
-        "check-bd879dd2b4f4a83a"
+        "check-bd879dd2b4f4a83a",
+        "check-bba5f6b602035ecd",
+        "check-0248428206833606"
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/hgca/edr3-summary.json",
+          "sha256": "b074011565e89e8e68c50ed4774e9a84d47e2d504d23a9cefaaf8c9915b2dce1",
+          "reviewed_on": "2026-11-29",
+          "summary": "Reconciled all 115,346 Hipparcos–Gaia EDR3 catalog pairs and evaluated the catalog motion statistic."
+        },
+        {
+          "path": "/research/hgca/tau-ceti.json",
+          "sha256": "bc40c5b75ebacab260e9f596116b9f8a0d4153d672b8b6458bcee72272959361",
+          "reviewed_on": "2026-11-29",
+          "summary": "Measured proper-motion and projected velocity difference for HIP 8102 (Tau Ceti)."
+        }
       ]
     },
     {
@@ -1350,8 +1393,8 @@
         "alert_coordinates"
       ],
       "site_support": {
-        "mode": "external",
-        "detail": "The public event finder links seasonal events and available products for specific lines of sight."
+        "mode": "numerical",
+        "detail": "29,315 positioned events from the 2015–2025 main KMTNet lists can be claimed. The client fits source and lens alternatives with telescope-level holdout photometry when available."
       },
       "access": [
         {
@@ -1374,7 +1417,34 @@
       ],
       "check_ids": [
         "check-893cc0e05f9ab51c",
-        "check-d1469bbf0d20e650"
+        "check-d1469bbf0d20e650",
+        "check-2558c54e0ca1268e"
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/microlensing/inventory.json",
+          "sha256": "e7104865667f61d80b78bc766f063468c1baa19e6450aa507d1a943c14163a03",
+          "reviewed_on": "2026-11-29",
+          "summary": "KMTNet seasonal event counts and original release checksums."
+        },
+        {
+          "path": "/research/microlensing/known-control.json",
+          "sha256": "a3be2f7e50b308d0c7ad5d8b6b9350360381c15ecc13883175bc10e5d66e5f76",
+          "reviewed_on": "2026-11-29",
+          "summary": "Published planetary geometry tested on an independent telescope."
+        },
+        {
+          "path": "/research/microlensing/kmt-2019-blg-0001.json",
+          "sha256": "90242b337c073765c9ce548d2a7400edee5247deaabcf2d82438a957b1bc939a",
+          "reviewed_on": "2026-11-29",
+          "summary": "Blind event comparison for KMT-2019-BLG-0001."
+        },
+        {
+          "path": "/research/microlensing/kmt-2025-blg-0001.json",
+          "sha256": "93d7cab40710464524ee0699d85d98a4400420f68ff16ee7f721a99a31554a7d",
+          "reviewed_on": "2026-11-29",
+          "summary": "Blind event comparison for KMT-2025-BLG-0001."
+        }
       ]
     },
     {
@@ -2749,7 +2819,7 @@
       ],
       "site_support": {
         "mode": "numerical",
-        "detail": "Native resumable sky partitions query superwasptimeseries, fetch real archive products and run box-least-squares searches with a chronologically locked holdout. Timing and reduction: HJD UTC; per-point TAMFLUX2/FLAG checks."
+        "detail": "Consecutive native archive products are screened with multiple trial periods, a separate-night normalization search and independent later epochs. Period aliases, single dips and pairs can enter a shared follow-up queue. Previously examined archive products can be rechecked with the released detector."
       },
       "access": [
         {
@@ -2795,6 +2865,30 @@
           "reviewed_on": "2026-11-29",
           "summary": "8 recorded product checks. Example 1SWASP J011602.46-470249.2; screened, 868 held-out samples. See the report for each product, flags and period bounds.",
           "recorded_at": "2026-11-29T15:18:58.524830+00:00"
+        },
+        {
+          "path": "/research/ground-surveys/v2/superwasp-r019-d042.json",
+          "sha256": "9c1b2400a592eff78c0c19859d09e714f6334f947ffdeecf67ee7aaab6ec4bbe",
+          "reviewed_on": "2026-11-29",
+          "summary": "Original archive products rechecked with the multiple-hypothesis detector."
+        },
+        {
+          "path": "/research/calibration/summary.json",
+          "sha256": "acd7acc03424facadea474b0f5fad91225816f4cce5d4dd8206441acebe524be",
+          "reviewed_on": "2026-11-29",
+          "summary": "Matched detector sensitivity, false alarms and compute time on real observing cadences."
+        },
+        {
+          "path": "/research/calibration/opportunities.json",
+          "sha256": "8f7652637a410d149b738d06996d07ed616ce4c9fc8d818031b2041b2db959ca",
+          "reviewed_on": "2026-11-29",
+          "summary": "Measured observing windows and training noise for the calibration stars."
+        },
+        {
+          "path": "/research/cross-survey/kepler-1b.json",
+          "sha256": "067b53109615a4bfa3d51de1d78b0af8367cdda2aeb0029f92125379bab32dce",
+          "reviewed_on": "2026-11-29",
+          "summary": "Independent TESS observations distinguish the published TrES-2 b period from its half-period."
         }
       ],
       "archive_snapshot": {
@@ -2828,7 +2922,7 @@
       ],
       "site_support": {
         "mode": "numerical",
-        "detail": "Native resumable sky partitions query kelttimeseries, fetch real archive products and run box-least-squares searches with a chronologically locked holdout. Timing and reduction: archive BJD convention with documented precision; camera orientation and reduction version preserved."
+        "detail": "Consecutive native archive products are screened with multiple trial periods, a separate-night normalization search and independent later epochs. Period aliases, single dips and pairs can enter a shared follow-up queue. Previously examined archive products can be rechecked with the released detector."
       },
       "access": [
         {
@@ -2881,6 +2975,24 @@
           "reviewed_on": "2026-11-29",
           "summary": "4 recorded product checks. Example KELT_N02_lc_000001_V01_east; screened, 687 held-out samples. See the report for each product, flags and period bounds.",
           "recorded_at": "2026-11-29T15:18:59.203294+00:00"
+        },
+        {
+          "path": "/research/ground-surveys/v2/kelt-r000-d025.json",
+          "sha256": "e99a8b1f4b69c7fe7e177fb0353a3acad307e04ae52b8a5e4f3af3e1ace3cbec",
+          "reviewed_on": "2026-11-29",
+          "summary": "Original archive products rechecked with the multiple-hypothesis detector."
+        },
+        {
+          "path": "/research/calibration/summary.json",
+          "sha256": "acd7acc03424facadea474b0f5fad91225816f4cce5d4dd8206441acebe524be",
+          "reviewed_on": "2026-11-29",
+          "summary": "Matched detector sensitivity, false alarms and compute time on real observing cadences."
+        },
+        {
+          "path": "/research/calibration/opportunities.json",
+          "sha256": "8f7652637a410d149b738d06996d07ed616ce4c9fc8d818031b2041b2db959ca",
+          "reviewed_on": "2026-11-29",
+          "summary": "Measured observing windows and training noise for the calibration stars."
         }
       ],
       "archive_snapshot": {
@@ -2971,6 +3083,57 @@
       "check_ids": [
         "check-3a1e15798b253015",
         "check-149ff8cdcb8d4a11"
+      ]
+    },
+    {
+      "id": "soar-tess-speckle",
+      "name": "SOAR speckle imaging of TESS targets",
+      "operator": "SOAR / HRCam survey team",
+      "methods": [
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "false_positive_vetting",
+        "independent_followup",
+        "measurement_context"
+      ],
+      "data_types": [
+        "contrast_limits",
+        "companion_astrometry"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Look up SOAR I-band contrast at 0.15 and 1.0 arcsec by exact TIC identifier, including reported companions and observation flags."
+      },
+      "access": [
+        {
+          "type": "catalog",
+          "label": "Machine-readable SOAR table",
+          "url": "https://content.cld.iop.org/journals/1538-3881/162/5/192/revision1/ajac17f6t1_mrt.txt"
+        },
+        {
+          "type": "publication",
+          "label": "Published measurements and definitions",
+          "url": "https://doi.org/10.3847/1538-3881/ac17f6"
+        }
+      ],
+      "references": [
+        "https://doi.org/10.3847/1538-3881/ac17f6"
+      ],
+      "limitations": [
+        "The table reports I-band limits at two angular separations. Inferring completeness at other separations or a TESS-band contaminant depth requires further measurements."
+      ],
+      "check_ids": [
+        "check-4be874445cca55cb"
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/imaging/soar-example.json",
+          "sha256": "423691258fe6863b63cdce2e313244b8f3e1f4f64deef418431059e39bd0631a",
+          "reviewed_on": "2026-11-29",
+          "summary": "TIC 158623531 contrast limits and a measured companion at 0.422 arcsec."
+        }
       ]
     }
   ],
@@ -4565,6 +4728,76 @@
       "file_sha256": "16d0eed02993466ed6bdd6adf2faf38aadc8313c5ac8f3b14fd0612f3de5c94e",
       "bytes": 771840,
       "detail": "Original FITS bytes match the reference digest used in the public Tau Ceti reduction."
+    },
+    {
+      "source_ids": [
+        "soar-tess-speckle"
+      ],
+      "url": "https://content.cld.iop.org/journals/1538-3881/162/5/192/revision1/ajac17f6t1_mrt.txt",
+      "id": "check-4be874445cca55cb",
+      "check_type": "numerical_archive_product",
+      "verified": true,
+      "detail": "Parsed all 647 published rows and read measurement and companion fields.",
+      "checked_at": "2026-11-29T18:22:01.197735+00:00",
+      "sha256": "4afa44592d2c8bbe72b15c70f16d4d2685832e5e15ccc297a4d568b35677ea72",
+      "status_code": 200,
+      "response_type": "archive data"
+    },
+    {
+      "source_ids": [
+        "corot"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/ftp/cats/B/corot/files/N2-4.4/2007/02/06/EN2_STAR_CHR_0102890318_20070206T133547_20070402T070302.fits",
+      "id": "check-14a641b354edc41f",
+      "check_type": "numerical_archive_product",
+      "verified": true,
+      "detail": "Read 61,795 usable exposures from the original CoRoT-1 photometry.",
+      "checked_at": "2026-11-29T18:19:49.597310+00:00",
+      "sha256": "80e45efd205d4968c6acd648cb2cd947e5e33be39ca7323f0ee265b2039c833c",
+      "status_code": 200,
+      "response_type": "archive data"
+    },
+    {
+      "source_ids": [
+        "kmtnet"
+      ],
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2018/data/KB180748/pysis/KMTA01_I.pysis",
+      "id": "check-2558c54e0ca1268e",
+      "check_type": "numerical_archive_product",
+      "verified": true,
+      "detail": "Parsed and filtered the original telescope photometry for a published control.",
+      "checked_at": "2026-11-29T18:19:09.451000+00:00",
+      "sha256": "b6e6fc63d0c73b5953eb0a7545d2a8cbe4f120a904b057ceab839f6c22440de9",
+      "status_code": 200,
+      "response_type": "archive data"
+    },
+    {
+      "source_ids": [
+        "hgca"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CDE_ICRS%2Cplx%2CpmRA%2CpmDE%2CpmRAhg%2CpmDEhg%2Cchi2&-out.max=unlimited",
+      "id": "check-bba5f6b602035ecd",
+      "check_type": "numerical_archive_product",
+      "verified": true,
+      "detail": "Reconciled all 115,346 Hipparcos–Gaia EDR3 catalog pairs and evaluated the catalog motion statistic.",
+      "checked_at": "2026-11-29T18:13:28.290265+00:00",
+      "sha256": "69a709e97b6afe57948fa5b35356a61eff3f4d954ad21923fcd6b80925b13912",
+      "status_code": 200,
+      "response_type": "archive data"
+    },
+    {
+      "source_ids": [
+        "hgca"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CDE_ICRS%2Cplx%2CpmRA%2CpmDE%2CpmRAhg%2CpmDEhg%2Cchi2&-out.max=unlimited&HIP=8102",
+      "id": "check-0248428206833606",
+      "check_type": "numerical_archive_product",
+      "verified": true,
+      "detail": "Measured proper-motion and projected velocity difference for HIP 8102 (Tau Ceti).",
+      "checked_at": "2026-11-29T18:18:53.780497+00:00",
+      "sha256": "6db9d8e56b9347e3f20f1ef69d46d683be07dba508f7785cdf784030877e3b15",
+      "status_code": 200,
+      "response_type": "archive data"
     }
   ],
   "check_notes": "A documentation_or_portal check establishes reachability of the linked page. A catalog_query or observation_query checks the indicated response marker or source. An unavailable or timed-out request describes that dated attempt. A successful request does not imply global archive coverage."

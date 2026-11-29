@@ -1,0 +1,1081 @@
+{
+  "survey": "superwasp",
+  "query_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+TOP+33+sourceid%2Cra%2Cdec%2Cnpts%2Ctile%2Chjdstart%2Chjdstop+FROM+superwasptimeseries+WHERE+ra+%3E%3D+19+AND+ra+%3C+20+AND+dec+%3E%3D+-48+AND+dec+%3C+-47+ORDER+BY+sourceid&format=json",
+  "started_utc": "2026-11-29T18:18:02.044715+00:00",
+  "software": {
+    "astropy": "7.1.1",
+    "numpy": "1.26.4",
+    "worker_sha256": "39a5c64b4da09777d1175349a04add47005ec817c4585c318f01f236f44113f2",
+    "hypothesis_sha256": "4bda08a8c6c0ffd0a871e45005bd59a30146f6a6ba23d71a2ba4e084a18920ba"
+  },
+  "checkpoint": {
+    "previous_cursor": null,
+    "objects": [
+      {
+        "key": "1SWASP J011602.46-470249.2",
+        "object_id": "1SWASP J011602.46-470249.2",
+        "ra": 19.010272,
+        "dec": -47.047008,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011602.46-470249.2_lc.tbl",
+        "sha256": "d7acecc29cef8a8c923e6e6f953aba147825ed165f6796429ea8106bb7eca5e1",
+        "samples": 3328,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      },
+      {
+        "key": "1SWASP J011616.35-470453.6",
+        "object_id": "1SWASP J011616.35-470453.6",
+        "ra": 19.06815,
+        "dec": -47.081572,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011616.35-470453.6_lc.tbl",
+        "sha256": "d21c8429449a4490f04d6979465f2b05bb094fab2fe41effec6ee71eb34ea6a0",
+        "samples": 3,
+        "status": "insufficient",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+      },
+      {
+        "key": "1SWASP J011620.18-470453.6",
+        "object_id": "1SWASP J011620.18-470453.6",
+        "ra": 19.084086,
+        "dec": -47.081569,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011620.18-470453.6_lc.tbl",
+        "sha256": "19c09b3743af0ea89e9d6dcba6eb1d4fa5d77779a2798d1e3d279151cc72f47f",
+        "samples": 3,
+        "status": "insufficient",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+      },
+      {
+        "key": "1SWASP J011631.19-470457.9",
+        "object_id": "1SWASP J011631.19-470457.9",
+        "ra": 19.129986,
+        "dec": -47.082764,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011631.19-470457.9_lc.tbl",
+        "sha256": "a7f8add191f0a6b803618450b4b1abcee88c7804e9cd0422b0e730e6b548344b",
+        "samples": 2,
+        "status": "insufficient",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+      },
+      {
+        "key": "1SWASP J011645.22-470054.8",
+        "object_id": "1SWASP J011645.22-470054.8",
+        "ra": 19.188422,
+        "dec": -47.015239,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011645.22-470054.8_lc.tbl",
+        "sha256": "6e65cc8c290ef98241a79b5151e4fcf237513cd500a51c1c8c40c83ca1642f34",
+        "samples": 6312,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      },
+      {
+        "key": "1SWASP J011712.55-470211.1",
+        "object_id": "1SWASP J011712.55-470211.1",
+        "ra": 19.302314,
+        "dec": -47.036431,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011712.55-470211.1_lc.tbl",
+        "sha256": "af347643f82aee8b753a1f64ee7f99cd7d403d770ac581443cab57a3574788ed",
+        "samples": 3619,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      },
+      {
+        "key": "1SWASP J011727.88-470102.9",
+        "object_id": "1SWASP J011727.88-470102.9",
+        "ra": 19.366172,
+        "dec": -47.017475,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011727.88-470102.9_lc.tbl",
+        "sha256": "427af4bc0bdad0c2bb65a0e83cd4558f68ec60050b63124e159949a60fc7317e",
+        "samples": 3498,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      },
+      {
+        "key": "1SWASP J011746.86-470031.3",
+        "object_id": "1SWASP J011746.86-470031.3",
+        "ra": 19.445283,
+        "dec": -47.008714,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011746.86-470031.3_lc.tbl",
+        "sha256": "30a3b8b4bcc86c282f33ad48d5417c22e7cbf64bf0d2cc043ea5caf6d10b4b81",
+        "samples": 1338,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      }
+    ],
+    "exhausted": true
+  },
+  "results": [
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011602.46-470249.2",
+        "ra": 19.010272,
+        "dec": -47.047008,
+        "npts": 3328,
+        "tile": "tile018042",
+        "hjdstart": 2453904.681308,
+        "hjdstop": 2454448.288148
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011602.46-470249.2_lc.tbl",
+      "sha256": "d7acecc29cef8a8c923e6e6f953aba147825ed165f6796429ea8106bb7eca5e1",
+      "archive_rows": 3328,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 3328,
+      "uncorrected_rows": 0,
+      "samples": 3328,
+      "discarded": 0,
+      "first_archive_day": 2453904.681308,
+      "last_archive_day": 2454448.288148,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9971196589810254,
+        "epoch_archive_day": 2453904.801308,
+        "duration_hours": 5.76,
+        "depth_ppm": 47715.447514385654,
+        "train_bls_depth_snr": 3.9774365693161964,
+        "near_solar_or_sidereal_alias": true,
+        "train_events": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "locked_holdout": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 0.9971196589810254,
+          "epoch_archive_day": 2453904.801308,
+          "duration_hours": 5.76,
+          "depth_ppm": 47715.447514385654,
+          "train_bls_depth_snr": 3.9774365693161964,
+          "near_solar_or_sidereal_alias": true,
+          "train_events": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 14.91946553880624,
+          "epoch_archive_day": 2453907.073808,
+          "duration_hours": 0.96,
+          "depth_ppm": 406840.6468856105,
+          "train_bls_depth_snr": 5.045252251019745,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 796017.0929985105,
+            "event_score": 1.0482457708702162,
+            "odd_depth_ppm": 796017.0929985105,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 2,
+            "positive_events": 0,
+            "median_depth_ppm": -108828.26133219837,
+            "event_score": -0.6179491674896185,
+            "odd_depth_ppm": -211735.26282187694,
+            "even_depth_ppm": -5921.259842519788
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 644,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.9243267444674116,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 2460,
+      "holdout_samples": 868,
+      "train_nights": 90,
+      "holdout_nights": 30,
+      "holdout_start_archive_day": 2454411.0,
+      "training_noise_floor_relative": 0.08486719175994895,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011616.35-470453.6",
+        "ra": 19.06815,
+        "dec": -47.081572,
+        "npts": 3,
+        "tile": "tile018042",
+        "hjdstart": 2453965.568171,
+        "hjdstop": 2453965.612894
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011616.35-470453.6_lc.tbl",
+      "sha256": "d21c8429449a4490f04d6979465f2b05bb094fab2fe41effec6ee71eb34ea6a0",
+      "archive_rows": 3,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 3,
+      "uncorrected_rows": 0,
+      "samples": 3,
+      "discarded": 0,
+      "first_archive_day": 2453965.568171,
+      "last_archive_day": 2453965.612894,
+      "status": "insufficient",
+      "sparse_events": [],
+      "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011620.18-470453.6",
+        "ra": 19.084086,
+        "dec": -47.081569,
+        "npts": 3,
+        "tile": "tile018042",
+        "hjdstart": 2453965.568171,
+        "hjdstop": 2453965.612894
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011620.18-470453.6_lc.tbl",
+      "sha256": "19c09b3743af0ea89e9d6dcba6eb1d4fa5d77779a2798d1e3d279151cc72f47f",
+      "archive_rows": 3,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 3,
+      "uncorrected_rows": 0,
+      "samples": 3,
+      "discarded": 0,
+      "first_archive_day": 2453965.568171,
+      "last_archive_day": 2453965.612894,
+      "status": "insufficient",
+      "sparse_events": [],
+      "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011631.19-470457.9",
+        "ra": 19.129986,
+        "dec": -47.082764,
+        "npts": 2,
+        "tile": "tile018042",
+        "hjdstart": 2453965.612465,
+        "hjdstop": 2453965.612894
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011631.19-470457.9_lc.tbl",
+      "sha256": "a7f8add191f0a6b803618450b4b1abcee88c7804e9cd0422b0e730e6b548344b",
+      "archive_rows": 2,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 2,
+      "uncorrected_rows": 0,
+      "samples": 2,
+      "discarded": 0,
+      "first_archive_day": 2453965.612465,
+      "last_archive_day": 2453965.612894,
+      "status": "insufficient",
+      "sparse_events": [],
+      "detail": "Fewer than nine usable timestamps for a locally bracketed dimming."
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011645.22-470054.8",
+        "ra": 19.188422,
+        "dec": -47.015239,
+        "npts": 6312,
+        "tile": "tile018042",
+        "hjdstart": 2453891.67816,
+        "hjdstop": 2454449.352118
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011645.22-470054.8_lc.tbl",
+      "sha256": "6e65cc8c290ef98241a79b5151e4fcf237513cd500a51c1c8c40c83ca1642f34",
+      "archive_rows": 6312,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 6312,
+      "uncorrected_rows": 0,
+      "samples": 6312,
+      "discarded": 0,
+      "first_archive_day": 2453891.67816,
+      "last_archive_day": 2454449.352118,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9971287315391084,
+        "epoch_archive_day": 2453891.9831600003,
+        "duration_hours": 1.44,
+        "depth_ppm": 816647.234298466,
+        "train_bls_depth_snr": 43.50393451585005,
+        "near_solar_or_sidereal_alias": true,
+        "train_events": {
+          "sampled_events": 4,
+          "positive_events": 3,
+          "median_depth_ppm": 816139.9584522516,
+          "event_score": 12.433309494673463,
+          "odd_depth_ppm": 782014.4659409492,
+          "even_depth_ppm": 887551.0506907786
+        },
+        "locked_holdout": {
+          "sampled_events": 11,
+          "positive_events": 4,
+          "median_depth_ppm": -6259.313515015075,
+          "event_score": -0.6878850425674488,
+          "odd_depth_ppm": 2762.167554870798,
+          "even_depth_ppm": -40796.668603035876
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 0.9971287315391084,
+          "epoch_archive_day": 2453891.9831600003,
+          "duration_hours": 1.44,
+          "depth_ppm": 816647.234298466,
+          "train_bls_depth_snr": 43.50393451585005,
+          "near_solar_or_sidereal_alias": true,
+          "train_events": {
+            "sampled_events": 4,
+            "positive_events": 3,
+            "median_depth_ppm": 816139.9584522516,
+            "event_score": 12.433309494673463,
+            "odd_depth_ppm": 782014.4659409492,
+            "even_depth_ppm": 887551.0506907786
+          },
+          "locked_holdout": {
+            "sampled_events": 11,
+            "positive_events": 4,
+            "median_depth_ppm": -6259.313515015075,
+            "event_score": -0.6878850425674488,
+            "odd_depth_ppm": 2762.167554870798,
+            "even_depth_ppm": -40796.668603035876
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 322,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.9021326234036678,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 4737,
+      "holdout_samples": 1575,
+      "train_nights": 111,
+      "holdout_nights": 38,
+      "holdout_start_archive_day": 2454405.0,
+      "training_noise_floor_relative": 0.09182136892885104,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011712.55-470211.1",
+        "ra": 19.302314,
+        "dec": -47.036431,
+        "npts": 3620,
+        "tile": "tile018042",
+        "hjdstart": 2453897.686215,
+        "hjdstop": 2454448.299873
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011712.55-470211.1_lc.tbl",
+      "sha256": "af347643f82aee8b753a1f64ee7f99cd7d403d770ac581443cab57a3574788ed",
+      "archive_rows": 3620,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 3620,
+      "uncorrected_rows": 0,
+      "samples": 3619,
+      "discarded": 1,
+      "first_archive_day": 2453897.686215,
+      "last_archive_day": 2454448.299873,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9970738067624496,
+        "epoch_archive_day": 2453897.9512150004,
+        "duration_hours": 1.92,
+        "depth_ppm": 814459.800745999,
+        "train_bls_depth_snr": 52.8908674650288,
+        "near_solar_or_sidereal_alias": true,
+        "train_events": {
+          "sampled_events": 9,
+          "positive_events": 8,
+          "median_depth_ppm": 904539.1250261808,
+          "event_score": 18.035140178251023,
+          "odd_depth_ppm": 775213.2375808428,
+          "even_depth_ppm": 909529.6365171141
+        },
+        "locked_holdout": {
+          "sampled_events": 3,
+          "positive_events": 1,
+          "median_depth_ppm": -19639.94440177963,
+          "event_score": -0.200529011284364,
+          "odd_depth_ppm": -10967.002837032447,
+          "even_depth_ppm": -19639.94440177963
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 0.9970738067624496,
+          "epoch_archive_day": 2453897.9512150004,
+          "duration_hours": 1.92,
+          "depth_ppm": 814459.800745999,
+          "train_bls_depth_snr": 52.8908674650288,
+          "near_solar_or_sidereal_alias": true,
+          "train_events": {
+            "sampled_events": 9,
+            "positive_events": 8,
+            "median_depth_ppm": 904539.1250261808,
+            "event_score": 18.035140178251023,
+            "odd_depth_ppm": 775213.2375808428,
+            "even_depth_ppm": 909529.6365171141
+          },
+          "locked_holdout": {
+            "sampled_events": 3,
+            "positive_events": 1,
+            "median_depth_ppm": -19639.94440177963,
+            "event_score": -0.200529011284364,
+            "odd_depth_ppm": -10967.002837032447,
+            "even_depth_ppm": -19639.94440177963
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 0.9752424850966985,
+          "epoch_archive_day": 2453898.3637150005,
+          "duration_hours": 1.92,
+          "depth_ppm": 496203.4655932427,
+          "train_bls_depth_snr": 36.97558361856111,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 9,
+            "positive_events": 9,
+            "median_depth_ppm": 416729.1617743194,
+            "event_score": 10.840418999703603,
+            "odd_depth_ppm": 544739.304006753,
+            "even_depth_ppm": 344574.0960529071
+          },
+          "locked_holdout": {
+            "sampled_events": 3,
+            "positive_events": 2,
+            "median_depth_ppm": 20378.397933472625,
+            "event_score": 0.2536900120047114,
+            "odd_depth_ppm": 20378.397933472625,
+            "even_depth_ppm": 14620.078827613792
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 6.373593135331079,
+          "epoch_archive_day": 2453902.693715,
+          "duration_hours": 2.4000000000000004,
+          "depth_ppm": 651273.5114421751,
+          "train_bls_depth_snr": 30.5563615016412,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 752848.2187624952,
+            "event_score": 9.428493450528702,
+            "odd_depth_ppm": 547443.6560272659,
+            "even_depth_ppm": 958252.7814977245
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 12.262052050297628,
+          "epoch_archive_day": 2453907.8937150002,
+          "duration_hours": 1.92,
+          "depth_ppm": 837840.8207064898,
+          "train_bls_depth_snr": 29.7441423541399,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 759873.1744933642,
+            "event_score": 7.670364956322777,
+            "odd_depth_ppm": 961383.8942872193,
+            "even_depth_ppm": 558362.4546995093
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 2415,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.8616748564767144,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 2703,
+      "holdout_samples": 916,
+      "train_nights": 97,
+      "holdout_nights": 33,
+      "holdout_start_archive_day": 2454411.0,
+      "training_noise_floor_relative": 0.11292240557505454,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011727.88-470102.9",
+        "ra": 19.366172,
+        "dec": -47.017475,
+        "npts": 3498,
+        "tile": "tile018042",
+        "hjdstart": 2453891.685428,
+        "hjdstop": 2454437.281516
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011727.88-470102.9_lc.tbl",
+      "sha256": "427af4bc0bdad0c2bb65a0e83cd4558f68ec60050b63124e159949a60fc7317e",
+      "archive_rows": 3498,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 3498,
+      "uncorrected_rows": 0,
+      "samples": 3498,
+      "discarded": 0,
+      "first_archive_day": 2453891.685428,
+      "last_archive_day": 2454437.281516,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9964960688083955,
+        "epoch_archive_day": 2453892.212928,
+        "duration_hours": 2.88,
+        "depth_ppm": 495672.3323107284,
+        "train_bls_depth_snr": 86.03065858315642,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 8,
+          "positive_events": 6,
+          "median_depth_ppm": 595070.3544104574,
+          "event_score": 13.145274282719203,
+          "odd_depth_ppm": 595070.3544104574,
+          "even_depth_ppm": -147937.45637097678
+        },
+        "locked_holdout": {
+          "sampled_events": 5,
+          "positive_events": 5,
+          "median_depth_ppm": 73823.30320982788,
+          "event_score": 3.807858797116107,
+          "odd_depth_ppm": 68831.63126387271,
+          "even_depth_ppm": 94804.81268197804
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 0.9964960688083955,
+          "epoch_archive_day": 2453892.212928,
+          "duration_hours": 2.88,
+          "depth_ppm": 495672.3323107284,
+          "train_bls_depth_snr": 86.03065858315642,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 8,
+            "positive_events": 6,
+            "median_depth_ppm": 595070.3544104574,
+            "event_score": 13.145274282719203,
+            "odd_depth_ppm": 595070.3544104574,
+            "even_depth_ppm": -147937.45637097678
+          },
+          "locked_holdout": {
+            "sampled_events": 5,
+            "positive_events": 5,
+            "median_depth_ppm": 73823.30320982788,
+            "event_score": 3.807858797116107,
+            "odd_depth_ppm": 68831.63126387271,
+            "even_depth_ppm": 94804.81268197804
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 14.018150391123319,
+          "epoch_archive_day": 2453902.892928,
+          "duration_hours": 3.3600000000000003,
+          "depth_ppm": 463470.2809259041,
+          "train_bls_depth_snr": 62.79685830779062,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 582958.268415504,
+            "event_score": 14.14213562373095,
+            "odd_depth_ppm": 527658.0346981989,
+            "even_depth_ppm": 638258.5021328091
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 644,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.8197044601324985,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 2642,
+      "holdout_samples": 856,
+      "train_nights": 97,
+      "holdout_nights": 33,
+      "holdout_start_archive_day": 2454386.0,
+      "training_noise_floor_relative": 0.04510546824673021,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    },
+    {
+      "archive_row": {
+        "sourceid": "1SWASP J011746.86-470031.3",
+        "ra": 19.445283,
+        "dec": -47.008714,
+        "npts": 1338,
+        "tile": "tile018042",
+        "hjdstart": 2453891.678148,
+        "hjdstop": 2454387.263414
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile018042/1SWASP_J011746.86-470031.3_lc.tbl",
+      "sha256": "30a3b8b4bcc86c282f33ad48d5417c22e7cbf64bf0d2cc043ea5caf6d10b4b81",
+      "archive_rows": 1338,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "time_system": "HJD_UTC",
+      "photometry": "TAMFLUX2 in micro-Vega; FLAG 32 corrected, FLAG 0 uses pipeline flux",
+      "corrected_rows": 1338,
+      "uncorrected_rows": 0,
+      "samples": 1338,
+      "discarded": 0,
+      "first_archive_day": 2453891.678148,
+      "last_archive_day": 2454387.263414,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9957172892407145,
+        "epoch_archive_day": 2453891.798148,
+        "duration_hours": 5.76,
+        "depth_ppm": 83730.02307095882,
+        "train_bls_depth_snr": 10.409447965069301,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "locked_holdout": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 0.7577470684500001,
+          "epoch_archive_day": 2453892.130648,
+          "duration_hours": 0.96,
+          "depth_ppm": 24608.279844189306,
+          "train_bls_depth_snr": 5.301970285726183,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 34231.77312254033,
+            "event_score": 1.7114926923616565,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 34231.77312254033
+          },
+          "locked_holdout": {
+            "sampled_events": 6,
+            "positive_events": 4,
+            "median_depth_ppm": 800024.455774493,
+            "event_score": 0.7794627741165902,
+            "odd_depth_ppm": -408151.77456509264,
+            "even_depth_ppm": 908141.6766969153
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 6.515071959137368,
+          "epoch_archive_day": 2453894.845648,
+          "duration_hours": 1.92,
+          "depth_ppm": 34614.71339944517,
+          "train_bls_depth_snr": 5.206545739054372,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 0.7809552234345273,
+          "epoch_archive_day": 2453891.943148,
+          "duration_hours": 0.96,
+          "depth_ppm": 27899.31922818682,
+          "train_bls_depth_snr": 5.1079088469779705,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 24598.451960744504,
+            "event_score": 1.7392756972489445,
+            "odd_depth_ppm": 32373.585058761422,
+            "even_depth_ppm": 16823.31886272759
+          },
+          "locked_holdout": {
+            "sampled_events": 5,
+            "positive_events": 3,
+            "median_depth_ppm": 882382.3756136484,
+            "event_score": 0.959051980788803,
+            "odd_depth_ppm": 882382.3756136484,
+            "even_depth_ppm": 294090.14826735924
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 1.2781389209498584,
+          "epoch_archive_day": 2453892.1481480002,
+          "duration_hours": 0.96,
+          "depth_ppm": 27554.12416375362,
+          "train_bls_depth_snr": 5.034073008340533,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 20369.518863629255,
+            "event_score": 1.2347704548749032,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 20369.518863629255
+          },
+          "locked_holdout": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 1772968.8093080705,
+            "event_score": 10.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 1772968.8093080705
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 1.6823831257917257,
+          "epoch_archive_day": 2453893.058148,
+          "duration_hours": 0.96,
+          "depth_ppm": 27089.787538908247,
+          "train_bls_depth_snr": 4.9981043060005055,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 23568.37924707772,
+            "event_score": 1.3940777788350562,
+            "odd_depth_ppm": 29771.580812247288,
+            "even_depth_ppm": 17365.17768190815
+          },
+          "locked_holdout": {
+            "sampled_events": 1,
+            "positive_events": 0,
+            "median_depth_ppm": -86959.7753224327,
+            "event_score": -0.478594189967461,
+            "odd_depth_ppm": -86959.7753224327,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 0.8593392562276467,
+          "epoch_archive_day": 2453892.493148,
+          "duration_hours": 0.96,
+          "depth_ppm": 24280.5206624903,
+          "train_bls_depth_snr": 4.956944564650914,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 2334.681218416068,
+            "event_score": 0.11672751598374062,
+            "odd_depth_ppm": 2334.681218416068,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 4,
+            "positive_events": 1,
+            "median_depth_ppm": -113382.40266150967,
+            "event_score": -1.4209222491734375,
+            "odd_depth_ppm": -16067.331142456842,
+            "even_depth_ppm": -909032.6332445262
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 2093,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.8616161053172665,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 545,
+      "holdout_samples": 793,
+      "train_nights": 51,
+      "holdout_nights": 18,
+      "holdout_start_archive_day": 2454360.0,
+      "training_noise_floor_relative": 0.020001121404324872,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    }
+  ],
+  "blocked": null,
+  "scope": "One reduction per native archive product. Coincident east/west or raw/TFA reductions require cross-matching. Multiple peaks and one residual pass are tested on later observing dates. Localized single/double dips have no inferred period. The bounded period and duration grids, window function, red noise and blends limit sensitivity. The thresholds are screening diagnostics without a calibrated false-alarm probability. Epochs use the declared native archive clock and must be converted before cross-instrument fitting.",
+  "archive_doi": "10.26133/NEA9",
+  "time_reference": "https://exoplanetarchive.ipac.caltech.edu/docs/SuperWASPProcessing.html",
+  "flag_reference": "https://doi.org/10.1051/0004-6361/201015655",
+  "target": "superwasp-r019-d042",
+  "partition_key": "superwasp-r019-d042",
+  "inventory_version": "3f6f93ae6f43c5c3b374139e4b2273149ebe57cd1b67fbd7df127d0f6c3c53a7"
+}

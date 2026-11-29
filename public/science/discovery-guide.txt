@@ -64,3 +64,14 @@ For KPF use the reduced-product index and the separate level-2 downloader:
 python science/kpf_velocities.py --manifest tau-ceti-inputs.json --output kpf-results
 The example manifest is at /research/kpf/tau-ceti-inputs.json. Its
 velocity-report.json lists source and calibration checks and the number of nights.
+
+Compare ground-survey periods using science/cross_survey.py --case case.json
+--output independent-check.json. Download the case from /api/anomaly_queue?id=ID.
+The result records clock conversions, observing gaps, predicted dips and whether
+an alternative period predicts extra dips in independent exposures.
+
+CoRoT N2-4.4 hosts can be claimed with --mission CoRoT. KMTNet has a separate
+event workflow with --mission KMTNet. See /science/microlensing-guide.txt.
+To inspect measured astrometric acceleration run science/hgca.py --hip HIP_NUMBER
+--output motion.json. Calibration data and observing-window opportunity estimates
+are available at /impact.

@@ -1,0 +1,1603 @@
+{
+  "all": {
+    "current": {
+      "aggregate_job_wall_seconds": 920.972,
+      "blind_injections": 153,
+      "cpu_seconds": 790.666,
+      "distinct_stars": 51,
+      "injections_recovered_per_cpu_hour_on_this_workload": 4.55,
+      "per_case": {
+        "cadence_positive": {
+          "adequately_sampled_at_true_clock": 29,
+          "host_wilson_95": [
+            0.0681,
+            0.2572
+          ],
+          "recovered": 7,
+          "trials": 51
+        },
+        "daily_artifact": {
+          "adequately_sampled_at_true_clock": 10,
+          "host_wilson_95": [
+            0,
+            0.07
+          ],
+          "recovered": 0,
+          "trials": 51
+        },
+        "deep": {
+          "adequately_sampled_at_true_clock": 4,
+          "host_wilson_95": [
+            0.0035,
+            0.103
+          ],
+          "recovered": 1,
+          "trials": 51
+        },
+        "shallow": {
+          "adequately_sampled_at_true_clock": 6,
+          "host_wilson_95": [
+            0,
+            0.07
+          ],
+          "recovered": 0,
+          "trials": 51
+        }
+      },
+      "randomized_alert_fraction_wilson_95": [
+        0,
+        0.07
+      ],
+      "randomized_controls": 51,
+      "randomized_periodic_alerts": 0,
+      "randomized_queued_sparse_alerts_by_class": {
+        "event_pair": 0,
+        "single_event": 1
+      },
+      "randomized_stars_with_sparse_alerts": 1,
+      "randomized_stars_with_window_alias_alerts": 0,
+      "recovered": 1,
+      "unmodified_periodic_alerts": 0,
+      "unmodified_queued_sparse_alerts_by_class": {
+        "event_pair": 0,
+        "single_event": 1
+      },
+      "unmodified_sparse_event_alerts": 1,
+      "unmodified_stars_with_window_alias_alerts": 0
+    },
+    "released_v6": {
+      "aggregate_job_wall_seconds": 161.754,
+      "blind_injections": 153,
+      "cpu_seconds": 137.915,
+      "distinct_stars": 51,
+      "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+      "per_case": {
+        "cadence_positive": {
+          "adequately_sampled_at_true_clock": 29,
+          "host_wilson_95": [
+            0.0681,
+            0.2572
+          ],
+          "recovered": 7,
+          "trials": 51
+        },
+        "daily_artifact": {
+          "adequately_sampled_at_true_clock": 10,
+          "host_wilson_95": [
+            0,
+            0.07
+          ],
+          "recovered": 0,
+          "trials": 51
+        },
+        "deep": {
+          "adequately_sampled_at_true_clock": 4,
+          "host_wilson_95": [
+            0,
+            0.07
+          ],
+          "recovered": 0,
+          "trials": 51
+        },
+        "shallow": {
+          "adequately_sampled_at_true_clock": 6,
+          "host_wilson_95": [
+            0,
+            0.07
+          ],
+          "recovered": 0,
+          "trials": 51
+        }
+      },
+      "randomized_alert_fraction_wilson_95": [
+        0,
+        0.07
+      ],
+      "randomized_controls": 51,
+      "randomized_periodic_alerts": 0,
+      "randomized_queued_sparse_alerts_by_class": {
+        "event_pair": 0,
+        "single_event": 0
+      },
+      "randomized_stars_with_sparse_alerts": 0,
+      "randomized_stars_with_window_alias_alerts": 0,
+      "recovered": 0,
+      "unmodified_periodic_alerts": 0,
+      "unmodified_queued_sparse_alerts_by_class": {
+        "event_pair": 0,
+        "single_event": 0
+      },
+      "unmodified_sparse_event_alerts": 0,
+      "unmodified_stars_with_window_alias_alerts": 0
+    }
+  },
+  "baseline_git_commit": "3c0e490de650de548355c28406c078bca6f8c2de",
+  "cases": [
+    "native",
+    "night_randomized",
+    "shallow",
+    "deep",
+    "daily_artifact",
+    "cadence_positive"
+  ],
+  "client_hashes": {
+    "ground-recovery.py": "7b52bed0e77c502dd7eb545b8eeaf684fb085ba23aa114a8d38d6df064062d6b",
+    "ground_hypotheses.py": "4bda08a8c6c0ffd0a871e45005bd59a30146f6a6ba23d71a2ba4e084a18920ba",
+    "ground_surveys.py": "39a5c64b4da09777d1175349a04add47005ec817c4585c318f01f236f44113f2"
+  },
+  "cohorts": {
+    "bright_supplement": {
+      "current": {
+        "aggregate_job_wall_seconds": 336.006,
+        "blind_injections": 48,
+        "cpu_seconds": 292.063,
+        "distinct_stars": 16,
+        "injections_recovered_per_cpu_hour_on_this_workload": 12.33,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 10,
+            "host_wilson_95": [
+              0.1416,
+              0.556
+            ],
+            "recovered": 5,
+            "trials": 16
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 6,
+            "host_wilson_95": [
+              0,
+              0.1936
+            ],
+            "recovered": 0,
+            "trials": 16
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0.0111,
+              0.2833
+            ],
+            "recovered": 1,
+            "trials": 16
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.1936
+            ],
+            "recovered": 0,
+            "trials": 16
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1936
+        ],
+        "randomized_controls": 16,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "randomized_stars_with_sparse_alerts": 1,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 1,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "unmodified_sparse_event_alerts": 1,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 57.792,
+        "blind_injections": 48,
+        "cpu_seconds": 49.893,
+        "distinct_stars": 16,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 10,
+            "host_wilson_95": [
+              0.1416,
+              0.556
+            ],
+            "recovered": 5,
+            "trials": 16
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 6,
+            "host_wilson_95": [
+              0,
+              0.1936
+            ],
+            "recovered": 0,
+            "trials": 16
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.1936
+            ],
+            "recovered": 0,
+            "trials": 16
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.1936
+            ],
+            "recovered": 0,
+            "trials": 16
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1936
+        ],
+        "randomized_controls": 16,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "initial": {
+      "current": {
+        "aggregate_job_wall_seconds": 385.148,
+        "blind_injections": 72,
+        "cpu_seconds": 320.896,
+        "distinct_stars": 24,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.138
+        ],
+        "randomized_controls": 24,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 68.294,
+        "blind_injections": 72,
+        "cpu_seconds": 55.741,
+        "distinct_stars": 24,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.138
+            ],
+            "recovered": 0,
+            "trials": 24
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.138
+        ],
+        "randomized_controls": 24,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "reserved_bright": {
+      "current": {
+        "aggregate_job_wall_seconds": 199.819,
+        "blind_injections": 33,
+        "cpu_seconds": 177.706,
+        "distinct_stars": 11,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0.0514,
+              0.477
+            ],
+            "recovered": 2,
+            "trials": 11
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.2588
+        ],
+        "randomized_controls": 11,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 35.668,
+        "blind_injections": 33,
+        "cpu_seconds": 32.281,
+        "distinct_stars": 11,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0.0514,
+              0.477
+            ],
+            "recovered": 2,
+            "trials": 11
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.2588
+            ],
+            "recovered": 0,
+            "trials": 11
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.2588
+        ],
+        "randomized_controls": 11,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    }
+  },
+  "controls": "Unmodified originals may contain real variability. Randomized-night residual-sign controls preserve cadences, noise amplitudes and some systematics and are one empirical null, not a population false-discovery rate.",
+  "evaluation_by_profile": {
+    "kelt-bright": {
+      "current": {
+        "aggregate_job_wall_seconds": 132.388,
+        "blind_injections": 21,
+        "cpu_seconds": 107.982,
+        "distinct_stars": 7,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.3543
+        ],
+        "randomized_controls": 7,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 20.323,
+        "blind_injections": 21,
+        "cpu_seconds": 16.324,
+        "distinct_stars": 7,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3543
+            ],
+            "recovered": 0,
+            "trials": 7
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.3543
+        ],
+        "randomized_controls": 7,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "kelt-rich": {
+      "current": {
+        "aggregate_job_wall_seconds": 137.555,
+        "blind_injections": 18,
+        "cpu_seconds": 112.541,
+        "distinct_stars": 6,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.3903
+        ],
+        "randomized_controls": 6,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 21.313,
+        "blind_injections": 18,
+        "cpu_seconds": 16.947,
+        "distinct_stars": 6,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.3903
+            ],
+            "recovered": 0,
+            "trials": 6
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.3903
+        ],
+        "randomized_controls": 6,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "superwasp-bright": {
+      "current": {
+        "aggregate_job_wall_seconds": 246.548,
+        "blind_injections": 36,
+        "cpu_seconds": 226.118,
+        "distinct_stars": 12,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "recovered": 6,
+            "trials": 12
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.2425
+        ],
+        "randomized_controls": 12,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "randomized_stars_with_sparse_alerts": 1,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "unmodified_sparse_event_alerts": 1,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 45.64,
+        "blind_injections": 36,
+        "cpu_seconds": 42.233,
+        "distinct_stars": 12,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.2538,
+              0.7462
+            ],
+            "recovered": 6,
+            "trials": 12
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0.0,
+              0.2425
+            ],
+            "recovered": 0,
+            "trials": 12
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.2425
+        ],
+        "randomized_controls": 12,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "superwasp-other": {
+      "current": {
+        "aggregate_job_wall_seconds": 35.54,
+        "blind_injections": 9,
+        "cpu_seconds": 28.365,
+        "distinct_stars": 3,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.5615
+        ],
+        "randomized_controls": 3,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 5.89,
+        "blind_injections": 9,
+        "cpu_seconds": 4.863,
+        "distinct_stars": 3,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0.0,
+              0.5615
+            ],
+            "recovered": 0,
+            "trials": 3
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0.0,
+          0.5615
+        ],
+        "randomized_controls": 3,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "superwasp-rich": {
+      "current": {
+        "aggregate_job_wall_seconds": 36.56,
+        "blind_injections": 6,
+        "cpu_seconds": 30.452,
+        "distinct_stars": 2,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.6576
+        ],
+        "randomized_controls": 2,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 6.437,
+        "blind_injections": 6,
+        "cpu_seconds": 5.691,
+        "distinct_stars": 2,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 0,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.6576
+            ],
+            "recovered": 0,
+            "trials": 2
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.6576
+        ],
+        "randomized_controls": 2,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    }
+  },
+  "folds": {
+    "calibration": {
+      "current": {
+        "aggregate_job_wall_seconds": 332.382,
+        "blind_injections": 63,
+        "cpu_seconds": 285.207,
+        "distinct_stars": 21,
+        "injections_recovered_per_cpu_hour_on_this_workload": 12.62,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.0085,
+              0.2267
+            ],
+            "recovered": 1,
+            "trials": 21
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0,
+              0.1546
+            ],
+            "recovered": 0,
+            "trials": 21
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0.0085,
+              0.2267
+            ],
+            "recovered": 1,
+            "trials": 21
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.1546
+            ],
+            "recovered": 0,
+            "trials": 21
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1546
+        ],
+        "randomized_controls": 21,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 1,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 62.15,
+        "blind_injections": 63,
+        "cpu_seconds": 51.859,
+        "distinct_stars": 21,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 12,
+            "host_wilson_95": [
+              0.0085,
+              0.2267
+            ],
+            "recovered": 1,
+            "trials": 21
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 3,
+            "host_wilson_95": [
+              0,
+              0.1546
+            ],
+            "recovered": 0,
+            "trials": 21
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.1546
+            ],
+            "recovered": 0,
+            "trials": 21
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 1,
+            "host_wilson_95": [
+              0,
+              0.1546
+            ],
+            "recovered": 0,
+            "trials": 21
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1546
+        ],
+        "randomized_controls": 21,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    },
+    "evaluation": {
+      "current": {
+        "aggregate_job_wall_seconds": 588.59,
+        "blind_injections": 90,
+        "cpu_seconds": 505.458,
+        "distinct_stars": 30,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 17,
+            "host_wilson_95": [
+              0.0951,
+              0.3731
+            ],
+            "recovered": 6,
+            "trials": 30
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 5,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1135
+        ],
+        "randomized_controls": 30,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "randomized_stars_with_sparse_alerts": 1,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 1
+        },
+        "unmodified_sparse_event_alerts": 1,
+        "unmodified_stars_with_window_alias_alerts": 0
+      },
+      "released_v6": {
+        "aggregate_job_wall_seconds": 99.604,
+        "blind_injections": 90,
+        "cpu_seconds": 86.056,
+        "distinct_stars": 30,
+        "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+        "per_case": {
+          "cadence_positive": {
+            "adequately_sampled_at_true_clock": 17,
+            "host_wilson_95": [
+              0.0951,
+              0.3731
+            ],
+            "recovered": 6,
+            "trials": 30
+          },
+          "daily_artifact": {
+            "adequately_sampled_at_true_clock": 7,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          },
+          "deep": {
+            "adequately_sampled_at_true_clock": 2,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          },
+          "shallow": {
+            "adequately_sampled_at_true_clock": 5,
+            "host_wilson_95": [
+              0,
+              0.1135
+            ],
+            "recovered": 0,
+            "trials": 30
+          }
+        },
+        "randomized_alert_fraction_wilson_95": [
+          0,
+          0.1135
+        ],
+        "randomized_controls": 30,
+        "randomized_periodic_alerts": 0,
+        "randomized_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "randomized_stars_with_sparse_alerts": 0,
+        "randomized_stars_with_window_alias_alerts": 0,
+        "recovered": 0,
+        "unmodified_periodic_alerts": 0,
+        "unmodified_queued_sparse_alerts_by_class": {
+          "event_pair": 0,
+          "single_event": 0
+        },
+        "unmodified_sparse_event_alerts": 0,
+        "unmodified_stars_with_window_alias_alerts": 0
+      }
+    }
+  },
+  "manifest": "inputs.json",
+  "manifest_sha256": "d307fa2c44a1d9e85973a60075eacd7e38b1ca0ce597e9ec6fe8e2af62b330e2",
+  "measured_priority_comparison": {
+    "criterion": "Blind injected periods recovered on calibration stars per measured screening CPU hour (including controls except the special positive control). Ties are alphabetical. Evaluation uses disjoint stars.",
+    "population_limit": "Pointing, magnitude, reduction and sampling differ between these arms. A superior arm can justify further sampling there, but a population discovery rate additionally requires representative assignments, new candidates and independent verification.",
+    "profiles": [
+      {
+        "calibration": {
+          "blind_injections": 15,
+          "cpu_seconds": 93.108,
+          "distinct_stars": 5,
+          "injections_recovered_per_cpu_hour_on_this_workload": 38.66,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 1
+        },
+        "evaluation": {
+          "blind_injections": 36,
+          "cpu_seconds": 226.118,
+          "distinct_stars": 12,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 1,
+          "recovered": 0
+        },
+        "profile": "superwasp-bright"
+      },
+      {
+        "calibration": {
+          "blind_injections": 9,
+          "cpu_seconds": 42.561,
+          "distinct_stars": 3,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "evaluation": {
+          "blind_injections": 21,
+          "cpu_seconds": 107.982,
+          "distinct_stars": 7,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "profile": "kelt-bright"
+      },
+      {
+        "calibration": {
+          "blind_injections": 18,
+          "cpu_seconds": 102.954,
+          "distinct_stars": 6,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "evaluation": {
+          "blind_injections": 18,
+          "cpu_seconds": 112.541,
+          "distinct_stars": 6,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "profile": "kelt-rich"
+      },
+      {
+        "calibration": {
+          "blind_injections": 12,
+          "cpu_seconds": 10.937,
+          "distinct_stars": 4,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "evaluation": {
+          "blind_injections": 9,
+          "cpu_seconds": 28.365,
+          "distinct_stars": 3,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "profile": "superwasp-other"
+      },
+      {
+        "calibration": {
+          "blind_injections": 9,
+          "cpu_seconds": 35.647,
+          "distinct_stars": 3,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "evaluation": {
+          "blind_injections": 6,
+          "cpu_seconds": 30.452,
+          "distinct_stars": 2,
+          "injections_recovered_per_cpu_hour_on_this_workload": 0.0,
+          "randomized_periodic_alerts": 0,
+          "randomized_stars_with_sparse_alerts": 0,
+          "recovered": 0
+        },
+        "profile": "superwasp-rich"
+      }
+    ]
+  },
+  "observing_window_ranking": "opportunities.json",
+  "positive_control": "cadence_positive matches a 6%-deep, 0.15-day box at 2.437 days, with phase chosen by coverage alone for each native star. It is excluded from blind totals and CPU yield.",
+  "prospective_scope": "Only the reserved_bright cohort was untouched by detector development. Other stars are source-disjoint by fold, but aggregate performance was inspected and one calibration miss informed the final detector.",
+  "ranking_decision": "The KELT sample covers two native fields and the SuperWASP sample uses selected sky cells and point-count bands. Neither sample estimates independent unreported planets per compute hour. Preserve the metadata ranking with periodic exploration of other ranks; attach these measurements for explicit queue-policy comparisons.",
+  "runtime": {
+    "astropy": "7.1.1",
+    "numpy": "1.26.4",
+    "python": "3.12.14"
+  },
+  "sample": "Twelve KELT east RAW products drawn by seeded indices in the published N02/S17 manifests. SuperWASP products selected by fixed sky bins in two point-count bands, taking a verified archive product from each contributing bin. Groups with zero queried rows or mismatched bytes supplied no product. One product per distinct archive star. Named program and point-count strata balanced across source-disjoint folds before injection. The benchmark excludes archive-wide yield inference. A separate bright supplement was added after the initial 24-star sample produced zero detections. The supplement requires brighter SuperWASP photometry or low-scatter bright KELT detrended products. This is targeted follow-up; yields are reported separately. A third, reserved set of bright stars uses additional prespecified sky bins and source ID thresholds; their data never informed detector settings. The original and bright-supplement aggregates were inspected during development. Cohort-level and evaluation-fold reports distinguish those stages.",
+  "schema": "ground-transit-recovery/v1",
+  "scope": "Conditional recovery on the supplied stars and deterministic injected boxes. CPU figures cover screening only, excluding input retrieval and follow-up. Synthetic signals and controls never enter the live discovery ledger.",
+  "success": "A passing periodic ephemeris within half the injected duration at the baseline midpoint and at most one duration of accumulated drift across the baseline. Integer harmonics do not count.",
+  "trials": "paired-trials.json",
+  "validation": "Split by archive source before measuring either detector. One independent injection per star within each scenario. Wilson intervals apply separately to each scenario and survey sample; shared fields and nonrandom survey selection limit interpretation."
+}

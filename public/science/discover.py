@@ -1077,6 +1077,7 @@ def full_run(dossier, override, args):
             "discover.py",
             "search.py",
             "history_products.py",
+            "corot_archive.py",
             "baseline.py",
             "archive_inventory.py",
             "ground_archive.py",
@@ -1686,6 +1687,8 @@ def main():
         options = {"role": "Search"}
         if args.target:
             options["target"] = args.target
+        elif (args.mission or "").lower() == "kmtnet":
+            options.update(mission="KMTNet",kind="microlensing")
         elif ground_mission:
             options.update(mission=args.mission, kind="ground_partition")
         elif args.mission or stellar_only:
@@ -1712,6 +1715,16 @@ def main():
         thread.start()
     try:
         target = dossier["target"]
+        if target.get("kind") == "microlensing":
+            from microlensing import analyze, compact_evidence
+            result = analyze(target["catalog_id"],args.cache/"kmtnet",True,False,False)
+            path = args.output / (target["id"]+"-"+uuid4().hex[:12]+".json")
+            saved(path,result)
+            if lease:
+                desk(args.site,key,"microlensing_result",{"lease":lease,"evidence":compact_evidence(result)})
+            reason = "Microlensing model comparison saved: " + result["assessment"]
+            print(reason, path, flush=True)
+            return
         if target.get("kind") == "ground_partition":
             if stellar_only:
                 raise ValueError(
@@ -1729,6 +1742,9 @@ def main():
 
             reason = region_run(dossier, args, lease)
             return
+        if target.get("mission") == "CoRoT":
+            # This mission has native BAR time/quality columns. Use its typed reader.
+            args.quick = False
         override = json.loads(args.products.read_text()) if args.products else None
         if override is not None and not isinstance(override, list):
             raise ValueError("The --products file must contain an array.")

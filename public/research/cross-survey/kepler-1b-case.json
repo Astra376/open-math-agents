@@ -1,0 +1,77 @@
+{
+  "purpose": "Published TrES-2 b cross-telescope control. Catalogue period from Kepler and a deliberately competing half period. Center from the SuperWASP night with most two-sided in-event samples. Neither proposed clock was tuned using TESS. Ephemeris uncertainties are uncalibrated; nominal-window results only.",
+  "ground_fit": {
+    "reference_epoch_bjd_tdb": 2454686.4664469073,
+    "grid_hours_around_reference": [
+      -0.871595,
+      0.871595
+    ],
+    "grid_centers": 161,
+    "offset_hours": 0.0,
+    "rows": 96,
+    "method": "Weighted least-squares positive-depth trapezoid at published duration with 18% ingress and a local linear baseline, using the original SuperWASP fluxes within 3 durations. This is a known-planet control.",
+    "catalogue_source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=201&QUERY=SELECT+TOP+201+kepoi_name%2Ckepid%2Ckoi_disposition%2Ckoi_fpflag_nt%2Ckoi_fpflag_ss%2Ckoi_fpflag_co%2Ckoi_fpflag_ec%2Cra%2Cdec%2Ckoi_period%2Ckoi_time0bk%2Ckoi_duration+FROM+cumulative+WHERE+%28%28dec+BETWEEN+49.298899000000+AND+49.333899000000+AND+ra+BETWEEN+286.781624624860+AND+286.835315375140%29+OR+kepid+IN+%2811446443%29%29"
+  },
+  "target_info": {
+    "catalog_id": "KIC 11446443",
+    "aliases": [
+      "TIC 399860444",
+      "1SWASP J190714.03+491859.0"
+    ]
+  },
+  "discovery_products": [
+    {
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AKEPLER%2Furl%2Fmissions%2Fkepler%2Flightcurves%2F0114%2F011446443%2Fkplr011446443-2009131110544_slc.fits",
+      "filename": "kplr011446443-2009131110544_slc.fits",
+      "mission": "Kepler",
+      "segment": 0,
+      "expected_target": "KIC 11446443",
+      "pipeline": "Kepler",
+      "match_method": "assignment catalog ID",
+      "sha256": "59b07da04f518c15ac91f71504c4eaab743b996a0f45ab577a48f2c014644f61",
+      "start_bjd_tdb": 2454953.529242746,
+      "end_bjd_tdb": 2454963.2552627395,
+      "association": "catalog_identifier"
+    }
+  ],
+  "items": [
+    {
+      "target": "kic-11446443",
+      "host_name": "1SWASP J190714.03+491859.0",
+      "ra": 286.80847,
+      "dec": 49.316399,
+      "mission": "SuperWASP",
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile282138/1SWASP_J190714.03+491859.0_lc.tbl",
+      "sha256": "3fd99e3eac8ad102822a1446d3c46d95a3d5cba015ff3ce4a6ecb45f32f58ec1",
+      "id": "catalogue-period",
+      "evidence": {
+        "kind": "periodic",
+        "time_system": "HJD_UTC",
+        "epoch_archive_day": 2454686.4657016746,
+        "period_days": 2.470613377,
+        "duration_hours": 1.74319,
+        "depth_ppm": 17239.3,
+        "period_time_system": "BJD_TDB"
+      }
+    },
+    {
+      "target": "kic-11446443",
+      "host_name": "1SWASP J190714.03+491859.0",
+      "ra": 286.80847,
+      "dec": 49.316399,
+      "mission": "SuperWASP",
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/SuperWASP/TBL/DR1/tile282138/1SWASP_J190714.03+491859.0_lc.tbl",
+      "sha256": "3fd99e3eac8ad102822a1446d3c46d95a3d5cba015ff3ce4a6ecb45f32f58ec1",
+      "id": "half-period-alias",
+      "evidence": {
+        "kind": "periodic",
+        "time_system": "HJD_UTC",
+        "epoch_archive_day": 2454686.4657016746,
+        "period_days": 1.2353066885,
+        "duration_hours": 1.74319,
+        "depth_ppm": 17239.3,
+        "period_time_system": "BJD_TDB"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "source": {
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CDE_ICRS%2Cplx%2CpmRA%2CpmDE%2CpmRAhg%2CpmDEhg%2Cchi2&-out.max=unlimited",
+    "sha256": "69a709e97b6afe57948fa5b35356a61eff3f4d954ad21923fcd6b80925b13912",
+    "checked_at": "2026-11-29T18:13:28.290265+00:00"
+  },
+  "catalog": "J/ApJS/254/42/catalog",
+  "rows": 115346,
+  "limitations": [
+    "HGCA measures motion of the photocentre. Stellar companions, perspective effects and measurement systematics can contribute.",
+    "The constant-motion tail probability is conditional on the catalog error model. It is not a planet probability.",
+    "An orbit, companion mass or exclusion requires additional measurements and a physical fit."
+  ],
+  "null_tail_counts": {
+    "0.05": 44434,
+    "0.001": 33735,
+    "1e-05": 29955
+  },
+  "reproduce": "python science/hgca.py --all --output hgca-summary.json --measurements hgca-results.jsonl.gz"
+}

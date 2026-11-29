@@ -1,0 +1,524 @@
+{
+  "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+pl_name%2Chostname%2Cra%2Cdec%2Cpl_orbper%2Cpl_tranmid%2Cpl_trandur%2Ctran_flag%2Cpl_tsystemref+FROM+ps+WHERE+default_flag%3D1+AND+%28%28ra+BETWEEN+85+AND+115%29+OR+%28ra+BETWEEN+265+AND+300%29%29+AND+dec+BETWEEN+-20+AND+20&format=json",
+  "checked_at": "2026-11-29T18:15:08.163655+00:00",
+  "sha256": "b0579a80c412874578859a5d605881f2678ae07b8b5e91090c4aae83219030ae",
+  "catalog_rows": 153,
+  "matched_hosts": 33,
+  "matched_planets": 37,
+  "scope": "Default published planetary-system solutions within the two mission-sky boxes, associated within 2 arcseconds. Candidate catalogues, other apertures and all ephemeris harmonics require further checks. Epochs without an explicitly declared BJD TDB reference remain unconverted.",
+  "hosts": {
+    "100725706": [
+      {
+        "name": "CoRoT-10 b",
+        "period_days": 13.2406,
+        "duration_hours": 2.98,
+        "epoch_jd": 2454273.3436,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.4392,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-10%20b"
+      }
+    ],
+    "101086161": [
+      {
+        "name": "CoRoT-8 b",
+        "period_days": 6.21229,
+        "duration_hours": 2.74,
+        "epoch_jd": 2454238.9743,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.5682,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-8%20b"
+      }
+    ],
+    "101206560": [
+      {
+        "name": "CoRoT-2 b",
+        "period_days": 1.7429935,
+        "duration_hours": 2.26704,
+        "epoch_jd": 2454237.53556,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1755,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-2%20b"
+      }
+    ],
+    "101368192": [
+      {
+        "name": "CoRoT-3 b",
+        "period_days": 4.2568,
+        "duration_hours": null,
+        "epoch_jd": 2454283.1383,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1655,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-3%20b"
+      }
+    ],
+    "102671819": [
+      {
+        "name": "CoRoT-12 b",
+        "period_days": 2.828042,
+        "duration_hours": 2.57424,
+        "epoch_jd": 2454398.62707,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0288,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-12%20b"
+      }
+    ],
+    "102708694": [
+      {
+        "name": "CoRoT-7 b",
+        "period_days": 0.85359163,
+        "duration_hours": null,
+        "epoch_jd": null,
+        "epoch_time_standard": null,
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1378,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-7%20b"
+      },
+      {
+        "name": "CoRoT-7 c",
+        "period_days": 3.698,
+        "duration_hours": null,
+        "epoch_jd": 2454445.0,
+        "epoch_time_standard": "JD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1378,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-7%20c"
+      },
+      {
+        "name": "CoRoT-7 d",
+        "period_days": 8.966,
+        "duration_hours": null,
+        "epoch_jd": null,
+        "epoch_time_standard": null,
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1378,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-7%20d"
+      }
+    ],
+    "102725122": [
+      {
+        "name": "CoRoT-21 b",
+        "period_days": 2.72474,
+        "duration_hours": 4.76,
+        "epoch_jd": 2454399.0282,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0879,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-21%20b"
+      }
+    ],
+    "102764809": [
+      {
+        "name": "CoRoT-5 b",
+        "period_days": 4.0378962,
+        "duration_hours": null,
+        "epoch_jd": 2454400.19885,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0861,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-5%20b"
+      }
+    ],
+    "102890318": [
+      {
+        "name": "CoRoT-1 b",
+        "period_days": 1.5089557,
+        "duration_hours": null,
+        "epoch_jd": 2454159.4532,
+        "epoch_time_standard": "JD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1056,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-1%20b"
+      }
+    ],
+    "102912369": [
+      {
+        "name": "CoRoT-4 b",
+        "period_days": 9.20205,
+        "duration_hours": null,
+        "epoch_jd": 2454141.36416,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0986,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-4%20b"
+      }
+    ],
+    "105209106": [
+      {
+        "name": "CoRoT-26 b",
+        "period_days": 4.20474,
+        "duration_hours": 5.47,
+        "epoch_jd": 2454573.6299,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.062,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-26%20b"
+      }
+    ],
+    "105228856": [
+      {
+        "name": "CoRoT-23 b",
+        "period_days": 3.6313,
+        "duration_hours": 3.888,
+        "epoch_jd": 2455308.939,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.2226,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-23%20b"
+      }
+    ],
+    "105793995": [
+      {
+        "name": "CoRoT-25 b",
+        "period_days": 4.86069,
+        "duration_hours": 1.92,
+        "epoch_jd": 2454576.2156,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0808,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-25%20b"
+      }
+    ],
+    "105819653": [
+      {
+        "name": "CoRoT-22 b",
+        "period_days": 9.75598,
+        "duration_hours": 4.492,
+        "epoch_jd": 2454598.42014,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.3714,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-22%20b"
+      }
+    ],
+    "105833549": [
+      {
+        "name": "CoRoT-11 b",
+        "period_days": 2.99433,
+        "duration_hours": 2.5009,
+        "epoch_jd": 2454597.679,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.2421,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-11%20b"
+      }
+    ],
+    "105891283": [
+      {
+        "name": "CoRoT-9 b",
+        "period_days": 95.272656,
+        "duration_hours": 8.268,
+        "epoch_jd": 2455365.52723,
+        "epoch_time_standard": "BJD-TDB",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.3517,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-9%20b",
+        "epoch_bjd_tdb": 2455365.52723
+      }
+    ],
+    "106017681": [
+      {
+        "name": "CoRoT-6 b",
+        "period_days": 8.886593,
+        "duration_hours": 4.08,
+        "epoch_jd": 2454595.6144,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0625,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-6%20b"
+      }
+    ],
+    "110839339": [
+      {
+        "name": "CoRoT-13 b",
+        "period_days": 4.03519,
+        "duration_hours": 3.14,
+        "epoch_jd": 2454790.8091,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0932,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-13%20b"
+      }
+    ],
+    "110864907": [
+      {
+        "name": "CoRoT-14 b",
+        "period_days": 1.51214,
+        "duration_hours": 1.662,
+        "epoch_jd": 2454787.6694,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0757,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-14%20b"
+      }
+    ],
+    "223977153": [
+      {
+        "name": "CoRoT-32 b",
+        "period_days": 6.71837,
+        "duration_hours": 2.496,
+        "epoch_jd": 2455901.811,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1286,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-32%20b"
+      }
+    ],
+    "300001097": [
+      {
+        "name": "CoRoT-24 b",
+        "period_days": 5.1134,
+        "duration_hours": 2.85,
+        "epoch_jd": 2454789.611,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0463,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-24%20b"
+      },
+      {
+        "name": "CoRoT-24 c",
+        "period_days": 11.759,
+        "duration_hours": 4.8,
+        "epoch_jd": 2454795.3803,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0463,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-24%20c"
+      }
+    ],
+    "310247220": [
+      {
+        "name": "CoRoT-16 b",
+        "period_days": 5.35227,
+        "duration_hours": 2.39,
+        "epoch_jd": 2454923.9138,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0871,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-16%20b"
+      }
+    ],
+    "311519570": [
+      {
+        "name": "CoRoT-17 b",
+        "period_days": 3.7681,
+        "duration_hours": 4.72001,
+        "epoch_jd": 2454923.3093,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.2147,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-17%20b"
+      }
+    ],
+    "315198039": [
+      {
+        "name": "CoRoT-19 b",
+        "period_days": 3.89713,
+        "duration_hours": 4.7,
+        "epoch_jd": 2455257.44102,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1893,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-19%20b"
+      }
+    ],
+    "315211361": [
+      {
+        "name": "CoRoT-18 b",
+        "period_days": 1.9000693,
+        "duration_hours": 2.387,
+        "epoch_jd": 2455321.72412,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0583,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-18%20b"
+      }
+    ],
+    "315239728": [
+      {
+        "name": "CoRoT-20 b",
+        "period_days": 9.24285,
+        "duration_hours": null,
+        "epoch_jd": 2455266.0001,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0984,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-20%20b"
+      },
+      {
+        "name": "CoRoT-20 c",
+        "period_days": 1675.0,
+        "duration_hours": null,
+        "epoch_jd": null,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0984,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-20%20c"
+      }
+    ],
+    "600574166": [
+      {
+        "name": "CoRoT-31 b",
+        "period_days": 4.62941,
+        "duration_hours": null,
+        "epoch_jd": 2455843.9445,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0665,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-31%20b"
+      }
+    ],
+    "630831435": [
+      {
+        "name": "CoRoT-29 b",
+        "period_days": 2.85057,
+        "duration_hours": 2.19,
+        "epoch_jd": 2455753.115,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.3315,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-29%20b"
+      }
+    ],
+    "631418634": [
+      {
+        "name": "CoRoT-30 b",
+        "period_days": 9.06005,
+        "duration_hours": null,
+        "epoch_jd": 2455665.5146,
+        "epoch_time_standard": "BJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.2803,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-30%20b"
+      }
+    ],
+    "652180928": [
+      {
+        "name": "CoRoT-27 b",
+        "period_days": 3.57532,
+        "duration_hours": 2.77,
+        "epoch_jd": 2455748.684,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.2947,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-27%20b"
+      }
+    ],
+    "652180991": [
+      {
+        "name": "CoRoT-28 b",
+        "period_days": 5.20851,
+        "duration_hours": 5.7,
+        "epoch_jd": 2455755.8466,
+        "epoch_time_standard": "HJD",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.1548,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-28%20b"
+      }
+    ],
+    "652345526": [
+      {
+        "name": "CoRoT-36 b",
+        "period_days": 5.616531,
+        "duration_hours": 4.98,
+        "epoch_jd": 2455662.52236,
+        "epoch_time_standard": "BJD-TDB",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.0999,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-36%20b",
+        "epoch_bjd_tdb": 2455662.52236
+      }
+    ],
+    "659460079": [
+      {
+        "name": "CoRoT-35 b",
+        "period_days": 3.22748,
+        "duration_hours": 4.19,
+        "epoch_jd": 2456074.2415,
+        "epoch_time_standard": "BJD-TDB",
+        "match": "within_2_arcsec",
+        "separation_arcsec": 0.106,
+        "disposition": "Published planet near aperture",
+        "source": "NASA Exoplanet Archive PS",
+        "source_url": "https://exoplanetarchive.ipac.caltech.edu/overview/CoRoT-35%20b",
+        "epoch_bjd_tdb": 2456074.2415
+      }
+    ]
+  }
+}

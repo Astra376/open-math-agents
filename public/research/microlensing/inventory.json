@@ -1,0 +1,88 @@
+{
+  "events": 29315,
+  "index_sha256": "64dabf768b32fde9a23c124f78bad79df5e85c9a369ebcb2a32860d132a01c4a",
+  "reviewed": "2026-11-29",
+  "seasons": [
+    {
+      "year": 2015,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2015/",
+      "index_sha256": "ce90d47b9f558655bc9329b99da934eeace0a176fd0d9bda28e468dfe81aac12",
+      "events": 857,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2016,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2016/",
+      "index_sha256": "2f33ed61dcd965ac5abb0e31c8c641dfeb3a201cfaaaa6a011b9489587a138ab",
+      "events": 2588,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2017,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2017/",
+      "index_sha256": "08de8d2c7307977e29e2722ee82bbdc2ba7ec5eb629a181a5b16973c9c2ca146",
+      "events": 2817,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2018,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2018/",
+      "index_sha256": "875c29603152c1dbdf85122a07cb21b43aa9b594618672c9d485cc5d0e3eaa0a",
+      "events": 2781,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2019,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2019/",
+      "index_sha256": "a69ceb9fd738f07a848c20cff2000b251d939cbd17cf1b50b3e9212f89a8d4a6",
+      "events": 3303,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2020,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2020/",
+      "index_sha256": "dad407489218e357b18c03634e8ce8b81d4547da663719a8feb3d57cab0ccae6",
+      "events": 894,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2021,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2021/",
+      "index_sha256": "4faec791418cb3d7750134214acb237b261ee2d2b697b4a8deaa561a8eb3a6d3",
+      "events": 3321,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2022,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2022/",
+      "index_sha256": "35bafb3c441ef40ab948798818b0bd91d4c5ca38c0528458e6a871384736ebc9",
+      "events": 2803,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2023,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2023/",
+      "index_sha256": "93b6edb1c79950ea7f4cfeb38aa51036bbed72d79c5fa25eabe67ee9210f12a7",
+      "events": 3162,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2024,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2024/",
+      "index_sha256": "b6f2ed170bbd86f04961a2da9a23474c836de11b14454e077f503f2e32fcc372",
+      "events": 3441,
+      "omitted_missing_position": []
+    },
+    {
+      "year": 2025,
+      "url": "https://kmtnet.kasi.re.kr/~ulens/event/2025/",
+      "index_sha256": "c05bb9db585ecc0469f25200f693e6c30b44298207879d4b310ea86e277010e7",
+      "events": 3348,
+      "omitted_missing_position": []
+    }
+  ],
+  "scope": "Positioned event identifiers in the released main KMTNet annual event-finder tables. Multiple identifiers may describe the same astrophysical event. An indexed event needs its own photometry retrieval, status checks and fit. Excludes specialty lists and proprietary seasons.",
+  "unit": "catalogued event assignments",
+  "policy": "https://kmtnet.kasi.re.kr/ulens/",
+  "credit": "This research has made use of publicly available data from the Korea Microlensing Telescope Network (KMTNet). See the original season page for its acknowledgement, required citations and current data policy."
+}

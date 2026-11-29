@@ -1,0 +1,35 @@
+{
+  "source": {
+    "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F254%2F42%2Fcatalog&-out=HIP%2CGaia%2CRA_ICRS%2CDE_ICRS%2Cplx%2CpmRA%2CpmDE%2CpmRAhg%2CpmDEhg%2Cchi2&-out.max=unlimited&HIP=8102",
+    "sha256": "6db9d8e56b9347e3f20f1ef69d46d683be07dba508f7785cdf784030877e3b15",
+    "checked_at": "2026-11-29T18:18:53.780497+00:00"
+  },
+  "catalog": "J/ApJS/254/42/catalog",
+  "rows": 1,
+  "limitations": [
+    "HGCA measures motion of the photocentre. Stellar companions, perspective effects and measurement systematics can contribute.",
+    "The constant-motion tail probability is conditional on the catalog error model. It is not a planet probability.",
+    "An orbit, companion mass or exclusion requires additional measurements and a physical fit."
+  ],
+  "null_tail_counts": {
+    "0.05": 0,
+    "0.001": 0,
+    "1e-05": 0
+  },
+  "measurements": [
+    {
+      "hip": 8102,
+      "gaia_edr3": "2452378776434477184",
+      "ra_deg": 26.00921667814,
+      "dec_deg": -15.93370690647,
+      "constant_motion_chi2": 2.043,
+      "degrees_of_freedom": 2,
+      "log10_null_tail": -0.4436318132641717,
+      "delta_pm_gaia_minus_long_baseline_mas_per_year": [
+        0.10299999999983811,
+        0.17199999999991178
+      ],
+      "projected_velocity_difference_kms": 0.0034709441531412914
+    }
+  ]
+}

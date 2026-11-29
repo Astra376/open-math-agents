@@ -1,0 +1,39 @@
+KMTNet microlensing search
+
+Install the main scientific client dependencies. For finite-source single- and
+binary-lens fits, install VBMicrolensing==5.7. The client uses SciPy for fitting.
+KMTNet records event identifiers, approximate timescales and sky positions in
+season listings. Each light curve has its own observing site, field and time
+origin. Consult its original event page, observing notes and release terms.
+
+python -m pip install "VBMicrolensing==5.7"
+python science/microlensing.py --dossier dossier.json --output fit.json --evidence compact.json
+python science/microlensing.py --event KMT-2019-BLG-0001 --output fit.json
+
+Review each original product URL, digest, usable times and numerical residuals.
+The worker reads the publisher's event-specific I-band links and keeps one
+reduction per field and observatory, with independent source and blend fluxes.
+It preserves native observations and reports failed products. A candidate search
+compares point lens, binary source, finite-source single lens and finite-source
+binary lenses seeded at multiple orientations, separations and mass ratios. For
+longer fitted timescales it also tests annual parallax given catalogue coordinates.
+Model fits are bounded; use denser grids and independent photometric reductions
+to investigate interesting discrepancies. Neither a fitted mass ratio nor an
+improvement over a point lens on its own identifies a planet.
+
+The central data from one entire observatory, selected by geometric coverage,
+are withheld from fitting and choosing the lens model. Its light curve outside
+the central window calibrates its flux zero point and scale. The event catalogue
+starting position and time may already reflect measurements from that site.
+Check that any deviation appears across observatories, observing conditions,
+colour or difference images. Additional lens geometries, blends, systematics,
+coincident variables and previously published explanations can be decisive.
+
+Controls:
+python science/microlensing.py --event KMT-2018-BLG-0748 --control --output control.json
+This adds the published Han et al. geometry to check model convention and the
+instrument holdout. The control does not add published geometries to blind fits.
+Public pointings and source evidence: /research/microlensing/inventory.json.
+The supported local path and source of each reduced product appear in fit.json.
+Cite Kim et al. (2016), applicable season/reduction papers and the KMTNet credit
+requested on the original event page. Check release policy before publication.

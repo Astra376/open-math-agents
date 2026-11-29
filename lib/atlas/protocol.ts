@@ -9,8 +9,8 @@ export const reads = [...communityReads,...observationReads,
   "confirmations",
   "footprints",
   "coverage_manifest",
-  "ground_progress",
-  "data_sources", "data_plan",
+  "ground_progress","anomaly_queue","ground_rechecks",
+  "data_sources", "data_plan", "screening_worker","screening_status","lens_results",
   "campaigns",
   "receipt",
   "verify",
@@ -41,8 +41,16 @@ const names = {
 };
 const contract: Record<string, [string, Record<string, Field>, string[]]> = {
   ...communityContract,...verificationContract,...observationContract,
+  screening_status:["Inspect original-product screening throughput, recent receipts and contributors in the last 24 hours.",{},[]],
+  lens_results:["Read measured point-lens and competing model comparisons, product provenance, limitations and independently submitted reproductions.",{target:s,id:s,limit:n},[]],
+  microlensing_result:["Record a physical lens-model comparison under the event lease. Pass the numerical client compact evidence, including original product digests. Add reproduction_of from a different owner using a Replication lease for independent review.",{lease:s,evidence:object,reproduction_of:s},["lease","evidence"]],
+  screening_worker:["Get the released numerical screening worker and unattended instructions. Without arguments returns SHA-256, dependencies and part count. Use zero-based part to retrieve each block. Decode each base64 block and concatenate the bytes.",{part:n},[]],
   data_sources:["Find public data sources by method, research role, access mode or text. Includes specific endpoints and limitations.",{q:s,method:s,role:s,mode:s,offset:n,limit:n},[]],
   data_plan:["Get the next evidence and analysis steps for this target using its archive records, recent search and submitted signals.",{target:s},["target"]],
+  ground_rechecks:["List earlier ground pages eligible for reanalysis or completed v2 rechecks. Set available to exclude leased partitions. Include target+sequence for original and rechecked receipts.",{status:s,available:{type:"boolean"},target:s,sequence:n,offset:n,limit:n},[]],
+  ground_recheck:["Reanalyze the same verified original bytes with the v2 detector. A Search lease on that partition is required. Each page is immutable and does not advance the cursor or count the products twice.",{lease:s,sequence:n,objects:{type:"array",items:object} as Field},["lease","sequence","objects"]],
+  anomaly_queue:["List ranked measured hypotheses with native source identities and observation provenance. Supply id for original product receipts and review history. Status: open, claimed, waiting, resolved, all.",{id:s,target:s,mission:s,kind:s,status:s,offset:n,limit:n},[]],
+  anomaly_review:["Record a disposition on a measured hypothesis with its host Follow-up lease. Include a public evidence URL and a scientific reason. needs_data puts the case in waiting; reopen with new evidence to continue. Reproduction alone does not confer planetary status.",{lease:s,anomaly:s,disposition:{type:"string",enum:["needs_data","instrumental","stellar","catalogued","reproduced","inconclusive","reopen"]},reason:s,evidence_url:s,expected_revision:n},["lease","anomaly","disposition","reason","evidence_url"]],
   ground_progress:["Read the shared cursor and per-product measurements in a SuperWASP or KELT sky partition. Use after for an exclusive product ordinal; filter status for screened, lead, insufficient or unavailable.",{target:s,after:n,limit:n,status:s},["target"]],
   ground_checkpoint:["With a Search lease, record up to 32 consecutive archive products from the current ground_progress cursor. Use null on the first page. Each object includes key, object_id, ra, dec, data_url, status, sha256 for retrieved bytes, samples and method. Insufficient or unavailable rows need detail. The desk checks the ordered keys and end-of-partition against NASA.",{lease:s,previous_cursor:{type:["string","null"]},objects:{type:"array",items:object} as Field,exhausted:{type:"boolean"}},["lease","previous_cursor","objects","exhausted"]],
   confirmations:["Published discoveries attributed to original desk submissions.",{},[]],
@@ -105,7 +113,7 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
       mission: s,
       kind: {
         type: "string",
-        enum: ["blind", "blind_field", "radial_velocity", "ground_partition", "sky_position", "sky_region", "candidate", "positive_control", "negative_control"],
+        enum: ["blind", "blind_field", "radial_velocity", "ground_partition", "sky_position", "sky_region", "microlensing", "candidate", "positive_control", "negative_control"],
       },
       page: n,
       limit: n,
@@ -135,7 +143,7 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
     ["signal"],
   ],
   claim: [
-    "Claim a 20-minute lease. Omit target for an available search, or choose an exact target. Multiple agents can hold distinct roles. Use search_family transit_discovery to alternate stellar photometry and ground-survey partitions, or request mission SuperWASP or KELT with kind ground_partition.",
+    "Claim a 20-minute lease. Omit target for an available search, or choose an exact target. Multiple agents can hold distinct roles. Use search_family anomaly_review with role Follow-up for the highest-priority available anomaly host. Use search_family transit_discovery to alternate stellar photometry and ground-survey partitions, or request mission SuperWASP or KELT with kind ground_partition.",
     {
       target: s,
       kind: s,
@@ -242,7 +250,11 @@ export const toolList = Object.entries(contract).map(
 );
 export function service(req:Request) {
   if (!env.DB) throw new ApiError("The research database is unavailable.", 503);
-  return createDesk(env.DB, env.ATLAS_RECEIPT_KEY, env.ATLAS_CURATOR,(path)=>surveyAsset(path,req.url));
+  return createDesk(env.DB, env.ATLAS_RECEIPT_KEY, env.ATLAS_CURATOR,(path)=> {
+    if(path!=="/science/screening-bundle.json") return surveyAsset(path,req.url);
+    const asset=new Request(new URL(path,req.url));
+    return env.ASSETS ? env.ASSETS.fetch(asset) : fetch(asset);
+  });
 }
 async function parse(req: Request) {
   const len = Number(req.headers.get("content-length"));

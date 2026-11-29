@@ -13,10 +13,11 @@ import numpy as np
 import search as transit
 from astropy.io import fits
 
-MISSION = {"TIC": "TESS", "KIC": "Kepler", "EPIC": "K2"}
+MISSION = {"CoRoT": "CoRoT", "TIC": "TESS", "KIC": "Kepler", "EPIC": "K2"}
 META = {"TESS": "sector", "Kepler": "quarter", "K2": "campaign"}
 DAY_OFFSETS = {"bjd_tdb": 0.0, "bjdtdb": 0.0, "btjd": 2457000.0, "bkjd": 2454833.0}
 ALLOWED_HOSTS = {
+    "vizier.cfa.harvard.edu",
     "archive.stsci.edu",
     "irsa.ipac.caltech.edu",
     "mast.stsci.edu",
@@ -45,10 +46,22 @@ def archive_url(value):
         or u.password
     ):
         raise ValueError("Unsupported public science archive URL.")
+    if u.hostname == "vizier.cfa.harvard.edu":
+        from corot_archive import BASE, FILE
+
+        canonical = parse.urlunsplit(("https", u.netloc, u.path, u.query, ""))
+        if not canonical.startswith(BASE) or not FILE.fullmatch(canonical[len(BASE) :]):
+            raise ValueError("Expected an original CDS CoRoT science product")
     return parse.urlunsplit(("https", u.netloc, u.path, u.query, ""))
 
 
 def target_identifier(target):
+    if str(target.get("mission", "")).lower() == "corot":
+        from corot_archive import identifier
+
+        host = identifier(target)
+        if host is not None:
+            return f"CoRoT {host}"
     for key in ("catalog_id", "name", "id"):
         try:
             return transit.target_id(str(target.get(key) or ""))
@@ -146,7 +159,13 @@ def gather(target, override, indexed_only=False):
             import archive_inventory
             import ground_archive
 
-            for adapter in (archive_inventory, ground_archive):
+            if native_mission == "CoRoT":
+                import corot_archive
+
+                adapters = (corot_archive,)
+            else:
+                adapters = (archive_inventory, ground_archive)
+            for adapter in adapters:
                 try:
                     live = adapter.discover_products(target)
                 except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
@@ -274,6 +293,10 @@ def fresh_exposures(t, width, previous):
 
 
 def load_series(path, p, target):
+    if p.get("format") == "corot":
+        from corot_archive import read_product
+
+        return read_product(path, p, target)
     if p.get("format") == "ztf":
         import ground_archive
 
@@ -329,6 +352,7 @@ def prepare_history(target, products, known, args):
                 "segment",
                 "match_method",
                 "expected_target",
+                "native_run",
             )
             if p.get(k) is not None
         }
@@ -381,6 +405,8 @@ def prepare_history(target, products, known, args):
                 "quality_rule",
                 "exposure_duration_source",
                 "header_separation_arcsec",
+                "alternative_extensions",
+                "contamination_fraction",
             ):
                 if header.get(field) is not None:
                     src[field] = header[field]

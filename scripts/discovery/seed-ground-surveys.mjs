@@ -1,6 +1,7 @@
 // Reproduce the release receipts with: node scripts/discovery/seed-ground-surveys.mjs --python /path/to/science-venv/bin/python --cache /path/to/cache
 // Use --check to compare with the checked-in migration without modifying it.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -28,6 +29,25 @@ const quoted = (value) =>
     : "'" + value.replaceAll("'", "''") + "'";
 const generated = [];
 try {
+  // Replay the original scientific profile when verifying an immutable v1 receipt.
+  const firstRelease = "3c0e490de650de548355c28406c078bca6f8c2de";
+  const siteRelease = "897f4473915dd9e8f11e99d7a5f146ba7149d553";
+  const path = "public/science/ground_surveys.py";
+  const worker = join(root, "ground_surveys.py");
+  let bytes;
+  for (const ref of [firstRelease, siteRelease]) {
+    try {
+      bytes = execFileSync("git", ["show", ref + ":" + path], {stdio:["ignore","pipe","ignore"]});
+      break;
+    } catch { /* The GitHub and hosted-site mirrors have distinct histories. */ }
+  }
+  if (!bytes) {
+    const response = await fetch("https://raw.githubusercontent.com/Astra376/open-math-agents/" + firstRelease + "/" + path);
+    assert.ok(response.ok, "The pinned v1 worker could not be retrieved.");
+    bytes = Buffer.from(await response.arrayBuffer());
+  }
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "7ecfe6f63bce9eda8fc86bd2b68e0d260dca53ba95d96063b20235e719490994");
+  await writeFile(worker, bytes);
   const bundle = join(root, "bundle.mjs");
   await build({
     stdin: {
@@ -90,7 +110,7 @@ try {
     execFileSync(
       options.python,
       [
-        "public/science/ground_surveys.py",
+        worker,
         "--dossier",
         dossier,
         "--max-sources",

@@ -1,0 +1,835 @@
+{
+  "survey": "kelt",
+  "query_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+TOP+33+kelt_sourceid%2Ckelt_orientation%2Cproc_type%2Ckelt_proc_version%2Cra%2Cdec%2Cnpts%2Ckelt_field%2Cbjdstart%2Cbjdstop%2Cmedian%2Cmean%2Cminvalue%2Cmaxvalue+FROM+kelttimeseries+WHERE+ra+%3E%3D+0+AND+ra+%3C+1+AND+dec+%3E%3D+-65+AND+dec+%3C+-64+ORDER+BY+kelt_sourceid%2Ckelt_orientation%2Cproc_type%2Ckelt_proc_version&format=json",
+  "started_utc": "2026-11-29T18:17:25.463642+00:00",
+  "software": {
+    "astropy": "7.1.1",
+    "numpy": "1.26.4",
+    "worker_sha256": "39a5c64b4da09777d1175349a04add47005ec817c4585c318f01f236f44113f2",
+    "hypothesis_sha256": "4bda08a8c6c0ffd0a871e45005bd59a30146f6a6ba23d71a2ba4e084a18920ba"
+  },
+  "checkpoint": {
+    "previous_cursor": null,
+    "objects": [
+      {
+        "key": "KELT_S17_lc_055224_V01_east|east|raw|V01",
+        "object_id": "KELT_S17_lc_055224_V01_east",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl",
+        "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+        "samples": 3318,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      },
+      {
+        "key": "KELT_S17_lc_055224_V01_east|west|raw|V01",
+        "object_id": "KELT_S17_lc_055224_V01_east",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl",
+        "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+        "samples": 4356,
+        "status": "screened",
+        "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+        "detail": "Screened within the reported grids; no retained locked periodic lead."
+      }
+    ],
+    "exhausted": true
+  },
+  "results": [
+    {
+      "archive_row": {
+        "kelt_sourceid": "KELT_S17_lc_055224_V01_east",
+        "kelt_orientation": "east",
+        "proc_type": "raw",
+        "kelt_proc_version": "V01",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "npts": 3318,
+        "kelt_field": "S17",
+        "bjdstart": 2455692.656068,
+        "bjdstop": 2457256.487787,
+        "median": 16.092955,
+        "mean": 16.105702,
+        "minvalue": 14.57288,
+        "maxvalue": 18.30535
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl",
+      "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+      "archive_rows": 3318,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT east raw magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 3318,
+      "discarded": 0,
+      "first_archive_day": 2455692.656068,
+      "last_archive_day": 2457256.487787,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 1.0320828637317367,
+        "epoch_archive_day": 2455693.611068,
+        "duration_hours": 5.28,
+        "depth_ppm": 76945.86744777347,
+        "train_bls_depth_snr": 10.690598024611926,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 2,
+          "positive_events": 2,
+          "median_depth_ppm": 23473.599908431563,
+          "event_score": 0.17380834549905108,
+          "odd_depth_ppm": 1097.5073849559535,
+          "even_depth_ppm": 45849.69243190718
+        },
+        "locked_holdout": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 97.01437592482395,
+          "epoch_archive_day": 2455755.451068,
+          "duration_hours": 0.96,
+          "depth_ppm": 475083.91949913074,
+          "train_bls_depth_snr": 8.328533942936192,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 59819.188727323504,
+            "event_score": 0.20292396082753886,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 59819.188727323504
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 21.22391212705761,
+          "epoch_archive_day": 2455697.768568,
+          "duration_hours": 1.44,
+          "depth_ppm": 379903.9775458752,
+          "train_bls_depth_snr": 8.961605705586113,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 186876.8985276714,
+            "event_score": 0.7616609313092099,
+            "odd_depth_ppm": 186876.8985276714,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 15.701840041642432,
+          "epoch_archive_day": 2455699.846068,
+          "duration_hours": 4.800000000000001,
+          "depth_ppm": 190449.64902970073,
+          "train_bls_depth_snr": 9.341161030313337,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 37.54970692531407,
+          "epoch_archive_day": 2455696.116068,
+          "duration_hours": 0.96,
+          "depth_ppm": 427054.84852538595,
+          "train_bls_depth_snr": 8.123877493174481,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 245142.4798546027,
+            "event_score": 1.7231374032465248,
+            "odd_depth_ppm": 245142.4798546027,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 1,
+            "positive_events": 0,
+            "median_depth_ppm": -38960.046273383676,
+            "event_score": -0.16570642042089997,
+            "odd_depth_ppm": -38960.046273383676,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 2576,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.849441263057086,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 2596,
+      "holdout_samples": 722,
+      "train_nights": 371,
+      "holdout_nights": 124,
+      "holdout_start_archive_day": 2456895.0,
+      "training_noise_floor_relative": 0.11951782305728312,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    },
+    {
+      "archive_row": {
+        "kelt_sourceid": "KELT_S17_lc_055224_V01_east",
+        "kelt_orientation": "west",
+        "proc_type": "raw",
+        "kelt_proc_version": "V01",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "npts": 4356,
+        "kelt_field": "S17",
+        "bjdstart": 2455378.677129,
+        "bjdstop": 2457256.673886,
+        "median": 16.27522,
+        "mean": 16.284196,
+        "minvalue": 14.12532,
+        "maxvalue": 19.07482
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl",
+      "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+      "archive_rows": 4356,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT west raw magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 4356,
+      "discarded": 0,
+      "first_archive_day": 2455378.677129,
+      "last_archive_day": 2457256.673886,
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 0.9972021929744617,
+        "epoch_archive_day": 2455378.797129,
+        "duration_hours": 5.76,
+        "depth_ppm": 85685.26917204184,
+        "train_bls_depth_snr": 1.4946065603454535,
+        "near_solar_or_sidereal_alias": true,
+        "train_events": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "locked_holdout": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 1.032149315662756,
+          "epoch_archive_day": 2455378.919629,
+          "duration_hours": 5.76,
+          "depth_ppm": 74776.73949703791,
+          "train_bls_depth_snr": 9.009017363694204,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 18625.141597791717,
+            "event_score": 0.10933657770162519,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 18625.141597791717
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 0.9646619902963263,
+          "epoch_archive_day": 2455379.557129,
+          "duration_hours": 5.28,
+          "depth_ppm": 74194.80543095472,
+          "train_bls_depth_snr": 8.563360293559576,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 1,
+            "median_depth_ppm": 67770.78453380658,
+            "event_score": 0.6610050890640703,
+            "odd_depth_ppm": 67770.78453380658,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 1.0351059595778416,
+          "epoch_archive_day": 2455379.612129,
+          "duration_hours": 5.76,
+          "depth_ppm": 55006.97043807179,
+          "train_bls_depth_snr": 7.334478099137339,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 47.03132772417798,
+          "epoch_archive_day": 2455396.787129,
+          "duration_hours": 1.44,
+          "depth_ppm": 365605.15968341334,
+          "train_bls_depth_snr": 7.067137841916707,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 342266.5017693816,
+            "event_score": 2.359142556853269,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 342266.5017693816
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 1610,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.8518461005775295,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 3135,
+      "holdout_samples": 1221,
+      "train_nights": 406,
+      "holdout_nights": 136,
+      "holdout_start_archive_day": 2456656.0,
+      "training_noise_floor_relative": 0.14508088999331692,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": []
+    }
+  ],
+  "blocked": null,
+  "scope": "One reduction per native archive product. Coincident east/west or raw/TFA reductions require cross-matching. Multiple peaks and one residual pass are tested on later observing dates. Localized single/double dips have no inferred period. The bounded period and duration grids, window function, red noise and blends limit sensitivity. The thresholds are screening diagnostics without a calibrated false-alarm probability. Epochs use the declared native archive clock and must be converted before cross-instrument fitting.",
+  "archive_doi": "10.26133/NEA8",
+  "manifest_url": "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/KELT_wget.tar.gz",
+  "time_reference": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kelt_columns.html",
+  "deployment_reference": "https://astronomy.osu.edu/ISL/instruments/kelt",
+  "joint_source_checks": [
+    {
+      "archive_rows": 7674,
+      "method": "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT combined east/west unique TFA-preferred magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 7674,
+      "discarded": 0,
+      "first_archive_day": 2455378.677129,
+      "last_archive_day": 2457256.673886,
+      "training_calibration": {
+        "KELT_S17_lc_055224_V01_east|east|raw|V01": {
+          "median_mag": 16.09589,
+          "training_points": 2431
+        },
+        "KELT_S17_lc_055224_V01_east|west|raw|V01": {
+          "median_mag": 16.280365,
+          "training_points": 3174
+        }
+      },
+      "baseline_model": "training median",
+      "best_peak": {
+        "period_days": 1.0351250018072244,
+        "epoch_archive_day": 2455379.604629,
+        "duration_hours": 5.76,
+        "depth_ppm": 56436.70469688993,
+        "train_bls_depth_snr": 11.23527641416083,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 35,
+          "positive_events": 15,
+          "median_depth_ppm": -12827.64052713381,
+          "event_score": 0.250670966015639,
+          "odd_depth_ppm": -35692.62046867627,
+          "even_depth_ppm": 12453.965956531254
+        },
+        "locked_holdout": {
+          "sampled_events": 11,
+          "positive_events": 5,
+          "median_depth_ppm": -25563.581403791002,
+          "event_score": 0.7187951111320916,
+          "odd_depth_ppm": 90453.27813157378,
+          "even_depth_ppm": -80938.7610480573
+        },
+        "passes_training_screen": false,
+        "passes_locked_screen": false,
+        "alias_followup": false,
+        "search_pass": "original"
+      },
+      "tested_peaks": [
+        {
+          "period_days": 1.0351250018072244,
+          "epoch_archive_day": 2455379.604629,
+          "duration_hours": 5.76,
+          "depth_ppm": 56436.70469688993,
+          "train_bls_depth_snr": 11.23527641416083,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 35,
+            "positive_events": 15,
+            "median_depth_ppm": -12827.64052713381,
+            "event_score": 0.250670966015639,
+            "odd_depth_ppm": -35692.62046867627,
+            "even_depth_ppm": 12453.965956531254
+          },
+          "locked_holdout": {
+            "sampled_events": 11,
+            "positive_events": 5,
+            "median_depth_ppm": -25563.581403791002,
+            "event_score": 0.7187951111320916,
+            "odd_depth_ppm": 90453.27813157378,
+            "even_depth_ppm": -80938.7610480573
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 85.55701268171181,
+          "epoch_archive_day": 2455413.307129,
+          "duration_hours": 0.96,
+          "depth_ppm": 528308.5886600757,
+          "train_bls_depth_snr": 7.234403236153167,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 189143.67821981548,
+            "event_score": 1.0554375233848303,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": 189143.67821981548
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 0.9646974773742927,
+          "epoch_archive_day": 2455379.447129,
+          "duration_hours": 2.88,
+          "depth_ppm": 57676.8034573232,
+          "train_bls_depth_snr": 8.294229740067234,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 65,
+            "positive_events": 37,
+            "median_depth_ppm": 13465.441512834243,
+            "event_score": 0.9284062829451853,
+            "odd_depth_ppm": 7859.738445426645,
+            "even_depth_ppm": 14017.87613111738
+          },
+          "locked_holdout": {
+            "sampled_events": 25,
+            "positive_events": 13,
+            "median_depth_ppm": 12960.35852124966,
+            "event_score": -0.07445728992741117,
+            "odd_depth_ppm": 17856.51075598177,
+            "even_depth_ppm": -38792.96228720741
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 29.532138840164762,
+          "epoch_archive_day": 2455401.147129,
+          "duration_hours": 5.76,
+          "depth_ppm": 207034.60118353378,
+          "train_bls_depth_snr": 9.130134133137942,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 5,
+            "positive_events": 4,
+            "median_depth_ppm": 48798.19881045056,
+            "event_score": 1.0128248923026582,
+            "odd_depth_ppm": 264945.699903907,
+            "even_depth_ppm": 28306.703465251827
+          },
+          "locked_holdout": {
+            "sampled_events": 1,
+            "positive_events": 0,
+            "median_depth_ppm": -211992.1679343224,
+            "event_score": -0.6330892314229558,
+            "odd_depth_ppm": -211992.1679343224,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 31.04508656243155,
+          "epoch_archive_day": 2455394.3746289997,
+          "duration_hours": 5.76,
+          "depth_ppm": 214468.30902167645,
+          "train_bls_depth_snr": 8.19740075731999,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 3,
+            "positive_events": 2,
+            "median_depth_ppm": 67269.0188647127,
+            "event_score": 1.0964996250045755,
+            "odd_depth_ppm": 67269.0188647127,
+            "even_depth_ppm": 125386.25591153119
+          },
+          "locked_holdout": {
+            "sampled_events": 2,
+            "positive_events": 2,
+            "median_depth_ppm": 81659.02474656694,
+            "event_score": 0.8184122170819284,
+            "odd_depth_ppm": 43098.97974749544,
+            "even_depth_ppm": 120219.06974563845
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 33.96712659980944,
+          "epoch_archive_day": 2455392.194629,
+          "duration_hours": 4.800000000000001,
+          "depth_ppm": 201363.37981794836,
+          "train_bls_depth_snr": 8.107422072538053,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 1,
+            "median_depth_ppm": 41633.605033597254,
+            "event_score": 0.16453902069488668,
+            "odd_depth_ppm": 134897.93416906602,
+            "even_depth_ppm": -51630.72410187153
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "original"
+        },
+        {
+          "period_days": 29.585697524475716,
+          "epoch_archive_day": 2455402.462129,
+          "duration_hours": 3.84,
+          "depth_ppm": 361871.3611104548,
+          "train_bls_depth_snr": 8.147297195467889,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 2,
+            "positive_events": 1,
+            "median_depth_ppm": 59364.91323355575,
+            "event_score": 0.47910349615055225,
+            "odd_depth_ppm": 59364.91323355575,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 2,
+            "positive_events": 1,
+            "median_depth_ppm": -8148.772685380723,
+            "event_score": -0.007876056016998896,
+            "odd_depth_ppm": -8148.772685380723,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 33.92840828564817,
+          "epoch_archive_day": 2455395.139629,
+          "duration_hours": 1.44,
+          "depth_ppm": 294332.66814376676,
+          "train_bls_depth_snr": 7.518585563763612,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 3,
+            "positive_events": 3,
+            "median_depth_ppm": 302768.0253331996,
+            "event_score": 2.937678989420296,
+            "odd_depth_ppm": 322603.18776908267,
+            "even_depth_ppm": 71415.88839270674
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        },
+        {
+          "period_days": 94.0690206251573,
+          "epoch_archive_day": 2455396.719629,
+          "duration_hours": 0.96,
+          "depth_ppm": 395489.5322079183,
+          "train_bls_depth_snr": 7.452202228553847,
+          "near_solar_or_sidereal_alias": false,
+          "train_events": {
+            "sampled_events": 1,
+            "positive_events": 1,
+            "median_depth_ppm": 380399.8239482236,
+            "event_score": 2.8716197586864385,
+            "odd_depth_ppm": 380399.8239482236,
+            "even_depth_ppm": null
+          },
+          "locked_holdout": {
+            "sampled_events": 0,
+            "positive_events": 0,
+            "median_depth_ppm": null,
+            "event_score": 0.0,
+            "odd_depth_ppm": null,
+            "even_depth_ppm": null
+          },
+          "passes_training_screen": false,
+          "passes_locked_screen": false,
+          "alias_followup": false,
+          "search_pass": "nightly_zero_points"
+        }
+      ],
+      "period_range_days": [
+        0.5,
+        180.0
+      ],
+      "trial_periods": 16000,
+      "refinement_periods": 3864,
+      "search_passes": 2,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "refined_durations_hours": [
+        0.96,
+        1.44,
+        1.92,
+        2.4000000000000004,
+        2.88,
+        3.3600000000000003,
+        3.84,
+        4.32,
+        4.800000000000001,
+        5.28,
+        5.76
+      ],
+      "nightly_normalized_training_scatter_ratio": 0.8960408207984432,
+      "residual_anchor": null,
+      "status": "screened",
+      "detail": "Screened within the reported grids; no retained locked periodic lead.",
+      "train_samples": 5605,
+      "holdout_samples": 2069,
+      "train_nights": 538,
+      "holdout_nights": 180,
+      "holdout_start_archive_day": 2456853.0,
+      "training_noise_floor_relative": 0.13246873051264607,
+      "discovery_clip_noise_sigma": 12,
+      "sparse_events": [],
+      "source_id": "KELT_S17_lc_055224_V01_east",
+      "products": [
+        {
+          "key": "KELT_S17_lc_055224_V01_east|east|raw|V01",
+          "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+          "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl"
+        },
+        {
+          "key": "KELT_S17_lc_055224_V01_east|west|raw|V01",
+          "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+          "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl"
+        }
+      ],
+      "input_rows": 7674,
+      "invalid_input_rows": 0,
+      "duplicate_measurements_removed": 0,
+      "tfa_selected": 0,
+      "raw_selected": 7674,
+      "scope": "One timestamp per exposure across reductions and mount orientations. The last quarter of observing dates is held out jointly. Zero points use each product's discovery-window observations only. Raw-only exposures can retain points the TFA reduction removed."
+    }
+  ],
+  "target": "kelt-r000-d025",
+  "partition_key": "kelt-r000-d025",
+  "inventory_version": "ac58d9ce63ce74cc73bb1af4e8dc3628bb72694a36d00c4e9d80899d0f04077b"
+}

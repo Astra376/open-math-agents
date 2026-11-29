@@ -1,0 +1,3066 @@
+{
+  "method": "Test 96 fixed clocks across eight trial periods at 2.88 hours duration for at least three measurable training events and two chronologically held-out events. First rank by the fraction of clocks for which a one-percent dip would reach approximate event scores 3 and 2 in the two windows, assuming one independent depth per transit and noise equal to the larger of training scatter and median formal error. Use time-only coverage and scatter to break ties. This proxy omits red-noise structure, aliases and dilution. Based on native exposure timestamps and flags. No transit signal is injected or detected by this operation.",
+  "use": "Choose previously downloaded products for a periodic search. Poor local coverage can make another instrument or a sparse-event search more useful. This estimate cannot give an occurrence rate or detection probability for planets.",
+  "products": [
+    {
+      "source": "1SWASP J213225.44+233654.4",
+      "sha256": "b91a2c525ace9ff42ebe394ebd80c2083d9c6d3f0cf738e1e2137a76926ca8e9",
+      "samples": 8180,
+      "observing_dates": 201,
+      "training_scatter_relative": 0.006047336874909694,
+      "opportunity_fraction": 0.5416666666666666,
+      "one_percent_depth_support_fraction": 0.5208333333333334,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 12,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 12,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 10,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 10,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 6,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J023605.35-290945.1",
+      "sha256": "6d3663782bf6537f4d3fad310e0482e705c52c517ea1d8979fc6bb04ef04d889",
+      "samples": 6737,
+      "observing_dates": 115,
+      "training_scatter_relative": 0.006753515944685929,
+      "opportunity_fraction": 0.2708333333333333,
+      "one_percent_depth_support_fraction": 0.2708333333333333,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 9,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 10,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 3,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 4,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J023538.53+344733.1",
+      "sha256": "2633375e645171f5ce8b4acc3bd035b351be66156582b11b8f22578f01b01fcc",
+      "samples": 10231,
+      "observing_dates": 203,
+      "training_scatter_relative": 0.008450131284049355,
+      "opportunity_fraction": 0.4791666666666667,
+      "one_percent_depth_support_fraction": 0.25,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 11,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 7,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 3,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 3,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J044008.96-375021.0",
+      "sha256": "85d8fb41acc0351ebea92bee9c580fad4abb7ec27df4e08b9e25ade2d331a2ab",
+      "samples": 10178,
+      "observing_dates": 162,
+      "training_scatter_relative": 0.00939954854191785,
+      "opportunity_fraction": 0.4479166666666667,
+      "one_percent_depth_support_fraction": 0.19791666666666666,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 11,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 6,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J024425.75+352335.9",
+      "sha256": "a244bed9bf5ce10a9247afe713e12740c89501a7e6612cd8b5bb25f8b1c72675",
+      "samples": 6033,
+      "observing_dates": 176,
+      "training_scatter_relative": 0.009144970642646523,
+      "opportunity_fraction": 0.4270833333333333,
+      "one_percent_depth_support_fraction": 0.15625,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 9,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 5,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 1,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J002007.56+522250.2",
+      "sha256": "47427e85b04fd4bb690fd7fc2ea3133426464d9d0ecb0b12e8035be60cca5561",
+      "samples": 6208,
+      "observing_dates": 106,
+      "training_scatter_relative": 0.005658059275638806,
+      "opportunity_fraction": 0.3125,
+      "one_percent_depth_support_fraction": 0.125,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 5,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 5,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 1,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 1,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J012502.93-453641.4",
+      "sha256": "f629e1b6d6f7e9f7fe7cc49e1b15e446b4b05589f39825c6749ba76d3135d7e3",
+      "samples": 5403,
+      "observing_dates": 151,
+      "training_scatter_relative": 0.00738804570493054,
+      "opportunity_fraction": 0.23958333333333334,
+      "one_percent_depth_support_fraction": 0.11458333333333333,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 6,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 3,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J071322.74+225656.2",
+      "sha256": "ab2db7de48a440e665c540db42b8919b6e611b2a5ce068b9ad0a16cc41a6e4ab",
+      "samples": 3980,
+      "observing_dates": 92,
+      "training_scatter_relative": 0.008123445160049881,
+      "opportunity_fraction": 0.19791666666666666,
+      "one_percent_depth_support_fraction": 0.041666666666666664,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 4,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_041864_V01_east",
+      "sha256": "b06ae1960a95282dda93997b06fc4200126cbab7fad645d109bbb12cfa3e3496",
+      "samples": 1788,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.0015635264875760136,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_012738_V01_east",
+      "sha256": "be3a3d4fcdf4d10de82ae79440aaed3c06b566c3d7e10b7db95609ac1a371b6c",
+      "samples": 1787,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.002979835174728261,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_057139_V01_east",
+      "sha256": "cb4c2362fe8e82c6c3605abc8f2ed3b5d79431e2e66dc91f0f1d906fea7d57b5",
+      "samples": 1782,
+      "observing_dates": 111,
+      "training_scatter_relative": 0.0033014133452964056,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_023890_V01_east",
+      "sha256": "b600d559b323d9df0f10165d9e3f087aadf9afbabae9e3e1857d61dde49ec6b7",
+      "samples": 1770,
+      "observing_dates": 111,
+      "training_scatter_relative": 0.004109086551614766,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_018314_V01_east",
+      "sha256": "c6cb38361f5b20d9fd0ae67510d39e61b2bbf28c541de0f2cafb7c569b54faf6",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.004861277936874288,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_033264_V01_east",
+      "sha256": "2c8cf15d4291a8f50e8f4aabe7d5f3b4019d17ed243c3f75c6bc76f7ffa2c220",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.005225492845982816,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_010803_V01_east",
+      "sha256": "2001edcccd5713f86c74e338a24ecdf901208c5a0aebc30363c3e2ab66291759",
+      "samples": 1779,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.005315994418940217,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.020833333333333332,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 2,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J010039.94-335304.7",
+      "sha256": "82e9af9270aa7721b5351093dd665b8ec9c08436bce6b2b8b258d66958612fb6",
+      "samples": 5073,
+      "observing_dates": 185,
+      "training_scatter_relative": 0.7951255680715057,
+      "opportunity_fraction": 0.4895833333333333,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J045202.72-364156.8",
+      "sha256": "99c67ff38e3273c95f8e95d8fb7b806816743d2392909e1222feb852d3cd514b",
+      "samples": 10109,
+      "observing_dates": 162,
+      "training_scatter_relative": 0.025356119377590594,
+      "opportunity_fraction": 0.4479166666666667,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J144416.12+405437.0",
+      "sha256": "7e8b034c70a86816698afe76d36574a00849c98343e73d2e59951742b4985bbb",
+      "samples": 5580,
+      "observing_dates": 104,
+      "training_scatter_relative": 0.040700245735563814,
+      "opportunity_fraction": 0.4270833333333333,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J144208.24+392420.7",
+      "sha256": "ff852233c14f6d6e0f082b56f9833ca7dcde7fb5d10c434cf56bbed4b8afdde1",
+      "samples": 6211,
+      "observing_dates": 101,
+      "training_scatter_relative": 0.03205536139351468,
+      "opportunity_fraction": 0.375,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 10,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J003220.40+525353.4",
+      "sha256": "7f151d42037271c709d11b7c579d4158585db46e23abc253efc78f5e8ab654fc",
+      "samples": 6575,
+      "observing_dates": 106,
+      "training_scatter_relative": 0.016028603635741018,
+      "opportunity_fraction": 0.34375,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J011912.23-463841.3",
+      "sha256": "4ac41da6006f6b1b72aaa4d8a48a3bb4e80ff6973bef0baf480087c4c289c106",
+      "samples": 3856,
+      "observing_dates": 83,
+      "training_scatter_relative": 0.03353051294648273,
+      "opportunity_fraction": 0.3020833333333333,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 8,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J071536.69+225353.7",
+      "sha256": "bdd3e0a94378a573ae06bb1cbf2db3d1fe740af9821ceb981b8ec7a48d255a42",
+      "samples": 3901,
+      "observing_dates": 91,
+      "training_scatter_relative": 0.043469042798419524,
+      "opportunity_fraction": 0.19791666666666666,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 12,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J060202.44+262440.9",
+      "sha256": "d7af933bc7fee9a293cc6324472bf07b141f62c3edacd9b879e27a87f9a37c3b",
+      "samples": 3041,
+      "observing_dates": 90,
+      "training_scatter_relative": 0.00987730544293071,
+      "opportunity_fraction": 0.17708333333333334,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J072018.93+233522.4",
+      "sha256": "07762122ee06cbea2680fd7eaa90c928ddf84b0a9315f7e841ea89b6477e9cdc",
+      "samples": 3635,
+      "observing_dates": 93,
+      "training_scatter_relative": 0.0428622269104781,
+      "opportunity_fraction": 0.17708333333333334,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 11,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J101253.07+273100.9",
+      "sha256": "fe3eb151a43f2451f97b5d7c26d79c9170d223f25e258a700928fdb58a38fb7d",
+      "samples": 4362,
+      "observing_dates": 73,
+      "training_scatter_relative": 0.052867369860537805,
+      "opportunity_fraction": 0.17708333333333334,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 9,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J060340.84+251121.6",
+      "sha256": "8f7834c415287a96ebacac0bbedc81fed0e3596887e3e6fbb71637c5d70ca2f6",
+      "samples": 2349,
+      "observing_dates": 90,
+      "training_scatter_relative": 0.08268597027214344,
+      "opportunity_fraction": 0.15625,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J150149.51+411109.7",
+      "sha256": "c95fb32f594fe162c474a223006acf220e145eebd67402dca828b349833d2678",
+      "samples": 4906,
+      "observing_dates": 183,
+      "training_scatter_relative": 0.014367445037814718,
+      "opportunity_fraction": 0.125,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 5,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J011709.63-464757.4",
+      "sha256": "389a5fdc18ff785c6e26d1f2becb1dd49d28af3b32127319c278ea1499ae13f6",
+      "samples": 7096,
+      "observing_dates": 176,
+      "training_scatter_relative": 0.03632382837891113,
+      "opportunity_fraction": 0.11458333333333333,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 6,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J100016.18+283935.1",
+      "sha256": "42da6f185bdd6e66ca0dac5681ea4d5d0cbd8ed6084793a996d4902a9571f8d3",
+      "samples": 3763,
+      "observing_dates": 69,
+      "training_scatter_relative": 0.012921274388159997,
+      "opportunity_fraction": 0.10416666666666667,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 7,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_059385_V01_east",
+      "sha256": "f031a332f05767c39d488d729f0e91abd1cb11be48c1a7d07f7e2cb7288c55ba",
+      "samples": 3372,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.1070737240849748,
+      "opportunity_fraction": 0.0625,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_072953_V01_east",
+      "sha256": "bc7b58a89bb8538c060898057045369502ccbdac0b414070bae678e0c73b7785",
+      "samples": 3370,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.15401344706665732,
+      "opportunity_fraction": 0.0625,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_075757_V01_east",
+      "sha256": "930741fc2ee692f0dcd02729b5e0da8094f8d5ff0676b14fc8b6236e481e8243",
+      "samples": 3368,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.17686815894102498,
+      "opportunity_fraction": 0.0625,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 4,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_070609_V01_east",
+      "sha256": "83a7956fbbabf63b3183577f42559fd202dc3c0949b91f8be9e9dfe854ca10aa",
+      "samples": 3365,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.13110444687517075,
+      "opportunity_fraction": 0.052083333333333336,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_071559_V01_east",
+      "sha256": "6e0b0493a58dfb5d4d7e51a07b5cdb1e12e522709b3b6de6c3f049a41e83073b",
+      "samples": 3363,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.14215966047443987,
+      "opportunity_fraction": 0.052083333333333336,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_S17_lc_075106_V01_east",
+      "sha256": "ffdf63c1772675c7d16d0723c9c1366f0929201e4d44fbfcee0d4974871fe05c",
+      "samples": 3369,
+      "observing_dates": 495,
+      "training_scatter_relative": 0.1590780661782703,
+      "opportunity_fraction": 0.052083333333333336,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 3,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 1,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_050850_V01_east",
+      "sha256": "5b6d61348b35a7c6a560f4c79efb86552882d4aa88c931370c678c242da46b82",
+      "samples": 1765,
+      "observing_dates": 111,
+      "training_scatter_relative": 0.005883400529208203,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_016726_V01_east",
+      "sha256": "669c737ab4f84e9437f26eadda6339f953013e46eacc20596da65e5fd95b2297",
+      "samples": 1768,
+      "observing_dates": 111,
+      "training_scatter_relative": 0.0059553515848953095,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_037602_V01_east",
+      "sha256": "758f8af4cecfd648bd6bfe8543fa26d1856f61616ab011b1bbc4b9a440bae1ec",
+      "samples": 1770,
+      "observing_dates": 109,
+      "training_scatter_relative": 0.006253601404364395,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_000239_V01_east",
+      "sha256": "be2e6f08eb1d709e784ab28ee98d7621cc740862b5ded6134b33926f3eb7452f",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.010391443688798395,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_031504_V01_east",
+      "sha256": "aba2a10f319ec100a4760323dcc07289a4cbc8ddc3c4e0a9a872fc946a528417",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.0161264263522896,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_005368_V01_east",
+      "sha256": "584b977c7f3b197e902b53d6895e26d8ebe2120e06a6aca889161becb24a2484",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.0184541880259434,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_025562_V01_east",
+      "sha256": "9e5f8479f6c822da090d9fbc53c634adb464a429e79115682efc0d2af808f958",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.03048733374804469,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_056618_V01_east",
+      "sha256": "7e5ddbf955575b638831e48fbb4f1bd391528fdb1ed55f3d906d01af3ed0b929",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.031212182068979584,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "KELT_N02_lc_036706_V01_east",
+      "sha256": "1568a6f7536012fb9cb2c9184a8353dcf891dc96d1bf0bfd33e71a83ba937658",
+      "samples": 1792,
+      "observing_dates": 112,
+      "training_scatter_relative": 0.03229950235403822,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J023921.84+335128.7",
+      "sha256": "76907d25005c5bcb0d758b0a4f7b293e502e6e07bd2054ebb3f670fa70f3f65c",
+      "samples": 1695,
+      "observing_dates": 61,
+      "training_scatter_relative": 0.05801986747653227,
+      "opportunity_fraction": 0.020833333333333332,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 2,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J100118.32+284703.8",
+      "sha256": "a6669b27aead9ae0c1561f0ba5bbbef743e4703ae676cfa84ea3cfd25c8d1960",
+      "samples": 932,
+      "observing_dates": 42,
+      "training_scatter_relative": 0.01480103363179457,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J011811.05-465647.4",
+      "sha256": "6d2191f09752fef3ff5755f0319f9665e7a089891f489179662f26e6b1b95f4c",
+      "samples": 810,
+      "observing_dates": 75,
+      "training_scatter_relative": 0.027949328896133326,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J060224.57+251757.5",
+      "sha256": "be871a4bc26e8f6522bb657b18a14fa8f803749d13fa9228faab3cbc4f80b07c",
+      "samples": 437,
+      "observing_dates": 32,
+      "training_scatter_relative": 0.07763902629502203,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J002049.79+534351.8",
+      "sha256": "a1875c4589b8fbe4287c8f38c48d4a27e0597217746d0320f630dfeb654f3245",
+      "samples": 809,
+      "observing_dates": 97,
+      "training_scatter_relative": 0.2554093844129287,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J071223.32+214740.0",
+      "sha256": "fb459c7ec13e3c8d3ddb7d6c47bde88bac6779ba9ade7b64a2e787eeba5ae7a8",
+      "samples": 507,
+      "observing_dates": 66,
+      "training_scatter_relative": 0.47644994394761214,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    },
+    {
+      "source": "1SWASP J044229.86-370934.7",
+      "sha256": "d04481dce933887c745193cef3b9d8ddeb1d09601d2928c68d4af6a5b13e8541",
+      "samples": 719,
+      "observing_dates": 57,
+      "training_scatter_relative": 0.5067370839882251,
+      "opportunity_fraction": 0.0,
+      "one_percent_depth_support_fraction": 0.0,
+      "support_by_period": [
+        {
+          "period_days": 1.61,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 2.437,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 3.21,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 4.39,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 6.27,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 9.43,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 13.71,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        },
+        {
+          "period_days": 21.37,
+          "adequate_phases": 0,
+          "one_percent_depth_phases": 0,
+          "tested_phases": 12
+        }
+      ],
+      "duration_hours": 2.88
+    }
+  ]
+}

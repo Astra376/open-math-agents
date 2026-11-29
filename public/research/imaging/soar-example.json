@@ -1,0 +1,86 @@
+{
+  "tic": 158623531,
+  "toi_ids": [
+    246
+  ],
+  "filter": "I",
+  "target_position_j2000_deg": [
+    24.16805,
+    -50.65919
+  ],
+  "max_coordinate_offset_arcsec": 3,
+  "status": "measured",
+  "trial_depth_ppm": 25000.0,
+  "trial_depth_origin": "user-supplied scenario",
+  "trial_depth_filter": "I",
+  "observations": [
+    {
+      "epoch_decimal_year": 2020.018,
+      "ra_j2000_deg": 24.16805,
+      "dec_j2000_deg": -50.65919,
+      "coordinate_offset_arcsec": 0.0,
+      "min_separation_arcsec": 0.041,
+      "limits": [
+        {
+          "separation_arcsec": 0.15,
+          "status": "measured",
+          "limiting_delta_mag": 2.65,
+          "limiting_flux_ratio": 0.08709635899560805,
+          "secondary_full_eclipse_at_limit_ppm": 80118.34,
+          "depth_comparison": "fainter_unresolved_blend_possible"
+        },
+        {
+          "separation_arcsec": 0.422,
+          "status": "no_tabulated_limit_at_radius"
+        },
+        {
+          "separation_arcsec": 1.0,
+          "status": "measured",
+          "limiting_delta_mag": 4.56,
+          "limiting_flux_ratio": 0.01499684835502374,
+          "secondary_full_eclipse_at_limit_ppm": 14775.27,
+          "depth_comparison": "sensitivity_reaches_required_contrast"
+        }
+      ],
+      "companions": [
+        {
+          "components": "AB",
+          "separation_arcsec": 0.422,
+          "position_angle_deg": 347.5,
+          "radial_error_mas": 2.5,
+          "tangential_error_mas": 1.0,
+          "delta_mag": 2.7,
+          "flag": "q",
+          "pair_full_eclipse_ppm": 76789.32
+        }
+      ],
+      "flags": [
+        "q"
+      ]
+    }
+  ],
+  "coordinate_mismatches": [],
+  "flag_meanings": {
+    ":": "low signal-to-noise companion photometry",
+    "q": "quadrant from shift-and-add imaging",
+    "*": "photometry corrected for anisoplanatism"
+  },
+  "limitations": [
+    "Limits apply to the SOAR/HRCam observation, filter and two tabulated radii. Intermediate radii require the full measured curve.",
+    "The authors use a nominal 5-sigma sensitivity. Azimuthal coverage, injection completeness and detection probability are not supplied by this table.",
+    "Flux bounds assume all light from the pair enters the aperture, a completely eclipsed contaminant, constant primary light and matching filter responses. A broad-band TESS depth needs color and aperture modeling.",
+    "Published companions can dilute or produce an event. A single epoch does not establish common motion, a planetary companion, or the source of a transit."
+  ],
+  "schema": "soar-speckle/1",
+  "source": "soar-tess-speckle",
+  "provenance": {
+    "table_url": "https://content.cld.iop.org/journals/1538-3881/162/5/192/revision1/ajac17f6t1_mrt.txt",
+    "publication": "https://doi.org/10.3847/1538-3881/ac17f6",
+    "table_id": "J/AJ/162/192/table1",
+    "instrument": "SOAR/HRCam",
+    "checked_at": "2026-11-29T18:22:01.197735+00:00",
+    "sha256": "4afa44592d2c8bbe72b15c70f16d4d2685832e5e15ccc297a4d568b35677ea72",
+    "row_count": 647,
+    "software_sha256": "bbce302b05b641bf52004d58fe40102e462d42fbef17ab1a8d15c88e9105d585"
+  }
+}

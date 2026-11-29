@@ -15,8 +15,8 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 import astropy
+import ground_hypotheses as hypotheses
 import numpy as np
-from astropy.timeseries import BoxLeastSquares
 
 HOST = "https://exoplanetarchive.ipac.caltech.edu"
 TAP = HOST + "/TAP/sync"
@@ -35,7 +35,9 @@ FILE = re.compile(
 )
 KELT_ID = re.compile(r"KELT_([NS]\d{2})_lc_(\d+)_V(\d+)_(east|west)")
 WASP_ID = re.compile(r"1SWASP J\d{6}\.\d{2}[+-]\d{6}\.\d")
-METHOD = "Ground photometry BLS v1; chronological locked-ephemeris holdout"
+METHOD = (
+    "Ground photometry v2; frozen multi-period BLS, residual and sparse-event screens"
+)
 
 
 def archive_literal(value):
@@ -347,49 +349,6 @@ def resolve(cache, survey, row):
     return found[0]
 
 
-def event_tests(t, flux, err, period, epoch, duration):
-    """Compare each sampled dip with nearby points from the same transit cycle."""
-    cycles = np.rint((t - epoch) / period).astype(int)
-    phase = t - (epoch + period * cycles)
-    depths, noises, observed = [], [], []
-    for cycle in np.unique(cycles[np.abs(phase) <= duration / 2]):
-        inside = (cycles == cycle) & (np.abs(phase) <= duration / 2)
-        outside = (
-            (cycles == cycle)
-            & (np.abs(phase) >= duration)
-            & (np.abs(phase) <= min(4 * duration, period * 0.45))
-        )
-        if np.sum(inside) < 2 or np.sum(outside) < 3:
-            continue
-        a, b = np.median(flux[outside]), np.median(flux[inside])
-        noise = max(
-            float(np.median(err[inside | outside])),
-            1.4826 * float(np.median(np.abs(flux[outside] - a))),
-        )
-        # Per-event significance uses the native scatter floor, without crediting
-        # repeated exposures from the same night as independent confirmations.
-        depths.append(float(a - b))
-        noises.append(noise)
-        observed.append(int(cycle))
-    z = np.asarray(depths) / np.asarray(noises) if depths else np.array([])
-    return {
-        "sampled_events": len(depths),
-        "positive_events": int((z > 0).sum()),
-        "median_depth_ppm": float(np.median(depths) * 1e6) if depths else None,
-        "event_score": float(np.sum(np.clip(z, -10, 10)) / max(1, np.sqrt(len(z)))),
-        "odd_depth_ppm": float(
-            np.median([d for c, d in zip(observed, depths) if c % 2]) * 1e6
-        )
-        if any(c % 2 for c in observed)
-        else None,
-        "even_depth_ppm": float(
-            np.median([d for c, d in zip(observed, depths) if not c % 2]) * 1e6
-        )
-        if any(not c % 2 for c in observed)
-        else None,
-    }
-
-
 def screen(survey, row, data, *, data_groups=None, calibration=None):
     t, v, e = data[:3]
     valid = np.isfinite(t) & np.isfinite(v) & np.isfinite(e) & (e > 0)
@@ -430,22 +389,24 @@ def screen(survey, row, data, *, data_groups=None, calibration=None):
         last_archive_day=float(t[-1]) if len(t) else None,
     )
     nights = np.unique(np.floor(t))
-    if len(t) < 100 or len(nights) < 12:
+    if len(t) < 9:
         return dict(
             report,
             status="insufficient",
-            detail="Fewer than 100 usable distinct timestamps or 12 observing dates.",
+            sparse_events=[],
+            detail="Fewer than nine usable timestamps for a locally bracketed dimming.",
         )
     split = nights[int(0.75 * len(nights))]
     train = t < split
-    span = np.ptp(t[train])
-    if train.sum() < 60 or (~train).sum() < 20 or span < 4:
-        return dict(
-            report,
-            status="insufficient",
-            detail="Insufficient chronological training or holdout coverage.",
-        )
-    median = np.median(v[train])
+    sufficient = (
+        len(t) >= 100
+        and len(nights) >= 12
+        and train.sum() >= 60
+        and (~train).sum() >= 20
+        and np.ptp(t[train]) >= 4
+    )
+    normalization = train if sufficient else np.ones(len(t), dtype=bool)
+    median = np.median(v[normalization])
     if calibration is not None:
         groups = data_groups[valid][order][first]
         median = np.empty_like(v)
@@ -453,7 +414,7 @@ def screen(survey, row, data, *, data_groups=None, calibration=None):
         for group in np.unique(groups):
             ts, mags, errs = calibration[group]
             baseline = (
-                (ts < split)
+                (ts < (split if sufficient else np.inf))
                 & (ts >= earliest)
                 & np.isfinite(mags)
                 & np.isfinite(errs)
@@ -463,7 +424,7 @@ def screen(survey, row, data, *, data_groups=None, calibration=None):
                 return dict(
                     report,
                     status="insufficient",
-                    detail=f"Fewer than five discovery-window calibration points for {group}.",
+                    detail=f"Fewer than five baseline calibration points for {group}.",
                 )
             center = float(np.median(mags[baseline]))
             median[groups == group] = center
@@ -477,72 +438,44 @@ def screen(survey, row, data, *, data_groups=None, calibration=None):
         sigma = np.log(10) / 2.5 * f * e
     else:
         f, sigma = v / median, e / median
+    if sufficient:
+        f, sigma, report["baseline_model"] = hypotheses.remove_slow_trend(
+            t, f, sigma, train
+        )
     noise_floor = max(
-        1e-7, float(1.4826 * np.median(np.abs(f[train] - np.median(f[train]))))
+        1e-7,
+        float(1.4826 * np.median(abs(f[normalization] - np.median(f[normalization])))),
     )
     sigma = np.maximum(sigma, noise_floor)
-    # Positive/negative instrumental spikes can otherwise dominate likelihood. Keep
-    # the immutable fluxes for local-depth checks and disclose the discovery clamp.
-    flux_fit = np.clip(f, 1 - 12 * noise_floor, 1 + 12 * noise_floor)
-    origin = t[0]
-    dt = t - origin
-    model = BoxLeastSquares(dt[train], flux_fit[train], dy=sigma[train])
-    hi = min(60.0, span / 2)
-    lo = 0.5
-    periods = np.geomspace(
-        lo, hi, int(np.clip(np.ceil(span * np.log(hi / lo) / 0.08), 1024, 10000))
-    )
-    durations = np.array([0.04, 0.08, 0.16, 0.24])
-    powers = model.power(periods, durations, objective="likelihood", oversample=5)
-    ranked = np.argsort(np.nan_to_num(powers.power, nan=-np.inf))[::-1]
-    peaks = []
-    for j in ranked:
-        if all(abs(int(j) - other) > 3 for other in peaks):
-            peaks.append(int(j))
-            if len(peaks) == 8:
-                break
-    refined = np.unique(
-        np.concatenate(
-            [
-                np.linspace(
-                    periods[max(0, j - 2)], periods[min(len(periods) - 1, j + 2)], 81
-                )
-                for j in peaks
-            ]
+    if not sufficient:
+        return dict(
+            report,
+            status="insufficient",
+            sparse_events=hypotheses.sparse_search(t, f, sigma),
+            detail="Insufficient chronological training or holdout coverage for a periodic screen.",
         )
-    )
-    fit = model.power(refined, durations, objective="likelihood", oversample=10)
-    i = int(np.nanargmax(fit.power))
-    period, epoch, duration = (
-        float(fit.period[i]),
-        origin + float(fit.transit_time[i]),
-        float(fit.duration[i]),
-    )
-    train_ev = event_tests(t[train], f[train], sigma[train], period, epoch, duration)
-    locked = event_tests(t[~train], f[~train], sigma[~train], period, epoch, duration)
-    sidereal = 0.99726957
-    alias = any(
-        abs(period / (base * mult) - 1) < 0.008
-        for base in (1.0, sidereal)
-        for mult in (0.5, 1.0, 2.0, 3.0, 4.0, 5.0)
-    )
-    depth = float(fit.depth[i])
-    passed = (
-        not alias
-        and 0 < depth <= 0.15
-        and float(fit.depth_snr[i]) >= 8
-        and train_ev["sampled_events"] >= 3
-        and train_ev["event_score"] >= 3
-        and locked["sampled_events"] >= 2
-        and locked["event_score"] >= 2
-        and locked["positive_events"] * 2 > locked["sampled_events"]
-    )
+    periodic = hypotheses.periodic_search(t, f, sigma, train, noise_floor)
+    passed = any(p["passes_locked_screen"] for p in periodic["tested_peaks"])
+    # Remove supported periodic signals and strong repeating solar-day systematics
+    # from the sparse-event queue, preserving the original measurements.
+    explained = [
+        p
+        for p in periodic["tested_peaks"]
+        if p["passes_locked_screen"]
+        or (
+            p["near_solar_or_sidereal_alias"]
+            and p["passes_training_screen"]
+            and p["locked_holdout"]["event_score"] >= 3.5
+        )
+    ]
+    sparse = hypotheses.sparse_search(t, f, sigma, explained)
     return dict(
         report,
+        **periodic,
         status="lead" if passed else "screened",
         detail="Passed locked later-event screen; host and novelty vetting required."
         if passed
-        else "Screened within the reported period and duration grid; no retained locked-ephemeris lead.",
+        else "Screened within the reported grids; no retained locked periodic lead.",
         train_samples=int(train.sum()),
         holdout_samples=int((~train).sum()),
         train_nights=int((nights < split).sum()),
@@ -550,21 +483,93 @@ def screen(survey, row, data, *, data_groups=None, calibration=None):
         holdout_start_archive_day=float(split),
         training_noise_floor_relative=noise_floor,
         discovery_clip_noise_sigma=12,
-        period_range_days=[lo, hi],
-        trial_periods=len(periods),
-        refinement_periods=len(refined),
-        trial_durations_hours=(durations * 24).tolist(),
-        best_peak={
-            "period_days": period,
-            "epoch_archive_day": float(epoch),
-            "duration_hours": duration * 24,
-            "depth_ppm": depth * 1e6,
-            "train_bls_depth_snr": float(fit.depth_snr[i]),
-            "near_solar_or_sidereal_alias": alias,
-            "train_events": train_ev,
-            "locked_holdout": locked,
-        },
+        sparse_events=sparse,
     )
+
+
+def followup_hypotheses(science):
+    retained = []
+    alias_added = False
+    for p in science.get("tested_peaks", []):
+        alias = p.get("alias_followup", False) and not alias_added
+        if not p["passes_locked_screen"] and not alias:
+            continue
+        retained.append(
+            {
+                "kind": "window_alias" if alias else "periodic",
+                "period_days": p["period_days"],
+                "epoch_archive_day": p["epoch_archive_day"],
+                "duration_hours": p["duration_hours"],
+                "depth_ppm": p["depth_ppm"],
+                "time_system": science["time_system"],
+                "timing_uncertainty": "uncalibrated",
+                "holdout_events": p["locked_holdout"]["sampled_events"],
+                "holdout_event_score": p["locked_holdout"]["event_score"],
+                "detail": "Strong dips repeat near the ground observing cadence. Test the frozen forecast with another instrument or longitude."
+                if alias
+                else "Locked later-event recovery. Check catalog ephemerides, host position, activity and independent photometry.",
+            }
+        )
+        alias_added |= alias
+    events = science.get("sparse_events") or []
+    if events:
+        # Two similar, widely separated dips are useful for an independent
+        # prediction search, but their separation alone does not determine P.
+        pair = (
+            len(events) == 2
+            and events[1]["epoch_archive_day"] - events[0]["epoch_archive_day"] > 1
+            and max(e["depth_ppm"] for e in events)
+            <= 2 * min(e["depth_ppm"] for e in events)
+            and max(e["duration_hours"] for e in events)
+            <= 2 * min(e["duration_hours"] for e in events)
+        )
+        groups = [events] if pair else [[e] for e in events]
+        for group in groups:
+            first = group[0]
+            retained.append(
+                {
+                    "kind": "event_pair" if len(group) == 2 else "single_event",
+                    "epoch_archive_day": first["epoch_archive_day"],
+                    "event_epochs": [e["epoch_archive_day"] for e in group],
+                    "duration_hours": first["duration_hours"],
+                    "depth_ppm": first["depth_ppm"],
+                    "time_system": science["time_system"],
+                    "n_inside": sum(e["n_inside"] for e in group),
+                    "score": min(e["score"] for e in group),
+                    "detail": "Locally bracketed dimming. Check neighbouring apertures and simultaneous field stars; seek another event in independent photometry using a common time standard.",
+                }
+            )
+    return retained
+
+
+def equivalent_hypothesis(h, k):
+    if k["kind"] != h["kind"] or k["time_system"] != h["time_system"]:
+        return False
+    tolerance = max(k["duration_hours"], h["duration_hours"]) / 24
+    if h["kind"] in ("periodic", "window_alias"):
+        p = h["period_days"]
+        return (
+            abs(p - k["period_days"]) < p * 0.001
+            and abs(
+                (h["epoch_archive_day"] - k["epoch_archive_day"] + p / 2) % p - p / 2
+            )
+            < tolerance
+        )
+    return len(h["event_epochs"]) == len(k["event_epochs"]) and all(
+        abs(a - b) < tolerance for a, b in zip(h["event_epochs"], k["event_epochs"])
+    )
+
+
+def merge_hypotheses(*collections):
+    retained = []
+    for collection in collections:
+        for h in collection:
+            if not any(equivalent_hypothesis(h, k) for k in retained):
+                retained.append(h)
+    signals = [h for h in retained if h["kind"] == "periodic"]
+    sparse = [h for h in retained if h["kind"] in ("single_event", "event_pair")][:2]
+    alias = [h for h in retained if h["kind"] == "window_alias"][:1]
+    return (signals[: 5 - len(sparse)] + sparse + alias)[:5]
 
 
 def measure(survey, row, cache):
@@ -584,6 +589,9 @@ def measure(survey, row, cache):
         "method": METHOD,
         "detail": science["detail"],
     }
+    followups = merge_hypotheses(followup_hypotheses(science))
+    if followups:
+        receipt["hypotheses"] = followups
     if receipt["status"] == "lead":
         attach_peak(receipt, science)
     return receipt, dict(archive_row=row, data_url=url, sha256=sha, **science)
@@ -643,12 +651,16 @@ def run_query(survey, predicate, cache, after, limit, *, join_kelt=False):
             "astropy": astropy.__version__,
             "numpy": np.__version__,
             "worker_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "hypothesis_sha256": hashlib.sha256(
+                Path(hypotheses.__file__).read_bytes()
+            ).hexdigest(),
         },
         "checkpoint": checkpoint,
         "results": [],
         "blocked": None,
         "scope": "One reduction per native archive product. Coincident east/west or raw/TFA reductions require cross-matching. "
-        "BLS is a periodic-box screen on a finite grid. Nightly systematics, cadence gaps, blends, eclipsing binaries and unsearched or single-event periods limit completeness. "
+        "Multiple peaks and one residual pass are tested on later observing dates. Localized single/double dips have no inferred period. "
+        "The bounded period and duration grids, window function, red noise and blends limit sensitivity. The thresholds are screening diagnostics without a calibrated false-alarm probability. "
         "Epochs use the declared native archive clock and must be converted before cross-instrument fitting.",
     }
     result["archive_doi"] = "10.26133/NEA8" if survey == "kelt" else "10.26133/NEA9"
@@ -676,6 +688,18 @@ def run_query(survey, predicate, cache, after, limit, *, join_kelt=False):
                 ):
                     joint = finish_kelt_source(products, cache)
                     result["joint_source_checks"].append(joint)
+                    joint_h = [
+                        dict(h, evidence_scope="joint KELT source")
+                        for h in followup_hypotheses(joint)
+                    ]
+                    if joint_h:
+                        receipt["hypotheses"] = merge_hypotheses(
+                            receipt.get("hypotheses", []), joint_h
+                        )
+                        receipt.update(
+                            joint_samples=joint["samples"],
+                            joint_products=joint["products"],
+                        )
                     if joint["status"] == "lead" and receipt["status"] != "lead":
                         receipt.update(
                             status="lead",

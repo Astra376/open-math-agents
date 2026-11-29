@@ -1,0 +1,109 @@
+{
+  "target": {
+    "id": "corot-102890318",
+    "ra": 102.07988,
+    "dec": -3.10216
+  },
+  "query": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fcorot%2FFaint_star&-out=FileName%2CCoRoT%2CRun%2CRAJ2000%2CDEJ2000&-out.max=1000&CoRoT=102890318",
+  "query_sha256": "977f5384e2770b9d2e991115b9115e3115e8c815f578824c37af51361b92ea5f",
+  "manual": "https://vizier.cfa.harvard.edu/ftp/cats/B/corot/COROT-N2_DATA_publication_web.pdf",
+  "code_sha256": "8672af304ae9616a8b95881df4e0a238f6eaa8dadab79759c3cfcd10f9fcfa39",
+  "checked_at": "2026-11-29T18:19:49.597310+00:00",
+  "products": [
+    {
+      "url": "https://vizier.cfa.harvard.edu/ftp/cats/B/corot/files/N2-4.4/2007/02/06/EN2_STAR_CHR_0102890318_20070206T133547_20070402T070302.fits",
+      "sha256": "80e45efd205d4968c6acd648cb2cd947e5e33be39ca7323f0ee265b2039c833c",
+      "rows_read": 71836,
+      "rows_used": 61795,
+      "header_target": "CoRoT 102890318",
+      "header_separation_arcsec": 0.016080818638935325,
+      "type": "photometry",
+      "instrument": "CoRoT",
+      "band": "white",
+      "flux_column": "WHITEFLUX",
+      "native_run": "IRa01",
+      "time_conversion": "CoRoT N2-4.4 BAR DATEBARTT + 2400000.0; mission-defined reduced barycentric dynamical JD (data manual 1.3.1).",
+      "quality_rule": "Original BAR rows with STATUS=0, finite positive WHITEFLUX and valid timestamp. Exclude interpolated and reprocessed alternatives.",
+      "alternative_extensions": [
+        "BARFILL",
+        "SYSTEMATIC"
+      ],
+      "measured_channels": [
+        "BG",
+        "BLUEFLUX",
+        "BLUEFLUXDEV",
+        "GREENFLUX",
+        "GREENFLUXDEV",
+        "REDFLUX",
+        "REDFLUXDEV",
+        "WHITEFLUX"
+      ],
+      "contamination_fraction": 0.099,
+      "attribution": "native identifier",
+      "start_bjd_tdb": 2454138.0798109546,
+      "end_bjd_tdb": 2454192.7942439276,
+      "error_model": "First-difference MAD, separately estimated per product and chronological fold"
+    }
+  ],
+  "status": "screened",
+  "unique_samples": 61795,
+  "training_samples": 46346,
+  "holdout_samples": 15449,
+  "holdout_start_bjd_tdb": 2454186.2348024216,
+  "period_range_days": [
+    0.45,
+    24.07545880973339
+  ],
+  "trial_periods": 16000,
+  "transit_hypotheses": [
+    {
+      "period_days": 1.5087556070975578,
+      "epoch_bjd_tdb": 2454138.3307737852,
+      "duration_hours": 1.92,
+      "training_depth_ppm": 20757.609366698893,
+      "heldout_sampled_cycles": 5,
+      "heldout_same_direction_cycles": 5,
+      "heldout_median_depth_ppm": 21065.98836447904
+    },
+    {
+      "period_days": 0.7544349701768231,
+      "epoch_bjd_tdb": 2454138.3307737852,
+      "duration_hours": 1.92,
+      "training_depth_ppm": 10767.784649975632,
+      "heldout_sampled_cycles": 9,
+      "heldout_same_direction_cycles": 9,
+      "heldout_median_depth_ppm": 20813.93039747259
+    },
+    {
+      "period_days": 3.018295194701103,
+      "epoch_bjd_tdb": 2454139.834773785,
+      "duration_hours": 1.92,
+      "training_depth_ppm": 20739.40910723651,
+      "heldout_sampled_cycles": 2,
+      "heldout_same_direction_cycles": 2,
+      "heldout_median_depth_ppm": 20768.161916735917
+    },
+    {
+      "period_days": 4.52675659203672,
+      "epoch_bjd_tdb": 2454141.346773785,
+      "duration_hours": 1.92,
+      "training_depth_ppm": 20988.653947348877,
+      "heldout_sampled_cycles": 2,
+      "heldout_same_direction_cycles": 2,
+      "heldout_median_depth_ppm": 20943.9247913234
+    }
+  ],
+  "brightening_diagnostic": [
+    {
+      "period_days": 0.5050467736394071,
+      "epoch_bjd_tdb": 2454138.490773785,
+      "duration_hours": 4.992000000000001,
+      "training_depth_ppm": 2073.8596290169207,
+      "heldout_sampled_cycles": 13,
+      "heldout_same_direction_cycles": 8,
+      "heldout_median_depth_ppm": 114.03499020601338
+    }
+  ],
+  "confirmation": "not established",
+  "scope": "Blind BLS of four distinct training peaks with fixed epochs on the final quarter of native cadences. The inverted-flux brightening search is a systematic/variability diagnostic. Neighbouring blends, instrumental periods and published signals require independent checks."
+}
