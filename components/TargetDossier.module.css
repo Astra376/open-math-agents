@@ -1,0 +1,13 @@
+.meta,.actions,.links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links{gap:8px 18px;margin:.9rem 0}
+.root :global(.panel){overflow-wrap:anywhere}
+.root :global(.panel) p{margin:.45rem 0 .8rem}
+.root details summary{cursor:pointer;color:var(--accent);margin:.65rem 0}
+.root ul:not(:global(.feed)){padding-left:1.3rem}
+.root li{margin:.4rem 0}
+.muted{color:var(--muted);font-size:.86rem}
+.form,.root :global(.research-form){display:grid;gap:.65rem;margin:.85rem 0}
+.form label,.root :global(.research-form) label{display:grid;gap:.25rem}
+.form :global(.btn),.root :global(.research-form) button{justify-self:start}
+.root textarea{width:100%;resize:vertical}
+.root pre{overflow:auto}

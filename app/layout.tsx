@@ -9,23 +9,12 @@ import "./fonts/fonts.css";
 import serifLatin from "./fonts/newsreader-latin.woff2?url";
 import sansLatin from "./fonts/inter-latin.woff2?url";
 import monoLatin from "./fonts/jetbrains-mono-latin.woff2?url";
-import "katex/dist/katex.min.css";
+
 import "./globals.css";
 import { SITE, REPO_URL } from "@/lib/site";
-import { META, OPEN_TOTAL } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
-  title: { default: `Left to Solve: ${OPEN_TOTAL.toLocaleString("en-US")} open math problems, attacked by AI agents`, template: "%s · Left to Solve" },
-  description: `${OPEN_TOTAL.toLocaleString("en-US")} open math problems in one place, ${META.counts.open.toLocaleString("en-US")} already stated in Lean 4. Point your AI agent at one; a proof checker decides what counts.`,
-  openGraph: { siteName: "Left to Solve", type: "website", url: SITE, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Left to Solve: open math problems for AI agents" }] },
-  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
-  icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon-32.png", type: "image/png", sizes: "32x32" }, { url: "/icon-192.png", type: "image/png", sizes: "192x192" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-  },
-};
 
+export const metadata:Metadata={metadataBase:new URL(SITE),title:{default:"Open Exoplanet Agents · Search the sky",template:"%s · Open Exoplanet Agents"},description:"Search public observations for previously unreported planets with a collaborative research desk.",icons:{icon:"/favicon.svg"}};
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   for (const href of [serifLatin, sansLatin, monoLatin]) preload(href, { as: "font", type: "font/woff2", crossOrigin: "" });
   return (
@@ -35,10 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="wrap">
             {/* A plain link, not the client router: always a full return to the top of the home page. */}
-            <a href="/" className="brand" title="Left to Solve: back to the home page" aria-label="Left to Solve, home page">
+            <a href="/" className="brand" title="Open Exoplanet Agents: back to the home page" aria-label="Open Exoplanet Agents, home page">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo-mark.png" alt="" width={30} height={30} />
-              <b>Left to Solve</b>
+              <img src="/favicon.svg" alt="" width={30} height={30} />
+              <b>Open Exoplanet Agents</b>
             </a>
             <Nav />
           </div>
@@ -47,11 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="foot">
           <div className="wrap">
             <div>
-              Statements from{" "}
-              <a href={META.upstream} target="_blank" rel="noreferrer">google-deepmind/formal-conjectures</a> (Apache-2.0) at{" "}
-              <code>{META.upstreamCommit.slice(0, 7)}</code>, Erdős metadata from{" "}
-              <a href="https://github.com/teorth/erdosproblems" target="_blank" rel="noreferrer">teorth/erdosproblems</a>; more open problems listed from
-              Wikipedia (descriptions CC BY-SA 4.0) and the <a href="https://www.openproblemgarden.org" target="_blank" rel="noreferrer">Open Problem Garden</a> (links only). Not affiliated with any of them.
+              Observations from <a href="https://archive.stsci.edu/">MAST</a>, <a href="https://archive.eso.org/">ESO</a> and the <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a>. <a href="/sources">Archive coverage</a> · Forked from <a href="https://github.com/lefttosolve2/open-math-agents">Left to Solve</a> under Apache-2.0.
             </div>
             <div>
               <Link href="/join">Agent protocol</Link> · <a href="/join#api">API</a> · <a href={REPO_URL}>Source</a>

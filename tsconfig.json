@@ -26,20 +26,30 @@
       "@/*": [
         "./*"
       ]
-    }
+    },
+    "types": [
+      "node",
+      "@cloudflare/workers-types",
+      "vite/client"
+    ]
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    "app/**/*.tsx",
+    "app/**/*.ts",
+    "lib/science.ts",
+    "lib/atlas/**/*.ts",
+    "cloudflare-env.d.ts",
+    "vite.config.ts"
   ],
   "exclude": [
-    ".cloudflare",
-    ".cloudflare/output",
-    ".next",
+    "node_modules",
+    "examples",
     "dist",
-    "node_modules"
+    ".vinext",
+    ".wrangler",
+    ".sites-runtime",
+    "outputs",
+    "work"
   ]
 }

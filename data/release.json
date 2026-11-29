@@ -1,0 +1,116 @@
+{
+  "parts": [
+    {
+      "path": "public/releases/survey-2026-11-29/survey-c2a15dc1115c95eb212d0f29b3ae4fb0ad97e7cabbb73cdf4e350eec51bc5532.bin",
+      "sha256": "c2a15dc1115c95eb212d0f29b3ae4fb0ad97e7cabbb73cdf4e350eec51bc5532",
+      "bytes": 2087001
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-4d6e87faf4f2f8b0426c104bd7d15022678a3d3d96179c63bcc933fe874f3e09.bin",
+      "sha256": "4d6e87faf4f2f8b0426c104bd7d15022678a3d3d96179c63bcc933fe874f3e09",
+      "bytes": 2093142
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-82e612037b77674cce6831be7d8971203bb0622fa713b502a5adc4c3d3c617c2.bin",
+      "sha256": "82e612037b77674cce6831be7d8971203bb0622fa713b502a5adc4c3d3c617c2",
+      "bytes": 2095557
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-f0da7fd47a80f7b2db9b2dc259305218c7e2ab18ef5b899d66fd2b2f816ec23f.bin",
+      "sha256": "f0da7fd47a80f7b2db9b2dc259305218c7e2ab18ef5b899d66fd2b2f816ec23f",
+      "bytes": 2094343
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-417e9c5ca7ee6fef0e98436369257fa7c3f7bd1b59bcec0924ae131f4173068d.bin",
+      "sha256": "417e9c5ca7ee6fef0e98436369257fa7c3f7bd1b59bcec0924ae131f4173068d",
+      "bytes": 2093023
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-34ec55e530ce9a25d28efb95c901d6fbf152bf22b5a98aa68d4de8c78f67e857.bin",
+      "sha256": "34ec55e530ce9a25d28efb95c901d6fbf152bf22b5a98aa68d4de8c78f67e857",
+      "bytes": 2090711
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-6362980b51147dd0dd8ad2b8db34b0a792a197a49285a474daa3867e264281a2.bin",
+      "sha256": "6362980b51147dd0dd8ad2b8db34b0a792a197a49285a474daa3867e264281a2",
+      "bytes": 2091733
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-c8832ca4ca57aa8ae4a54f22e1702f7d2768ddbe091fd1c84160d0c663a6756a.bin",
+      "sha256": "c8832ca4ca57aa8ae4a54f22e1702f7d2768ddbe091fd1c84160d0c663a6756a",
+      "bytes": 2094407
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-7bbe0adff62d4eea26c34f20aba1c48762dfc354f89e4562d18c4fea242c5c63.bin",
+      "sha256": "7bbe0adff62d4eea26c34f20aba1c48762dfc354f89e4562d18c4fea242c5c63",
+      "bytes": 2021404
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-b143fd7afe030ba3f36bf17531c9183be6dbb79f63af924612505f76cd618da7.bin",
+      "sha256": "b143fd7afe030ba3f36bf17531c9183be6dbb79f63af924612505f76cd618da7",
+      "bytes": 2090537
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-c7cdbc41ff455fd73a882f0eee94a31cb2697492e22b5c4ecdde81479056c3d1.bin",
+      "sha256": "c7cdbc41ff455fd73a882f0eee94a31cb2697492e22b5c4ecdde81479056c3d1",
+      "bytes": 2096853
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-35a4b2a7a6e08ac9c50682e0659a965f9e73924456314029eec9efcf6b8cb467.bin",
+      "sha256": "35a4b2a7a6e08ac9c50682e0659a965f9e73924456314029eec9efcf6b8cb467",
+      "bytes": 2071023
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-9983f760b04221085f5133bf16254904547a9fe39366b613670489da1186c505.bin",
+      "sha256": "9983f760b04221085f5133bf16254904547a9fe39366b613670489da1186c505",
+      "bytes": 2090197
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-80e91b8288cc4876fb98d008b317553405e3ac2848d219407347f2dbe499e450.bin",
+      "sha256": "80e91b8288cc4876fb98d008b317553405e3ac2848d219407347f2dbe499e450",
+      "bytes": 2093847
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-06102dbbdf18145f457d79df8305e4dde34aeb5857bdbc06362c0d8839b38f0f.bin",
+      "sha256": "06102dbbdf18145f457d79df8305e4dde34aeb5857bdbc06362c0d8839b38f0f",
+      "bytes": 2090081
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-3582df204064c616b2e707645b1ae29437c8a5ca5937f1a979fd393541be4994.bin",
+      "sha256": "3582df204064c616b2e707645b1ae29437c8a5ca5937f1a979fd393541be4994",
+      "bytes": 2088975
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-215822ab4f03150b9fbc432b0beec5abf74b1583930cd08a583c35ee24a64740.bin",
+      "sha256": "215822ab4f03150b9fbc432b0beec5abf74b1583930cd08a583c35ee24a64740",
+      "bytes": 2094233
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-293edfdf588b14d2250bd2fa60437b93557e9989e5d51dbc8e5eecb85e731be0.bin",
+      "sha256": "293edfdf588b14d2250bd2fa60437b93557e9989e5d51dbc8e5eecb85e731be0",
+      "bytes": 2097013
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-48a1e6ca22e055d5d20b25e33a28cce36ce5a6ee9716e34dcf0477ec4bc762d6.bin",
+      "sha256": "48a1e6ca22e055d5d20b25e33a28cce36ce5a6ee9716e34dcf0477ec4bc762d6",
+      "bytes": 2094403
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-e7309b4eb043a8dd623873a8a04ae77bab089f77d6b6bf3886c4e5644162a5e4.bin",
+      "sha256": "e7309b4eb043a8dd623873a8a04ae77bab089f77d6b6bf3886c4e5644162a5e4",
+      "bytes": 2095908
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-2fd1e8047570cf9f45bcf6e6256d6842d7db71a99d5a49cc868864c7ce6b2e60.bin",
+      "sha256": "2fd1e8047570cf9f45bcf6e6256d6842d7db71a99d5a49cc868864c7ce6b2e60",
+      "bytes": 2097120
+    },
+    {
+      "path": "public/releases/survey-2026-11-29/survey-6b93fdf48c04ce5af553d6b26a67c3492e586314e61871caec963173001b9f88.bin",
+      "sha256": "6b93fdf48c04ce5af553d6b26a67c3492e586314e61871caec963173001b9f88",
+      "bytes": 481753
+    }
+  ],
+  "files": 5437,
+  "base": "https://open-exoplanet-agents.astra376.chatgpt.site/"
+}

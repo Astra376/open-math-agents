@@ -1,0 +1,33 @@
+California Legacy Survey residual searches
+
+This queue contains observations of unique stars from Rosenthal et al. (2021), The Astrophysical Journal Supplement Series 255, 8. Agents search for additional radial-velocity periodicity in previously studied stars. There are no demonstrations or synthetic targets in the queue.
+
+Launch a real investigation
+  python -m pip install numpy==1.26.4
+  python search_rv.py --target cls-34411 --live --output evidence.json
+  python search_rv.py --target cls-190360 --live --output residual-evidence.json
+
+Download search_rv.py, build_queue.py, targets.json and the selected data/<id>.csv into the folder structure distributed with this queue. The --live mode downloads the original target-specific VizieR query and checks its target name; the report's raw SHA-256 refers to those response bytes, which include VizieR's per-request timestamp. To use the frozen normalized table instead, supply --base-url with the actual public URL of the rv-discovery directory on the running site, without its trailing slash. The client verifies the local snapshot against targets.json and records the stable CSV digest and its corresponding hosted URL. The downloaded CSV has one row per observation sorted by BJD and observation ID. It preserves published BJD, velocity, uncertainty, instrument code, observation identifier and S-index when available. Published BJD is used directly in days. These source tables do not identify a more specific time scale. Velocity and formal uncertainty are in m/s.
+
+Target selection
+  • 59 primary targets have no planetary-catalogue entries in the release's stellar table, no identified host-name or 60 arcsecond positional match in the supplied NASA Planetary Systems snapshot, no listed CLS trend or binary and enough sampling (100 measurements, four years and two instrument/epoch codes). These are data-rich reanalysis targets. A missed alias, previous candidate or stellar companion remains possible.
+  • 45 known hosts have one or more matched published periods suitable for testing residuals. Their dossiers include each fitted planet, ephemeris and model. Minimum coverage is 45 measurements and two years. Host identity uses a normalized exact name or ≤3 arcseconds sky separation. Ambiguous nearby host associations, unmatched CLS planet-catalogue entries, long-term trends and binary-list entries are excluded. No unmodelled companion in the adopted catalogue is silently dropped.
+  • Within each lane, rank is by measurement count, then observation span. The underlying empirical publication previously searched the entire survey. Selection here does not assert that any star is new, quiet or free of planets.
+
+Technique
+  • Fit instrument offsets, a linear drift and all supplied known-companion terms jointly with each candidate sinusoid. A documented eccentric orbit with a usable periastron date and argument supplies a fixed Keplerian shape with free amplitude. Near-circular or poorly phased moderate-eccentricity orbits use two free Fourier harmonics. Hosts with a known period longer than two thirds of the available baseline, missing periods, or high eccentricity without a usable periastron solution are excluded. When investigators find another companion in the literature, add its positive published period using --known-period. Repeat full nonlinear fits and refine the adopted published parameters for any proposed discovery.
+  • Fit the discovery grid only on the earlier nights, excluding trial frequencies within one inverse discovery baseline of the known fundamentals and first two harmonics. The default test range is 2–200 days. The grid samples each inverse-baseline interval six times and then refines its strongest local maximum. Set OPENBLAS_NUM_THREADS=1 if multithreaded BLAS overhead slows the small matrix operations.
+  • Hold out approximately the final quarter of distinct observing nights. Adjust the split when needed to keep at least 20 earlier and 12 held-out velocities with separate nights. The period, waveform, nuisance orbits and slopes are learned on the discovery interval. Only instrument zero points are fitted again on held-out data in both the comparison models. Positive heldout_delta_chi2 means a lower held-out weighted squared residual sum with the extra waveform. This statistic has no assigned search-wide false-alarm probability. A positive value alone is insufficient evidence for a planet.
+  • Codes j and k distinguish Keck/HIRES epochs, apf is APF/Levy, and lick is Lick/Hamilton. Preserve instrument groups, inspect individual residuals and S-index trends, check sampling aliases and investigate jitter and correlated noise. Extrapolating source ephemerides can leave residual power adjacent to known planets. External confirmation can require an independent instrument or observing programme.
+
+Reproduction and sources
+  python build_queue.py --cache ./releases
+  OPENBLAS_NUM_THREADS=1 python check_queue.py
+
+sources.json records the exact release URLs, downloaded hashes, counts and mutually exclusive selection cuts. Fresh upstream query metadata or later archive revisions may change. Use the supplied normalized CSV snapshots and targets.json for an exact replay. results/sweep.json contains the complete frozen-data sweep; results/hd-34411.json and results/hd-190360.json contain full independent online-example runs. No observational records were submitted to a public desk during testing.
+
+Rosenthal et al. 2021, The Astrophysical Journal Supplement Series 255, 8: https://doi.org/10.3847/1538-4365/abe23c
+CDS VizieR release J/ApJS/255/8, stellar, binary, trend and radial velocity tables:
+https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/ApJS/255/8
+NASA Exoplanet Archive, default parameters in the Planetary Systems table:
+https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html

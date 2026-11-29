@@ -1,0 +1,10 @@
+# Rebuild the public field and HARPS indexes
+
+Use Python 3.11 or 3.12, NumPy, Astropy, and SciPy. Run the scripts in a separate working directory, passing their paths from this source tree. The standard release is frozen for stable assignment IDs. Regenerating an existing detector’s cell geometry can move a field center, so retain the release’s original geometry for previously claimed cells.
+
+1. Run `build-fields.py --sectors all --out field-index.json` to inspect representative full-frame headers from public MAST manifests. The builder reuses existing detector records and records inaccessible products in a companion gaps file.
+2. Download the official MAST release inventory from `https://stpubdata.s3.amazonaws.com/tess/public/footprints/tess_ffi_footprint_cache.json` as `footprint-cache.json`. Run `apply-footprints.py` to complete any unavailable detector coordinates using the four official corners. The release includes the inventory URL and SHA-256 digest. The public copy is served at `/science/field-index.json`.
+3. Run `build-sky.py` to count all field centers, and `pack-fields.py` for the compact Worker payload. The compiled Worker imports the packed payload as `data/field-index.json`. The public scientific worker reads the expanded file. For verification place a copy of `lib/atlas/field-index.mjs` next to `verify-fields.py`, then run `verify-fields.py --index field-index.json --footprints footprint-cache.json`.
+4. Run `build-harps.py --refresh --catalogs PATH` against the original four NASA planet/candidate CSV snapshots (ps.csv.gz, toi.csv.gz, koi.csv.gz, k2.csv.gz). It obtains real ESO grouped observation counts and V magnitudes. `harps-index.json` is the searchable subset. `harps-objects.csv.gz` is the full parent inventory.
+
+The exact tabular observations for the two included HARPS examples live under `public/research/harps/`. Use the public HARPS guide to reproduce their held-out tests. The full-frame pilot is described in `public/research/field-pilot.md`.

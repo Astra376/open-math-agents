@@ -1,0 +1,17 @@
+{
+  "snapshot": "2026-11-29",
+  "detectors": 1776,
+  "sector_count": 111,
+  "field_count": 7274496,
+  "geometry_counts": {
+    "calibrated_header": 1347,
+    "official_cube_polygon": 429
+  },
+  "missing_detector_ids": [],
+  "official_footprints": "https://stpubdata.s3.amazonaws.com/tess/public/footprints/tess_ffi_footprint_cache.json",
+  "official_footprints_sha256": "2f422c61ad6ac53e510743f65e3afb4e08def5bfb58701a826713353ad9275b8",
+  "field_index_sha256": "07359d0ed4e0e5f890ec27ac6def3e2772b3b004692a3b474a1b2cba7cdfaf67",
+  "method": "1347 detectors use measured single-exposure FITS SIP coordinates. 429 use bilinear interpolation of the unit-vector corners in the STScI cube footprint. Every detector has 4096 disjoint assignments in its own spatial grid. Sky repeats across sectors. Telescope pointing and edge effects can reduce usable coverage.",
+  "occupied_sky_bins": 4027,
+  "sky_bin_degrees": 4
+}

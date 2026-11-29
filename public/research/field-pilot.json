@@ -1,0 +1,2071 @@
+{
+  "schema": "transit-atlas/field-search/1",
+  "field_id": "tess-ffi-s0002-4-3-36-51",
+  "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.6370346&dec=-70.6129952&sector=2&x=44&y=44&units=px",
+  "reference_ffi": "https://archive.stsci.edu/missions/tess/ffi/s0002/2018/242/4-3/tess2018242225941-s0002-4-3-0121-s_ffic.fits",
+  "method": "Local maxima, circular aperture, time-dependent annulus, gap-aware detrending, BLS. Strongest peak per extracted source.",
+  "parameters": {
+    "detection_sigma": 5,
+    "trend_days": 1.5,
+    "source_limit": null,
+    "min_period": 0.7,
+    "max_period": 12,
+    "duration_hours": [
+      1.5,
+      3,
+      5
+    ],
+    "grid_samples": 3
+  },
+  "status": "unvetted field screen",
+  "products": [
+    {
+      "filename": "tess-s0002-4-3_102.637035_-70.612995_44x44_astrocut.fits",
+      "fits_sha256": "2dbb42889da70bbf25cae99964b47c2f5e7946fdb3365965b83bd3de445b321d",
+      "scientific_arrays_sha256": "bd189e435fcb2e1019b76f6567d4b0ae75850dedcf582cb92120f5744b0f0bd7",
+      "array_hash_spec": "TIME f64le, QUALITY i32le, FLUX f32le, C order, canonical quiet NaNs",
+      "sector": 2,
+      "camera": 4,
+      "ccd": 3,
+      "data_release": 42,
+      "center_ra_deg": 102.6370346,
+      "center_dec_deg": -70.6129952,
+      "width": 44,
+      "height": 44,
+      "cadences_total": 1245,
+      "cadences_quality_zero": 1196,
+      "detected_image_peaks": 45,
+      "sources_screened": 19,
+      "sources_skipped": [],
+      "sources_omitted_by_limit": 0,
+      "sources": [
+        {
+          "peak_id": "p005",
+          "x_zero_based": 17.3167,
+          "y_zero_based": 7.3802,
+          "ra_deg": 102.9032383,
+          "dec_deg": -70.5919587,
+          "image_contrast_mad": 85.67,
+          "aperture_pixels": 8,
+          "background_pixels": 28,
+          "nearest_detected_peak_pixels": 4.3923738597909825,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 1.1153665126366805,
+            "epoch_bjd_tdb": 2458354.257385004,
+            "depth_ppm": 1733.6036157888152,
+            "duration_hours": 4.95,
+            "model_snr": 27.19802379610457,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1733.6036157886704,
+                  63.740058056611666
+                ],
+                "depth_odd_ppm": [
+                  1716.0830580659203,
+                  85.33177379650083
+                ],
+                "depth_even_ppm": [
+                  1751.4288788630372,
+                  85.99093268923876
+                ],
+                "depth_phased_ppm": [
+                  1962.6299965620485,
+                  66.67905732547084
+                ],
+                "depth_half_ppm": [
+                  2076.559665835864,
+                  51.93559183790332
+                ]
+              },
+              "harmonic_delta_log_likelihood": -354.47923462225344,
+              "events_with_any_samples": 24,
+              "events_with_at_least_3_cadences": 24,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458354.257385,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458355.3727515,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458356.488118,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458357.6034845,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458358.7188511,
+                  "in_transit_cadences": 7
+                },
+                {
+                  "epoch_bjd_tdb": 2458359.8342176,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458360.9495841,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458362.0649506,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458363.1803171,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458364.2956836,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.4110501,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.5264166,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458368.7571497,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458369.8725162,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458370.9878827,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.1032492,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.2186157,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458374.3339822,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458375.4493487,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458376.5647153,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458377.6800818,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458378.7954483,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458379.9108148,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458381.0261813,
+                  "in_transit_cadences": 8
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 22,
+              "usable": true,
+              "difference_centroid_offset_pixels": 1.9931298885651814,
+              "delta_x_pixels": -0.3665087008403667,
+              "delta_y_pixels": -1.9591421910877624,
+              "peak_over_border_mad": 48.68499824489088,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p001",
+          "x_zero_based": 16.0281,
+          "y_zero_based": 33.9224,
+          "ra_deg": 102.5054572,
+          "dec_deg": -70.672857,
+          "image_contrast_mad": 841.23,
+          "aperture_pixels": 9,
+          "background_pixels": 45,
+          "nearest_detected_peak_pixels": 6.704963346295327,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 4.868946883977069,
+            "epoch_bjd_tdb": 2458356.5448850035,
+            "depth_ppm": 883.2427406834715,
+            "duration_hours": 4.95,
+            "model_snr": 21.356920784301774,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  883.2427406836318,
+                  41.356277414892695
+                ],
+                "depth_odd_ppm": [
+                  995.5235954682839,
+                  57.79792794843629
+                ],
+                "depth_even_ppm": [
+                  770.9618858987577,
+                  57.79792794843629
+                ],
+                "depth_phased_ppm": [
+                  132.45163368202918,
+                  44.12292546554162
+                ],
+                "depth_half_ppm": [
+                  535.9098755685077,
+                  30.87314369002202
+                ]
+              },
+              "harmonic_delta_log_likelihood": -164.27928118966702,
+              "events_with_any_samples": 6,
+              "events_with_at_least_3_cadences": 6,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458356.544885,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.4138319,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.2827788,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458371.1517257,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458376.0206725,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.8896194,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 6,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.13941886162371986,
+              "delta_x_pixels": -0.11380439076001281,
+              "delta_y_pixels": 0.08053682151783903,
+              "peak_over_border_mad": 274.33306846695984,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p003",
+          "x_zero_based": 20.2237,
+          "y_zero_based": 12.7243,
+          "ra_deg": 102.7972517,
+          "dec_deg": -70.5922009,
+          "image_contrast_mad": 93.79,
+          "aperture_pixels": 8,
+          "background_pixels": 41,
+          "nearest_detected_peak_pixels": 6.083612019339577,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.283092637400658,
+            "epoch_bjd_tdb": 2458359.038635004,
+            "depth_ppm": 1601.5297676686184,
+            "duration_hours": 4.95,
+            "model_snr": 10.713170769144355,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1601.52976766903,
+                  149.49166798323128
+                ],
+                "depth_odd_ppm": [
+                  2420.2052057091805,
+                  201.88040372213524
+                ],
+                "depth_even_ppm": [
+                  638.3821935042056,
+                  218.69127673601332
+                ],
+                "depth_phased_ppm": [
+                  -280.7268524451789,
+                  145.8123740383983
+                ],
+                "depth_half_ppm": [
+                  631.036030623755,
+                  106.1069326740448
+                ]
+              },
+              "harmonic_delta_log_likelihood": -56.5671965140873,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458359.038635,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.3217276,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.6048203,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.8879129,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.3344149418584011,
+              "delta_x_pixels": 0.08936645457020376,
+              "delta_y_pixels": 0.32225299088714365,
+              "peak_over_border_mad": 20.707724417095854,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p010",
+          "x_zero_based": 24.1741,
+          "y_zero_based": 26.6911,
+          "ra_deg": 102.5501187,
+          "dec_deg": -70.6111503,
+          "image_contrast_mad": 70.52,
+          "aperture_pixels": 8,
+          "background_pixels": 38,
+          "nearest_detected_peak_pixels": 5.672888649555846,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.366728203275146,
+            "epoch_bjd_tdb": 2458358.8761350038,
+            "depth_ppm": 1697.6115079760923,
+            "duration_hours": 4.95,
+            "model_snr": 9.952250177018648,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1697.6115079760934,
+                  170.5756464900931
+                ],
+                "depth_odd_ppm": [
+                  2784.668066874052,
+                  227.3153127677957
+                ],
+                "depth_even_ppm": [
+                  338.79080935350635,
+                  253.71512382103882
+                ],
+                "depth_phased_ppm": [
+                  -4.680364884657173,
+                  166.2541324262911
+                ],
+                "depth_half_ppm": [
+                  823.3870380920383,
+                  120.97203393663348
+                ]
+              },
+              "harmonic_delta_log_likelihood": -47.11095876381535,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458358.876135,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.2428632,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.6095914,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.9763196,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.485954762816977,
+              "delta_x_pixels": 0.47102638034055033,
+              "delta_y_pixels": 0.11952481134803605,
+              "peak_over_border_mad": 15.355146615857825,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p012",
+          "x_zero_based": 6.5993,
+          "y_zero_based": 15.875,
+          "ra_deg": 102.8615959,
+          "dec_deg": -70.670387,
+          "image_contrast_mad": 51.24,
+          "aperture_pixels": 7,
+          "background_pixels": 36,
+          "nearest_detected_peak_pixels": 5.4471222652772875,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 5.053983563648307,
+            "epoch_bjd_tdb": 2458355.7761350037,
+            "depth_ppm": 1759.2117851363234,
+            "duration_hours": 4.95,
+            "model_snr": 9.325435969571371,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1759.211785136272,
+                  188.6465995666672
+                ],
+                "depth_odd_ppm": [
+                  1672.3294935089284,
+                  270.63764917701496
+                ],
+                "depth_even_ppm": [
+                  1837.405847601725,
+                  257.07950055090356
+                ],
+                "depth_phased_ppm": [
+                  -406.73989494088846,
+                  245.53307899757658
+                ],
+                "depth_half_ppm": [
+                  957.5660574858703,
+                  152.35245364091278
+                ]
+              },
+              "harmonic_delta_log_likelihood": 14.317266943817117,
+              "events_with_any_samples": 6,
+              "events_with_at_least_3_cadences": 6,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458355.776135,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458360.8301186,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.8841021,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458370.9380857,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458375.9920693,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458381.0460528,
+                  "in_transit_cadences": 7
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 6,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.31189338312174275,
+              "delta_x_pixels": 0.2857493303176275,
+              "delta_y_pixels": 0.12499921063012209,
+              "peak_over_border_mad": 14.701128466682588,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p009",
+          "x_zero_based": 9.8508,
+          "y_zero_based": 38.1987,
+          "ra_deg": 102.4900999,
+          "dec_deg": -70.716285,
+          "image_contrast_mad": 75.46,
+          "aperture_pixels": 8,
+          "background_pixels": 38,
+          "nearest_detected_peak_pixels": 5.22926227072464,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.2941889478851945,
+            "epoch_bjd_tdb": 2458359.0261350037,
+            "depth_ppm": 1831.3238652686239,
+            "duration_hours": 4.95,
+            "model_snr": 9.227845261231318,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1831.3238652684083,
+                  198.45628241757618
+                ],
+                "depth_odd_ppm": [
+                  2825.104333728068,
+                  268.004464437098
+                ],
+                "depth_even_ppm": [
+                  662.1703729629003,
+                  290.3215835617734
+                ],
+                "depth_phased_ppm": [
+                  40.54020238619671,
+                  193.5718697405101
+                ],
+                "depth_half_ppm": [
+                  913.0332241318317,
+                  140.86127796490325
+                ]
+              },
+              "harmonic_delta_log_likelihood": -41.89926801731929,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458359.026135,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.320324,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.6145129,
+                  "in_transit_cadences": 7
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.9087018,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.20425913801005702,
+              "delta_x_pixels": 0.11754209955354611,
+              "delta_y_pixels": -0.16704984373879483,
+              "peak_over_border_mad": 20.382555379103884,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p036",
+          "x_zero_based": 13.1271,
+          "y_zero_based": 8.6994,
+          "ra_deg": 102.9177213,
+          "dec_deg": -70.6169798,
+          "image_contrast_mad": 9.18,
+          "aperture_pixels": 8,
+          "background_pixels": 30,
+          "nearest_detected_peak_pixels": 2.612396574281925,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.338743507790173,
+            "epoch_bjd_tdb": 2458358.9573850036,
+            "depth_ppm": 7821.328583439114,
+            "duration_hours": 4.95,
+            "model_snr": 8.43454324009609,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  7821.328583438869,
+                  927.2972300690906
+                ],
+                "depth_odd_ppm": [
+                  12985.197250815483,
+                  1252.2647027910918
+                ],
+                "depth_even_ppm": [
+                  1746.18897476142,
+                  1356.5425946035039
+                ],
+                "depth_phased_ppm": [
+                  -350.9314892014004,
+                  893.496039394316
+                ],
+                "depth_half_ppm": [
+                  3570.1788510048573,
+                  654.1858357512515
+                ]
+              },
+              "harmonic_delta_log_likelihood": -28.02561425434112,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458358.957385,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.2961285,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.634872,
+                  "in_transit_cadences": 7
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.9736155,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.19400094615418229,
+              "delta_x_pixels": -0.07464726980382785,
+              "delta_y_pixels": 0.17906465932604476,
+              "peak_over_border_mad": 3.3721526555616004,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p023",
+          "x_zero_based": 9.8993,
+          "y_zero_based": 21.8044,
+          "ra_deg": 102.7429248,
+          "dec_deg": -70.6702455,
+          "image_contrast_mad": 17.42,
+          "aperture_pixels": 8,
+          "background_pixels": 35,
+          "nearest_detected_peak_pixels": 3.2389548043030496,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 6.652362692809742,
+            "epoch_bjd_tdb": 2458359.6917600036,
+            "depth_ppm": 10572.413045443825,
+            "duration_hours": 1.5,
+            "model_snr": 6.599096971835233,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  10572.41304544354,
+                  1602.0999677026243
+                ],
+                "depth_odd_ppm": [
+                  13886.06525759728,
+                  2260.0211340467777
+                ],
+                "depth_even_ppm": [
+                  7258.760833289024,
+                  2260.0211340467777
+                ],
+                "depth_phased_ppm": [
+                  2446.3845302697964,
+                  1602.1822586691537
+                ],
+                "depth_half_ppm": [
+                  6521.796006760061,
+                  1138.6405842413687
+                ]
+              },
+              "harmonic_delta_log_likelihood": -21.029490172479314,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458359.69176,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.3441227,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.9964854,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458379.6488481,
+                  "in_transit_cadences": 3
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.8516334445057223,
+              "delta_x_pixels": -0.12779985140448602,
+              "delta_y_pixels": -0.841989739712826,
+              "peak_over_border_mad": 4.818578818499709,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p004",
+          "x_zero_based": 13.0039,
+          "y_zero_based": 27.9382,
+          "ra_deg": 102.6227139,
+          "dec_deg": -70.6715934,
+          "image_contrast_mad": 89.52,
+          "aperture_pixels": 9,
+          "background_pixels": 45,
+          "nearest_detected_peak_pixels": 6.704963346295327,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 4.898687515480617,
+            "epoch_bjd_tdb": 2458356.3136350038,
+            "depth_ppm": 1338.409471815185,
+            "duration_hours": 4.95,
+            "model_snr": 6.583563067263922,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  1338.4094718147387,
+                  203.29561031628867
+                ],
+                "depth_odd_ppm": [
+                  1586.987406258178,
+                  279.16479459637486
+                ],
+                "depth_even_ppm": [
+                  1069.9453026162819,
+                  289.86870775594014
+                ],
+                "depth_phased_ppm": [
+                  355.78435005501063,
+                  233.60205831319524
+                ],
+                "depth_half_ppm": [
+                  924.2152835943207,
+                  156.36546837297848
+                ]
+              },
+              "harmonic_delta_log_likelihood": -11.448247725449846,
+              "events_with_any_samples": 6,
+              "events_with_at_least_3_cadences": 6,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458356.313635,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.2123225,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.11101,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458371.0096975,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458375.9083851,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.8070726,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 6,
+              "usable": true,
+              "difference_centroid_offset_pixels": 1.1921643712026258,
+              "delta_x_pixels": -1.073778691310693,
+              "delta_y_pixels": 0.5179335961800966,
+              "peak_over_border_mad": 2.986099313745838,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p024",
+          "x_zero_based": 33.9003,
+          "y_zero_based": 9.607,
+          "ra_deg": 102.7324672,
+          "dec_deg": -70.5138202,
+          "image_contrast_mad": 14.96,
+          "aperture_pixels": 7,
+          "background_pixels": 39,
+          "nearest_detected_peak_pixels": 5.813655881562973,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 4.8912353699402615,
+            "epoch_bjd_tdb": 2458356.4386350038,
+            "depth_ppm": 4182.617014319996,
+            "duration_hours": 4.95,
+            "model_snr": 6.471970028739178,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  4182.617014319989,
+                  646.2664375370739
+                ],
+                "depth_odd_ppm": [
+                  5620.288004859697,
+                  918.3966033772306
+                ],
+                "depth_even_ppm": [
+                  2840.790756482692,
+                  888.016025568374
+                ],
+                "depth_phased_ppm": [
+                  790.899290158853,
+                  763.6722843634125
+                ],
+                "depth_half_ppm": [
+                  2794.6600540148524,
+                  503.8204820287769
+                ]
+              },
+              "harmonic_delta_log_likelihood": -15.743240694829183,
+              "events_with_any_samples": 6,
+              "events_with_at_least_3_cadences": 6,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458356.438635,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.3298704,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.2211057,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458371.1123411,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458376.0035765,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.8948119,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 6,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.24217186065235682,
+              "delta_x_pixels": -0.10285581605133132,
+              "delta_y_pixels": 0.21924390800256965,
+              "peak_over_border_mad": 10.87413934246134,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p044",
+          "x_zero_based": 12.9296,
+          "y_zero_based": 11.3043,
+          "ra_deg": 102.8793702,
+          "dec_deg": -70.6253223,
+          "image_contrast_mad": 6.09,
+          "aperture_pixels": 7,
+          "background_pixels": 30,
+          "nearest_detected_peak_pixels": 2.612396574281925,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 6.842387371862025,
+            "epoch_bjd_tdb": 2458360.1292600036,
+            "depth_ppm": 12140.498094343571,
+            "duration_hours": 3.0,
+            "model_snr": 6.342909581034528,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  12140.498094343477,
+                  1914.0266685566314
+                ],
+                "depth_odd_ppm": [
+                  17807.700876361963,
+                  2693.228761931253
+                ],
+                "depth_even_ppm": [
+                  6473.295312324878,
+                  2693.228761931253
+                ],
+                "depth_phased_ppm": [
+                  -421.1968614753481,
+                  1954.7521296877278
+                ],
+                "depth_half_ppm": [
+                  5989.064830662749,
+                  1381.365063646637
+                ]
+              },
+              "harmonic_delta_log_likelihood": -12.151287806125993,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458360.12926,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.9716474,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.8140347,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.6564221,
+                  "in_transit_cadences": 6
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.6022496142967324,
+              "delta_x_pixels": -0.20724814751978649,
+              "delta_y_pixels": 0.5654668896320807,
+              "peak_over_border_mad": 3.913332918115744,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p041",
+          "x_zero_based": 11.5571,
+          "y_zero_based": 19.0219,
+          "ra_deg": 102.7720705,
+          "dec_deg": -70.653999,
+          "image_contrast_mad": 6.9,
+          "aperture_pixels": 8,
+          "background_pixels": 23,
+          "nearest_detected_peak_pixels": 2.9670205500880753,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.178515974355119,
+            "epoch_bjd_tdb": 2458358.8167600036,
+            "depth_ppm": 23100.188378161827,
+            "duration_hours": 3.0,
+            "model_snr": 5.947565806549582,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  23100.188378161856,
+                  3883.9735665847566
+                ],
+                "depth_odd_ppm": [
+                  28002.032993448833,
+                  5217.406686600226
+                ],
+                "depth_even_ppm": [
+                  17109.044959477847,
+                  5763.198710916102
+                ],
+                "depth_phased_ppm": [
+                  -1022.5242392822853,
+                  3552.2304673981444
+                ],
+                "depth_half_ppm": [
+                  9932.859749729572,
+                  2645.7106556453105
+                ]
+              },
+              "harmonic_delta_log_likelihood": -17.094935890304328,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458358.81676,
+                  "in_transit_cadences": 4
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.995276,
+                  "in_transit_cadences": 5
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.173792,
+                  "in_transit_cadences": 5
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.3523079,
+                  "in_transit_cadences": 6
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 3.382974900696611,
+              "delta_x_pixels": -1.6048334047830224,
+              "delta_y_pixels": 2.978091489802786,
+              "peak_over_border_mad": 2.666894871559937,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p034",
+          "x_zero_based": 12.042,
+          "y_zero_based": 16.0948,
+          "ra_deg": 102.8130981,
+          "dec_deg": -70.6433113,
+          "image_contrast_mad": 10.2,
+          "aperture_pixels": 9,
+          "background_pixels": 29,
+          "nearest_detected_peak_pixels": 2.9670205500880753,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 4.640962114204185,
+            "epoch_bjd_tdb": 2458357.3792600036,
+            "depth_ppm": 11954.016936005659,
+            "duration_hours": 3.0,
+            "model_snr": 5.747484413680834,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  11954.01693600573,
+                  2079.8693960006703
+                ],
+                "depth_odd_ppm": [
+                  12565.717957675915,
+                  2879.5534676368384
+                ],
+                "depth_even_ppm": [
+                  11306.333501296394,
+                  2961.7792180207584
+                ],
+                "depth_phased_ppm": [
+                  2281.5146581732783,
+                  2110.256759848898
+                ],
+                "depth_half_ppm": [
+                  7221.747746876894,
+                  1503.4870552007123
+                ]
+              },
+              "harmonic_delta_log_likelihood": -13.666451472352833,
+              "events_with_any_samples": 6,
+              "events_with_at_least_3_cadences": 6,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458357.37926,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458362.0202221,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.6611842,
+                  "in_transit_cadences": 5
+                },
+                {
+                  "epoch_bjd_tdb": 2458371.3021463,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458375.9431085,
+                  "in_transit_cadences": 6
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.5840706,
+                  "in_transit_cadences": 6
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 6,
+              "usable": true,
+              "difference_centroid_offset_pixels": 1.779224756998853,
+              "delta_x_pixels": 1.036474770129825,
+              "delta_y_pixels": 1.4461537908541935,
+              "peak_over_border_mad": 2.8072211675899807,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p017",
+          "x_zero_based": 22.7835,
+          "y_zero_based": 32.8049,
+          "ra_deg": 102.4673156,
+          "dec_deg": -70.6352684,
+          "image_contrast_mad": 22.31,
+          "aperture_pixels": 8,
+          "background_pixels": 42,
+          "nearest_detected_peak_pixels": 6.269935616188518,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.746284135976139,
+            "epoch_bjd_tdb": 2458357.4542600038,
+            "depth_ppm": 6057.837265629212,
+            "duration_hours": 1.5,
+            "model_snr": 5.45289503792608,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  6057.837265629362,
+                  1110.9396427944453
+                ],
+                "depth_odd_ppm": [
+                  7887.377244778948,
+                  1567.1600536676742
+                ],
+                "depth_even_ppm": [
+                  4228.297286479666,
+                  1567.1600536676742
+                ],
+                "depth_phased_ppm": [
+                  -1935.5904620858012,
+                  1281.2297429376447
+                ],
+                "depth_half_ppm": [
+                  2623.675037651596,
+                  843.001520528444
+                ]
+              },
+              "harmonic_delta_log_likelihood": -14.39721640513676,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458357.45426,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.2005441,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.9468283,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.6931124,
+                  "in_transit_cadences": 3
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 2.2851349976801387,
+              "delta_x_pixels": 0.5991998936879632,
+              "delta_y_pixels": 2.2051760576033246,
+              "peak_over_border_mad": 1.9499614066956912,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p038",
+          "x_zero_based": 26.7289,
+          "y_zero_based": 21.6261,
+          "ra_deg": 102.6070599,
+          "dec_deg": -70.5839894,
+          "image_contrast_mad": 7.92,
+          "aperture_pixels": 8,
+          "background_pixels": 37,
+          "nearest_detected_peak_pixels": 5.672888649555846,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 6.677730024971749,
+            "epoch_bjd_tdb": 2458354.3417600035,
+            "depth_ppm": 12741.716382661187,
+            "duration_hours": 1.5,
+            "model_snr": 5.4466231357055905,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  12741.716382661416,
+                  2339.3791098070074
+                ],
+                "depth_odd_ppm": [
+                  8682.769548314927,
+                  3300.0726142532035
+                ],
+                "depth_even_ppm": [
+                  16800.663217008016,
+                  3300.0726142532035
+                ],
+                "depth_phased_ppm": [
+                  1538.69162307807,
+                  2339.4992707032716
+                ],
+                "depth_half_ppm": [
+                  7148.001426635408,
+                  1662.6378191445863
+                ]
+              },
+              "harmonic_delta_log_likelihood": -12.877382970387202,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458354.34176,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.01949,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458374.3749501,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458381.0526801,
+                  "in_transit_cadences": 3
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 3,
+              "usable": true,
+              "difference_centroid_offset_pixels": 0.5416727167665728,
+              "delta_x_pixels": 0.16856271406228274,
+              "delta_y_pixels": -0.5147775670299133,
+              "peak_over_border_mad": 3.1493306379849795,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p026",
+          "x_zero_based": 35.7054,
+          "y_zero_based": 18.207,
+          "ra_deg": 102.5860295,
+          "dec_deg": -70.5286733,
+          "image_contrast_mad": 14.47,
+          "aperture_pixels": 8,
+          "background_pixels": 42,
+          "nearest_detected_peak_pixels": 6.948312702022021,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.5483746485008485,
+            "epoch_bjd_tdb": 2458358.148010004,
+            "depth_ppm": 5897.072390415521,
+            "duration_hours": 1.5,
+            "model_snr": 5.438060578202924,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  5897.072390415481,
+                  1084.4072635109007
+                ],
+                "depth_odd_ppm": [
+                  9168.282666158322,
+                  1529.731841242614
+                ],
+                "depth_even_ppm": [
+                  2625.862114672528,
+                  1529.731841242614
+                ],
+                "depth_phased_ppm": [
+                  90.7868404647072,
+                  1084.4629634819541
+                ],
+                "depth_half_ppm": [
+                  2994.389683888654,
+                  770.7072872925901
+                ]
+              },
+              "harmonic_delta_log_likelihood": -13.18572531090058,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458358.14801,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.6963847,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.2447593,
+                  "in_transit_cadences": 3
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.7931339,
+                  "in_transit_cadences": 3
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 3.2265102862642525,
+              "delta_x_pixels": -1.4978770032833069,
+              "delta_y_pixels": -2.8577496584557665,
+              "peak_over_border_mad": 3.0496561277610303,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p042",
+          "x_zero_based": 6.0053,
+          "y_zero_based": 28.7681,
+          "ra_deg": 102.6676687,
+          "dec_deg": -70.7095849,
+          "image_contrast_mad": 6.7,
+          "aperture_pixels": 9,
+          "background_pixels": 42,
+          "nearest_detected_peak_pixels": 6.335166578396827,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 7.222363977511244,
+            "epoch_bjd_tdb": 2458358.2323850035,
+            "depth_ppm": 8318.190364373246,
+            "duration_hours": 4.95,
+            "model_snr": 5.108615634359905,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  8318.190364373535,
+                  1628.2670217790803
+                ],
+                "depth_odd_ppm": [
+                  13329.792591272317,
+                  2255.61811735517
+                ],
+                "depth_even_ppm": [
+                  3042.8195992163733,
+                  2313.2320509411666
+                ],
+                "depth_phased_ppm": [
+                  -1195.5228407738439,
+                  1629.1928457282934
+                ],
+                "depth_half_ppm": [
+                  3541.1845004382767,
+                  1171.2683469685242
+                ]
+              },
+              "harmonic_delta_log_likelihood": -9.032547324218513,
+              "events_with_any_samples": 4,
+              "events_with_at_least_3_cadences": 4,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458358.232385,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.454749,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.677113,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458379.8994769,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 4,
+              "usable": true,
+              "difference_centroid_offset_pixels": 1.16450882581799,
+              "delta_x_pixels": 0.1420975550663579,
+              "delta_y_pixels": 1.155806683772056,
+              "peak_over_border_mad": 4.232559535870014,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p039",
+          "x_zero_based": 29.8195,
+          "y_zero_based": 29.7842,
+          "ra_deg": 102.4563234,
+          "dec_deg": -70.5909505,
+          "image_contrast_mad": 7.69,
+          "aperture_pixels": 8,
+          "background_pixels": 42,
+          "nearest_detected_peak_pixels": 6.437176336853384,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 1.8003508591628892,
+            "epoch_bjd_tdb": 2458354.7698850036,
+            "depth_ppm": 2725.5808955174407,
+            "duration_hours": 4.95,
+            "model_snr": 5.032054695038162,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  2725.58089551711,
+                  541.643734159923
+                ],
+                "depth_odd_ppm": [
+                  2347.238449194933,
+                  804.4906612184421
+                ],
+                "depth_even_ppm": [
+                  3003.351299146528,
+                  695.770486400402
+                ],
+                "depth_phased_ppm": [
+                  694.9419000243928,
+                  553.1883985769782
+                ],
+                "depth_half_ppm": [
+                  1769.5886098608726,
+                  412.6051189616195
+                ]
+              },
+              "harmonic_delta_log_likelihood": -10.009743793870257,
+              "events_with_any_samples": 14,
+              "events_with_at_least_3_cadences": 14,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458354.769885,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458356.5702359,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458358.3705867,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458360.1709376,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.9712884,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458363.7716393,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.5719902,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458369.1726919,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458370.9730427,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.7733936,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458374.5737445,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458376.3740953,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458378.1744462,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458379.974797,
+                  "in_transit_cadences": 10
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 14,
+              "usable": true,
+              "difference_centroid_offset_pixels": 1.0315640149772602,
+              "delta_x_pixels": 0.34781605156742756,
+              "delta_y_pixels": -0.9711582318386895,
+              "peak_over_border_mad": 5.333921541448336,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        },
+        {
+          "peak_id": "p037",
+          "x_zero_based": 28.9162,
+          "y_zero_based": 14.0639,
+          "ra_deg": 102.7051477,
+          "dec_deg": -70.5516941,
+          "image_contrast_mad": 8.83,
+          "aperture_pixels": 9,
+          "background_pixels": 45,
+          "nearest_detected_peak_pixels": 6.686134796029178,
+          "reduction": {
+            "rows_read": 1245,
+            "rows_used": 1196,
+            "start_bjd_tdb": 2458354.1355100037,
+            "end_bjd_tdb": 2458381.4893831024,
+            "noise_weight": "first-difference MAD per product"
+          },
+          "search": {
+            "period_days": 1.0968435250682933,
+            "epoch_bjd_tdb": 2458354.5198850036,
+            "depth_ppm": 2657.3135631705054,
+            "duration_hours": 4.95,
+            "model_snr": 4.529516318931179,
+            "diagnostics": {
+              "depth_and_formal_error": {
+                "depth_ppm": [
+                  2657.313563170449,
+                  586.6660755949196
+                ],
+                "depth_odd_ppm": [
+                  2400.6490039215623,
+                  778.6822875840156
+                ],
+                "depth_even_ppm": [
+                  2930.311321644563,
+                  800.4840707179485
+                ],
+                "depth_phased_ppm": [
+                  560.8494478923642,
+                  609.1372461678205
+                ],
+                "depth_half_ppm": [
+                  1687.9334042015914,
+                  475.30894414946914
+                ]
+              },
+              "harmonic_delta_log_likelihood": -4.328539649454001,
+              "events_with_any_samples": 24,
+              "events_with_at_least_3_cadences": 24,
+              "events": [
+                {
+                  "epoch_bjd_tdb": 2458354.519885,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458355.6167285,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458356.7135721,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458357.8104156,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458358.9072591,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458360.0041026,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458361.1009462,
+                  "in_transit_cadences": 8
+                },
+                {
+                  "epoch_bjd_tdb": 2458362.1977897,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458363.2946332,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458364.3914767,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458365.4883203,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458366.5851638,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458368.7788508,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458369.8756944,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458370.9725379,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458372.0693814,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458373.1662249,
+                  "in_transit_cadences": 9
+                },
+                {
+                  "epoch_bjd_tdb": 2458374.2630685,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458375.359912,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458376.4567555,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458377.553599,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458378.6504426,
+                  "in_transit_cadences": 5
+                },
+                {
+                  "epoch_bjd_tdb": 2458379.7472861,
+                  "in_transit_cadences": 10
+                },
+                {
+                  "epoch_bjd_tdb": 2458380.8441296,
+                  "in_transit_cadences": 9
+                }
+              ],
+              "event_list_truncated": false
+            },
+            "grid": {
+              "minimum_period_days": 0.7,
+              "maximum_period_days": 12,
+              "log_period_trials": 3734,
+              "duration_trials_hours": [
+                1.5,
+                3.0,
+                5.0
+              ],
+              "grid_samples": 3,
+              "phase_oversample": 10,
+              "baseline_days": 27.353873098734766
+            },
+            "difference_image": {
+              "events_stacked": 23,
+              "usable": true,
+              "difference_centroid_offset_pixels": 2.6822001001759417,
+              "delta_x_pixels": 1.4040976078739362,
+              "delta_y_pixels": -2.285324328174564,
+              "peak_over_border_mad": 3.4588662960867884,
+              "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+            }
+          },
+          "assessment": "unvetted BLS peak"
+        }
+      ]
+    }
+  ]
+}

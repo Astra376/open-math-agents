@@ -1,0 +1,100 @@
+{
+  "evidence_type": "radial_velocity",
+  "status": "screening_peak",
+  "target": "HD 190360",
+  "data_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.max=unlimited&-out.all=&CPS=190360",
+  "sha256": "2f20e7ebec277cd6a61584231bb4895ba0e243ef86c965eb3516f0d213442304",
+  "release_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.max=unlimited&-out.all=&CPS=190360",
+  "measurements": 1243,
+  "instrument_codes": [
+    "apf",
+    "j",
+    "k",
+    "lick"
+  ],
+  "known_companion_models": [
+    {
+      "planet": "HD 190360 b",
+      "period_days": 2887.5,
+      "source": "NASA PS default parameter set",
+      "basis": "eccentric",
+      "eccentricity": 0.3342,
+      "periastron_jd": 2456423.6,
+      "omega_deg": 15.0
+    },
+    {
+      "planet": "HD 190360 c",
+      "period_days": 17.11625,
+      "source": "NASA PS default parameter set",
+      "basis": "eccentric",
+      "eccentricity": 0.163,
+      "periastron_jd": 2455210.18,
+      "omega_deg": 320.5
+    },
+    {
+      "planet": "HD 190360 d",
+      "period_days": 88.69,
+      "source": "NASA PS default parameter set",
+      "basis": "eccentric",
+      "eccentricity": 0.058,
+      "periastron_jd": 2455234.0,
+      "omega_deg": 160.0
+    }
+  ],
+  "source_citation": "Rosenthal et al. (2021), Table 6, doi:10.3847/1538-4365/abe23c",
+  "time_units": "Archive BJD, days. The source table gives no finer time-scale specification.",
+  "velocity_units": "m/s",
+  "errors": "Published individual formal uncertainties in m/s, inverse-variance weights; no jitter fit.",
+  "method": "Instrument-offset weighted residual periodogram with linear drift and a chronological fixed-waveform holdout",
+  "summary": "Additional sinusoid at 90.48821 d, K=0.9634 m/s. Frozen prediction changes held-out chi-square by -15.1 in its favour. Screening evidence only.",
+  "software": {
+    "numpy": "1.26.4",
+    "script_sha256": "906c922ec1d9d303fe930d7053f4c62c75e54a469b56584ca35d41a807a93224"
+  },
+  "period_days": 90.48821393545698,
+  "semi_amplitude_ms": 0.9633576401376293,
+  "baseline_days": 8590.172141999938,
+  "training": {
+    "rows": 911,
+    "distinct_nights": 473,
+    "span_days": 7727.889651999809,
+    "phase_origin_bjd": 2450365.720509,
+    "cos_ms": -0.386005477719754,
+    "sin_ms": -0.8826424610123209,
+    "frequency_trials": 22953,
+    "period_window_days": [
+      2.0,
+      200.0
+    ],
+    "samples_per_inverse_baseline": 6,
+    "fraction_null_chi2_reduced": 0.04527214976271326,
+    "other_peak_periods": [
+      {
+        "period_days": 119.55412022085635,
+        "fraction_null_chi2_reduced": 0.04429470204496495
+      },
+      {
+        "period_days": 2.5530277160123735,
+        "fraction_null_chi2_reduced": 0.044241056709748504
+      },
+      {
+        "period_days": 26.437827564361,
+        "fraction_null_chi2_reduced": 0.03553625263706464
+      },
+      {
+        "period_days": 5.30047249767908,
+        "fraction_null_chi2_reduced": 0.03357423970356092
+      }
+    ]
+  },
+  "held_out": {
+    "rows": 332,
+    "distinct_nights": 158,
+    "start_bjd": 2458094.611899,
+    "end_bjd": 2458955.892651,
+    "null_chi2": 673.6618537373157,
+    "frozen_signal_chi2": 688.7536491351683,
+    "delta_chi2_in_favour": -15.091795397852593,
+    "prediction": "Period, sine, cosine, trends and nuisance orbits frozen; per-instrument intercepts refitted separately in both holdout models."
+  }
+}

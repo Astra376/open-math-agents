@@ -1,0 +1,46 @@
+{
+  "citation": "https://doi.org/10.3847/1538-4365/abe23c",
+  "inputs": [
+    {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable2&-out.max=unlimited&-out.all=",
+      "sha256": "1e988ec082855917bf6a276f682a491a347343e52fdedf916bd0af3ec94da07a",
+      "data_rows": 719
+    },
+    {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable4&-out.max=unlimited&-out.all=",
+      "sha256": "4b91a770693a476bd8e68de0ec9b74d5e855d724b115a37d7ed0bf63294d3ee3",
+      "data_rows": 48
+    },
+    {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable5&-out.max=unlimited&-out.all=",
+      "sha256": "9cc07d930cc9365c359d085fa897447bd5ee0177c996c9e9e3a9b734ad6cb54a",
+      "data_rows": 89
+    },
+    {
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.max=unlimited&-out.all=",
+      "sha256": "45794b00d83607da1596b8a3b3d7d0d1cd36fa7772a72df18756e842a7414954",
+      "data_rows": 104720
+    },
+    {
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Ctic_id%2Cra%2Cdec%2Cpl_orbper%2Cpl_orbeccen%2Cpl_orbtper%2Cpl_orblper+from+ps+where+default_flag%3D1+order+by+pl_name&format=csv",
+      "sha256": "ed562479d6c97206e01d9fb7e374730197637cafeacfb28c3a7978a5d08b6762",
+      "data_rows": 6473
+    }
+  ],
+  "queue_length": 104,
+  "eligible_pool": 104,
+  "survey_stars": 719,
+  "excluded_by_first_rule": {
+    "insufficient sampling for selected lane": 367,
+    "published unresolved long-term trend": 88,
+    "published binary or substellar companion": 46,
+    "published catalogue entries lacking matched current ephemerides": 41,
+    "ambiguous nearby archive host": 51,
+    "unusable or long companion ephemeris": 21,
+    "insufficient time baseline or instrument coverage": 1
+  },
+  "lane_counts": {
+    "known_companion_residual": 45,
+    "no_catalogued_companion": 59
+  }
+}

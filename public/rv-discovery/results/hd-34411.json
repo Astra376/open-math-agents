@@ -1,0 +1,72 @@
+{
+  "evidence_type": "radial_velocity",
+  "status": "screening_peak",
+  "target": "HD 34411",
+  "data_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.max=unlimited&-out.all=&CPS=34411",
+  "sha256": "6e545e19e17be60117adce346e468a6e53bb69829e279e651028b5dafd3b3ee7",
+  "release_url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.max=unlimited&-out.all=&CPS=34411",
+  "measurements": 1144,
+  "instrument_codes": [
+    "apf",
+    "j",
+    "k",
+    "lick"
+  ],
+  "known_companion_models": [],
+  "source_citation": "Rosenthal et al. (2021), Table 6, doi:10.3847/1538-4365/abe23c",
+  "time_units": "Archive BJD, days. The source table gives no finer time-scale specification.",
+  "velocity_units": "m/s",
+  "errors": "Published individual formal uncertainties in m/s, inverse-variance weights; no jitter fit.",
+  "method": "Instrument-offset weighted residual periodogram with linear drift and a chronological fixed-waveform holdout",
+  "summary": "Additional sinusoid at 121.2052 d, K=1.869 m/s. Frozen prediction changes held-out chi-square by -6.48 in its favour. Screening evidence only.",
+  "software": {
+    "numpy": "1.26.4",
+    "script_sha256": "906c922ec1d9d303fe930d7053f4c62c75e54a469b56584ca35d41a807a93224"
+  },
+  "period_days": 121.20524362655136,
+  "semi_amplitude_ms": 1.8694932569426201,
+  "baseline_days": 11867.860264000017,
+  "training": {
+    "rows": 801,
+    "distinct_nights": 394,
+    "span_days": 9889.053828999866,
+    "phase_origin_bjd": 2447048.9512,
+    "cos_ms": -0.9138845016311181,
+    "sin_ms": 1.6308955072083462,
+    "frequency_trials": 29372,
+    "period_window_days": [
+      2.0,
+      200.0
+    ],
+    "samples_per_inverse_baseline": 6,
+    "fraction_null_chi2_reduced": 0.11702830150594694,
+    "other_peak_periods": [
+      {
+        "period_days": 19.993873383253916,
+        "fraction_null_chi2_reduced": 0.10739204255966778
+      },
+      {
+        "period_days": 13.292932401607588,
+        "fraction_null_chi2_reduced": 0.08831374032260521
+      },
+      {
+        "period_days": 14.142022091041284,
+        "fraction_null_chi2_reduced": 0.08476953014324372
+      },
+      {
+        "period_days": 34.06794798928236,
+        "fraction_null_chi2_reduced": 0.08375300222844811
+      }
+    ]
+  },
+  "held_out": {
+    "rows": 343,
+    "distinct_nights": 132,
+    "start_bjd": 2456950.040092,
+    "end_bjd": 2458916.811464,
+    "null_chi2": 605.0699178703169,
+    "frozen_signal_chi2": 611.544981886319,
+    "delta_chi2_in_favour": -6.475064016002079,
+    "prediction": "Period, sine, cosine, trends and nuisance orbits frozen; per-instrument intercepts refitted separately in both holdout models."
+  }
+}

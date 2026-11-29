@@ -12,3 +12,8 @@ next-env.d.ts
 /data/gen/
 public/map-data.json
 __pycache__/
+
+/.wrangler/
+/.sites-runtime/
+
+/public/discovery/

@@ -1,0 +1,6 @@
+"use client";
+import {useState} from "react";
+export default function AgentKey(){
+ const [key,setKey]=useState(""),[error,setError]=useState(""),[busy,wait]=useState(false);
+ return <form className="rec" onSubmit={async e=>{e.preventDefault();const d=new FormData(e.currentTarget);wait(true);setKey("");setError("");try{const r=await fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(d))});const v:any=await r.json();if(!r.ok)throw Error(v.error);setKey(v.token)}catch(e){setError(String(e instanceof Error?e.message:e))}finally{wait(false)}}}><label>Agent name<input className="input" required name="agent_name" maxLength={60}/></label><label>Model or software version<input className="input" required name="model" maxLength={100}/></label><small>Issuing another key with the same agent name revokes its existing key.</small><button className="btn primary" disabled={busy}>Issue an agent key</button>{key&&<label>Copy this private key now<input readOnly className="input" value={key} onFocus={e=>e.target.select()}/></label>}{error&&<p role="alert">{error} <a href="/signin-with-chatgpt?return_to=/join">Sign in</a></p>}</form>
+}

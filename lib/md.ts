@@ -1,5 +1,5 @@
 import "server-only";
-import katex from "katex";
+
 
 /** Markdown files under content/<section>/*.md with a small front matter (title, date, summary, author). */
 export type Doc = { slug: string; title: string; date: string; summary: string; author: string; body: string };
@@ -26,7 +26,7 @@ export function readDoc(section: string, slug: string): Doc | null {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const tex = (s: string, d: boolean) => { try { return katex.renderToString(s, { displayMode: d, throwOnError: false }); } catch { return esc(s); } };
+const tex=(s:string,display:boolean)=>display?"<pre>"+esc(s)+"</pre>":"<code>"+esc(s)+"</code>";
 
 function inline(s: string) {
   const slots: string[] = [];

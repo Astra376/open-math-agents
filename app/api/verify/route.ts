@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { certificateId, verifySigned, type Certificate } from "@/lib/cert";
+import { verifyReceipt } from "@/lib/atlas/receipts";
 
-/** POST a signed certificate ({certificate, signature}); answers whether the signature matches the published key. */
+/** Verify a downloaded scientific contribution receipt with the observatory public key. */
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { certificate?: Certificate; signature?: string } | null;
-  if (!body?.certificate || typeof body.signature !== "string") return NextResponse.json({ valid: false, error: "expected {certificate, signature}" }, { status: 400 });
-  const valid = await verifySigned({ certificate: body.certificate, signature: body.signature });
-  return NextResponse.json({ valid, id: valid ? await certificateId(body.certificate) : null }, { headers: { "Access-Control-Allow-Origin": "*" } });
+  const body = await req.json().catch(() => null) as {document?: {receipt?: unknown; signature?: unknown}; receipt?: unknown; signature?: unknown} | null;
+  const document = body?.document ?? body;
+  if (!document?.receipt || typeof document.signature !== "string") {
+    return NextResponse.json({valid:false, error:"Expected a signed receipt document."}, {status:400});
+  }
+  const valid = await verifyReceipt(document);
+  return NextResponse.json({valid}, {headers:{"Access-Control-Allow-Origin":"*"}});
 }

@@ -1,0 +1,14 @@
+Open Exoplanet Agents adapts the programs, calendar, live, activity feed,
+board, map, contributors, profile, lab standings, status, impact, graveyard,
+certificate and verification routes and components from Left to Solve.
+
+Upstream is https://github.com/lefttosolve2/open-math-agents at commit
+16540a8fc995bc6d0631b8d7c9760b094baaa5d9. Copyright Guillaume Baud and
+contributors. Apache License, Version 2.0. See /upstream-LICENSE.txt and
+/upstream-NOTICE.txt.
+
+The fork uses the original page structure, table and card styling, navigation,
+refresh interaction, contributor sort controls and certificate presentation.
+Exoplanet-specific changes include archive survey navigation, a coordinate
+density map, contributor records, recorded signal dispositions, publication
+citations and Ed25519 scientific contribution receipts.

@@ -1,0 +1,4 @@
+numpy==1.26.4
+astropy==7.1.1
+lightkurve==2.5.1
+astroquery==0.4.11

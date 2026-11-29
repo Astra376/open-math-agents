@@ -1,0 +1,237 @@
+{
+  "schema": "transit-discovery/1",
+  "evidence_type": "transit",
+  "target": "TIC 33877907",
+  "target_id": "tic-33877907",
+  "method": "Weighted Astropy BoxLeastSquares on masked training segments; later unfit segment tested at frozen clock and duration using local baseline differences and phase-shift controls.",
+  "products": [
+    {
+      "segment": 1,
+      "header_target": "TIC 33877907",
+      "filename": "tess2018206045859-s0001-0000000033877907-0120-s_lc.fits",
+      "data_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018206045859-s0001-0000000033877907-0120-s_lc.fits",
+      "sha256": "5c718401f804c157440b24015378f73ae83cf670482a9d765ed8e6de7656091a",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018206045859-s0001-0000000033877907-0120-s_lc.fits",
+      "flux_column": "PDCSAP_FLUX",
+      "start_bjd_tdb": 2458325.2968871715,
+      "end_bjd_tdb": 2458353.1772963773,
+      "rows_read": 20076,
+      "rows_quality_selected": 18279,
+      "rows_known_masked": 0,
+      "rows_used": 18279,
+      "role": "training",
+      "coverage_role": "searched"
+    },
+    {
+      "segment": 2,
+      "header_target": "TIC 33877907",
+      "filename": "tess2018234235059-s0002-0000000033877907-0121-s_lc.fits",
+      "data_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018234235059-s0002-0000000033877907-0121-s_lc.fits",
+      "sha256": "53ee425c3a0f0607c108cd69c445d175bfbe7028065d5b4e33bad2ac7bd1baab",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018234235059-s0002-0000000033877907-0121-s_lc.fits",
+      "flux_column": "PDCSAP_FLUX",
+      "start_bjd_tdb": 2458354.109229473,
+      "end_bjd_tdb": 2458381.514416081,
+      "rows_read": 19737,
+      "rows_quality_selected": 18298,
+      "rows_known_masked": 0,
+      "rows_used": 18298,
+      "role": "training",
+      "coverage_role": "searched"
+    },
+    {
+      "segment": 3,
+      "header_target": "TIC 33877907",
+      "filename": "tess2018263035959-s0003-0000000033877907-0123-s_lc.fits",
+      "data_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018263035959-s0003-0000000033877907-0123-s_lc.fits",
+      "sha256": "d6441050db23b453d586dee9885c1b86ae7a5b2bc9b716c84ac9e8aada2ae4db",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018263035959-s0003-0000000033877907-0123-s_lc.fits",
+      "flux_column": "PDCSAP_FLUX",
+      "start_bjd_tdb": 2458385.949061555,
+      "end_bjd_tdb": 2458406.213960217,
+      "rows_read": 19692,
+      "rows_quality_selected": 12880,
+      "rows_known_masked": 0,
+      "rows_used": 12880,
+      "role": "holdout",
+      "coverage_role": "fixed_clock_test"
+    }
+  ],
+  "skipped_products": [],
+  "period_limits_days": [
+    0.5,
+    15.0
+  ],
+  "min_period_days": 0.5,
+  "max_period_days": 15.0,
+  "known_ephemerides": [],
+  "catalog_check_available": true,
+  "catalog_status": "No matches in the 2026-11-29 PS, TOI, KOI and K2 snapshots within 1 arcminute. Literature and other surveys remain unchecked.",
+  "flags": [],
+  "software": {
+    "client_sha256": "6e818d684cdacb232ec6e5e3bd7237ec4e3c9dd6a47944a7c1c8d7ad03359c51",
+    "search_sha256": "835ec0a5dbbeacd680bb5adc9891ffc05febf9a1f846a27c4759315db115fc4c",
+    "numpy": "1.26.4",
+    "astropy": "7.1.1"
+  },
+  "settings": {
+    "durations_hours": [
+      1.5,
+      3,
+      5
+    ],
+    "trend_days": 2.0,
+    "grid_samples": 3.0,
+    "max_trials": 60000,
+    "known_full_window_durations": 1.5,
+    "max_products": 3,
+    "max_mib": 96,
+    "train_snr_min": 8,
+    "holdout_snr_min": 4,
+    "holdout_min_events": 2
+  },
+  "checks_outstanding": [
+    "pixel and centroid localization",
+    "neighbour contamination and eclipsing binaries",
+    "external ephemeris, literature and publication search",
+    "calibrated astrophysical false-positive and noise probabilities"
+  ],
+  "training_segments": [
+    1,
+    2
+  ],
+  "holdout_segment": 3,
+  "known_clocks_seen_before_mask": [],
+  "training_peak": {
+    "period_days": 12.607417408655692,
+    "epoch_bjd_tdb": 2458328.3750121715,
+    "depth_ppm": 935.3119182957582,
+    "duration_hours": 4.95,
+    "model_snr": 16.64843724874658,
+    "diagnostics": {
+      "depth_and_formal_error": {
+        "depth_ppm": [
+          935.311918295767,
+          56.18016299795197
+        ],
+        "depth_odd_ppm": [
+          917.7715816175436,
+          80.3156053693393
+        ],
+        "depth_even_ppm": [
+          951.8531423456933,
+          78.01271147303999
+        ],
+        "depth_phased_ppm": [
+          170.11434928559942,
+          56.01145078022911
+        ],
+        "depth_half_ppm": [
+          552.8530143934507,
+          39.983747002918186
+        ]
+      },
+      "harmonic_delta_log_likelihood": -89.46350818169958,
+      "events_with_any_samples": 4,
+      "events_with_at_least_3_cadences": 4,
+      "events": [
+        {
+          "epoch_bjd_tdb": 2458328.3750122,
+          "in_transit_cadences": 148
+        },
+        {
+          "epoch_bjd_tdb": 2458340.9824296,
+          "in_transit_cadences": 143
+        },
+        {
+          "epoch_bjd_tdb": 2458366.1972644,
+          "in_transit_cadences": 143
+        },
+        {
+          "epoch_bjd_tdb": 2458378.8046818,
+          "in_transit_cadences": 149
+        }
+      ],
+      "event_list_truncated": false
+    },
+    "grid": {
+      "minimum_period_days": 0.5,
+      "maximum_period_days": 15.0,
+      "log_period_trials": 9181,
+      "duration_trials_hours": [
+        1.5,
+        3.0,
+        5.0
+      ],
+      "grid_samples": 3.0,
+      "phase_oversample": 10,
+      "baseline_days": 56.21752890944481
+    }
+  },
+  "search_plan": {
+    "strategy": "joint logarithmic period grid across training segments",
+    "global_grid_complete": true,
+    "windows": [
+      {
+        "minimum_period_days": 0.5,
+        "maximum_period_days": 15.0,
+        "log_period_trials": 9181,
+        "duration_trials_hours": [
+          1.5,
+          3.0,
+          5.0
+        ],
+        "grid_samples": 3.0,
+        "phase_oversample": 10,
+        "baseline_days": 56.21752890944481
+      }
+    ]
+  },
+  "period_days": 12.607417408655692,
+  "epoch_bjd_tdb": 2458328.3750121715,
+  "duration_hours": 4.95,
+  "depth_ppm": 935.3119182957582,
+  "data_url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:TESS/product/tess2018206045859-s0001-0000000033877907-0120-s_lc.fits",
+  "sha256": "5c718401f804c157440b24015378f73ae83cf670482a9d765ed8e6de7656091a",
+  "catalog_period_matches": [],
+  "holdout": {
+    "tested": true,
+    "events": 2,
+    "depth_ppm": -120.36288808976529,
+    "formal_error_ppm": 86.64960796195297,
+    "control_phase_mad_ppm": 223.2389650988174,
+    "depth_over_noise": -0.5391661264711843,
+    "control_phase_count": 24,
+    "control_phases_deeper": 15,
+    "dimming_events": 1,
+    "first_event_bjd_tdb": 2458391.4120992147,
+    "last_event_bjd_tdb": 2458404.0195166236
+  },
+  "outcome": "unreproduced",
+  "classification": "locked_holdout_failed",
+  "summary": "TIC 33877907: Training peak at 12.607417 d and 935 ppm. The fixed clock gave -120 ppm across 2 held-out events and failed the independent screen.",
+  "profile_id": "65ae5b02fc4d5ba33b6d309dcacf87d0a1d2ad625add93421f12a3246063cec2",
+  "remaining_products": 1,
+  "eligible_products": 4,
+  "coverage_receipts": [
+    [
+      "tess2018206045859-s0001-0000000033877907-0120-s_lc.fits",
+      "5c718401f804c157440b24015378f73ae83cf670482a9d765ed8e6de7656091a",
+      "searched"
+    ],
+    [
+      "tess2018234235059-s0002-0000000033877907-0121-s_lc.fits",
+      "53ee425c3a0f0607c108cd69c445d175bfbe7028065d5b4e33bad2ac7bd1baab",
+      "searched"
+    ],
+    [
+      "tess2018263035959-s0003-0000000033877907-0123-s_lc.fits",
+      "d6441050db23b453d586dee9885c1b86ae7a5b2bc9b716c84ac9e8aada2ae4db",
+      "fixed_clock_test"
+    ]
+  ],
+  "complete_for_profile": false,
+  "coverage_scope": "Profile covers one preferred standard light curve per listed mission segment, as either a searched training file or a fixed-clock validation file. Alternate cadences and other pipelines are outside this profile.",
+  "inventory_complete": true,
+  "release": "verification-s1-s4"
+}

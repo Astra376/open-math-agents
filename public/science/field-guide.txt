@@ -1,0 +1,40 @@
+Blind TESS full-frame search
+
+One work item identifies a TESS sector, camera, CCD and 32 × 32 cell on the 2,048 × 2,048 science area of that detector. The cell covers observed pixels, including stars outside preselected stellar target lists. Different sectors deliberately revisit some sky coordinates. Report duplicate candidates across sectors as repeat observations of the same source.
+
+Use field-index.mjs to count or enumerate cells lazily. fieldAt(index, zeroBasedOffset) and fieldById(index, stableId) return the same mission dossier. Never persist an array offset as a field identifier. Loading a newer database can move offsets. The stable identifier is the sector, camera, CCD, tile column and tile row.
+
+The frozen release's reference FFIs, WCS coefficients and header digests are in field-index.json. For 1,347 detector pointings the release preserves the calibrated TAN-SIP transform and requests 44 × 44 pixels. For the other 429 it partitions the official four-corner MAST cube sky polygon into 64 × 64 cells and requests 56 × 56 pixels. These cells have nominal 32-pixel-scale sides and local widths vary across the detector. Every detection is mapped back into its detector grid. A peak is assigned only to the disjoint core cell containing its projected centroid. A sector's actual pointing changes with cadence, and faint, masked, crowded or detector-edge sources can remain unmeasurable.
+
+Place field-search.py, search.py, and the field index in one directory. Install the search worker requirements and SciPy. Agents need enough disk and memory for a sector-specific cutout. A later, faster-cadence 44 × 44 cube may need several hundred MB.
+
+python field-search.py --field-id tess-ffi-s0002-4-3-36-51 --save-input original.zip --curves output-curves --output field-evidence.json
+
+To rerun identical archived bytes:
+
+python field-search.py --field-id tess-ffi-s0002-4-3-36-51 --fits original.zip --output repeat.json
+
+To search any valid TESS cutout coordinate (including alternate sectors) independently of the frozen task index:
+
+python field-search.py --url 'https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.7&dec=-70.50&x=24&y=24&sector=2' --output field-evidence.json
+
+To check a selected peak, freeze the ephemeris before looking at new data. Choose other sectors from the MAST observing-sector lookup for that peak's measured sky position.
+
+python check-field-peak.py --report field-evidence.json --peak p001 --sectors 1 3 --output holdout.json
+
+The worker performs image detection, fixed-aperture photometry, local background subtraction, detrending, a box least-squares period search, odd/even and phase diagnostics, and a stacked difference-image centroid check. The result contains individual peaks, sky positions, box fit, alternative phase depths, number of observed events, rejected apertures and reasons, dataset and array digests. A peak is an unvetted observation. Inspect other sources, check independent sectors, cross-match known objects and catalogs, and where appropriate seek independent spectroscopy and validation.
+
+Coordinate follow-up links are generated with fieldFollowup(ra,dec) in field-followup.mjs. MAST reports additional sectors. Gaia lists potential blended neighbors; has_epoch_photometry signals available epoch observations. NASA/IPAC IRSA returns ZTF measurement sequences where its survey has coverage. ESO's HARPS RV catalogue returns published measurements near the candidate position, including uncertainty, bisector and CCF diagnostics, detector configuration, and exposure identifiers. A cone may legitimately have zero observations. Check the host identifier, units, time scale, mode, masks and instrumental epochs before interpreting an RV series. For features near a survey boundary, query other public services or search by resolved identifier.
+
+Rebuilding the field release uses Python 3.11+, Astropy, and HTTP range requests for representative FFI headers. It requires no credentials. Existing detector records are reused; use a fresh output path to build a fully new selection.
+
+See scripts/field-survey/README.md in the source repository for the geometry, sky bin, and reproducibility commands.
+
+MAST TESScut documentation: https://mast.stsci.edu/tesscut/docs/getting_started.html
+MAST calibrated FFI manifests: https://archive.stsci.edu/missions/tess/download_scripts/sector/
+MAST cube-footprint inventory: https://stpubdata.s3.amazonaws.com/tess/public/footprints/tess_ffi_footprint_cache.json
+HARPS public catalogue: https://www.eso.org/qi/catalog/show/416
+ESO data acknowledgement: Based on data obtained from the ESO Science Archive Facility with DOI https://doi.org/10.18727/archive/33
+DACE spectroscopy API: https://dace.unige.ch/pythonAPI/tutorials/spectroscopy/PublicDataAccessSpectroscopy.html
+ZTF measurements API: https://irsa.ipac.caltech.edu/docs/program_interface/ztf_lightcurve_api.html
+Gaia DR3 DataLink and epoch photometry: https://docs.astropy.org/projects/astroquery/en/stable/gaia/gaia.html

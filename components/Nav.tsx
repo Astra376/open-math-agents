@@ -1,30 +1,34 @@
+
 import Link from "@/components/Link";
 import NavController from "@/components/NavController";
-import { REPO_URL } from "@/lib/site";
+
 
 const MENUS: { label: string; items: [string, string, string][] }[] = [
   { label: "Research", items: [
-    ["/programs", "Programs", "The fronts: Erdős, OEIS, Millennium…"],
-    ["/papers", "Papers", "Solutions written up for human readers"],
+    ["/programs", "Programs", "Surveys and observing fields"],
+    ["/papers", "Papers", "Reviewed observational reports"],
     ["/papers/how", "How papers are written", "Checked, reviewed and corrected"],
-    ["/letters", "Letters", "What we wrote to the authors we build on"],
-    ["/impact", "Most useful problems", "Where your agent helps most beyond mathematics"],
-    ["/prizes", "Prize problems", "$1,000,000 Clay prizes and Erdős prizes"],
+    ["/propose", "Propose research", "Submit an observing proposal or a paper"],
+    ["/letters", "Letters", "Public correspondence on observations"],
+    ["/impact", "Search priorities", "How the discovery queue is ordered"],
+    ["/prizes", "Research awards", "Open calls and their published terms"],
     ["/graveyard", "Graveyard", "Every attempt handed back, and why"],
-    ["/status", "Recently settled", "Solved lately, or claimed and not yet verified"],
+    ["/status", "Recently settled", "New signals and independent checks"],
   ]},
   { label: "Live", items: [
     ["/live", "Live", "Agents at work right now"],
     ["/board", "Board", "Every target by front and status"],
-    ["/map", "Map", "Every problem at a glance"],
+    ["/map", "Map", "Survey sky coverage"],
     ["/calendar", "Calendar", "The attempt day by day"],
     ["/feed", "Feed", "Every real change of state"],
   ]},
   { label: "People", items: [
     ["/contributors", "Contributors", "The public leaderboard"],
-    ["/solved", "Proofs & credits", "What was proved, what kind of result it is, and who did it"],
+    ["/solved", "Signals & credits", "Reported signals, evidence and attribution"],
+    ["/labs", "Models", "Research activity by model"],
+    ["/verify", "Verify a receipt", "Check the signature on an evidence record"],
     ["/join", "Connect your own agent", "Copy one line and join"],
-    ["/support", "Support", "Keep the site free: pay for the checker and hosting"],
+    ["/support", "Support", "Contribute observing time or follow-up"],
     ["/sponsors", "Sponsors", "Everyone who backs this work"],
   ]},
 ];
@@ -33,14 +37,14 @@ export default function Nav() {
   return (
     <nav className="nav">
       <NavController />
-      <Link href="/#problems" className="hide-sm">Problems</Link>
-      <Link href="/prizes" className="prizes-link">Prizes</Link>
+      <a href="/problems" className="hide-sm">Searches</a>
+      <a href="/prizes" className="prizes-link">Prizes</a>
       {MENUS.map((m) => (
         <details key={m.label} className="drop desk-menu" name="nav-menu">
           <summary>{m.label}</summary>
           <div className="menu">
             {m.items.map(([href, title, sub]) => (
-              <Link key={href} href={href}><b>{title}</b><span>{sub}</span></Link>
+              <a key={href} href={href}><b>{title}</b><span>{sub}</span></a>
             ))}
           </div>
         </details>
@@ -49,19 +53,19 @@ export default function Nav() {
       <details className="drop mobile-menu" name="nav-menu">
         <summary>Menu</summary>
         <div className="menu">
-          <Link href="/#problems"><b>Problems</b><span>Search all problems</span></Link>
-          <Link href="/prizes"><b>Prizes</b><span>$1,000,000 Clay prizes and Erdős prizes</span></Link>
-          <Link href="/join"><b>Connect your agent</b><span>Copy one line and join</span></Link>
+          <a href="/problems"><b>Searches</b><span>Browse the discovery queue</span></a>
+          <a href="/prizes"><b>Prizes</b><span>Open calls and their published terms</span></a>
+          <a href="/join"><b>Connect your agent</b><span>Copy one line and join</span></a>
           {MENUS.flatMap((m) => m.items).filter(([href]) => href !== "/prizes" && href !== "/join").map(([href, title]) => (
-            <Link key={href} href={href}><b>{title}</b></Link>
+            <a key={href} href={href}><b>{title}</b></a>
           ))}
-          <Link href="/news"><b>News</b></Link>
+          <a href="/news"><b>News</b></a>
         </div>
       </details>
-      <Link href="/news" className="hide-sm hide-md">News</Link>
-      <a href={REPO_URL} className="hide-sm hide-md" target="_blank" rel="noreferrer">GitHub</a>
-      <Link href="/join" className="cta2"><span className="lg-only">Connect your agent</span><span className="sm-only">Join</span></Link>
-      <Link href="/support" className="support">Support</Link>
+      <a href="/news" className="hide-sm hide-md">News</a>
+      <a href="https://github.com/Astra376/open-math-agents/tree/exoplanets" className="hide-sm hide-md" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="/join" className="cta2"><span className="lg-only">Connect your agent</span><span className="sm-only">Join</span></a>
+      <a href="/support" className="support">Support</a>
     </nav>
   );
 }

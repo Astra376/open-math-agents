@@ -1,0 +1,103 @@
+{
+  "schema": "open-exoplanet-agents/harps-rv/1",
+  "target_id": "harps-34419c955f25156a",
+  "target_name": "HD   1461",
+  "data_url": "https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=100000&QUERY=SELECT+adp_dpid%2Craw_dpid%2Cmain_id_simbad%2Cra_simbad%2Cdec_simbad%2Cmjd_obs%2Cexptime%2Cins_det1_tmmean%2Cdrs_bjd%2Cdrs_ccf_rvc%2Cdrs_dvrms%2Cdrs_bis_span%2Cdrs_ccf_fwhm%2Cdrs_snr%2Cdrs_mask%2Cins_mode%2Cdrs_version_number+FROM+safcat.HARPS_RVCAT_V1+WHERE+main_id_simbad%3D%27HD+++1461%27+AND+drs_dvrms%3E0+AND+drs_ccf_rvc+IS+NOT+NULL+AND+drs_bjd%3E2400000+ORDER+BY+drs_bjd%2Cadp_dpid",
+  "archive_doi": "10.18727/archive/33",
+  "source_sha256": "0dfbf8111e0e915bfafbd6d25df310e52acb959e3858879d9192e236775387c2",
+  "rows_used": 487,
+  "excluded_rows": {},
+  "reported_measurements_at_index": 487,
+  "first_bjd_tdb": 2452937.670632724,
+  "last_bjd_tdb": 2459444.7427955614,
+  "instrument_groups": {
+    "HARPS/HAM/G2/3.5/pre-fiber": 465,
+    "HARPS/HAM/G2/3.8/post-fiber": 22
+  },
+  "known_companion_models": [
+    {
+      "name": "HD 1461 b",
+      "period_days": 5.77152,
+      "basis": "harmonic",
+      "harmonics": 2
+    },
+    {
+      "name": "HD 1461 c",
+      "period_days": 13.5052,
+      "basis": "harmonic",
+      "harmonics": 2
+    }
+  ],
+  "catalog_matches": [
+    [
+      "HD 1461 b",
+      5.77152,
+      "ps",
+      "CONFIRMED",
+      6.846,
+      true
+    ],
+    [
+      "HD 1461 c",
+      13.5052,
+      "ps",
+      "CONFIRMED",
+      6.846,
+      true
+    ]
+  ],
+  "time_method": "Exposure-weighted UTC MJD + elapsed exposure fraction, transformed to TDB and corrected once for barycentric light travel at ESO 3.6m. Fixed SIMBAD ICRS coordinates, builtin Astropy ephemeris; DRS BJD retained separately.",
+  "period_window_days": [
+    2.0,
+    50.0
+  ],
+  "status": "unvetted RV screen",
+  "search": {
+    "period_days": 23.613982231203202,
+    "semi_amplitude_ms": 1.063640313660048,
+    "baseline_days": 6507.072162837256,
+    "training": {
+      "rows": 399,
+      "distinct_nights": 206,
+      "span_days": 3245.1076697749086,
+      "phase_origin_bjd": 2452937.670632724,
+      "cos_ms": -1.063143813274908,
+      "sin_ms": 0.032495371026242614,
+      "frequency_trials": 9347,
+      "period_window_days": [
+        2.0,
+        50.0
+      ],
+      "samples_per_inverse_baseline": 6,
+      "fraction_null_chi2_reduced": 0.11000496374576939,
+      "other_peak_periods": [
+        {
+          "period_days": 26.297129994372543,
+          "fraction_null_chi2_reduced": 0.10106999625316579
+        },
+        {
+          "period_days": 22.216411524198918,
+          "fraction_null_chi2_reduced": 0.09635070863654488
+        },
+        {
+          "period_days": 27.83867508638151,
+          "fraction_null_chi2_reduced": 0.0864391516412934
+        },
+        {
+          "period_days": 28.78526549217691,
+          "fraction_null_chi2_reduced": 0.08466232981985743
+        }
+      ]
+    },
+    "held_out": {
+      "rows": 88,
+      "distinct_nights": 69,
+      "start_bjd": 2456187.7609516876,
+      "end_bjd": 2459444.7427955614,
+      "null_chi2": 6299.45356267641,
+      "frozen_signal_chi2": 6669.6926672394375,
+      "delta_chi2_in_favour": -370.23910456302747,
+      "prediction": "Period, sine, cosine, trends and nuisance orbits frozen; per-instrument intercepts refitted separately in both holdout models."
+    }
+  }
+}

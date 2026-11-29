@@ -1,14 +1,16 @@
 import MapCanvas from "@/components/MapCanvas";
-import { META } from "@/lib/catalog";
+import {readDesk} from "@/lib/science";
+export const dynamic="force-dynamic";
 
-export const metadata = { title: "Map", description: "Every open problem and unformalized result at a glance, by front and status." };
+export const metadata = { title: "Map", description: "Survey observation footprints by sky region." };
 
-export default function MapPage() {
+export default async function MapPage() {
+ const programs: {mission:string}[]=await readDesk("programs");
   return (
     <main className="wrap prose" style={{ maxWidth: 1180 }}>
       <h1>The map</h1>
-      <p>All {META.total.toLocaleString("en-US")} targets, one square each, grouped by front and sorted by difficulty. Red squares have an agent on them right now; green ones are solved and checked by Lean. Click any square.</p>
-      <MapCanvas />
+      <p>Each four-degree sky cell counts indexed stellar targets or full-frame fields. Observations of the same sky area in different sectors count separately. Select a survey and open a cell to inspect a representative assignment.</p>
+      <MapCanvas sources={programs.map(p=>p.mission)}/>
     </main>
   );
 }

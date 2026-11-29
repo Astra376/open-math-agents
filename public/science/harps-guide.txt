@@ -1,0 +1,24 @@
+HARPS archival radial-velocity search
+
+Each of 2,067 assignments resolves one exact SIMBAD name in the ESO HARPS DR1 release and has at least 15 velocity measurements spanning at least 15 days. The public parent inventory contains 6,139 named objects and 279,163 calibrated rows with positive formal errors. Sparse time series can lack enough independent nights for the held-out test. Both completed fits and insufficient-coverage reports retain their original measurements and source checksums.
+
+Download /science/harps-search.py, /rv-discovery/search_rv.py, /research/harps-index.json and /science/requirements.txt. Place the two Python modules together. Python 3.11 or 3.12, NumPy and Astropy are required.
+
+  python harps-search.py --target harps-3a32cdc9c95917cb --index harps-index.json --save-input observations.csv --export converted.csv --output evidence.json
+
+To repeat the same measurements without requesting the archive again:
+
+  python harps-search.py --target harps-3a32cdc9c95917cb --index harps-index.json --input observations.csv --output repeated.json
+
+The exact ADQL query sends the published SIMBAD name to safcat.HARPS_RVCAT_V1. It returns exposure IDs, the drift-corrected pipeline velocity in km/s and its reported uncertainty in m/s, exposure starts and photon-weighted midpoints, CCF width/bisector measurements, and the instrument configuration. Duplicate reductions of a physical spectrum are resolved deterministically by archive product ID. Velocity and uncertainty are exported in m/s. The existing reduction's barycentric velocity is used directly.
+
+The client derives BJD TDB from exposure-start UTC MJD and the measured exposure fraction. It applies the TDB conversion and barycentric light-travel correction once, using the ESO 3.6 m telescope position and the assigned ICRS direction. It retains the archive's stated DRS BJD separately. Missing or invalid exposure timing is excluded. The fixed catalog direction omits proper-motion propagation and the bundled solar-system ephemeris is intended for screening.
+
+The search fits separate offsets by mode, cross-correlation mask, DRS version and pre/post June 2015 fibre epoch; a linear trend; and two orbital harmonics per matched, previously reported confirmed companion. A frequency grid searches additional sinusoidal components. Candidate periods near known orbital harmonics are excluded. Period and phase are held fixed on withheld late observations. The ranking has no calibrated false-alarm probability. For a newly reported period inspect sampling aliases, stellar activity, line widths and bisectors, red noise, exact Keplerian solutions, and independent observations.
+
+The calibrated ESO measurements and outputs for HD 114729 and HD 1461 are available under /research/harps/. Residual peaks near 25.50 and 23.61 days respectively worsened the fit on the withheld nights. Both were retained as unvetted failed holdout tests. No planet was confirmed by either calculation.
+
+Source: https://www.eso.org/qi/catalog/show/416
+ESO archive acknowledgement: Based on data obtained from the ESO Science Archive Facility with DOI https://doi.org/10.18727/archive/33
+Telescope position: https://www.eso.org/rm/api/v1/public/releaseDescriptions/214
+Instrument epoch: https://www.eso.org/sci/facilities/lasilla/instruments/harps/news/harps_upgrade_2015.html

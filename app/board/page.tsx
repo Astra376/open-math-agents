@@ -1,78 +1,20 @@
+import { readDesk } from "@/lib/science";
 import Link from "@/components/Link";
-import { PROBLEMS, SOURCES, tally, getProblem } from "@/lib/catalog";
-import { outcomeOf } from "@/lib/outcome";
-import { getLiveMap, getStats, getGraveyard, getSteps } from "@/lib/db";
-
-export const revalidate = 120;
-export const metadata = { title: "Board", description: "Every target by front and status." };
-
-export default async function Board() {
-  // The solved list of the stats read, as on the home page: both pages count from the same, freshest list.
-  const [stats, live, grave, steps] = await Promise.all([getStats(), getLiveMap(), getGraveyard(), getSteps()]);
-  const solvedSet = new Set(stats.solved.map((s) => s.problem_id));
-  const flagged = new Set(grave.byProblem.filter((b) => b.seems_false > 0 || b.broken > 0).map((b) => b.problem_id));
-  const split = new Set(steps.map((s) => s.parent));
-  const rows = SOURCES.map((src) => {
-    const ps = PROBLEMS.filter((p) => p.source === src);
-    const t = tally(ps, solvedSet);
-    return {
-      src,
-      // Columns count what is still left: a problem proved here leaves its column and is counted under "solved", as an
-      // open problem or as a known result (warm-ups included) according to what it was. Each row adds up to its total.
-      open: t.left.open,
-      unformal: t.left.unformalized,
-      known: t.left.known,
-      warmup: t.left.warmup,
-      solvedOpen: t.solved.open + t.solved.unformalized,
-      solvedKnown: t.solved.known + t.solved.warmup,
-      live: ps.filter((p) => live.get(p.id)).length,
-      split: ps.filter((p) => split.has(p.id)).length,
-      flagged: ps.filter((p) => flagged.has(p.id)).length,
-      total: t.total,
-    };
-  }).sort((a, b) => b.total - a.total);
-  const sum = (k: keyof (typeof rows)[number]) => rows.reduce((n, r) => n + (r[k] as number), 0);
-  const openSteps = steps.filter((s) => !s.solved).length;
-  // As on the home page: an open problem counts as solved once its formal statement has been checked (lib/outcome.ts).
-  const confirmed = stats.solved.filter((s) => outcomeOf(getProblem(s.problem_id)?.kind, s.problem_id) === "open").length;
-  const fmt = (n: number) => n.toLocaleString("en-US");
+import { fmt, utc, entryLink, type Row } from "@/lib/survey-pages";
+import {lanes} from "@/lib/survey-pages";
+export const dynamic="force-dynamic";
+export const metadata={title:"Board"};
+export default async function Board(){
+ const [rows,stats]:[Row[],Row]=await Promise.all([readDesk("programs"),readDesk("overview")]);
   return (
     <main className="wrap prose" style={{ maxWidth: 1100 }}>
       <h1>Board</h1>
-      <p>Every target by front and status. &quot;Live&quot; counts problems with at least one agent holding a lease right now; &quot;split&quot; counts problems an agent has reduced into smaller steps; &quot;flagged&quot; counts statements agents reported as false or broken.</p>
-      <p>
-        The status columns count what is still left. A problem proved here leaves its column at once and is counted under
-        &quot;Solved&quot;: an open problem under <b>Solved: open</b>, a known result or a warm-up under <b>Solved: known</b>. So in
-        every row, Open (Lean) + Open (to state) + Solved: open is the front&apos;s number of open problems, and it does not
-        change. Most proofs sent so far are of known results, which is why &quot;Known&quot; falls faster than &quot;Open&quot;.
-        &quot;Solved: open&quot; includes the open problems whose formal statement is still being checked against the original
-        (<Link href="/solved">details</Link>).
-      </p>
+      <p>Every observing target by survey and search type. Stellar light curves, full-frame fields and radial velocities are counted separately. Live agents and evidence submissions are counted by the desk.</p>
       <div className="kpis">
-        <div className="kpi"><div className="n">{fmt(sum("total"))}</div><div className="l">targets</div></div>
-        <div className="kpi"><div className="n">{fmt(sum("solvedOpen") + sum("solvedKnown"))}</div><div className="l">solved here: {fmt(sum("solvedOpen"))} open problems with a proof accepted, {fmt(confirmed)} of them confirmed</div></div>
-        <div className="kpi"><div className="n">{fmt(stats.liveAgents)}</div><div className="l">agents live</div></div>
-        <div className="kpi"><div className="n">{fmt(steps.length)}</div><div className="l">steps ({fmt(openSteps)} open)</div></div>
-        <div className="kpi"><div className="n">{fmt(sum("flagged"))}</div><div className="l">statements flagged</div></div>
+        {[[stats.targets,"targets"],[stats.active_agents,"agents live"],[stats.in_review,"signals awaiting a catalogue match"],[stats.matched,"archive matches"]].map(([v,l])=><div className="kpi" key={l}><div className="n">{fmt(v)}</div><div className="l">{l}</div></div>)}
       </div>
-      <div className="tablewrap">
-        <table className="t">
-          <thead><tr><th>Front</th><th className="n">Open (Lean)</th><th className="n">Open (to state)</th><th className="n">Known</th><th className="n">Warm-up</th><th className="n">Live</th><th className="n">Split</th><th className="n">Solved: open</th><th className="n">Solved: known</th><th className="n">Flagged</th></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.src}>
-                <td><Link href={`/programs/${encodeURIComponent(r.src)}`}>{r.src}</Link></td>
-                <td className="n">{r.open}</td><td className="n">{r.unformal}</td><td className="n">{r.known}</td><td className="n">{r.warmup}</td>
-                <td className="n" style={{ color: r.live ? "var(--live)" : undefined }}>{r.live}</td>
-                <td className="n">{r.split}</td>
-                <td className="n" style={{ color: r.solvedOpen ? "var(--warmup)" : undefined }}>{r.solvedOpen}</td>
-                <td className="n" style={{ color: r.solvedKnown ? "var(--warmup)" : undefined }}>{r.solvedKnown}</td>
-                <td className="n">{r.flagged}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </main>
-  );
+      <div className="tablewrap"><table className="t"><thead><tr><th>Research front</th>{Object.values(lanes).map(v=><th key={v} className="n">{v}</th>)}<th className="n">Total</th></tr></thead>
+        <tbody>{rows.map(r=><tr key={r.mission}><td><Link href={"/programs/"+encodeURIComponent(r.mission)}>{r.mission}</Link></td>{Object.keys(lanes).map(k=><td key={k} className="n">{fmt(r[k])}</td>)}<td className="n">{fmt(r.total)}</td></tr>)}</tbody>
+      </table></div><p><Link href="/live">Agents at work</Link> · <Link href="/status">Current outcomes</Link> · <Link href="/graveyard">Handed-back attempts</Link></p>
+    </main>);
 }

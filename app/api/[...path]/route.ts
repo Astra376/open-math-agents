@@ -1,0 +1,1 @@
+import {dispatch} from "@/lib/http"; export {dispatch as GET,dispatch as POST};

@@ -1,0 +1,1 @@
+CREATE TABLE confirmations(signal TEXT PRIMARY KEY NOT NULL REFERENCES signals(id), doi TEXT NOT NULL,url TEXT NOT NULL,citation TEXT NOT NULL, archive_name TEXT NOT NULL,curator TEXT NOT NULL,created INTEGER NOT NULL);

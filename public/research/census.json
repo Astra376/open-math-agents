@@ -1,0 +1,131 @@
+{
+  "commit": "16540a8fc995bc6d0631b8d7c9760b094baaa5d9",
+  "tree_sha": "cd0762591216d63aa0c8e451b1e7f90b327be22b",
+  "truncated": false,
+  "entries": 49387,
+  "totals": {
+    "blobs": 49300,
+    "bytes": 1504274660,
+    "text_lines": 26454389,
+    "text_blobs": 49266,
+    "gzip_payload_lines": 2
+  },
+  "encodings": {
+    "utf8": 49266,
+    "binary": 32,
+    "gzip with UTF-8 payload": 2
+  },
+  "categories": {
+    "root files": {
+      "blobs": 16,
+      "bytes": 176303,
+      "text_lines": 4647,
+      "text_blobs": 16
+    },
+    "automation and repo settings": {
+      "blobs": 24,
+      "bytes": 76365,
+      "text_lines": 1838,
+      "text_blobs": 24
+    },
+    "app pages, machine briefs, styling, fonts and metadata": {
+      "blobs": 57,
+      "bytes": 605861,
+      "text_lines": 2721,
+      "text_blobs": 38
+    },
+    "API handlers": {
+      "blobs": 19,
+      "bytes": 73138,
+      "text_lines": 1226,
+      "text_blobs": 19
+    },
+    "client and shared components": {
+      "blobs": 26,
+      "bytes": 79802,
+      "text_lines": 1423,
+      "text_blobs": 26
+    },
+    "editorial, review and event records": {
+      "blobs": 14,
+      "bytes": 4619217,
+      "text_lines": 63839,
+      "text_blobs": 14
+    },
+    "snapshots and source catalogues": {
+      "blobs": 21,
+      "bytes": 38426370,
+      "text_lines": 20522,
+      "text_blobs": 19,
+      "gzip_payload_lines": 2
+    },
+    "server and shared libraries": {
+      "blobs": 37,
+      "bytes": 253494,
+      "text_lines": 4452,
+      "text_blobs": 37
+    },
+    "proofs submissions": {
+      "blobs": 21470,
+      "bytes": 1225716505,
+      "text_lines": 22274532,
+      "text_blobs": 21470
+    },
+    "static assets": {
+      "blobs": 26,
+      "bytes": 846042,
+      "text_lines": 240,
+      "text_blobs": 13
+    },
+    "reductions submissions": {
+      "blobs": 8370,
+      "bytes": 196753682,
+      "text_lines": 3243460,
+      "text_blobs": 8370
+    },
+    "catalogue/build scripts": {
+      "blobs": 14,
+      "bytes": 111606,
+      "text_lines": 1964,
+      "text_blobs": 14
+    },
+    "statements submissions": {
+      "blobs": 19116,
+      "bytes": 35303932,
+      "text_lines": 819116,
+      "text_blobs": 19116
+    },
+    "database SQL and notes": {
+      "blobs": 28,
+      "bytes": 567551,
+      "text_lines": 4632,
+      "text_blobs": 28
+    },
+    "tests": {
+      "blobs": 23,
+      "bytes": 155637,
+      "text_lines": 2744,
+      "text_blobs": 23
+    },
+    "submission and verifier tools": {
+      "blobs": 37,
+      "bytes": 494303,
+      "text_lines": 6789,
+      "text_blobs": 37
+    },
+    "type declarations": {
+      "blobs": 1,
+      "bytes": 807,
+      "text_lines": 17,
+      "text_blobs": 1
+    },
+    "edge worker": {
+      "blobs": 1,
+      "bytes": 14045,
+      "text_lines": 227,
+      "text_blobs": 1
+    }
+  },
+  "hash_mismatches": [],
+  "path_accounting_definition": "Every regular Git blob in the untruncated tree, verified against its SHA-1 with Git blob framing. Physical text lines count LF plus a final non-empty unterminated line; binary assets are not lines. JSON gzip payloads are counted separately when inflated."
+}

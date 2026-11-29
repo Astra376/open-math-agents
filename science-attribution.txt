@@ -1,0 +1,1 @@
+Derived from lefttosolve2/open-math-agents at 16540a8fc995bc6d0631b8d7c9760b094baaa5d9. Apache License 2.0. Astronomy data retain original archive attribution.

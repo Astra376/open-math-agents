@@ -1,0 +1,12 @@
+{
+  "name": "HARPS DR1 published RV target inventory",
+  "source_url": "https://archive.eso.org/tap_cat/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&MAXREC=10000&QUERY=SELECT+main_id_simbad%2Cra_simbad%2Cdec_simbad%2Ccount%28%2A%29+as+n%2C+min%28drs_bjd%29+as+first_bjd%2Cmax%28drs_bjd%29+as+last_bjd+FROM+safcat.HARPS_RVCAT_V1+WHERE+drs_dvrms%3E0+AND+drs_ccf_rvc+IS+NOT+NULL+AND+drs_bjd%3E2400000+AND+ra_simbad+IS+NOT+NULL+AND+dec_simbad+IS+NOT+NULL+AND+main_id_simbad+IS+NOT+NULL+GROUP+BY+main_id_simbad%2Cra_simbad%2Cdec_simbad",
+  "archive_doi": "10.18727/archive/33",
+  "retrieved": "2026-11-29",
+  "uncompressed_csv_sha256": "8895dee74ea2f2f72687961c86aea79035d660d074afcba79937c8d5f46e7841",
+  "row_groups": 6139,
+  "distinct_simbad_names": 6139,
+  "rv_measurement_rows": 279163,
+  "groups_with_15_measurements_15_day_baseline": 2067,
+  "coverage": "Catalog groups with positive formal RV uncertainty and measured drift-corrected RV, plus a resolved SIMBAD coordinate and name. Counts can include multiple observations on one night; grouping by reported coordinates may split targets with changing astrometry. Positional query in fieldFollowup can retrieve individual calibrated observations."
+}

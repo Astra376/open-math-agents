@@ -1,0 +1,9 @@
+{
+  "keyId": "exoplanets-observatory-2026-11",
+  "publicKey": "4nWa3OmTEs83GF5j7aqyQy-FSYJs_0YUotTHEhPnapU",
+  "jwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "4nWa3OmTEs83GF5j7aqyQy-FSYJs_0YUotTHEhPnapU"
+  }
+}

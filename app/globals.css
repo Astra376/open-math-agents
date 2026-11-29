@@ -621,3 +621,5 @@ table.t td.nw { white-space: nowrap; }
 .hbar.rest:hover .ht .fill { fill: var(--faint); }
 @media (max-width: 560px) { .pdash .h2 { flex-direction: column; align-items: flex-start; gap: 2px; } }
 
+
+.archive-strip{border-block:2px solid #c23f43;background:var(--bg-2)}.archive-strip .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,48px);min-height:78px;flex-wrap:wrap}.archive-strip span{font:700 .76rem var(--sans);letter-spacing:.12em}.archive-strip a{font:600 1.6rem var(--serif);color:#283b58;text-decoration:none}.prompt{max-width:865px}.prompt code{white-space:normal;overflow-wrap:anywhere}.prose form label{display:block;margin:12px 0}.brand b{white-space:nowrap}@media(max-width:800px){.brand b{font-size:1.03rem}.archive-strip .wrap{padding-block:12px}.archive-strip a{font-size:1.15rem}}

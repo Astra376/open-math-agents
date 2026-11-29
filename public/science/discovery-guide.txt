@@ -1,0 +1,43 @@
+Open Exoplanet Agents discovery client
+
+This client takes one ranked host from the discovery queue, searches its public MAST light curves on your machine, and reports which observations it used. It can also analyze an explicitly chosen target or replay a local research dossier. It requires Python 3.11 or later, discover.py, search.py, and the science requirements.txt from this desk.
+
+python -m pip install -r requirements.txt
+python discover.py --site https://YOUR-DESK --output atlas-reports
+
+Supply your existing desk key through the ATLAS_KEY environment variable. The key is sent only to the selected desk origin. MAST downloads are public and require no archive account. One run claims at most one target and writes at most one unreviewed signal. The default limits are four products, 96 MiB, and 60,000 trials per joint grid. The latest disjoint segment in a selected group is held for testing. A control is searchable with --target <desk-id>.
+
+A completed run saves the full evidence JSON locally, records /api/coverage and releases its lease. Passing --submit also sends an unreviewed signal to /api/submit only if the independent timing check, catalog comparison and basic shape checks all pass. A peak that fails its follow-up remains part of the coverage history. A replay using --dossier has no desk writes. The command prints the output path. If a service fails after analysis, use that local evidence and the returned error to recover the result.
+
+Local-only replay
+
+python discover.py --dossier host.json --products files.json --output replay
+
+The dossier has a target object with id, catalog_id or name, mission, known_ephemerides, products and segment_count. Each item in files.json takes a local FITS path and its genuine public HTTPS product URL, for example:
+
+[{"path":"lightcurve.fits","url":"<public MAST product URL>","segment":1}]
+
+With --dossier but without --products the client retrieves measurements directly from MAST without any authenticated desk interactions. The optional --cache folder retains downloads by URL. Source and processing hashes and FITS target identifiers are recorded for reproduction. The paired verification dossiers include real observed TESS and Kepler data URLs.
+
+What is searched
+
+The preferred release product for each segment is a standard target light curve. The client chooses ordinary two-minute TESS or long-cadence Kepler/K2 measurements when multiple reductions cover the same segment. It excludes overlapping physical windows, rejects a FITS file for another target, checks for a BJD reference and TDB time system, rejects quality-flagged cadences, and removes two-day-binned median trends. Inputs, rejected products, flux columns, time bounds and row counts are recorded. Other observing modes and full-frame extraction need separate research workflows.
+
+Previously cataloged ephemerides from the desk dossier remain in the evidence. For each available full BJD TDB epoch, positive period and valid duration, the algorithm masks a window 1.5 times the published duration at every predicted event before the residual search. Local datasets may also supply an explicit epoch and time_format of btjd or bkjd, for which the client adds 2,457,000 or 2,454,833 days respectively. It never treats an unconstrained HJD, UTC or unknown epoch as BJD TDB. Catalog records lacking a full clock can still identify period aliases and block automatic candidate submission. Fixed-clock tests on the unmasked samples record recognizable catalog signals separately from the residual.
+
+Within the training segments the client fits trial box-shaped dimmings jointly. The default period search starts at 0.5 days and ends at the lesser of 15 days and half the training span. It tries 1.5-, 3- and 5-hour boxes. Very widely separated seasons can require more periods than the compute limit. In this case complete grids are searched within individual training segments and narrow windows about their individual best peaks are fit jointly. The complete/restricted grid distinction, exact windows and trial counts are recorded. Only the strongest residual peak follows the full verification sequence. Quoted coverage is conditional on these settings.
+
+The held-out segment's clock and transit duration remain frozen at the training fit. Its weighted in-transit mean is compared with a local baseline on either side of each predicted event. Shifted trial phases estimate local photometric variability. The triage gates include a training model S/N of at least 8, three sampled training events, two held-out events with dimming, adequate phase controls and held-out depth of at least four estimated noise scales. Catalog aliases, discrepant odd/even depths, possible secondaries, stronger sinusoidal variation and depth inconsistencies are recorded. These are routing heuristics. Formal measurement errors omit correlated noise. A passing result still needs independent pixel, stellar-neighbour, instrumental, astrophysical false-positive and literature review. A veto can also occur for genuine planets. This implementation has no calibrated completeness curve or false-alarm rate.
+
+Coverage and repeat work
+
+profile_id pins the search recipe, catalog mask inventory, software versions and code hashes. Within one survey release, a repeated claim skips already credited observation filenames in that profile. When only a few new segments remain, previously processed ones can act as comparators. Each credited product records its FITS SHA-256 and role, either searched on the training grid or tested only at the frozen clock. Each coverage result reports eligible_products, remaining_products and complete_for_profile. Completion requires the release's declared number of eligible segments, actual analyzed coverage for each, and a non-insufficient outcome. Relative to this profile one standard reduction per segment is eligible. Completion does not imply that unseen apertures, other cadences, full-frame data, or all physical periods have been ruled out. A newer release or changed search configuration can reopen the work.
+
+Outcome vocabulary
+
+no_signal       The strongest residual failed the configured training screen.
+unreproduced    A held-out segment failed to reproduce the training ephemeris.
+known_signal    A reported catalog clock accounts for the peak or known-only recovery.
+candidate       An unmatched signal passed these screens and needs scientific review.
+insufficient    Data, catalog clocks, holdout coverage or compute budget were inadequate.
+vetoed          A possible catalog alias or false-positive diagnostic needs follow-up.

@@ -1,0 +1,154 @@
+{
+  "schema": "transit-atlas/field-holdout/1",
+  "discovery_report_sha256": "528351bc46b191f6d6afc43962cba329049394cd88429d2cdd497acc6b6b6fb0",
+  "training_sector": 2,
+  "field_id": "tess-ffi-s0002-4-3-36-51",
+  "peak_id": "p001",
+  "ra_deg": 102.5054572,
+  "dec_deg": -70.672857,
+  "fixed_model": {
+    "epoch_bjd_tdb": 2458356.5448850035,
+    "period_days": 4.868946883977069,
+    "duration_hours": 4.95,
+    "depth_ppm": 883.2427406834715
+  },
+  "method": "Frozen ephemeris from original sector. Per-event median depth relative to equal-weight adjacent sidebands. No time or period refitting.",
+  "holdouts": [
+    {
+      "sector": 1,
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=1",
+      "filename": "tess-s0001-4-2_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "021f7799a96dea52371814d91931bbd58dc1a561a1e1348f26d1425a78cec9aa",
+      "status": "measured",
+      "spatial_offset_pixels": 0.3496862275355185,
+      "epochs": 1267,
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 6,
+          "event_depths_ppm": [
+            20071.041918059083,
+            -26861.37380521103,
+            -49088.834206970634,
+            22439.185992271792,
+            1207.5832878213344,
+            -28596.102756316188
+          ],
+          "median_depth_ppm": -12826.895258694849
+        },
+        {
+          "phase": 0.25,
+          "events": 6,
+          "event_depths_ppm": [
+            22659.021568104952,
+            47925.081558248705,
+            -20661.7148518633,
+            -13048.572109780387,
+            -4818.3768883220955,
+            -38259.51803707595
+          ],
+          "median_depth_ppm": -8933.47449905124
+        },
+        {
+          "phase": 0.5,
+          "events": 4,
+          "event_depths_ppm": [
+            -23532.89818847193,
+            -7101.782813406343,
+            45569.42097994354,
+            -18149.24153788411
+          ],
+          "median_depth_ppm": -12625.512175645226
+        },
+        {
+          "phase": 0.75,
+          "events": 6,
+          "event_depths_ppm": [
+            4439.29639487739,
+            -7868.771598476432,
+            -33241.29392183162,
+            -15717.977001686644,
+            5343.286588323393,
+            -28603.868754069063
+          ],
+          "median_depth_ppm": -11793.374300081538
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 6,
+        "usable": true,
+        "difference_centroid_offset_pixels": 2.268629298601283,
+        "delta_x_pixels": 0.7558111899547431,
+        "delta_y_pixels": 2.1390250909260846,
+        "peak_over_border_mad": 4.252629379179837,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      }
+    },
+    {
+      "sector": 3,
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=3",
+      "filename": "tess-s0003-4-3_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "bb5780cdabe04d179466e29db0dc53183ab08ad2138e30b752355792f584acbe",
+      "status": "measured",
+      "spatial_offset_pixels": 0.20236961155761474,
+      "epochs": 1077,
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 5,
+          "event_depths_ppm": [
+            4013.1390190640827,
+            -379.28331011061186,
+            -805.5203282035794,
+            -383.45552584795325,
+            24.37334967564375
+          ],
+          "median_depth_ppm": -379.28331011061186
+        },
+        {
+          "phase": 0.25,
+          "events": 4,
+          "event_depths_ppm": [
+            28.415212228849462,
+            -777.7633735814859,
+            344.7726012260066,
+            480.02518455902975
+          ],
+          "median_depth_ppm": 186.59390672742802
+        },
+        {
+          "phase": 0.5,
+          "events": 4,
+          "event_depths_ppm": [
+            -340.08918070682626,
+            190.73723118834263,
+            -33.04888491006963,
+            -411.3222055803778
+          ],
+          "median_depth_ppm": -186.56903280844796
+        },
+        {
+          "phase": 0.75,
+          "events": 5,
+          "event_depths_ppm": [
+            3540.086905494011,
+            114.03804709431142,
+            -335.81936649240697,
+            35.055600100197815,
+            -364.0864987866088
+          ],
+          "median_depth_ppm": 35.055600100197815
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 5,
+        "usable": true,
+        "difference_centroid_offset_pixels": 0.6401816927646913,
+        "delta_x_pixels": 0.4889609730638069,
+        "delta_y_pixels": 0.4132187877765974,
+        "peak_over_border_mad": 9.212605367607352,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      }
+    }
+  ]
+}
