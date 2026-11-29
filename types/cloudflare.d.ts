@@ -15,3 +15,7 @@ declare module "virtual:vite-rsc/assets-manifest" {
   const manifest: Record<string, unknown>;
   export default manifest;
 }
+
+interface D1Result<T> { meta: {changes: number; last_row_id: number} }
+interface D1PreparedStatement { run<T = Record<string, unknown>>(): Promise<D1Result<T>> }
+interface D1Database { batch<T = Record<string, unknown>>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]> }
