@@ -38,6 +38,8 @@ class InvalidReply(ValueError):
 class ArchiveBlocked(RuntimeError):
     """No contiguous, measurable observations are currently available."""
 
+    target = None
+
 
 def wire(value):
     return json.dumps(
@@ -163,7 +165,14 @@ def measure(dossier, cache, output, size, run=run_partition):
     if progress["exhausted"]:
         return None
     cursor = progress["cursor"]
-    report = run(dossier, cache, after=cursor, max_sources=size)
+    try:
+        report = run(dossier, cache, after=cursor, max_sources=size)
+    except (OSError, IncompleteRead) as error:
+        if not transient(error):
+            raise
+        raise ArchiveBlocked(
+            "Archive did not return the next page. Resume at the shared cursor."
+        ) from error
     packet = report.get("checkpoint") if isinstance(report, dict) else None
     if not (
         isinstance(packet, dict)
@@ -331,6 +340,10 @@ def cycle(call, cache, output, size, mission, batches=1, run=run_partition):
             if progress["exhausted"]:
                 break
         return saved
+    except ArchiveBlocked as error:
+        error.target = claim.get("target")
+        reason = f"Saved {saved} archive receipts. The next product remains open at the shared cursor after a temporary retrieval or lease failure."
+        raise
     finally:
         done.set()
         try:
@@ -422,10 +435,14 @@ def main():
     call = call_site(a.site, key, a.agent_name)
     delay = 5
     attempts = 0
+    next_mission = a.mission
     while True:
         attempts += 1
         try:
-            cycle(call, a.cache, a.output, a.batch_size, a.mission, a.batches_per_lease)
+            cycle(
+                call, a.cache, a.output, a.batch_size, next_mission, a.batches_per_lease
+            )
+            next_mission = a.mission
             delay = 5
         except (
             HTTPError,
@@ -442,6 +459,17 @@ def main():
                 and e.code == 409
             ):
                 raise
+            # A partially worked archive field can be the most recent item in
+            # the shared queue. Give the other survey one turn after a stall;
+            # an explicitly mission-scoped worker keeps its selected survey.
+            if (
+                not a.mission
+                and isinstance(e, ArchiveBlocked)
+                and isinstance(e.target, str)
+            ):
+                next_mission = (
+                    "KELT" if e.target.startswith("superwasp-") else "SuperWASP"
+                )
             print("Retrying after " + str(e), file=sys.stderr, flush=True)
             if a.max_cycles is not None and attempts >= a.max_cycles:
                 raise

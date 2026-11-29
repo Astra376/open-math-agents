@@ -300,3 +300,26 @@ class WorkerTests(unittest.TestCase):
             worker.cycle(failing, self.root, self.root, 4, None, run=self.measure)
         self.assertEqual(original.exception.code, 422)
         self.assertIn("release unconfirmed", warning.getvalue())
+
+    def test_watch_continues_with_other_fields_and_honors_a_requested_mission(self):
+        stalled = worker.ArchiveBlocked("temporary")
+        stalled.target = "superwasp-r248-d055"
+        for mission, expected in [
+            ([], [None, "KELT"]),
+            (["--mission", "SuperWASP"], ["SuperWASP", "SuperWASP"]),
+        ]:
+            with (
+                self.subTest(mission=mission),
+                patch.object(
+                    sys, "argv", ["worker", "--watch", "--max-cycles", "2", *mission]
+                ),
+                patch.dict(worker.os.environ, {"ATLAS_KEY": "local-test"}),
+                patch.object(worker, "call_site"),
+                patch.object(worker.time, "sleep"),
+                patch.object(worker, "cycle", side_effect=[stalled, 1]) as cycle,
+                redirect_stderr(io.StringIO()),
+            ):
+                worker.main()
+                self.assertEqual(
+                    [call.args[4] for call in cycle.call_args_list], expected
+                )

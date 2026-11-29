@@ -11,6 +11,7 @@ import tarfile
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
@@ -298,11 +299,32 @@ def matches(row, survey, url, header, data):
     if len(t) != int(row["npts"]) or not np.isfinite(t).any():
         return False
     if survey == "superwasp":
-        return header.get("OBJNAME") == row["sourceid"] and np.allclose(
-            [np.nanmin(t), np.nanmax(t)],
-            [row["hjdstart"], row["hjdstop"]],
-            rtol=0,
-            atol=0.00002,
+        if url != wasp_url(row) or header.get("OBJNAME") != row["sourceid"]:
+            return False
+        observed = np.array([np.nanmin(t), np.nanmax(t)])
+        declared = np.array([row["hjdstart"], row["hjdstop"]], dtype=float)
+        aligned = np.isclose(observed, declared, rtol=0, atol=0.00002)
+        if aligned.all():
+            return True
+        # The header/TAP interval can extend beyond the recorded exposures
+        # (e.g. tile246054). Keep this alternate identity check independent of
+        # any transit fit. Reject truncation, another star, and stale headers.
+        try:
+            coordinates = [float(header[k]) for k in ("RA_OBJ", "DEC_OBJ")]
+            header_interval = [float(header[k]) for k in ("HJD_START", "HJD_STOP")]
+            header_count = int(header["NUMRECORDS"])
+        except (KeyError, ValueError, TypeError):
+            return False
+        return bool(
+            aligned.any()
+            and np.isfinite(t).all()
+            and declared[0] - 0.00002
+            <= observed[0]
+            <= observed[1]
+            <= declared[1] + 0.00002
+            and header_count == len(t)
+            and np.allclose(coordinates, [row["ra"], row["dec"]], rtol=0, atol=0.000002)
+            and np.allclose(header_interval, declared, rtol=0, atol=0.00002)
         )
     expected = url.rsplit("/", 1)[1].replace("_lc.tbl", ".dat")
     # The official N02 TFA files also say INPUT_TYPE="RAW". The INPUT_FILE
@@ -572,9 +594,62 @@ def merge_hypotheses(*collections):
     return (signals[: 5 - len(sparse)] + sparse + alias)[:5]
 
 
+def missing_wasp(survey, row, first):
+    """Distinguish a verified missing native table from a transient download failure."""
+    if survey != "superwasp" or first.code not in (404, 410):
+        raise first
+    url = wasp_url(row)
+    if first.geturl() != url:
+        raise first
+    try:
+        with urlopen(
+            Request(url, headers={"Cache-Control": "no-cache", "Range": "bytes=0-0"}),
+            timeout=60,
+        ):
+            pass
+    except HTTPError as second:
+        if second.code not in (404, 410) or second.geturl() != url:
+            raise
+        detail = f"Official source-specific SuperWASP table returned HTTP {first.code} and {second.code} on separate requests. No observations were screened."
+        receipt = {
+            "key": row_key(survey, row),
+            "object_id": row["sourceid"],
+            "ra": float(row["ra"]),
+            "dec": float(row["dec"]),
+            "data_url": url,
+            "samples": 0,
+            "status": "unavailable",
+            "method": "SuperWASP native table availability verification",
+            "detail": detail,
+        }
+        return receipt, {
+            "archive_row": row,
+            "data_url": url,
+            "status": "unavailable",
+            "samples": 0,
+            "detail": detail,
+            "http_statuses": [first.code, second.code],
+        }
+    raise OSError(
+        "Archive availability changed between requests. Retry this native table."
+    )
+
+
 def measure(survey, row, cache):
-    url, path, data = resolve(cache, survey, row)
+    try:
+        url, path, data = resolve(cache, survey, row)
+    except HTTPError as error:
+        return missing_wasp(survey, row, error)
     science = screen(survey, row, data)
+    if survey == "superwasp":
+        observed = [float(np.nanmin(data[0])), float(np.nanmax(data[0]))]
+        declared = [row["hjdstart"], row["hjdstop"]]
+        if not np.allclose(observed, declared, rtol=0, atol=0.00002):
+            science["archive_window"] = {
+                "declared_hjd_utc": declared,
+                "observed_hjd_utc": observed,
+                "identity_checks": "Exact source ID and URL, coordinates, table/header/TAP counts, header/TAP time limits; measured timestamps within advertised interval with at least one common endpoint.",
+            }
     with path.open("rb") as src:
         sha = hashlib.file_digest(src, "sha256").hexdigest()
     receipt = {
@@ -589,6 +664,8 @@ def measure(survey, row, cache):
         "method": METHOD,
         "detail": science["detail"],
     }
+    if "archive_window" in science:
+        receipt["archive_window"] = science["archive_window"]
     followups = merge_hypotheses(followup_hypotheses(science))
     if followups:
         receipt["hypotheses"] = followups
