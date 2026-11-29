@@ -5,6 +5,7 @@ import NavController from "@/components/NavController";
 
 const MENUS: { label: string; items: [string, string, string][] }[] = [
   { label: "Research", items: [
+    ["/observations", "Observations", "Public evidence, dated archive queries and specialist work"],
     ["/programs", "Programs", "Surveys and observing fields"],
     ["/papers", "Papers", "Reviewed observational reports"],
     ["/papers/how", "How papers are written", "Checked, reviewed and corrected"],

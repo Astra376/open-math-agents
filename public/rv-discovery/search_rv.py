@@ -47,7 +47,7 @@ def fit(y, x):
     return coeff
 
 
-def analyse(t, y, dy, g, known, pmin=2., pmax=200., trend=True, hold=.25, samples=6):
+def analyse(t, y, dy, g, known, pmin=2., pmax=None, trend=True, hold=.25, samples=6):
     if not all(np.all(np.isfinite(v)) for v in (t,y,dy)) or np.min(dy) <= 0:
         raise ValueError("Nonfinite radial velocity data or nonpositive uncertainties.")
     nights,counts=np.unique(np.floor(t),return_counts=True)
@@ -57,6 +57,8 @@ def analyse(t, y, dy, g, known, pmin=2., pmax=200., trend=True, hold=.25, sample
     usual=np.searchsorted(nights,np.quantile(nights,1-hold),side="right")-1
     cutoff=nights[choices[np.argmin(np.abs(choices-usual))]]
     train=np.floor(t)<=cutoff
+    if pmax is None:
+        pmax=float(np.ptp(t[train]))/2
     if not (0 < pmin < pmax and 0 < hold < .5 and 2 <= samples <= 32):
         raise ValueError("Check period, grid density and holdout values.")
     td, yd, sd, gd = t[train], y[train], dy[train], g[train]
@@ -119,7 +121,8 @@ def analyse(t, y, dy, g, known, pmin=2., pmax=200., trend=True, hold=.25, sample
         rivals.append({"period_days":float(1/freqs[ix]),"fraction_null_chi2_reduced":float(score[ix]/null)})
         if len(rivals)>=4:break
     return {"period_days":period,"semi_amplitude_ms":amp,"baseline_days":float(np.ptp(t)),
-            "training":{"rows":int(sum(train)),"distinct_nights":len(set(np.floor(td))),"span_days":span,
+            "observing_history":{"first_bjd":float(np.min(t)),"last_bjd":float(np.max(t)),"measurements":len(t),"distinct_observing_nights":len(nights),"scope":"All supplied epochs. Time gaps are not continuous coverage."},
+            "training":{"first_bjd":float(np.min(td)),"last_bjd":float(np.max(td)),"rows":int(sum(train)),"distinct_nights":len(set(np.floor(td))),"span_days":span,
             "phase_origin_bjd":origin,"cos_ms":float(b[-2]),"sin_ms":float(b[-1]),"frequency_trials":n,
             "period_window_days":[pmin,pmax],"samples_per_inverse_baseline":samples,
             "fraction_null_chi2_reduced":float(powers(np.asarray([f0]))[0]/null),"other_peak_periods":rivals},
@@ -136,7 +139,7 @@ def main():
     p.add_argument('--base-url',help='Public URL for this complete rv-discovery directory, including the data subdirectory')
     p.add_argument('--live',action='store_true',help='Fetch original star query; raw response hash can change when VizieR regenerates the header')
     p.add_argument('--known-period',action='append',type=float,default=[],help='Additional positive period (days) to fit with two harmonics')
-    p.add_argument('--min-period',type=float,default=2.);p.add_argument('--max-period',type=float,default=200.)
+    p.add_argument('--min-period',type=float,default=2.);p.add_argument('--max-period',type=float,help='Upper trial period in days (default: half the actual training baseline)')
     p.add_argument('--output',type=Path);args=p.parse_args()
     entries=json.loads((args.root/'targets.json').read_text())
     row=next((r for r in entries if args.target.casefold() in {r['id'].casefold(),r['catalog_id'].casefold()}),None)

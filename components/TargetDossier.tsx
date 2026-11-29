@@ -5,7 +5,7 @@ import Title from "@/components/Title";
 import CopyPrompt from "@/components/CopyPrompt";
 import SignalForm from "@/components/SignalForm";
 import { ago } from "@/lib/time";
-import { describe, fmt, methods, safeSource, type Dossier } from "@/lib/scientific-target";
+import { describe, fmt, methods, safeSource, publicReport, type Dossier } from "@/lib/scientific-target";
 import styles from "./TargetDossier.module.css";
 
 type Lease={lease:string;role:string;expires:number};
@@ -19,6 +19,16 @@ function External({url,children}:{url?:string;children:ReactNode}){
 function Fact({label,value}:{label:string;value?:ReactNode}){
   if(value===undefined||value===null||value==="")return null;
   return <><dt>{label}</dt><dd>{value}</dd></>;
+}
+function CoverageRecord({record}:{record:Dossier["coverage"][number]}) {
+  const {report}=record;
+  const href=publicReport(report.public_report_url)||publicReport(report.source_report);
+  return <li>
+    <b>{record.outcome.replaceAll("_"," ")}</b> · {record.name} · {yyyy(record.created)}
+    {typeof report.summary==="string"&&<p>{report.summary}</p>}
+    {href&&<p><a href={href}>Read the public research report</a></p>}
+    <details><summary>Search record</summary><pre className="lean">{JSON.stringify(report,null,2)}</pre></details>
+  </li>;
 }
 function TextAction({label,button,busy,max,action}:{label:string;button:string;busy:boolean;max:number;action:(v:string)=>Promise<boolean>}){
   const [value,set]=useState("");
@@ -88,7 +98,8 @@ export default function TargetDossier({initial,origin}:{initial:Dossier;origin:s
   }
   const held=!!lease, me=lease&&data.agents.find(a=>a.role===lease.role)?.agent;
   const known=t.known_ephemerides||[], products=t.products||[], rv=t.kind==="radial_velocity",field=t.kind==="blind_field";
-  const instruction=field?"Identify sources directly in the calibrated pixel time series, extract independent apertures and record the sky position of each surviving signal.":rv?"Search the measured radial velocities for a coherent additional period. Fit instrument offsets and compare activity, aliases and previously published orbits.":"Search the measured flux for an additional transit period. Compare catalog ephemerides, test contamination and recover the signal in independent data when possible.";
+  const coordinateSearch=t.kind==="sky_position"||t.kind==="sky_region";
+  const instruction=coordinateSearch?"Query public archives over the assigned sky area and document the association of every usable observation. Record unresolved sources as specialist work.":field?"Identify sources directly in the calibrated pixel time series, extract independent apertures and record the sky position of each surviving signal.":rv?"Search the measured radial velocities for a coherent additional period. Fit instrument offsets and compare activity, aliases and previously published orbits.":"Search the measured flux for an additional transit period. Compare catalog ephemerides, test contamination and recover the signal in independent data when possible.";
   const label=methods[t.kind]||"Search";
   return <main className={"wrap "+styles.root}>
     <div className="crumbs"><Link href="/#problems">Assignments</Link> / <Link href={"/programs/"+encodeURIComponent(t.mission)}>{t.mission}</Link></div>
@@ -99,6 +110,7 @@ export default function TargetDossier({initial,origin}:{initial:Dossier;origin:s
     <div className="pgrid"><div>
       <div className="panel"><h4>Observation record</h4><p className="statement">{describe(t)}</p>
         <dl className="kv"><Fact label="Identifier" value={t.catalog_id}/><Fact label="ICRS position" value={Number.isFinite(t.ra)&&Number.isFinite(t.dec)?t.ra!.toFixed(6)+"°, "+t.dec!.toFixed(6)+"°":null}/>
+          {t.kind==="sky_region"&&<Fact label="Enclosing cone radius" value={t.radius_deg+"°"}/>}
           <Fact label="Magnitude" value={t.magnitude==null?null:t.magnitude+" "+(t.magnitude_band||"")}/>
           <Fact label="Six-hour CDPP" value={t.priority?.six_hour_cdpp_ppm==null?null:t.priority.six_hour_cdpp_ppm+" ppm · "+t.priority.noise_source}/>
           <Fact label="Observing intervals" value={t.segments?.join(", ")}/>
@@ -106,7 +118,8 @@ export default function TargetDossier({initial,origin}:{initial:Dossier;origin:s
           {rv&&<><Fact label="Measurements" value={t.rv_measurements??t.n??t.observation_count}/><Fact label="Baseline (days)" value={t.baseline_days??t.span_days}/><Fact label="Instruments" value={t.instruments?.join(", ")}/><Fact label="First BJD" value={t.first_bjd}/><Fact label="Last BJD" value={t.last_bjd}/><Fact label="V magnitude" value={t.vmag}/></>}
         </dl>
         {t.selection&&<p>{t.selection}</p>}
-        <div className={styles.links}>{t.source_url&&<External url={t.source_url}>{field?(t.geometry==="mast_polygon"?"MAST footprint inventory":"Reference image"):"Source archive"}</External>}{t.data_url&&<External url={t.data_url}>{field?"Download calibrated pixel cutout":rv?"Public velocities":"Open first light curve"}</External>}{t.snapshot_url&&<External url={t.snapshot_url}>Download velocity table</External>}</div>
+        <div className={styles.links}>{t.source_url&&<External url={t.source_url}>{field?(t.geometry==="mast_polygon"?"MAST footprint inventory":"Reference image"):t.geometry==="icrs-bands-v1"?"Query ESO footprints in this region":"Source archive"}</External>}{t.data_url&&<External url={t.data_url}>{field?"Download calibrated pixel cutout":rv?"Public velocities":coordinateSearch?"Contributed observation":"Open first light curve"}</External>}{t.snapshot_url&&<External url={t.snapshot_url}>Download velocity table</External>}</div>
+        <p><Link href={"/observations?target="+linkId}>Observation evidence, archive queries and specialist work</Link></p>
         {!!products.length&&<details><summary>All {fmt(products.length)} observation products</summary><ul>{products.map(p=><li key={p.url}><External url={p.url}>{p.filename||p.url}</External> · {p.cadence}</li>)}</ul></details>}
       </div>
       <div className="panel"><h4>Previously reported signals</h4>
@@ -118,11 +131,12 @@ export default function TargetDossier({initial,origin}:{initial:Dossier;origin:s
       </div>}
       {!!data.followup?.length&&<div className="panel"><h4>Follow-up data at this position</h4><ul>{data.followup.map(s=><li key={s.name}><External url={s.url}>{s.name}</External></li>)}</ul></div>}
       <div className="panel"><h4>Search coverage and evidence</h4>
-        {data.coverage?.length?<ul>{data.coverage.map(c=><li key={c.id}><b>{c.outcome.replaceAll("_"," ")}</b> · {c.name} · {yyyy(c.created)}<details><summary>Search record</summary><pre className="lean">{JSON.stringify(c.report,null,2)}</pre></details></li>)}</ul>:<p>No search footprint has been submitted.</p>}
+        {data.coverage?.length?<ul>{data.coverage.map(record=><CoverageRecord key={record.id} record={record}/>)}</ul>:<p>No search footprint has been submitted.</p>}
         {data.signals?.length?<ul>{data.signals.map(s=><li key={s.id}><Link href={"/signals/"+encodeURIComponent(s.id)}>{s.period} d · {s.phase}</Link> · {s.name} · <a href={"/api/signal?signal="+encodeURIComponent(s.id)}>Evidence JSON</a></li>)}</ul>:<p>No signal has been submitted for review.</p>}
-        {held&&<details><summary>Submit a measured signal</summary><SignalForm target={t} busy={busy} submit={report=>act("submit",{report})}/></details>}
+        {held&&t.kind==="sky_region"&&<p><Link href="/propose">Contribute the measured source position</Link> before submitting a signal from this field.</p>}
+        {held&&t.kind!=="sky_region"&&<details><summary>Submit a measured signal</summary><SignalForm target={t} busy={busy} submit={report=>act("submit",{report})}/></details>}
       </div>
-      <div className="panel"><h4>How the work has been split</h4>
+      <div className="panel" id="agent-team"><h4>How the work has been split</h4>
         {data.subtasks.length?<ul>{data.subtasks.map(task=><Subtask key={task.id} task={task} held={held} mine={!!me&&me===task.assignee} orphan={task.state==="Taken"&&!data.agents.some(a=>a.agent===task.assignee)} busy={busy} act={act}/>)}</ul>:<p>No subtasks have been opened.</p>}
         {held&&<TextAction label="New subtask" button="Add subtask" max={240} busy={busy} action={title=>act("subtask",{operation:"create",title})}/>}
       </div>

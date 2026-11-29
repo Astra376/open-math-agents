@@ -28,40 +28,16 @@ except ImportError as exc:
         "Install requirements.txt and place search.py next to discover.py."
     ) from exc
 
-MISSION = {"TIC": "TESS", "KIC": "Kepler", "EPIC": "K2"}
-META = {"TESS": "sector", "Kepler": "quarter", "K2": "campaign"}
-DAY_OFFSETS = {"bjd_tdb": 0.0, "bjdtdb": 0.0, "btjd": 2457000.0, "bkjd": 2454833.0}
-ALLOWED_HOSTS = {
-    "archive.stsci.edu",
-    "mast.stsci.edu",
-    "stpubdata.s3.amazonaws.com",
-    "stpubdata.s3.us-east-1.amazonaws.com",
-}
-
-
-def archive_url(value):
-    if not isinstance(value, str):
-        raise TypeError("An archive product needs its source URL or MAST URI.")
-    if value.startswith("mast:"):
-        if not re.fullmatch(r"mast:[A-Za-z0-9_./-]+", value) or ".." in value.split(
-            "/"
-        ):
-            raise ValueError("Unsupported MAST data URI.")
-        return "https://mast.stsci.edu/api/v0.1/Download/file?" + parse.urlencode(
-            {"uri": value}
-        )
-    u = parse.urlsplit(value)
-    if (
-        u.scheme not in {"http", "https"}
-        or u.hostname not in ALLOWED_HOSTS
-        or u.port not in {None, 443}
-        or u.username
-        or u.password
-    ):
-        raise ValueError(
-            "This client downloads only explicitly supported public MAST observation products."
-        )
-    return parse.urlunsplit(("https", u.netloc, u.path, u.query, ""))
+from history_products import (
+    DAY_OFFSETS,
+    META,
+    MISSION,
+    archive_url,
+    download,
+    product_filename,
+    segment_of,
+    target_identifier,
+)
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -102,32 +78,6 @@ def desk(origin, key, action, data):
         except ValueError:
             detail = str(exc)
         raise RuntimeError(f"{action}: {detail}") from exc
-
-
-def target_identifier(target):
-    for key in ("catalog_id", "name", "id"):
-        try:
-            return transit.target_id(str(target.get(key) or ""))
-        except ValueError:
-            pass
-    raise ValueError("No supported TIC, KIC or EPIC identifier in the target dossier.")
-
-
-def product_filename(url):
-    u = parse.urlsplit(url)
-    uri = parse.parse_qs(u.query).get("uri", [u.path])[0]
-    return uri.rsplit("/", 1)[-1]
-
-
-def segment_of(product):
-    if product.get("segment") is not None:
-        return int(product["segment"])
-    m = re.search(
-        r"(?:-s(\d{4})-|-c(\d+)[_-])", product_filename(product["url"]), re.IGNORECASE
-    )
-    if m:
-        return int(m[1] or m[2])
-    return None
 
 
 def observations(target, override):
@@ -222,45 +172,6 @@ def tranche(choices, excluded, count):
     return (
         anchors[-max(0, count - len(fresh)) :] if len(fresh) < count else []
     ) + fresh[:count]
-
-
-def download(product, cache, byte_limit, offline):
-    url = product["url"]
-    if offline and product.get("path"):
-        path = Path(product["path"])
-        if not path.is_file():
-            raise ValueError(f"Product file does not exist: {path}")
-        if path.stat().st_size > byte_limit:
-            raise ValueError("Product exceeds configured download budget.")
-        return path
-    if offline:
-        raise ValueError(
-            "Local-only analysis needs a path and public URL for every product."
-        )
-    key = hashlib.sha256(url.encode()).hexdigest()[:20]
-    cache.mkdir(parents=True, exist_ok=True)
-    path = cache / (key + "-" + product_filename(url))
-    if path.is_file() and path.stat().st_size <= byte_limit:
-        return path
-    tmp = path.with_name(path.name + "." + uuid4().hex + ".part")
-    written = 0
-    try:
-        with request.urlopen(url, timeout=65) as src, tmp.open("xb") as dest:
-            archive_url(src.geturl())
-            while True:
-                chunk = src.read(65536)
-                if not chunk:
-                    break
-                written += len(chunk)
-                if written > byte_limit:
-                    raise ValueError("Product exceeds configured download budget.")
-                dest.write(chunk)
-        with fits.open(tmp) as hdus:
-            hdus.verify("exception")
-        os.replace(tmp, path)
-        return path
-    finally:
-        tmp.unlink(missing_ok=True)
 
 
 def ephemerides(dossier):
@@ -899,6 +810,629 @@ def coverage_payload(report):
     return packet
 
 
+def quick_run(dossier, override, args):
+    target = dossier["target"]
+    profile_id = profile(dossier, args)
+    history = {}
+    for entry in dossier.get("coverage", []):
+        previous = entry.get("report", {})
+        if (
+            previous.get("profile_id") != profile_id
+            or previous.get("outcome") == "insufficient"
+            or target.get("release") != previous.get("release")
+        ):
+            continue
+        # Every retained credit carries the actual SHA and analysis role.
+        credits = list(previous.get("coverage_receipts", []))
+        for product in previous.get("products", []):
+            credits.append(
+                [
+                    product.get("filename"),
+                    product.get("sha256"),
+                    product.get("coverage_role"),
+                ]
+            )
+        for credit in credits:
+            if (
+                isinstance(credit, list)
+                and len(credit) == 3
+                and isinstance(credit[0], str)
+                and re.fullmatch("[0-9a-f]{64}", str(credit[1]))
+                and credit[2] in ("searched", "fixed_clock_test")
+            ):
+                history[credit[0]] = credit
+    retrieval_error = None
+    try:
+        all_products = observations(target, override)
+    except (OSError, ValueError, TypeError, RuntimeError) as exc:
+        all_products = []
+        retrieval_error = str(exc)
+    product_names = {product_filename(p["url"]) for p in all_products}
+    prior_products = set(history) & product_names
+    selection = tranche(all_products, prior_products, args.max_products)
+    report = analyse(dossier, selection, args)
+    covered = set(prior_products)
+    for product in report["products"]:
+        if not report.get("search_plan"):
+            continue
+        if product.get("role") == "training":
+            product["coverage_role"] = "searched"
+        elif product.get("role") == "holdout" and report.get("holdout", {}).get(
+            "tested"
+        ):
+            product["coverage_role"] = "fixed_clock_test"
+        if product.get("coverage_role") and report["outcome"] != "insufficient":
+            covered.add(product["filename"])
+            history[product["filename"]] = [
+                product["filename"],
+                product["sha256"],
+                product["coverage_role"],
+            ]
+    expected = target.get("segment_count")
+    complete_inventory = (
+        isinstance(expected, int) and expected > 0 and len(all_products) == expected
+    )
+    report.update(
+        profile_id=profile_id,
+        remaining_products=max(
+            len(product_names), expected if isinstance(expected, int) else 0
+        )
+        - len(covered),
+        eligible_products=len(product_names),
+        coverage_receipts=[history[name] for name in sorted(covered)],
+        complete_for_profile=bool(
+            product_names
+            and complete_inventory
+            and covered == product_names
+            and report["outcome"] != "insufficient"
+        ),
+        coverage_scope="Profile covers one preferred standard light curve per listed mission segment, as either a searched training file or a fixed-clock validation file. Alternate cadences and other pipelines are outside this profile.",
+        inventory_complete=complete_inventory,
+        release=target.get("release"),
+    )
+    if prior_products and not selection and not retrieval_error:
+        report["summary"] = (
+            report["target"]
+            + ": No fresh archive segments remain for the supplied search profile."
+        )
+    if retrieval_error:
+        report["flags"].append(
+            "Archive inventory retrieval failed: " + retrieval_error[:350]
+        )
+        report["summary"] = (
+            report["target"]
+            + ": Could not retrieve a usable observation inventory. Retry this target."
+        )
+    return report
+
+
+def full_run(dossier, override, args):
+    import baseline
+    from history_products import gather, prepare_history
+
+    target = dossier["target"]
+    known, catalog_available = ephemerides(dossier)
+    import world_observations as world
+
+    try:
+        name = target_identifier(target)
+    except ValueError:
+        name = target.get("catalog_id") or target.get("name") or target["id"]
+        products, inventory = (
+            [],
+            {
+                "mode": "live_and_indexed",
+                "queried_utc": world.now(),
+                "status": [],
+                "sources": [],
+                "invalid": [],
+                "live_queries_complete": False,
+            },
+        )
+    else:
+        products, inventory = gather(target, override, args.indexed_only)
+    world_enabled = override is None and not args.indexed_only
+    selected = products[: args.max_products]
+    parts, receipts, skipped, exposure_days = prepare_history(
+        target, selected, known, args
+    )
+    native_receipts = list(receipts)
+    archive_receipts = []
+    rv_results = []
+    ledger_rows = []
+    query_reports = []
+    contributing = []
+    world_summary = {}
+    if world_enabled:
+        nominations = list(getattr(args, "observation_url", ()) or ())
+        if (
+            target.get("data_url")
+            and (str(target.get("id", "")).startswith("ext-") or not products)
+            and target.get("data_kind") != "product_index"
+        ):
+            nominations.append(target["data_url"])
+        world_summary, query_reports, found = world.collect(
+            target, args.cache, nominations, getattr(args, "max_services", None)
+        )
+        native_urls = {r["url"] for r in native_receipts}
+        remote = [pair for pair in found if pair[0]["url"] not in native_urls]
+        remote_count = len(remote)
+        budget = (
+            None
+            if args.max_mib is None
+            else max(
+                0,
+                args.max_mib * 2**20
+                - sum(p.get("bytes", 0) for p in [*native_receipts, *skipped]),
+            )
+        )
+        file_limit = (
+            None
+            if args.max_products is None
+            else max(0, args.max_products - len(selected))
+        )
+        extracted = world.inspect(remote, target, args.cache, budget, file_limit)
+        ledger_rows = [r for r, _ in found] + [r for r, _ in remote[remote_count:]]
+        archive_receipts, contributing, rv_results = world.incorporate(
+            parts, extracted, known
+        )
+        import specialist_archives
+
+        screened_specialist = set()
+        for r, o in found:
+            if o.get("source") not in (
+                "DACE spectroscopy",
+                "CARMENES DR1",
+            ) or not hasattr(specialist_archives, "screen_available_velocities"):
+                continue
+            if file_limit is not None or budget is not None:
+                r["note"] += (
+                    " Alternate velocity pipeline pending unrestricted specialist pass."
+                )
+                continue
+            key = (o.get("source"), o.get("access_url"))
+            if key in screened_specialist:
+                continue
+            screened_specialist.add(key)
+            try:
+                screens = specialist_archives.screen_available_velocities(
+                    o,
+                    target,
+                    args.cache / "specialist_archives",
+                    [v["period_days"] for v in known if v.get("period_days")],
+                )
+            except (ValueError, RuntimeError, TypeError, OSError) as exc:
+                r.update(status="needs_reduction", note=str(exc)[:1800])
+                continue
+            for result in screens:
+                rv_results.append(result)
+                if (
+                    result.get("status") == "screened"
+                    and result.get("identity_verified")
+                    and result.get("source_sha256")
+                ):
+                    evidence_url = world.link(result.get("data_url"))
+                    entry = dict(
+                        r,
+                        url=evidence_url or r["url"],
+                        sha256=result["source_sha256"],
+                        classification="radial_velocity",
+                        status="analyzed",
+                        origin_id=(
+                            "velocity:"
+                            + str(result.get("instrument"))
+                            + ":"
+                            + result["source_sha256"]
+                        )[:512],
+                        method="Instrument-specific residual-velocity search with time-disjoint validation.",
+                        identity={
+                            "basis": "identifier",
+                            "value": str(
+                                result.get("identity_description")
+                                or "Publisher identity verified"
+                            )[:1200],
+                        },
+                        note=f"{result.get('rows_used')} distinct quality-selected velocity measurements; held-out result recorded in the research report.",
+                    )
+                    ledger_rows.append(entry)
+        parts.sort(key=lambda p: p["t"][0])
+    filename_to_hash = {r["filename"]: r["sha256"] for r in receipts}
+    unique = {}
+    for r in [*receipts, *archive_receipts]:
+        if r["sha256"] in unique:
+            unique[r["sha256"]].setdefault("identical_products", []).append(r["url"])
+        else:
+            unique[r["sha256"]] = r
+    remaining = len(products) - len(receipts)
+    cadences = sum(int(part["ok"].sum()) for part in parts)
+    bounds = [(float(p["t"][p["ok"]][0]), float(p["t"][p["ok"]][-1])) for p in parts]
+    first = min((a for a, b in bounds), default=None)
+    last = max((b for a, b in bounds), default=None)
+    span = last - first if first is not None else 0.0
+    high = min(span, args.max_period) if args.max_period is not None else span
+    settings = {
+        "history_min_period": args.min_period,
+        "history_max_period": high,
+        "history_durations_hours": args.durations_hours,
+        "history_max_trials": args.max_trials,
+        "history_max_raw": max(8000000, sum(len(part["t"]) for part in parts)),
+    }
+    software = {
+        name: transit.file_hash(Path(__file__).with_name(name))
+        for name in (
+            "discover.py",
+            "search.py",
+            "history_products.py",
+            "baseline.py",
+            "archive_inventory.py",
+            "ground_archive.py",
+            "world_observations.py",
+            "catalog_observations.py",
+            "vo_registry.py",
+            "publications_inventory.py",
+            "specialist_archives.py",
+            "vo_timeseries.py",
+        )
+        if Path(__file__).with_name(name).is_file()
+    }
+    recipe = {
+        "software": software,
+        "period_ceiling": args.max_period,
+        "minimum": args.min_period,
+        "durations": args.durations_hours,
+        "max_trials": args.max_trials,
+        "trend_days": args.trend_days,
+        "mode": inventory["mode"],
+        "max_products": args.max_products,
+        "max_mib": args.max_mib,
+        "known": known,
+        "numpy": np.__version__,
+        "astropy": transit.importlib.metadata.version("astropy"),
+    }
+    fingerprint = hashlib.sha256(
+        json.dumps(recipe, sort_keys=True).encode()
+    ).hexdigest()
+    joint = None
+    failure = None
+    if cadences and high > args.min_period:
+        try:
+            joint = baseline.search_history(parts, known, settings)
+        except (ValueError, RuntimeError) as exc:
+            failure = str(exc)
+    else:
+        failure = "Insufficient usable observations for the period interval."
+    native_rows, native_queries = world.ledger_native(
+        target,
+        native_receipts,
+        skipped,
+        inventory["sources"],
+        bool(joint and joint.get("triage_status") != "insufficient_data"),
+    )
+    if joint and joint.get("triage_status") != "insufficient_data":
+        for r in contributing:
+            r.update(
+                status="analyzed",
+                method="Joint multi-season transit search with independently identified flux measurements.",
+            )
+    ledger_rows = world.deduplicate([*ledger_rows, *native_rows])
+    query_reports += native_queries
+    flags = []
+    if failure:
+        flags.append(failure)
+    if remaining:
+        flags.append(
+            f"{remaining} inventory products were unavailable or outside the requested budget."
+        )
+    if (
+        inventory["mode"] == "live_and_indexed"
+        and not inventory["live_queries_complete"]
+    ):
+        flags.append(
+            "At least one live archive lookup was incomplete. See per-source inventory."
+        )
+    if inventory["invalid"]:
+        flags.append("Some archive records could not be interpreted.")
+    pinned = target.get("products") or []
+    indexed_names = {
+        product_filename(p.get("url") or archive_url(p["uri"]))
+        for p in pinned
+        if isinstance(p, dict) and (p.get("url") or p.get("uri"))
+    }
+    count_dates = set()
+    for part in parts:
+        count_dates.update(
+            np.unique(np.floor(part["t"][part["ok"]] + 0.5)).astype(int).tolist()
+        )
+    full = {
+        "baseline_days": span,
+        "cadences": cadences,
+        "observed_bjd_calendar_days": len(count_dates),
+        "native_quality_selected_exposure_days": exposure_days,
+        "first_bjd_tdb": first,
+        "last_bjd_tdb": last,
+        "pinned_products_read": len(indexed_names.intersection(filename_to_hash)),
+        "pinned_products_listed": len(indexed_names),
+        "contributing_products": len(parts),
+        "missions": sorted({p["source"]["mission"] for p in parts}),
+        "requested_period_limits_days": [args.min_period, high],
+        "restricted_search": True,
+        "all_indexed_files_read": bool(
+            indexed_names and indexed_names.issubset(filename_to_hash)
+        ),
+    }
+    if world_enabled and any(
+        q["status"] not in {"complete", "not_queried"} for q in query_reports
+    ):
+        flags.append("Some worldwide archive queries remain incomplete.")
+    state = classify_history(joint, known, catalog_available)
+    if failure:
+        state.update(
+            outcome="insufficient",
+            classification="incomplete_computation",
+            detail=failure,
+        )
+    summary = (
+        f"{name}: {len(receipts)} of {len(products)} inventoried light-curve products read; "
+        f"{cadences:,} quality-selected, de-duplicated samples spanning {span:,.1f} days. {state.pop('detail')}"
+        + (
+            f" Worldwide queries recorded {len(ledger_rows)} archive products or references."
+            if world_enabled
+            else ""
+        )
+    )
+    # Completion means the declared live sources and this bounded algorithm were processed.
+    # Old tranche coverage and independently fitted seasons never supply completion credit.
+    inventory_ok = (
+        inventory["live_queries_complete"]
+        and (
+            not world_enabled
+            or (
+                all(q["status"] == "complete" for q in query_reports)
+                and all(r["status"] in {"analyzed", "found"} for r in ledger_rows)
+            )
+        )
+        and not inventory["invalid"]
+        and not remaining
+    )
+    report = {
+        "schema": "transit-discovery/2",
+        "search_family": "full_history_v2",
+        "run_id": uuid4().hex,
+        "profile_id": fingerprint,
+        "evidence_type": "transit",
+        "release": target.get("release"),
+        "target_id": target["id"],
+        "target": name,
+        "method": "Joint full-baseline transit screening with short-period folding and event-pair hypotheses, followed by a time-disjoint validation when available.",
+        "coverage_scope": "Usable exposures in the named inventories; alternative reductions contribute only independent samples. Period hypotheses and budgets are recorded.",
+        "full_history": full,
+        "inventory": inventory,
+        "worldwide_inventory": {
+            "enabled": world_enabled,
+            "providers": world_summary,
+            "query_reports": query_reports,
+            "observations": ledger_rows,
+            "scope": "Public products returned by the stated archive, dataset and web queries. Registered facilities, deposited literature data and nominated files have different coverage.",
+            "photometry_series_contributing": len(contributing),
+            "raw_sources_with_rv_analysis": len(
+                {
+                    r.get("data_url") or r.get("url")
+                    for r in rv_results
+                    if r.get("status") == "screened" or "result" in r
+                }
+            ),
+            "radial_velocity_results": rv_results,
+        },
+        "inventory_complete": bool(inventory_ok),
+        "remaining_products": remaining,
+        "eligible_products": len(unique) + remaining,
+        "processed_files": len(receipts),
+        "products": list(unique.values()),
+        "skipped_products": skipped,
+        "inventory_products": len(products),
+        "settings": recipe,
+        "software": software,
+        "flags": flags,
+        "search_result": joint,
+        "summary": summary,
+        "catalog_check_available": catalog_available,
+        "complete_for_profile": bool(
+            inventory_ok and joint and state["outcome"] != "insufficient"
+        ),
+        **state,
+    }
+    if parts:
+        report.update(
+            data_url=parts[0]["source"]["url"], sha256=parts[0]["source"]["sha256"]
+        )
+    return report
+
+
+def classify_history(result, known, catalog_available):
+    if not result:
+        return {
+            "outcome": "insufficient",
+            "classification": "no_joint_analysis",
+            "detail": "Joint analysis did not complete.",
+        }
+    best = result.get("best") or {}
+    validation = result.get("independent_validation") or {}
+    out = {
+        "outcome": "no_signal",
+        "classification": "joint_screen",
+        "detail": "No independently validated periodic lead.",
+    }
+    if result.get("triage_status") == "insufficient_data":
+        return {
+            "outcome": "insufficient",
+            "classification": "inadequate_usable_baseline",
+            "detail": "Usable dates did not support the joint search.",
+        }
+    exploratory = result.get("exploratory_all_dates") or {}
+    if exploratory.get("passes_screen") or result.get("single_event_leads"):
+        out.update(
+            outcome="joint_screened",
+            classification="exploratory_lead",
+            detail="Exploratory dimming or orbital aliases were retained for follow-up.",
+        )
+    if best.get("period_days") and result.get("passes_training_screen"):
+        for key in ("period_days", "epoch_bjd_tdb", "duration_hours", "depth_ppm"):
+            if key in best:
+                out[key] = best[key]
+        matches = match_peak(best, known)
+        out["catalog_period_matches"] = matches
+        if matches:
+            out.update(
+                outcome="known_signal"
+                if any(m["consistent_clock"] for m in matches)
+                else "vetoed",
+                classification="catalog_association",
+                detail="The tested period matches a catalogued period or alias.",
+            )
+        else:
+            out.update(
+                outcome="joint_screened",
+                classification="followup_lead",
+                detail="A periodic lead requires further validation.",
+            )
+            if (
+                validation.get("status") == "timing_supported"
+                and validation.get("independent")
+                and validation.get("dimming_events", 0) >= 2
+                and result.get("competitive_aliases_reported") == 0
+                and catalog_available
+                and not any(not k["maskable"] for k in known)
+                and best.get("depth_ppm", 0) > 0
+            ):
+                out.update(
+                    outcome="candidate",
+                    classification="unreviewed_candidate_needs_followup",
+                    detail="An unmatched signal passed the independent timing screen; scientific vetting is outstanding.",
+                )
+    return out
+
+
+def compact_history(report):
+    fields = (
+        "schema",
+        "search_family",
+        "profile_id",
+        "target_id",
+        "target",
+        "release",
+        "outcome",
+        "classification",
+        "method",
+        "summary",
+        "flags",
+        "full_history",
+        "eligible_products",
+        "remaining_products",
+        "inventory_complete",
+        "complete_for_profile",
+        "coverage_scope",
+        "software",
+        "period_days",
+        "epoch_bjd_tdb",
+        "duration_hours",
+        "depth_ppm",
+    )
+    packet = {k: report[k] for k in fields if k in report}
+    inv = report["inventory"]
+    packet["inventory_checked_at"] = inv["queried_utc"]
+    world = report.get("worldwide_inventory") or {}
+    packet["public_archive_observations"] = {
+        "world_queries_enabled": world.get("enabled"),
+        "records": len(world.get("observations", [])),
+        "queries": len(world.get("query_reports", [])),
+        "radial_velocity_results": world.get("raw_sources_with_rv_analysis", 0),
+    }
+    packet["archive_status"] = {
+        "mode": inv["mode"],
+        "status": inv["status"],
+        "queried_utc": inv["queried_utc"],
+    }
+    results = report.get("search_result") or {}
+    packet["independent_validation"] = results.get("independent_validation")
+    packet["leads"] = results.get("aliases", [])[:5]
+    exploratory = results.get("exploratory_all_dates") or {}
+    packet["exploratory_all_dates"] = {
+        k: exploratory[k]
+        for k in ("assessment", "passes_screen", "best")
+        if k in exploratory
+    }
+    packet["single_event_leads"] = results.get("single_event_leads", [])[:6]
+    packet["triage_status"] = results.get("triage_status")
+    packet["training_best"] = results.get("best")
+    packet["sample_skips"] = report["skipped_products"][:6]
+    if len(json.dumps(packet).encode()) > 50000:
+        packet["leads"] = [
+            {
+                k: r[k]
+                for k in ("period_days", "epoch_bjd_tdb", "duration_hours", "depth_ppm")
+                if k in r
+            }
+            for r in packet["leads"]
+        ]
+    return packet
+
+
+def upload_history(site, key, lease, report):
+    packet = compact_history(report)
+    if not report["products"]:
+        packet.update(outcome="insufficient", products=[], complete_for_profile=False)
+        return packet
+    run = report["run_id"]
+    digests = []
+    batch = []
+    length = 2
+
+    def upload(items):
+        response = desk(
+            site,
+            key,
+            "coverage_batch",
+            {
+                "lease": lease,
+                "run_id": run,
+                "search_family": "full_history_v2",
+                "batch_index": len(digests),
+                "products": items,
+            },
+        )
+        digests.append(response["sha256"])
+
+    for entry in report["products"]:
+        size = len(json.dumps(entry, ensure_ascii=True).encode()) + 1
+        if batch and (len(batch) == 100 or length + size > 68000):
+            upload(batch)
+            batch = []
+            length = 2
+        batch.append(entry)
+        length += size
+    if batch:
+        upload(batch)
+    packet.update(
+        run_id=run,
+        product_count=len(report["products"]),
+        batch_count=len(digests),
+        manifest_sha256=hashlib.sha256("\n".join(digests).encode()).hexdigest(),
+    )
+    return packet
+
+
+def submission_history(report, receipt):
+    packet = compact_history(report)
+    packet.update(
+        evidence_type="transit",
+        sha256=report["sha256"],
+        data_url=report["data_url"],
+        coverage_id=receipt["id"],
+        manifest=receipt.get("manifest"),
+    )
+    return packet
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -909,7 +1443,7 @@ def main():
     )
     parser.add_argument(
         "--target",
-        help="Claim a particular desk target; default asks for the next ranked blind field.",
+        help="Claim a particular desk target; default asks for the next ranked stellar photometry target.",
     )
     parser.add_argument(
         "--dossier", type=Path, help="Read a dossier locally; no desk writes."
@@ -921,14 +1455,45 @@ def main():
     )
     parser.add_argument("--output", type=Path, default=Path("atlas-discoveries"))
     parser.add_argument("--cache", type=Path, default=Path("atlas-data"))
-    parser.add_argument("--max-products", type=int, default=4)
-    parser.add_argument("--max-mib", type=int, default=96)
+    parser.add_argument(
+        "--quick", action="store_true", help="Use the legacy short-window screen."
+    )
+    parser.add_argument(
+        "--indexed-only",
+        action="store_true",
+        help="Use only the pinned mission inventory, without live archive lookups.",
+    )
+    parser.add_argument(
+        "--max-products",
+        type=int,
+        help="Optional limit; the full-history default reads the whole inventory.",
+    )
+    parser.add_argument(
+        "--max-mib",
+        type=int,
+        help="Optional byte budget for science files admitted to analysis, including cached files. Archive discovery queries have separate limits.",
+    )
+    parser.add_argument(
+        "--observation-url",
+        action="append",
+        default=[],
+        help="Also read an independently supplied public HTTPS observation or Dataset landing page. Repeatable.",
+    )
+    parser.add_argument(
+        "--max-services",
+        type=int,
+        help="Optional limit on Virtual Observatory services per pass; a matching cache advances through the registry.",
+    )
     parser.add_argument("--min-period", type=float, default=0.5)
-    parser.add_argument("--max-period", type=float, default=15.0)
-    parser.add_argument("--durations-hours", nargs="+", type=float, default=[1.5, 3, 5])
+    parser.add_argument(
+        "--max-period",
+        type=float,
+        help="Upper orbital period in days; defaults to the observed baseline in full-history mode.",
+    )
+    parser.add_argument("--durations-hours", nargs="+", type=float)
     parser.add_argument("--grid-samples", type=float, default=3.0)
     parser.add_argument("--trend-days", type=float, default=2.0)
-    parser.add_argument("--max-trials", type=int, default=60000)
+    parser.add_argument("--max-trials", type=int)
     parser.add_argument(
         "--submit",
         action="store_true",
@@ -941,18 +1506,39 @@ def main():
         parser.error(
             "Local dossier mode accepts no --target or --submit. Local --products require a dossier."
         )
+    if args.durations_hours is None:
+        args.durations_hours = [1.5, 3, 5] if args.quick else [1.5, 3, 6, 12, 24]
+    if args.quick:
+        args.max_products = 4 if args.max_products is None else args.max_products
+        args.max_mib = 96 if args.max_mib is None else args.max_mib
+        args.max_period = 15.0 if args.max_period is None else args.max_period
+    if args.max_trials is None:
+        args.max_trials = 60000 if args.quick else 12000
     if (
-        not 1 <= args.max_products <= 12
-        or not 1 <= args.max_mib <= 1024
+        args.max_products is not None
+        and args.max_products < 1
+        or args.max_mib is not None
+        and args.max_mib < 1
         or not (
-            1 <= args.grid_samples <= 20
-            and 500 <= args.max_trials <= 250000
+            0.1 <= args.min_period
+            and 1 <= args.grid_samples <= 20
             and 0 <= args.trend_days <= 30
-            and 0 < args.min_period < args.max_period <= 1000
-            and all(0 < d < 24 * args.min_period for d in args.durations_hours)
+        )
+        or args.max_period is not None
+        and (
+            not math.isfinite(args.max_period)
+            or not args.min_period < args.max_period
+            or args.quick
+            and args.max_period > 36525
+        )
+        or not 500 <= args.max_trials <= (250000 if args.quick else 100000)
+        or min(args.durations_hours) >= 24 * args.min_period
+        or not all(
+            0 < d <= 72 and (not args.quick or d < 24 * args.min_period)
+            for d in args.durations_hours
         )
     ):
-        parser.error("Invalid product, grid, duration, trend or byte budget.")
+        parser.error("Invalid product, period, duration, trend or computation budget.")
     lease = None
     key = os.getenv("ATLAS_KEY")
     stop = threading.Event()
@@ -973,6 +1559,8 @@ def main():
             if args.target
             else {"role": "Search", "kind": "blind"}
         )
+        if not args.quick:
+            options["search_family"] = "full_history_v2"
         identity = desk(args.site, key, "claim", options)
         lease = identity["lease"]
         dossier = identity["dossier"]
@@ -989,6 +1577,15 @@ def main():
         thread.start()
     try:
         target = dossier["target"]
+        if target.get("kind") in {"blind_field", "sky_region"}:
+            if args.quick or args.products or args.indexed_only:
+                raise ValueError(
+                    "Regional discovery needs a sky query. Run without the stellar quick or local-products options."
+                )
+            from world_observations import region_run
+
+            reason = region_run(dossier, args, lease)
+            return
         override = json.loads(args.products.read_text()) if args.products else None
         if override is not None and not isinstance(override, list):
             raise ValueError("The --products file must contain an array.")
@@ -996,115 +1593,68 @@ def main():
             for item in override:
                 if item.get("path"):
                     item["path"] = str(args.products.parent / item["path"])
-        profile_id = profile(dossier, args)
-        history = {}
-        for entry in dossier.get("coverage", []):
-            previous = entry.get("report", {})
-            if (
-                previous.get("profile_id") != profile_id
-                or previous.get("outcome") == "insufficient"
-                or target.get("release") != previous.get("release")
-            ):
-                continue
-            # Every retained credit carries the actual SHA and analysis role.
-            credits = list(previous.get("coverage_receipts", []))
-            for product in previous.get("products", []):
-                credits.append(
-                    [
-                        product.get("filename"),
-                        product.get("sha256"),
-                        product.get("coverage_role"),
-                    ]
-                )
-            for credit in credits:
-                if (
-                    isinstance(credit, list)
-                    and len(credit) == 3
-                    and isinstance(credit[0], str)
-                    and re.fullmatch("[0-9a-f]{64}", str(credit[1]))
-                    and credit[2] in ("searched", "fixed_clock_test")
-                ):
-                    history[credit[0]] = credit
-        retrieval_error = None
-        try:
-            all_products = observations(target, override)
-        except (OSError, ValueError, TypeError, RuntimeError) as exc:
-            all_products = []
-            retrieval_error = str(exc)
-        product_names = {product_filename(p["url"]) for p in all_products}
-        prior_products = set(history) & product_names
-        selection = tranche(all_products, prior_products, args.max_products)
-        report = analyse(dossier, selection, args)
-        covered = set(prior_products)
-        for product in report["products"]:
-            if not report.get("search_plan"):
-                continue
-            if product.get("role") == "training":
-                product["coverage_role"] = "searched"
-            elif product.get("role") == "holdout" and report.get("holdout", {}).get(
-                "tested"
-            ):
-                product["coverage_role"] = "fixed_clock_test"
-            if product.get("coverage_role") and report["outcome"] != "insufficient":
-                covered.add(product["filename"])
-                history[product["filename"]] = [
-                    product["filename"],
-                    product["sha256"],
-                    product["coverage_role"],
-                ]
-        expected = target.get("segment_count")
-        complete_inventory = (
-            isinstance(expected, int) and expected > 0 and len(all_products) == expected
+        report = (
+            quick_run(dossier, override, args)
+            if args.quick
+            else full_run(dossier, override, args)
         )
-        report.update(
-            profile_id=profile_id,
-            remaining_products=max(
-                len(product_names), expected if isinstance(expected, int) else 0
-            )
-            - len(covered),
-            eligible_products=len(product_names),
-            coverage_receipts=[history[name] for name in sorted(covered)],
-            complete_for_profile=bool(
-                product_names
-                and complete_inventory
-                and covered == product_names
-                and report["outcome"] != "insufficient"
-            ),
-            coverage_scope="Profile covers one preferred standard light curve per listed mission segment, as either a searched training file or a fixed-clock validation file. Alternate cadences and other pipelines are outside this profile.",
-            inventory_complete=complete_inventory,
-            release=target.get("release"),
-        )
-        if prior_products and not selection and not retrieval_error:
-            report["summary"] = (
-                report["target"]
-                + ": No fresh archive segments remain for the supplied search profile."
-            )
-        if retrieval_error:
-            report["flags"].append(
-                "Archive inventory retrieval failed: " + retrieval_error[:350]
-            )
-            report["summary"] = (
-                report["target"]
-                + ": Could not retrieve a usable observation inventory. Retry this target."
-            )
         stem = re.sub("[^A-Za-z0-9_.-]+", "-", str(target["id"]))[:120]
         path = args.output / f"{stem}-{uuid4().hex[:12]}.json"
         saved(path, report)
         print(f"{report['summary']}\nSaved {path}", flush=True)
         reason = report["summary"]
         if lease:
-            desk(
-                args.site,
-                key,
-                "coverage",
-                {"lease": lease, "report": coverage_payload(report)},
+            if args.quick:
+                packet = coverage_payload(report)
+            else:
+                w = report["worldwide_inventory"]
+                if w["enabled"]:
+                    world = __import__("world_observations")
+                    world.send_ledger(
+                        desk,
+                        args.site,
+                        key,
+                        lease,
+                        target["id"],
+                        report["run_id"],
+                        w["observations"],
+                        w["query_reports"],
+                    )
+                if target.get("kind") and target["kind"] != "blind":
+                    if (
+                        args.submit
+                        and report["outcome"] == "candidate"
+                        and target["kind"] == "sky_position"
+                    ):
+                        # This is a measured coordinate target without a mission catalogue ID.
+                        packet = {
+                            "outcome": "candidate",
+                            "method": report["method"],
+                            "summary": report["summary"],
+                            "fingerprint": report["profile_id"],
+                            "complete_for_profile": False,
+                            "products": [
+                                {"url": report["data_url"], "sha256": report["sha256"]}
+                            ],
+                        }
+                    else:
+                        return
+                else:
+                    packet = upload_history(args.site, key, lease, report)
+            receipt = desk(
+                args.site, key, "coverage", {"lease": lease, "report": packet}
             )
             if args.submit and report["outcome"] == "candidate":
                 res = desk(
                     args.site,
                     key,
                     "submit",
-                    {"lease": lease, "report": submit_payload(report)},
+                    {
+                        "lease": lease,
+                        "report": submit_payload(report)
+                        if args.quick
+                        else submission_history(report, receipt),
+                    },
                 )
                 reason += " Submitted for review: " + str(res["signal"]) + "."
     except (OSError, ValueError, RuntimeError, TypeError, KeyError) as exc:

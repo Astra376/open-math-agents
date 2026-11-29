@@ -5,6 +5,7 @@ import additionalSky from "../../data/field-rv-sky.json";
 import { decodeHost } from "./discovery-codec.mjs";
 import { fieldCount, fieldAt, fieldById, unpackFieldIndex } from "./field-index.mjs";
 import type {Target} from "./types";
+import {allSkyCount,allSkyMission,gridAt,gridById} from "./sky-grid";
 
 import cls from "../../data/rv-targets.json";
 import harpsIndex from "../../data/harps-index.json";
@@ -22,7 +23,7 @@ export const programs=()=>Object.entries(names).map(([key,mission])=>({
  key,mission,total:key==="rv"?cls.length:key==="harps"?harpsCount(harpsIndex):key==="fields"?fieldCount(fields):Number(manifest.missions[key]?.hosts || 0),
  products:key==="rv"?cls.length:key==="harps"?harpsCount(harpsIndex):key==="fields"?0:Number(manifest.missions[key]?.products || 0),
  kind:key==="fields"?"blind_field":key==="rv"||key==="harps"?"radial_velocity":"blind",
-})).filter(p=>p.total);
+})).filter(p=>p.total).concat({key:"allsky",mission:allSkyMission,kind:"sky_region",total:allSkyCount,products:0});
 export const count=()=>programs().reduce((n,p)=>n+p.total,0);
 
 type Assets=(path:string)=>Promise<Response>;
@@ -33,7 +34,7 @@ function normalize(key:string,row:any):Target {
   data_url:t.products?.[0]?.url||t.data_url, data_kind:"observations",release};
 }
 function radial(t:any):Target|null{if(!t)return null;return {...t,kind:"radial_velocity",period_days:null,release,known_ephemerides:t.known_ephemerides||(t.nuisance_planets||t.known_periods||[]).map((e:any)=>({name:e.name||e.signal,period_days:e.period_days,source:"Published orbital solution"})),snapshot_url:t.csv_path?"/rv-discovery/"+t.csv_path:undefined}}
-function direct(key:string,rank:number):Target|null{if(key==="rv")return radial(cls[rank]);if(key==="harps")return radial(harpsAt(harpsIndex,rank));if(key==="fields")return field(fieldAt(fields,rank));return null}
+function direct(key:string,rank:number):Target|null{if(key==="allsky")return gridAt(rank);if(key==="rv")return radial(cls[rank]);if(key==="harps")return radial(harpsAt(harpsIndex,rank));if(key==="fields")return field(fieldAt(fields,rank));return null}
 function field(t:any):Target|null {return t?{...t,kind:"blind_field",mission:names.fields,period_days:null,release}:null;}
 export function createDiscovery(assets:Assets){
  async function file(path:string){
@@ -51,11 +52,12 @@ export function createDiscovery(assets:Assets){
   return n===0 && warm[key]?.length?warm[key]:file(key+"/pages/"+String(n).padStart(4,"0")+".json.gz");
  }
  async function at(key:string,n:number):Promise<Target|null>{
-  if(["fields","rv","harps"].includes(key))return direct(key,n);
+  if(["fields","rv","harps","allsky"].includes(key))return direct(key,n);
   const row=(await page(key,Math.floor(n/size)))[n%size];
   return row?normalize(key,row):null;
  }
  async function lookup(id:string):Promise<Target|null>{
+  if(id.startsWith("allsky-"))return gridById(id);
   if(id.startsWith("harps-"))return radial(harpsById(harpsIndex,id));
   const normal=(s:string)=>s.replace(/[^a-z0-9]/gi,"").toLowerCase();
   if(!hostId.test(id)&&!id.startsWith("tess-ffi")&&!id.startsWith("cls-")){
@@ -74,12 +76,13 @@ export function createDiscovery(assets:Assets){
   const t=await at(key,rank);
   return t?.id===canonical?t:null;
  }
- async function list(mission:string,kind:string,q:string,skip:number,limit:number){
-  const available=programs().filter(p=>(!mission||mission.toLowerCase()===p.mission.toLowerCase()||mission===p.key)&&(!kind||p.kind===kind));
+ async function list(mission:string,kind:string,q:string,skip:number,limit:number,includeGrid=true){
+  const available=programs().filter(p=>(includeGrid||p.key!=="allsky")&&(!mission||mission.toLowerCase()===p.mission.toLowerCase()||mission===p.key)&&(!kind||p.kind===kind));
   const query=q.trim().toLowerCase();
+  if(!available.length)return {items:[],total:0};
   if(query && !available.some(p=>p.mission.toLowerCase()===query)){
    let candidates:string[]=/^\d+$/.test(query)?["tic-","kic-","epic-"].map(x=>x+query):[query];
-   if(!hostId.test(query)&&!query.startsWith("tess-ffi-")&&!/^\d+$/.test(query)){const aliases=await file("aliases.json.gz");candidates=[query,...(aliases[query]||[])];}
+   if(!hostId.test(query)&&!query.startsWith("tess-ffi-")&&!query.startsWith("allsky-")&&!/^\d+$/.test(query)){const aliases=await file("aliases.json.gz");candidates=[query,...(aliases[query]||[])];}
    const targets=await Promise.all(candidates.map(lookup));
    const matches=targets.filter((t):t is Target=>!!t&&available.some(p=>p.mission===t.mission));return {items:matches.slice(skip,skip+limit),total:matches.length};
   }
@@ -95,8 +98,8 @@ export function createDiscovery(assets:Assets){
   }
   // Read each page once, including when a query crosses a page boundary.
   const byKey=new Map<string,any[]>();
-  for(const {key,rank} of positions){const i=Math.floor(rank/size),k=key+i;if(!["fields","rv","harps"].includes(key)&&!byKey.has(k))byKey.set(k,await page(key,i))}
-  const items=positions.map(({key,rank})=>["rv","harps","fields"].includes(key)?direct(key,rank):normalize(key,byKey.get(key+Math.floor(rank/size))![rank%size])).filter((t):t is Target=>!!t);
+  for(const {key,rank} of positions){const i=Math.floor(rank/size),k=key+i;if(!["fields","rv","harps","allsky"].includes(key)&&!byKey.has(k))byKey.set(k,await page(key,i))}
+  const items=positions.map(({key,rank})=>["rv","harps","fields","allsky"].includes(key)?direct(key,rank):normalize(key,byKey.get(key+Math.floor(rank/size))![rank%size])).filter((t):t is Target=>!!t);
   return {total,items};
  }
  return {lookup,list};

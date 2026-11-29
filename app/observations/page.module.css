@@ -1,0 +1,49 @@
+.main:global(.prose) {
+  max-width: 1000px;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+.filters label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex: 1 1 135px;
+}
+.filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+}
+.record {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.main .record h2 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0;
+}
+.main .record p {
+  margin: 0.4rem 0;
+}
+.meta {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  font-size: 0.87rem;
+}
+.hash {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.history {
+  margin: 1rem 0;
+}

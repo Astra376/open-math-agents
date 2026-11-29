@@ -1,0 +1,163 @@
+{
+  "target_id": "harps-eba925839512443e",
+  "target": "tau Ceti",
+  "run_id": "public-evidence-a5e905235d4499eb39f1b1",
+  "recorded_at": "2026-11-29T12:03:00.808067+00:00",
+  "source_file_sha256": "dabbe49f80a885cd25b17962ccc1c68887eb0f783e40aad2f52ca6eaf8572c76",
+  "scope": "Spatial overlap against five explicitly selected VO endpoints; six observations from two responding endpoints, with three results per response and unresolved host association. This is a bounded inventory.",
+  "worldwide_inventory": {
+    "observations": [
+      {
+        "provider": "archive.eso.org",
+        "origin_id": "ivo://eso.org/ID?ADP.2014-09-16T11:03:34.617",
+        "classification": "spectrum",
+        "status": "ambiguous",
+        "url": "https://dataportal.eso.org/dataPortal/file/ADP.2014-09-16T11:03:34.617",
+        "provenance_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:34.617",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target HR509; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 2.52937
+        },
+        "instrument": "HARPS",
+        "start_mjd": 54099.10986811,
+        "end_mjd": 54099.10998385,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      },
+      {
+        "provider": "archive.eso.org",
+        "origin_id": "ivo://eso.org/ID?ADP.2014-09-16T11:03:34.127",
+        "classification": "spectrum",
+        "status": "ambiguous",
+        "url": "https://dataportal.eso.org/dataPortal/file/ADP.2014-09-16T11:03:34.127",
+        "provenance_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:34.127",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target HR509; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 2.827161
+        },
+        "instrument": "HARPS",
+        "start_mjd": 54099.11224069,
+        "end_mjd": 54099.11235646,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      },
+      {
+        "provider": "archive.eso.org",
+        "origin_id": "ivo://eso.org/ID?ADP.2014-09-16T11:03:32.990",
+        "classification": "spectrum",
+        "status": "ambiguous",
+        "url": "https://dataportal.eso.org/dataPortal/file/ADP.2014-09-16T11:03:32.990",
+        "provenance_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:32.990",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target HR509; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 2.849489
+        },
+        "instrument": "HARPS",
+        "start_mjd": 54099.10417348,
+        "end_mjd": 54099.10428921,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      },
+      {
+        "provider": "ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca",
+        "origin_id": "ivo://cadc.nrc.ca/APASS?s140110.0220/image",
+        "classification": "image",
+        "status": "ambiguous",
+        "url": "https://cadc-west-01.canfar.net/vault/files/APASS/south/140110/s140110.0220.new.fz",
+        "provenance_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0220%2Fimage",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target 32021; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 3839.801335
+        },
+        "instrument": "Apogee USB/Net",
+        "start_mjd": 56667.1139583,
+        "end_mjd": 56667.1141898,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      },
+      {
+        "provider": "ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca",
+        "origin_id": "ivo://cadc.nrc.ca/APASS?s140110.0221/image",
+        "classification": "image",
+        "status": "ambiguous",
+        "url": "https://cadc-west-01.canfar.net/vault/files/APASS/south/140110/s140110.0221.new.fz",
+        "provenance_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0221%2Fimage",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target 32021; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 3989.964656
+        },
+        "instrument": "Apogee USB/Net",
+        "start_mjd": 56667.1140046,
+        "end_mjd": 56667.1141204,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      },
+      {
+        "provider": "ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca",
+        "origin_id": "ivo://cadc.nrc.ca/APASS?s140110.0222/image",
+        "classification": "image",
+        "status": "ambiguous",
+        "url": "https://cadc-west-01.canfar.net/vault/files/APASS/south/140110/s140110.0222.new.fz",
+        "provenance_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0222%2Fimage",
+        "identity": {
+          "basis": "field",
+          "value": "8 arcsecond footprint query near tau Ceti; archive target 32021; use a proper-motion- and epoch-aware association before interpreting.",
+          "separation_arcsec": 3986.094793
+        },
+        "instrument": "Apogee USB/Net",
+        "start_mjd": 56667.1143866,
+        "end_mjd": 56667.1145023,
+        "time_scale": "MJD (ObsCore metadata)",
+        "note": "The archive returned a resolvable measurement product. Photons and spectra have not been attributed or analyzed."
+      }
+    ],
+    "query_reports": [
+      {
+        "provider": "almascience.eso.org",
+        "query_url": "https://almascience.eso.org/tap",
+        "status": "failed",
+        "checked_at": "2026-11-29T12:02:57.967032+00:00",
+        "row_count": 0,
+        "detail": "An 8 arcsecond sky-footprint query of the selected endpoints. Limited to three returned rows per responding service. The read operation timed out"
+      },
+      {
+        "provider": "archive.eso.org",
+        "query_url": "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable&MAXREC=4&QUERY=SELECT+TOP+4+%2A+FROM+ivoa.obscore+WHERE+%281%3DINTERSECTS%28s_region%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.002222222222%29%29+OR+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cs_ra%2Cs_dec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.002222222222%29%29%29+AND+obs_publisher_did+IS+NOT+NULL+ORDER+BY+obs_publisher_did",
+        "status": "partial",
+        "checked_at": "2026-11-29T12:03:00.808067+00:00",
+        "row_count": 3,
+        "detail": "An 8 arcsecond sky-footprint query of the selected endpoints. Limited to three returned rows per responding service. Per-run row budget reached"
+      },
+      {
+        "provider": "dc.g-vo.org",
+        "query_url": "https://dc.g-vo.org/tap",
+        "status": "failed",
+        "checked_at": "2026-11-29T12:02:50.039755+00:00",
+        "row_count": 0,
+        "detail": "An 8 arcsecond sky-footprint query of the selected endpoints. Limited to three returned rows per responding service. HTTP 500: QUERY_STATUS ERROR: Field query: Query timed out (took too long). Unless you know why the query took that long, please contact msdemlei@ari.uni-heidelberg.de. Otherwise, use TAP's async mode. Meanwhile, if this failure happened with a cross match, please try exchanging the large and the small catalog in POINT and CIRCLE."
+      },
+      {
+        "provider": "mast.stsci.edu",
+        "query_url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+        "status": "failed",
+        "checked_at": "2026-11-29T12:02:40.665893+00:00",
+        "row_count": 0,
+        "detail": "An 8 arcsecond sky-footprint query of the selected endpoints. Limited to three returned rows per responding service. HTTP 500: QUERY_STATUS ERROR: An error occurred in processing the request"
+      },
+      {
+        "provider": "ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca",
+        "query_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable&MAXREC=4&QUERY=SELECT+TOP+4+%2A+FROM+ivoa.obscore+WHERE+%281%3DINTERSECTS%28s_region%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.002222222222%29%29+OR+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cs_ra%2Cs_dec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.002222222222%29%29%29+AND+obs_publisher_did+IS+NOT+NULL+ORDER+BY+obs_publisher_did",
+        "status": "partial",
+        "checked_at": "2026-11-29T12:02:57.275465+00:00",
+        "row_count": 3,
+        "detail": "An 8 arcsecond sky-footprint query of the selected endpoints. Limited to three returned rows per responding service. Per-run row budget reached"
+      }
+    ],
+    "enabled": false
+  }
+}

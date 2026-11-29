@@ -15,7 +15,7 @@ export default function SignalForm({target,busy,submit}:{target:ScientificTarget
         if(!report||Array.isArray(report)||typeof report!=="object")throw Error("The report must be a JSON object.");
       }else{
         const f=new FormData(form);
-        report={target:target.catalog_id,evidence_type:rv?"radial_velocity":"transit"};
+        report={target:target.catalog_id||target.id,evidence_type:rv?"radial_velocity":"transit"};
         for(const name of ["data_url","sha256","method","summary"])report[name]=f.get(name);
         for(const name of rv?["period_days","semi_amplitude_ms"]:["period_days","epoch_bjd_tdb","duration_hours","depth_ppm"])report[name]=Number(f.get(name));
       }

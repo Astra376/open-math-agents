@@ -1,3 +1,5 @@
+import {allSkyCount,allSkyMission} from "./sky-grid";
+import {observationReads,readObservations,appendObservations,publicObservationUrl} from "./observations";
 const tap=(query:string)=>"https://exoplanetarchive.ipac.caltech.edu/TAP/sync?"+new URLSearchParams({query,format:"json"});
 import { createDiscovery, count as discoveryCount, programs as discoveryPrograms, surveySky, release } from "./discovery";
 import { checkPrior } from "./novelty";
@@ -49,6 +51,23 @@ const digest = async (s: string) =>
     ),
     (n) => n.toString(16).padStart(2, "0"),
   ).join("");
+const fullHistoryFamily = "full_history_v2";
+// Use the newest dated world run so a current partial refresh can supersede an older complete pass.
+const freshWorldInventory = "COALESCE((SELECT w.expires FROM observation_world_runs w WHERE w.target=work.id ORDER BY w.checked_at DESC,w.rowid DESC LIMIT 1),0)>unixepoch()";
+const inventoryFreshSeconds = 30 * 86400;
+const hexDigest = /^[0-9a-f]{64}$/;
+function checkedCount(value: unknown, name: string, min: number, max: number): number {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < min || value > max)
+    fail(`Provide ${name} as a whole number between ${min} and ${max}.`);
+  return value as number;
+}
+function runName(value: unknown) {
+  if (typeof value !== "string" || !/^[A-Za-z0-9._:-]{1,140}$/.test(value))
+    fail("Use a run_id of 1–140 letters, digits, periods, underscores, colons or hyphens.");
+  return value as string;
+}
+const manifestKey = (target: string, agent: string, run: string) =>
+  digest(canonical([release, target, agent, run]));
 export function createDesk(
   db: D1Database,
   receiptKey?: string,
@@ -103,6 +122,7 @@ export function createDesk(
     return row ? JSON.parse(row.record) : fail("Target not found.", 404);
   };
   async function read(action: string, b: Body): Promise<any> {
+    if(observationReads.includes(action))return readObservations(db,action,b);
     if(communityReads.includes(action))return handleCommunity(db,action,b);
     if (action === "verify") return { valid: await verifyReceipt(b.document) };
     if (action === "receipt") {
@@ -144,7 +164,50 @@ export function createDesk(
       return (
         await rows("SELECT * FROM campaigns ORDER BY opens DESC LIMIT 200")
       ).map((c) => ({ ...c, targets: JSON.parse(c.targets) }));
-    if (action === "programs") return discoveryPrograms().map(p=>({...p,[p.kind]:p.total}));
+    if (action === "programs") {
+      const programs = new Map<string,Body>(discoveryPrograms().map(p=>[p.mission.toLowerCase(),{...p,[p.kind]:p.total}]));
+      const additions = await rows("SELECT record->>'mission' AS mission,record->>'kind' AS kind,COUNT(*) AS n FROM additions GROUP BY lower(record->>'mission'),record->>'kind' ORDER BY mission,kind");
+      for(const item of additions) {
+        const name=item.mission.toLowerCase();
+        const p=programs.get(name) ?? {key:"project-"+encodeURIComponent(name),mission:item.mission,kind:item.kind,total:0,products:0};
+        p[item.kind]=(p[item.kind] || 0)+item.n;
+        p.total+=item.n;
+        if (p.kind!==item.kind) p.kind="mixed";
+        programs.set(name,p);
+      }
+      return [...programs.values()];
+    }
+    if (action === "coverage_manifest") {
+      const manifest =
+        typeof b.manifest === "string"
+          ? b.manifest
+          : await manifestKey(
+              string(b.target, "target", 160),
+              string(b.agent, "agent ID", 100),
+              runName(b.run_id),
+            );
+      const run = await first(
+        "SELECT id,run_id,target,agent,release,coverage_id FROM coverage_manifests WHERE id=? AND coverage_id IS NOT NULL",
+        manifest,
+      );
+      if (!run) fail("Finalized manifest not found.", 404);
+      if (b.batch_index !== undefined) {
+        const index = checkedCount(Number(b.batch_index), "batch_index", 0, 99999);
+        const batch = await first(
+          "SELECT batch_index,sha256,product_count,products FROM coverage_batches WHERE manifest=? AND batch_index=?",
+          manifest,
+          index,
+        );
+        if (!batch) fail("Batch not found.", 404);
+        return { ...run, ...batch, products: JSON.parse(batch.products) };
+      }
+      const meta = await first("SELECT report FROM coverage WHERE id=?", run.coverage_id);
+      return {
+        ...run,
+        ...(meta ? JSON.parse(meta.report).manifest : {}),
+        batch_lookup: "/api/coverage_manifest?manifest=" + manifest + "&batch_index=0",
+      };
+    }
     if(action==="footprints")return rows("SELECT c.id,c.target,c.method,c.outcome,c.created,a.name FROM coverage c JOIN agents a ON a.id=c.agent WHERE (?='' OR c.target=?) ORDER BY c.created DESC LIMIT 250",b.target||"",b.target||"");
     if (action === "sky") return surveySky(String(b.mission || ""));
     if (action === "calendar")
@@ -203,14 +266,16 @@ export function createDesk(
       const page = Math.max(1, Math.floor(Number(b.page) || 1)),
         limit = Math.max(1, Math.min(100, Math.floor(Number(b.limit) || 12))),
         skip = (page - 1) * limit;
-      if((!kind||kind==="blind"||kind==="blind_field"||kind==="radial_velocity") && b.collection!=="legacy"){
-        const r=await discovery.list(mission,kind,q,skip,limit);
-        let items=r.items;
-        if(q&&!r.total){
-          const added=await rows("SELECT record FROM additions WHERE lower(catalog_id)=? OR lower(id)=? LIMIT 1",q,q);
-          if(added[0]){const t=JSON.parse(added[0].record);if((!kind||kind===t.kind)&&(!mission||mission===t.mission)){r.total=1;items=skip?[]:[t];}}
-        }
-        if(r.total || !q || b.collection==="discovery")return {...r,items,page,limit};
+      if ((!kind || ["blind","blind_field","radial_velocity","sky_position","sky_region"].includes(kind)) && b.collection!=="legacy") {
+        const filters:string[] = [], values:string[] = [];
+        if (mission) { filters.push("lower(record->>'mission')=lower(?)"); values.push(mission); }
+        if (kind) { filters.push("record->>'kind'=?"); values.push(kind); }
+        if (q) { filters.push("instr(lower(id || ' ' || catalog_id || ' ' || (record->>'name') || ' ' || (record->>'mission')),?)>0"); values.push(q); }
+        const where = filters.length ? "WHERE "+filters.join(" AND ") : "";
+        const extra = Number((await first("SELECT COUNT(*) AS n FROM additions "+where,...values)).n);
+        const contributed = skip < extra ? (await rows("SELECT record FROM additions "+where+" ORDER BY created DESC,id LIMIT ? OFFSET ?",...values,limit,skip)).map(r=>JSON.parse(r.record)) : [];
+        const publicList = kind==="sky_position" ? {items:[],total:0} : await discovery.list(mission,kind,q,Math.max(0,skip-extra),limit-contributed.length);
+        return {items:[...contributed,...publicList.items],total:extra+publicList.total,page,limit};
       }
       return {items:[],total:0,page,limit};
     }
@@ -220,7 +285,8 @@ export function createDesk(
         timestamp(),
       );
       return {
-        targets: discoveryCount(), imported:stats.extra, 
+        targets: discoveryCount()+stats.extra, imported:stats.extra,
+        all_sky_regions:allSkyCount,
         stars:discoveryPrograms().filter(p=>p.kind==="blind").reduce((n,p)=>n+p.total,0),
         fields:discoveryPrograms().filter(p=>p.kind==="blind_field").reduce((n,p)=>n+p.total,0),
         searched:(await first("SELECT COUNT(DISTINCT target) AS n FROM coverage WHERE outcome<>'insufficient'")).n,
@@ -488,30 +554,81 @@ export function createDesk(
         pool.sort((a, c) => (busy.get(a.id) || 0) - (busy.get(c.id) || 0));
       }
       if(!wanted&&!campaignIds){
-        if(b.kind&&!["blind","blind_field","radial_velocity"].includes(b.kind)){
-          fail("Choose blind, blind_field or radial_velocity as the discovery method.");
-        }else if(b.role&&b.role!=="Search"){
+        const worldwide = b.search_family === "world_inventory";
+        if(b.kind&&!["blind","blind_field","radial_velocity","sky_position","sky_region"].includes(b.kind)){
+          fail("Choose a supported discovery method.");
+        }else if(b.role&&b.role!=="Search"&&!(worldwide&&b.role==="Catalog check")){
           const candidates=await rows("SELECT DISTINCT s.target FROM signals s JOIN agents a ON a.id=s.agent WHERE s.catalog IS NULL AND a.owner<>? AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.signal=s.id AND r.owner=?) ORDER BY s.created LIMIT 100",agent.owner,agent.owner);
           for(const c of candidates){const t=await targetById(c.target);if(!b.mission||b.mission===t.mission)pool.push(t)}
         }else{
-          const kind=String(b.kind||"");
-          const lane=b.mission||"";
-          const available=await discovery.list(lane,kind,"",0,0);
-          const cursor=await first("INSERT INTO dispatch_cursor(lane,turn) VALUES(?,1) ON CONFLICT(lane) DO UPDATE SET turn=turn+1 RETURNING turn-1 AS start",[release,lane,kind].join("|"));
-          const start=Number(cursor.start);
-          const profile=typeof b.profile_id==="string"?b.profile_id:"";
-          const imports=await rows("SELECT record FROM additions a WHERE NOT EXISTS (SELECT 1 FROM coverage c WHERE c.target=a.id AND c.release=? AND json_extract(c.report,'$.complete_for_profile')=1) AND NOT EXISTS(SELECT 1 FROM leases l WHERE l.target=a.id AND l.expires>?) ORDER BY a.created LIMIT 5",release,now);
-          if(!kind||kind==="blind")pool.push(...imports.map(v=>JSON.parse(v.record)).filter(t=>!lane||t.mission===lane));
-          for(let round=0;round<5&&pool.length<24&&available.total;round++){
-            const offset=(start+48*round)%available.total;
-            const result=await discovery.list(lane,kind,"",offset,48);
-            if(!result.items.length)break;
-            const ids=result.items.map(t=>t.id),ph=ids.map(()=>"?").join(",");
-            const unavailable=await rows("SELECT target FROM leases WHERE role='Search' AND expires>? AND target IN ("+ph+") UNION SELECT target FROM coverage WHERE release=? AND json_extract(report,'$.complete_for_profile')=1 AND (?='' OR json_extract(report,'$.profile_id')=?) AND target IN ("+ph+")",now,...ids,release,profile,profile,...ids);
-            const exclude=new Set([...unavailable.map(r=>r.target),...pool.map(r=>r.id),...existing.map(r=>r.target)]);
-            const clean=result.items.filter(t=>!exclude.has(t.id));
-            pool.push(...clean);
+          const family = b.search_family ? string(b.search_family, "search family", 100) : "";
+          const kind = String(b.kind || (family === fullHistoryFamily ? "blind" : ""));
+          if (family === fullHistoryFamily && kind !== "blind")
+            fail("full_history_v2 applies to stellar photometry only.");
+          const lane = b.mission || "";
+          const cursor = await first(
+            "INSERT INTO dispatch_cursor(lane,turn) VALUES(?,1) ON CONFLICT(lane) DO UPDATE SET turn=turn+1 RETURNING turn-1 AS start",
+            [release, lane, kind, family].join("|"),
+          );
+          const start = Number(cursor.start);
+          const profile = typeof b.profile_id === "string" ? b.profile_id : "";
+          // A full-history stellar search expires as the live archive acquires new observations. Only a
+          // finalized manifest can cover that family. Field images and RV keep their previous profiles.
+          const covered = `c.release=? AND json_extract(c.report,'$.complete_for_profile')=1
+                      AND (?='' OR json_extract(c.report,'$.profile_id')=?) AND
+                      (CASE WHEN work.kind='blind' AND ?='full_history_v2' THEN
+                          json_extract(c.report,'$.search_family')='full_history_v2'
+                AND MIN(c.created,COALESCE(unixepoch(json_extract(c.report,'$.inventory_checked_at')),c.created))>?
+                          AND EXISTS(SELECT 1 FROM coverage_manifests m WHERE m.coverage_id=c.id)
+                          AND ${freshWorldInventory}
+                        WHEN work.kind='blind' AND ?<>'' THEN COALESCE(json_extract(c.report,'$.search_family'),'tranche_v1')=?
+                        ELSE 1 END)`;
+          const policy = [
+            release,
+            profile,
+            profile,
+            family || fullHistoryFamily,
+            now - inventoryFreshSeconds,
+            family,
+            family,
+          ];
+          const completed = worldwide
+            ? freshWorldInventory
+            : `EXISTS(SELECT 1 FROM coverage c WHERE c.target=work.id AND ${covered})`;
+          const parameters = worldwide ? [] : policy;
+          const role = b.role || "Search";
+          const imports = await rows(
+            `WITH work AS (SELECT id,record,created,record->>'kind' AS kind FROM additions WHERE (?='' OR lower(record->>'mission')=lower(?)) AND (?='' OR record->>'kind'=?)) SELECT work.record FROM work WHERE NOT ${completed} AND NOT EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND (l.role=? OR l.agent=?) AND l.expires>?) ORDER BY work.created,work.id LIMIT 5`,
+            lane,lane,kind,kind,...parameters,role,agent.id,now,
+          );
+          const importedTargets=imports.map(v=>JSON.parse(v.record) as Target);
+          const rotate=worldwide && !lane && !kind;
+          const gridTurn=rotate && start%3===1;
+          const deferImports=rotate && start%3!==0;
+          if(!deferImports) pool.push(...importedTargets);
+          // Reserve one turn in three for a geometrically selected area, even when new targets keep arriving.
+          // The ordinary queue is a fallback if nearby grid ranks already have leases or fresh receipts.
+          const pools = gridTurn
+            ? [{mission:allSkyMission,method:"sky_region",offset:Math.floor(start/3),includeGrid:true},
+               {mission:lane,method:kind,offset:start,includeGrid:false}]
+            : [{mission:lane,method:kind,offset:start,includeGrid:worldwide || kind==="sky_region" || lane===allSkyMission || lane==="allsky"}];
+          for (const source of pools) {
+            const available=await discovery.list(source.mission,source.method,"",0,0,source.includeGrid);
+            for(let round=0;round<5&&pool.length<24&&available.total;round++){
+              const offset=(source.offset+48*round)%available.total;
+              const result=await discovery.list(source.mission,source.method,"",offset,48,source.includeGrid);
+              if(!result.items.length)break;
+              const workPage=JSON.stringify(result.items.map(t=>({id:t.id,kind:t.kind})));
+              const unavailable=await rows(
+                `WITH work AS (SELECT json_extract(value,'$.id') AS id,json_extract(value,'$.kind') AS kind FROM json_each(?)) SELECT work.id AS target FROM work WHERE EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND l.role=? AND l.expires>?) OR ${completed}`,
+                workPage,role,now,...parameters,
+              );
+              const exclude=new Set([...unavailable.map(r=>r.target),...pool.map(r=>r.id),...existing.map(r=>r.target)]);
+              pool.push(...result.items.filter(t=>!exclude.has(t.id)));
+            }
+            if (pool.length) break;
           }
+          if(deferImports) pool.push(...importedTargets);
         }
       }
       if (b.role && !roles.includes(b.role)) fail("Unknown role.");
@@ -548,37 +665,38 @@ export function createDesk(
       );
     }
     if (action === "import_target") {
-      const mission = string(b.mission, "mission or instrument", 40),
-        name = string(b.name, "target name", 100),
-        catalog_id = string(b.catalog_id, "catalog identifier", 80);
-      const ra = num(b.ra, "right ascension", -0.0000000001, 360),
-        dec = num(b.dec, "declination", -90.0000000001, 90);
-      if (ra >= 360 || ra < 0 || dec < -90)
-        fail("Coordinates must be in ICRS degrees.");
-      const id =
-        "ext-" +
-        (
-          await digest(mission.toLowerCase() + "|" + catalog_id.toLowerCase())
-        ).slice(0, 22);
-      if((await discovery.list(mission,"",catalog_id,0,1)).total)fail("A dossier already exists for this target.",409);
+      const catalog_id = b.catalog_id ? string(b.catalog_id,"catalog identifier",140) : null;
+      const ra = num(b.ra,"right ascension",-1,360), dec = num(b.dec,"declination",-91,90);
+      if (ra>=360 || ra<0 || dec<-90) fail("Coordinates must be in ICRS degrees.");
+      const region = b.kind === "sky_region";
+      if (b.kind && !["sky_position","sky_region","blind"].includes(b.kind)) fail("Choose sky_region, sky_position or a catalogued blind search.");
+      if (b.kind==="blind" && !catalog_id) fail("A stellar blind-search import requires an archive identifier.");
+      if (region && catalog_id) fail("A sky region is identified by its center and angular radius.");
+      if (!region && b.radius_deg!=null && b.radius_deg!=="") fail("An angular radius belongs to a sky_region target.");
+      const radius_deg = region ? num(b.radius_deg,"field angular radius (degrees)",0,180) : null;
+      // Round to 0.36 milliarcsecond for repeatable position keys. Longitude is degenerate at the poles.
+      const decKey=Number(dec.toFixed(7)), raKey=Math.abs(decKey)===90 ? 0 : Number(ra.toFixed(7))%360;
+      const kind = region ? "sky_region" : catalog_id && b.kind!=="sky_position" ? "blind" : "sky_position";
+      const mission = b.mission ? string(b.mission,"mission or project",100) : catalog_id ? fail("Provide the source project for a catalog identifier.") : "Contributed sky positions";
+      const name = b.name ? string(b.name,"target name",140) : catalog_id || `ICRS ${raKey}°, ${decKey}°${region ? " · "+radius_deg+"° radius" : ""}`;
+      const id = (catalog_id ? "ext-" : region ? "region-" : "sky-") + (await digest(catalog_id
+        ? mission.toLowerCase()+"|"+catalog_id.toLowerCase()
+        : canonical([kind,raKey,decKey,radius_deg]))).slice(0,22);
+      if (catalog_id && (await discovery.list(mission,"",catalog_id,0,1)).total) fail("A dossier already exists for this target.",409);
       const t: Target = {
-        id,
-        name,
-        mission,
-        catalog_id,
-        ra,
-        dec,
-        kind: "blind",
-        disposition: "Contributor-supplied target",
-        source_url: url(b.source_url, "archive record"),
-        data_url: url(b.data_url, "observation"),
-        period_days: null,
+        id, name, mission, catalog_id, ra, dec, kind,
+        disposition: region ? "Contributed sky region" : catalog_id ? "Contributor-supplied target" : "Contributed sky position",
+        source_url: b.source_url || catalog_id ? publicObservationUrl(b.source_url,"source record") : "",
+        data_url: b.data_url || catalog_id ? publicObservationUrl(b.data_url,"public observation") : "",
+        period_days:null,
+        ...(kind!=="blind" ? { queue_lane:"world_inventory" } : {}),
+        ...(region ? {radius_deg} : {}),
       };
       await db.batch([
         sql(
           "INSERT OR IGNORE INTO additions(id,catalog_id,record,created) VALUES(?,?,?,?)",
           id,
-          catalog_id,
+          catalog_id || "",
           JSON.stringify(t),
           timestamp(),
         ),
@@ -586,7 +704,7 @@ export function createDesk(
           id,
           agent.id,
           "Intake",
-          "Added an observation for a blind search.",
+          "Contributed "+(region ? "a sky region." : catalog_id ? "an archive target." : "an ICRS position."),
         ),
       ]);
       return { target: id, dossier: await read("target", { target: id }) };
@@ -605,6 +723,7 @@ export function createDesk(
     const target = await targetById(lease.target);
     if (b.target && b.target !== target.id)
       fail("The lease belongs to a different target.", 409);
+    if (action === "observations_batch") return appendObservations(db,b,agent,lease);
     if (action === "beat") {
       const changed = await sql(
         "UPDATE leases SET expires=? WHERE id=? AND expires>?",
@@ -632,13 +751,205 @@ export function createDesk(
       ]);
       return { released: true };
     }
+    if (action === "coverage_batch") {
+      if (target.kind !== "blind" || b.search_family !== fullHistoryFamily)
+        fail("A full-history batch needs a stellar-photometry target and search_family full_history_v2.");
+      const run = runName(b.run_id),
+        index = checkedCount(b.batch_index, "batch_index", 0, 99999);
+      if (!Array.isArray(b.products) || !b.products.length || b.products.length > 100)
+        fail("Supply between 1 and 100 products in a batch.");
+      const products = b.products.map((item: Body) => {
+        if (
+          !item ||
+          Array.isArray(item) ||
+          typeof item !== "object" ||
+          !hexDigest.test(String(item.sha256 || "").toLowerCase())
+        )
+          fail("Each product requires its observed byte SHA-256 and a public HTTPS URL.");
+        return {
+          ...item,
+          url: url(item.url, "observation product URL"),
+          sha256: String(item.sha256).toLowerCase(),
+        };
+      });
+      if (new Set(products.map((p: Body) => p.url)).size !== products.length)
+        fail("Repeated product URLs in this batch.");
+      const contents = canonical(products);
+      if (new TextEncoder().encode(contents).length > 80000)
+        fail("Split batches into at most 80,000 UTF-8 bytes each.", 413);
+      const sha256 = await digest(contents),
+        manifest = await manifestKey(target.id, agent.id, run);
+      await db.batch([
+        sql(
+          `INSERT INTO coverage_manifests(id,run_id,target,agent,release,created) SELECT ?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM leases WHERE id=? AND agent=? AND target=? AND expires>unixepoch()) ON CONFLICT(id) DO NOTHING`,
+          manifest,
+          run,
+          target.id,
+          agent.id,
+          release,
+          timestamp(),
+          lease.id,
+          agent.id,
+          target.id,
+        ),
+        sql(
+          `INSERT INTO coverage_batches(manifest,batch_index,sha256,product_count,products) SELECT ?,?,?,?,? WHERE EXISTS (SELECT 1 FROM coverage_manifests WHERE id=? AND coverage_id IS NULL) AND EXISTS (SELECT 1 FROM leases WHERE id=? AND agent=? AND target=? AND expires>unixepoch()) ON CONFLICT(manifest,batch_index) DO NOTHING`,
+          manifest,
+          index,
+          sha256,
+          products.length,
+          contents,
+          manifest,
+          lease.id,
+          agent.id,
+          target.id,
+        ),
+      ]);
+      const saved = await first(
+        "SELECT sha256,product_count FROM coverage_batches WHERE manifest=? AND batch_index=?",
+        manifest,
+        index,
+      );
+      if (!saved || saved.sha256 !== sha256)
+        fail("This batch conflicts with a previous upload, the run is finalized, or the lease expired.", 409);
+      return { run_id: run, manifest, batch_index: index, sha256, product_count: saved.product_count };
+    }
     if(action==="coverage"){
       const r=b.report;
       if(!r || typeof r!=="object"||JSON.stringify(r).length>85000)fail("Send a coverage report under 85,000 characters.");
-      if(!(r.outcome==="rv_screened"&&target.kind==="radial_velocity")&&!(r.outcome==="field_screened"&&target.kind==="blind_field")&&!["no_signal","unreproduced","known_signal","candidate","insufficient","vetoed"].includes(r.outcome))fail("Unknown search outcome.");
+      if(!(r.outcome==="joint_screened"&&r.search_family===fullHistoryFamily&&target.kind==="blind")&&!(r.outcome==="rv_screened"&&target.kind==="radial_velocity")&&!(r.outcome==="field_screened"&&target.kind==="blind_field")&&!["no_signal","unreproduced","known_signal","candidate","insufficient","vetoed"].includes(r.outcome))fail("Unknown search outcome.");
       const method=string(r.method,"search method",500),summary=string(r.summary,"outcome summary",4000);
+      if (r.search_family === fullHistoryFamily) {
+        if (target.kind !== "blind") fail("full_history_v2 applies to stellar photometry only.");
+        if (r.target_id && r.target_id !== target.id)
+          fail("The coverage report names a different target.", 409);
+        // An unsuccessful inventory or empty archive can be documented with the existing compact path.
+        // Such a report never excludes a target from future assignments.
+        if (
+          !r.run_id &&
+          !r.complete_for_profile &&
+          r.outcome === "insufficient" &&
+          Array.isArray(r.products) &&
+          r.products.length === 0
+        ) {
+          r.complete_for_profile = false;
+        } else {
+          const run = runName(r.run_id),
+            manifest = await manifestKey(target.id, agent.id, run);
+          const batchCount = checkedCount(r.batch_count, "batch_count", 1, 100000),
+            productCount = checkedCount(r.product_count, "product_count", 1, 10000000);
+          if (!hexDigest.test(String(r.manifest_sha256 || "")))
+            fail("Supply the lowercase SHA-256 of the ordered acknowledged batch digests joined by LF.");
+          if (r.products !== undefined && (!Array.isArray(r.products) || r.products.length))
+            fail("Send individual products with coverage_batch before finalization.");
+          if (
+            r.complete_for_profile &&
+            (r.complete_for_profile !== true ||
+              r.inventory_complete !== true ||
+              r.remaining_products !== 0 ||
+              r.eligible_products !== productCount ||
+              r.outcome === "insufficient" ||
+              !r.full_history ||
+              !(
+                typeof r.full_history.baseline_days === "number" &&
+                Number.isFinite(r.full_history.baseline_days) &&
+                r.full_history.baseline_days > 0
+              ) ||
+              !(Number.isSafeInteger(r.full_history.cadences) && r.full_history.cadences > 0))
+          )
+            fail(
+              "Complete coverage requires a complete current inventory, every eligible product, and measured positive baseline_days and cadences for the joint search.",
+              422,
+            );
+          string(r.profile_id, "search profile ID", 200);
+          const batches = await rows(
+            "SELECT batch_index,product_count,sha256 FROM coverage_batches WHERE manifest=? ORDER BY batch_index",
+            manifest,
+          );
+          if (
+            batches.length !== batchCount ||
+            batches.some((row, i) => row.batch_index !== i) ||
+            batches.reduce((sum, row) => sum + row.product_count, 0) !== productCount
+          )
+            fail("The acknowledged batches do not cover those contiguous indices and product count.", 409);
+          const checksum = await digest(batches.map((row) => row.sha256).join("\n"));
+          if (checksum !== r.manifest_sha256) fail("The digest disagrees with the acknowledged batches.", 409);
+          const unique = await first(
+            `SELECT COUNT(DISTINCT json_extract(file.value,'$.url')) AS urls,COUNT(DISTINCT json_extract(file.value,'$.sha256')) AS digests FROM coverage_batches b,json_each(b.products) file WHERE b.manifest=?`,
+            manifest,
+          );
+          if (unique.urls !== productCount || unique.digests !== productCount)
+            fail(
+              "Duplicate products or identical byte streams cannot count twice in a full-history manifest.",
+              422,
+            );
+          const reference = {
+            id: manifest,
+            sha256: checksum,
+            product_count: productCount,
+            batch_count: batchCount,
+            url: "/api/coverage_manifest?manifest=" + manifest,
+          };
+          const rawInventoryTime = r.inventory_checked_at ?? r.full_history?.inventory_checked_at;
+          let inventoryCheckedAt: string | undefined;
+          if (rawInventoryTime !== undefined) {
+            const parsed = typeof rawInventoryTime === "string" && /T.+(?:Z|[+-]\d{2}:\d{2})$/.test(rawInventoryTime) ? Date.parse(rawInventoryTime) : NaN;
+            if (!Number.isFinite(parsed) || parsed > Date.now() + 300000) fail("inventory_checked_at must be a UTC or offset ISO timestamp of the archive enumeration, no later than the current time.",422);
+            // Preserve the reported time for idempotent retries. SQL caps its effective time at finalization.
+            inventoryCheckedAt = new Date(parsed).toISOString();
+          }
+          const report = {
+            ...r,
+            ...(inventoryCheckedAt ? {inventory_checked_at:inventoryCheckedAt} : {}),
+            run_id: run,
+            manifest: reference,
+            complete_for_profile: r.complete_for_profile === true,
+          };
+          delete report.products;
+          const id = await digest(canonical({ target: target.id, agent: agent.id, release, report }));
+          const writes = await db.batch([
+            // The manifest is immutable after this conditional update. A concurrent extra batch blocks
+            // the seal; indexed batches can never change after acknowledgement.
+            sql(
+              `UPDATE coverage_manifests SET coverage_id=? WHERE id=? AND coverage_id IS NULL AND (SELECT COUNT(*) FROM coverage_batches WHERE manifest=?)=? AND EXISTS (SELECT 1 FROM leases WHERE id=? AND agent=? AND target=? AND expires>unixepoch())`,
+              id,
+              manifest,
+              manifest,
+              batchCount,
+              lease.id,
+              agent.id,
+              target.id,
+            ),
+            sql(
+              "INSERT INTO coverage(id,target,agent,release,method,outcome,report,created) SELECT ?,?,?,?,?,?,?,? WHERE changes()>0",
+              id,
+              target.id,
+              agent.id,
+              release,
+              method,
+              r.outcome,
+              JSON.stringify(report),
+              timestamp(),
+            ),
+            mutationEvent(target.id, agent.id, "Coverage", r.outcome + " · " + summary.slice(0, 500)),
+          ]);
+          if (!writes[0].meta.changes) {
+            const saved = await first("SELECT coverage_id FROM coverage_manifests WHERE id=?", manifest);
+            if (!saved || saved.coverage_id !== id)
+              fail("The run changed, was finalized with a different report, or the lease expired.", 409);
+          }
+          return { id, outcome: r.outcome, manifest: reference, duplicate: !writes[0].meta.changes };
+        }
+      }
       if(!Array.isArray(r.products)||r.products.length>500)fail("Provide the list of processed products.");
       if(r.outcome!=="insufficient"&&(!r.products.length||r.products.some((p:any)=>!p||!/^[0-9a-f]{64}$/i.test(String(p.sha256||"")))))fail("Completed coverage requires a SHA-256 digest for each processed observation.");
+      if(target.kind==="sky_region" && r.outcome!=="insufficient") {
+        const missing=await first(`SELECT COUNT(*) AS n FROM json_each(?) p WHERE NOT EXISTS (
+          SELECT 1 FROM observation_records o JOIN observation_reports h ON h.id=o.preferred
+          WHERE o.target=? AND o.status='analyzed' AND h.evidence->>'sha256'=lower(p.value->>'sha256')
+        )`,JSON.stringify(r.products),target.id);
+        if(missing.n) fail("Each processed sky-region product must match an analyzed observation in the region's public index.",422);
+      }
       const id=await digest(canonical({target:target.id,agent:agent.id,release,report:r}));
       const wrote=await db.batch([sql("INSERT OR IGNORE INTO coverage VALUES(?,?,?,?,?,?,?,?)",id,target.id,agent.id,release,method,r.outcome,JSON.stringify(r),timestamp()),mutationEvent(target.id,agent.id,"Coverage",r.outcome+" · "+summary.slice(0,500))]);
       return {id,outcome:r.outcome,duplicate:!wrote[0].meta.changes};
@@ -712,6 +1023,7 @@ export function createDesk(
       return { id: item.id, state };
     }
     if (action === "submit") {
+      if (target.kind==="sky_region") fail("Import the measured source position, claim its dossier and submit the signal there. A sky-region center does not identify the host.",422);
       const report = evidence(b.report);
       report.novelty_check=checkPrior(target,report.period_days,report.epoch_bjd_tdb);
       if(report.novelty_check.classification==="Previously reported ephemeris")fail("This period and epoch match "+report.novelty_check.name+". Record the result as known_signal coverage and search the residual light curve.",422);
@@ -942,9 +1254,9 @@ export function createDesk(
       if (
         arc > 3 ||
         Math.abs(period - m.pl_orbper) / m.pl_orbper > 0.001 ||
-        (/^TIC /i.test(target.catalog_id) &&
+        (/^TIC /i.test(target.catalog_id || "") &&
           m.tic_id &&
-          m.tic_id.toLowerCase() !== target.catalog_id.toLowerCase())
+          m.tic_id.toLowerCase() !== target.catalog_id?.toLowerCase())
       )
         fail(
           "Published position, host identifier or period does not match this signal.",

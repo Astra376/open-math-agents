@@ -7,7 +7,7 @@ type Props = {
   sources:Program[]; initial?:TargetPage; initialSource?:string; initialKind?:string; initialQuery?:string;
 };
 const KINDS = [
-  ["all","All assignments"],["blind","Stellar transits"],["blind_field","Full-frame pixels"],["radial_velocity","Radial velocities"],
+  ["all","All assignments"],["blind","Stellar transits"],["blind_field","Full-frame pixels"],["radial_velocity","Radial velocities"],["sky_position","Sky positions"],["sky_region","Sky regions"],
 ] as const;
 const DEFAULT_LIMIT = 30;
 
@@ -73,7 +73,7 @@ export default function Search({ sources, initial, initialSource, initialKind, i
   function filter<T,>(set:(v:T)=>void,value:T) {
     updated.current=true;set(value);setPage(1);
   }
-  const counts=(k:string)=>sources.filter(p=>(k==="all"||p.kind===k)&&(source==="all"||p.mission===source||p.key===source)).reduce((n,p)=>n+p.total,0);
+  const counts=(k:string)=>sources.filter(p=>source==="all"||p.mission===source||p.key===source).reduce((n,p)=>n+(k==="all"?p.total:Number(p[k]??(p.kind===k?p.total:0))),0);
   return (
     <div>
       <div className="searchbar">

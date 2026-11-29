@@ -218,6 +218,40 @@ def difference_image(cube, t, quality, x, y, model):
             'interpretation':'Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source.'}
 
 
+def isolated_dips(t, y, dy, durations=(3, 6, 10, 16), minimum_snr=7, limit=6):
+    """Find isolated dimmings relative to local sidebands. No orbital repetition is required."""
+    if len(t)<9:
+        return []
+    w=1/np.square(dy)
+    sw=np.r_[0.,np.cumsum(w)]; sy=np.r_[0.,np.cumsum(w*y)]
+    trials=[]
+    for hours in durations:
+        duration=hours/24
+        def window(start,end):
+            lo=np.searchsorted(t,t+start*duration); hi=np.searchsorted(t,t+end*duration)
+            weight=sw[hi]-sw[lo]
+            mean=np.divide(sy[hi]-sy[lo],weight,out=np.full(len(t),np.nan),where=weight>0)
+            return hi-lo, mean, np.divide(1.,weight,out=np.full(len(t),np.inf),where=weight>0)
+        ni,mi,vi=window(-.5,.5); nl,ml,vl=window(-1.8,-.8); nr,mr,vr=window(.8,1.8)
+        depth=(ml+mr)/2-mi
+        score=depth/np.sqrt(vi+(vl+vr)/4)
+        good=(ni>=3)&(nl>=3)&(nr>=3)&(score>=minimum_snr)&(mi<ml)&(mi<mr)
+        # Only a local maximum matters. Suppress other cadences in the same physical event.
+        for k in np.flatnonzero(good)[np.argsort(score[good])[::-1]]:
+            center=float(t[k])
+            if any(abs(center-row[0])<max(duration,row[1]/24) for row in trials if row[1]==hours):continue
+            transit=abs(t-center)<=duration/2
+            if np.median(y[transit]) >= (ml[k]+mr[k])/2:continue
+            trials.append((center,hours,float(depth[k]*1e6),float(score[k]),int(ni[k])))
+            if sum(row[1]==hours for row in trials)>=limit: break
+    selected=[]
+    for center,hours,ppm,snr,n in sorted(trials,key=lambda x:-x[3]):
+        if any(abs(center-row['epoch_bjd_tdb'])<max(hours,row['duration_hours'])/24 for row in selected):continue
+        selected.append(dict(epoch_bjd_tdb=center,duration_hours=hours,depth_ppm=ppm,white_noise_snr=snr,in_event_cadences=n))
+        if len(selected)==limit:break
+    return selected
+
+
 def analyze(name,path,args,definition):
     with fits.open(path,memmap=True) as h:
         primary=h[0].header; table=h['PIXELS']; data=table.data; meta=table.header
@@ -258,23 +292,34 @@ def analyze(name,path,args,definition):
             try:
                 flux,ap,sky_count,near=aperture_flux(cube,peaks,i)
                 tt,yy,dy,reduction=prepare((t,flux,None,quality),args.trend_days)
-                result=search(tt,yy,dy,args)
-                result['difference_image']=difference_image(cube,t,quality,x,y,result)
+                # The single-sector periodic seed needs at least two cycles. Independent
+                # single-event seeds allow long-period dimmings to enter follow-up.
+                from argparse import Namespace
+                max_period=args.max_period if args.max_period is not None else float(np.ptp(tt))/2
+                events=isolated_dips(tt,yy,dy)
+                try:
+                    result=search(tt,yy,dy,Namespace(**{**vars(args),'max_period':max_period}))
+                except ValueError as exc:
+                    if not events:raise
+                    result=None
+                    src['periodic_search_unavailable']=str(exc)
+                if result:result['difference_image']=difference_image(cube,t,quality,x,y,result)
                 if args.curves:
                     args.curves.mkdir(parents=True,exist_ok=True)
                     fname=f"s{primary['SECTOR']}-{primary['CAMERA']}-{primary['CCD']}-{ra:.6f}_{dec:+.6f}.csv"
                     np.savetxt(args.curves/fname,np.column_stack([tt,yy,dy]),delimiter=',',header='time,flux,flux_err',comments='',fmt='%.10f')
                     src['curve_file']=fname
-                rows.append({**src,'aperture_pixels':ap,'background_pixels':sky_count,'nearest_detected_peak_pixels':near,
-                    'reduction':reduction,'search':result,'assessment':'unvetted BLS peak'})
+                    src['curve_sha256']=digest(args.curves/fname)
+                rows.append({**src,'isolated_dips':events,'aperture_pixels':ap,'background_pixels':sky_count,'nearest_detected_peak_pixels':near,
+                    'reduction':reduction,'search':result,'assessment':'unvetted BLS peak' if result else 'isolated dimming only'})
             except ValueError as exc:
                 skipped.append({**src,'reason':str(exc)})
-        rows.sort(key=lambda item:-(item['search']['model_snr'] or 0))
+        rows.sort(key=lambda item:-((item['search'] or {}).get('model_snr') or 0))
         return {'filename':name,'fits_sha256':digest(path),'scientific_arrays_sha256':science_hash.hexdigest(),
             'array_hash_spec':'TIME f64le, QUALITY i32le, FLUX f32le, C order, canonical quiet NaNs',
             'sector':primary['SECTOR'],'camera':primary['CAMERA'],'ccd':primary['CCD'],'data_release':primary.get('DATA_REL'),
             'center_ra_deg':primary.get('RA_OBJ'),'center_dec_deg':primary.get('DEC_OBJ'),'width':image.shape[1],
-            'height':image.shape[0],'cadences_total':len(t),'cadences_quality_zero':len(good),
+            'height':image.shape[0],'first_valid_bjd_tdb':float(t[good].min()),'last_valid_bjd_tdb':float(t[good].max()),'cadences_total':len(t),'cadences_quality_zero':len(good),
             'detected_image_peaks':len(peaks),'sources_screened':len(rows),'sources_skipped':skipped,
             'sources_omitted_by_limit':omitted,'sources':rows}
 
@@ -287,12 +332,13 @@ def main():
     p.add_argument('--save-input',type=Path);p.add_argument('--output',type=Path,default=Path('field-evidence.json'))
     p.add_argument('--curves',type=Path,help='Export flattened light curves for each screened spatial peak')
     p.add_argument('--detection-sigma',type=float,default=5);p.add_argument('--limit',type=int)
-    p.add_argument('--min-period',type=float,default=0.7);p.add_argument('--max-period',type=float,default=12)
+    p.add_argument('--min-period',type=float,default=0.7);p.add_argument('--max-period',type=float,help='Maximum seed period; default half the measured sector baseline')
     p.add_argument('--trend-days',type=float,default=1.5);p.add_argument('--durations-hours',type=float,nargs='+',default=[1.5,3,5])
     p.add_argument('--grid-samples',type=float,default=3);p.add_argument('--max-trials',type=int,default=100000)
     args=p.parse_args()
     if args.detection_sigma<=0 or (args.limit is not None and args.limit<1):p.error('Positive threshold and limit required')
-    if not (0<args.min_period<args.max_period and args.trend_days>0 and args.grid_samples>=1):p.error('Invalid search configuration')
+    if not (args.min_period>0 and (args.max_period is None or args.min_period<args.max_period) and args.trend_days>0 and args.grid_samples>=1):p.error('Invalid search configuration')
+    if any(not np.isfinite(h) or h<=0 or h>=args.min_period*24 for h in args.durations_hours):p.error('BLS durations must be positive and shorter than the minimum period')
     definition=field_definition(args.index,args.field_id) if args.field_id else None
     if definition and args.url and args.url!=definition[3]:p.error('Field ID already specifies the canonical source URL')
     url=args.url or (definition[3] if definition else None)
@@ -300,7 +346,7 @@ def main():
     report={'schema':'transit-atlas/field-search/1','field_id':args.field_id,'data_url':url,'reference_ffi':definition[0]['reference_ffi'] if definition else None,
             'method':'Local maxima, circular aperture, time-dependent annulus, gap-aware detrending, BLS. Strongest peak per extracted source.',
             'parameters':{'detection_sigma':args.detection_sigma,'trend_days':args.trend_days,'source_limit':args.limit,
-            'min_period':args.min_period,'max_period':args.max_period,'duration_hours':args.durations_hours,'grid_samples':args.grid_samples},
+            'min_period':args.min_period,'max_period':args.max_period,'upper_bound_rule':'explicit' if args.max_period is not None else 'half the actual usable span per source','isolated_event_durations_hours':[3,6,10,16],'duration_hours':args.durations_hours,'grid_samples':args.grid_samples},
             'status':'unvetted field screen','products':[]}
     with fits_products(args.fits,url,args.save_input) as products:
         for name,path in products:

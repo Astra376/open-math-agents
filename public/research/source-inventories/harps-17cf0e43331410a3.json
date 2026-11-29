@@ -1,0 +1,131 @@
+{
+  "target_id": "harps-17cf0e43331410a3",
+  "target": "HD 192263",
+  "run_id": "public-evidence-3db60737bee9dd32e3e34b",
+  "recorded_at": "2026-11-29T12:03:03.299392+00:00",
+  "source_file_sha256": "3ad12209492c60a0edf0291d48a4f8b81fb0fd44d3c69071e1a28b7eb933e3ec",
+  "scope": "Only selected public providers, their named releases and angular match windows",
+  "worldwide_inventory": {
+    "observations": [
+      {
+        "provider": "DACE spectroscopy",
+        "origin_id": "dace:rv:HD 192263",
+        "classification": "radial_velocity",
+        "status": "analyzed",
+        "url": "https://spectroscopy-webapp-pg.obsuksprd2.unige.ch/target/HD192263/timeseries/radial-velocities?limit=10000&filters=%7B%22is_latest_drs%22%3A%7B%22is%22%3Atrue%7D%7D&sort=%7B%7D",
+        "provenance_url": "https://spectroscopy-webapp-pg.obsuksprd2.unige.ch/target/HD192263/timeseries/radial-velocities?limit=10000&filters=%7B%22is_latest_drs%22%3A%7B%22is%22%3Atrue%7D%7D&sort=%7B%7D",
+        "method": "CORALIE98 radial-velocity residual search with published nuisance period and a chronologically held-out check.",
+        "identity": {
+          "basis": "identifier",
+          "value": "Exact DACE target HD 192263; the analysis is limited to the CORALIE98 subset. Individual pointing metadata are not provided for every exposure."
+        },
+        "instrument": "CORALIE98",
+        "sha256": "52c18b92d6deff6c807ebd2cc2a06af5b47ff50006370fc2dc38b3e06fc9835b",
+        "note": "The published DACE velocity series for HD 192263 contained 67 quality-selected CORALIE98 exposures. A discovery fit trained on the earlier exposures degraded the held-out fit (delta chi-square −8.28). The screened residual signal was not reproduced."
+      }
+    ],
+    "query_reports": [
+      {
+        "provider": "DACE spectroscopy",
+        "query_url": "https://spectroscopy-webapp-pg.obsuksprd2.unige.ch/target/HD192263/timeseries/radial-velocities?limit=10000&filters=%7B%22is_latest_drs%22%3A%7B%22is%22%3Atrue%7D%7D&sort=%7B%7D",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:03:03.299392+00:00",
+        "row_count": 510,
+        "detail": "Public DACE target velocities, latest reductions as returned by the observation archive. Raw rows can include multiple reductions per exposure."
+      }
+    ],
+    "enabled": false
+  },
+  "radial_velocity_analysis": {
+    "target": "HD192263",
+    "instrument": "CORALIE98",
+    "data_url": "https://spectroscopy-webapp-pg.obsuksprd2.unige.ch/target/HD192263/timeseries/radial-velocities?limit=10000&filters=%7B%22is_latest_drs%22%3A%7B%22is%22%3Atrue%7D%7D&sort=%7B%7D",
+    "source_sha256": "52c18b92d6deff6c807ebd2cc2a06af5b47ff50006370fc2dc38b3e06fc9835b",
+    "retrieved_utc": "2026-11-29T12:03:03.299392+00:00",
+    "rows_used": 67,
+    "exclusions": {
+      "nonpublic or failed/unknown quality": 3
+    },
+    "time_scale": "DACE RJD as published. Period fit uses differences in days; no absolute epoch is inferred.",
+    "velocity_unit": "m/s",
+    "known_periods_days": [
+      24.3556
+    ],
+    "interpretation": "Unvetted velocity screen. Check prior planets, aliasing, stellar activity and instrument systematics.",
+    "first_rjd": 51302.917837129906,
+    "last_rjd": 51505.54820478009,
+    "status": "screened",
+    "fit": {
+      "period_days": 16.353084143840594,
+      "semi_amplitude_ms": 17.0056153308775,
+      "baseline_days": 202.63036765018478,
+      "observing_history": {
+        "first_rjd": 51302.917837129906,
+        "last_rjd": 51505.54820478009,
+        "measurements": 67,
+        "distinct_observing_nights": 63,
+        "scope": "All supplied epochs. Time gaps are not continuous coverage."
+      },
+      "training": {
+        "first_rjd": 51302.917837129906,
+        "last_rjd": 51458.544307029806,
+        "rows": 50,
+        "distinct_nights": 47,
+        "span_days": 155.62646989990026,
+        "phase_origin_rjd": 51302.917837129906,
+        "cos_ms": -4.215174124205419,
+        "sin_ms": 16.47492822091814,
+        "frequency_trials": 456,
+        "period_window_days": [
+          2.0,
+          77.81323494995013
+        ],
+        "samples_per_inverse_baseline": 6,
+        "fraction_null_chi2_reduced": 0.26444634981329457,
+        "other_peak_periods": [
+          {
+            "period_days": 6.671322424079517,
+            "fraction_null_chi2_reduced": 0.25692310676080904
+          },
+          {
+            "period_days": 37.355501017216625,
+            "fraction_null_chi2_reduced": 0.22086729300456223
+          },
+          {
+            "period_days": 2.1822416360850547,
+            "fraction_null_chi2_reduced": 0.2155883568510457
+          },
+          {
+            "period_days": 4.2262122980523005,
+            "fraction_null_chi2_reduced": 0.14791500483368256
+          }
+        ]
+      },
+      "held_out": {
+        "rows": 17,
+        "distinct_nights": 16,
+        "start_rjd": 51460.56698701996,
+        "end_rjd": 51505.54820478009,
+        "null_chi2": 37.69319141251216,
+        "frozen_signal_chi2": 45.97585986322884,
+        "delta_chi2_in_favour": -8.282668450716685,
+        "prediction": "Period, sine, cosine, trends and nuisance orbits frozen; per-instrument intercepts refitted separately in both holdout models."
+      }
+    }
+  },
+  "coverage_packet": {
+    "schema": "published-RV-screen/1",
+    "outcome": "unreproduced",
+    "method": "CORALIE98 radial-velocity residual search with published nuisance period and a chronologically held-out check.",
+    "summary": "The published DACE velocity series for HD 192263 contained 67 quality-selected CORALIE98 exposures. A discovery fit trained on the earlier exposures degraded the held-out fit (delta chi-square −8.28). The screened residual signal was not reproduced.",
+    "target_id": "harps-17cf0e43331410a3",
+    "products": [
+      {
+        "url": "https://spectroscopy-webapp-pg.obsuksprd2.unige.ch/target/HD192263/timeseries/radial-velocities?limit=10000&filters=%7B%22is_latest_drs%22%3A%7B%22is%22%3Atrue%7D%7D&sort=%7B%7D",
+        "sha256": "52c18b92d6deff6c807ebd2cc2a06af5b47ff50006370fc2dc38b3e06fc9835b"
+      }
+    ],
+    "source_report": "/research/source-inventories/harps-17cf0e43331410a3.json",
+    "complete_for_profile": false
+  }
+}

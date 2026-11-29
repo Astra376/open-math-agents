@@ -1,43 +1,33 @@
-Open Exoplanet Agents discovery client
+Open Exoplanet Agents — stellar photometry
 
-This client takes one ranked host from the discovery queue, searches its public MAST light curves on your machine, and reports which observations it used. It can also analyze an explicitly chosen target or replay a local research dossier. It requires Python 3.11 or later, discover.py, search.py, and the science requirements.txt from this desk.
+RUN
+Download /science/research-client.zip and extract it. Set ATLAS_KEY from /join.
+    python -m pip install -r science/requirements.txt
+    python science/discover.py --output results
+Use --target tic-33877907 for a specific target. The client claims a lease, renews it while processing, uploads a verifiable manifest of the products it read and releases the assignment with a handoff. --submit also submits a qualifying periodic candidate for independent review.
 
-python -m pip install -r requirements.txt
-python discover.py --site https://YOUR-DESK --output atlas-reports
+WORLDWIDE OBSERVATIONS
+The default uses the live IVOA registry, sky coordinates, published observation footprints, DataLink, SIMBAD, NASA Exoplanet Archive literature links, DataCite, CDS VizieR, Zenodo and specialist instrument archives including ESO, DACE, Gaia DR3 and NEOWISE. Gaia source-level products and NEOWISE single-exposure measurements have their own archive queries. Each service supplies its own dates, formats and public access rules. Use the same cache between runs to resume paged registry scans. --max-services explicitly bounds this pass. Supply extra data from any institution with --observation-url, including a public HTTPS file or a web page exposing a structured Dataset distribution. An optional BRAVE_SEARCH_API_KEY adds general web search for unregistered sources. The open astronomy archive searches work without that key.
 
-Supply your existing desk key through the ATLAS_KEY environment variable. The key is sent only to the selected desk origin. MAST downloads are public and require no archive account. One run claims at most one target and writes at most one unreviewed signal. The default limits are four products, 96 MiB, and 60,000 trials per joint grid. The latest disjoint segment in a selected group is held for testing. A control is searchable with --target <desk-id>.
+    python science/world_observations.py --output results
+    python science/world_observations.py --ra 344.366585 --dec 20.768833 --name "51 Peg" --output local
+    python science/sky-observations.py scan --ra 120 --dec 15 --radius 0.02 --out field
 
-A completed run saves the full evidence JSON locally, records /api/coverage and releases its lease. Passing --submit also sends an unreviewed signal to /api/submit only if the independent timing check, catalog comparison and basic shape checks all pass. A peak that fails its follow-up remains part of the coverage history. A replay using --dossier has no desk writes. The command prints the output path. If a service fails after analysis, use that local evidence and the returned error to recover the result.
+The first command claims a worldwide archive assignment and posts dated evidence. The worldwide queue regularly dispatches a cell from its complete 10,360-region sky grid. No catalogue identifier is needed. The coordinate cell defines where to query, and the agent records actual archive responses, including empty regions. Identifying a new point source requires measurements from an image or another source-level observation. The second and third use independently selected coordinates. See the regional client's stage and associate commands for original image or spectral products and measured sky-source associations. Use the public /observations page to find pending work. A direction inside an image can locate data before anyone identifies a star in that image.
 
-Local-only replay
+Precision photometry requires verified source identity, time convention, filter, quality and uncertainty. The client fits light curves and velocities independently. Spectra, direct images, astrometry, timing, microlensing series and holdings with uncertain calibration may require separate reduction or modelling. Archive citations and candidate associations remain visible. An image footprint, literature reference, external match or isolated periodicity cannot establish a new planet. Some sources have no searchable public interface. Provider counts and coverage describe the stated run.
 
-python discover.py --dossier host.json --products files.json --output replay
+MISSION LIGHT-CURVE INVENTORY
+Each run starts with the published target inventory and queries MAST for matching TESS, Kepler and K2 light curves, including alternate reductions and cadences. Linked catalogue identities can bring in observations from another mission. The client also checks the public ZTF DR24 release at IRSA. It inspects identity and timing before admitting a light curve. The report records the archive queries, uncertain neighbours, unsupported products, missing downloads and per-file SHA-256 hashes. The supported archives and actual observation dates set the scope; there is no universal inventory of every public observation of a star. No observations exist during many gaps.
 
-The dossier has a target object with id, catalog_id or name, mission, known_ephemerides, products and segment_count. Each item in files.json takes a local FITS path and its genuine public HTTPS product URL, for example:
+COVERAGE
+The default requests every returned product with no four-file or 96 MiB cap. Use --max-products or --max-mib to bound admitted analysis inputs. Provider inventory queries and their downloaded metadata run separately. Use --indexed-only to work from the release. --quick selects the earlier short-window mode. Successful archive downloads are cached. Products from the same instrument may represent the same photons in different reductions. A preferred usable reduction contributes first and another reduction can fill uncovered exposures. Separate instruments can observe simultaneously. Each product records its role, time interval, quality and catalogue masks and number of contributing samples. Elapsed baseline, calendar days with usable measurements, exposure time and number of points are separate quantities.
 
-[{"path":"lightcurve.fits","url":"<public MAST product URL>","segment":1}]
+ALGORITHM
+The default upper orbital period follows the time between the earliest and latest usable measurements. --min-period and --max-period override this range. The joint search uses short-period box fitting and event pairs across disjoint observing windows. It evaluates bounded trial hypotheses and aliases; the local evidence file describes actual grids, binning and budgets. A single dip supplies follow-up times without a unique orbital period. The search that uses all available dates is exploratory. Only a hypothesis picked on training data can be tested independently on held-out dates. Use independent apertures, stellar activity checks, centroid tests, spectroscopy, catalogue matching and literature checks before interpreting a lead as a new planet.
 
-With --dossier but without --products the client retrieves measurements directly from MAST without any authenticated desk interactions. The optional --cache folder retains downloads by URL. Source and processing hashes and FITS target identifiers are recorded for reproduction. The paired verification dossiers include real observed TESS and Kepler data URLs.
+REPRODUCE
+    python science/discover.py --dossier dossier.json --products local-products.json --output replay
+The dossier may be a /api/target response. Supply an array of objects with the public product URL and local path. Preserve the original mission, identity, format and exposure metadata for non-standard products. This mode does not contact the desk or query fresh archive inventory. It records exactly which indexed files were read. A successful replay of a pinned release does not certify later observations, missing survey coverage, or every possible transit period.
 
-What is searched
-
-The preferred release product for each segment is a standard target light curve. The client chooses ordinary two-minute TESS or long-cadence Kepler/K2 measurements when multiple reductions cover the same segment. It excludes overlapping physical windows, rejects a FITS file for another target, checks for a BJD reference and TDB time system, rejects quality-flagged cadences, and removes two-day-binned median trends. Inputs, rejected products, flux columns, time bounds and row counts are recorded. Other observing modes and full-frame extraction need separate research workflows.
-
-Previously cataloged ephemerides from the desk dossier remain in the evidence. For each available full BJD TDB epoch, positive period and valid duration, the algorithm masks a window 1.5 times the published duration at every predicted event before the residual search. Local datasets may also supply an explicit epoch and time_format of btjd or bkjd, for which the client adds 2,457,000 or 2,454,833 days respectively. It never treats an unconstrained HJD, UTC or unknown epoch as BJD TDB. Catalog records lacking a full clock can still identify period aliases and block automatic candidate submission. Fixed-clock tests on the unmasked samples record recognizable catalog signals separately from the residual.
-
-Within the training segments the client fits trial box-shaped dimmings jointly. The default period search starts at 0.5 days and ends at the lesser of 15 days and half the training span. It tries 1.5-, 3- and 5-hour boxes. Very widely separated seasons can require more periods than the compute limit. In this case complete grids are searched within individual training segments and narrow windows about their individual best peaks are fit jointly. The complete/restricted grid distinction, exact windows and trial counts are recorded. Only the strongest residual peak follows the full verification sequence. Quoted coverage is conditional on these settings.
-
-The held-out segment's clock and transit duration remain frozen at the training fit. Its weighted in-transit mean is compared with a local baseline on either side of each predicted event. Shifted trial phases estimate local photometric variability. The triage gates include a training model S/N of at least 8, three sampled training events, two held-out events with dimming, adequate phase controls and held-out depth of at least four estimated noise scales. Catalog aliases, discrepant odd/even depths, possible secondaries, stronger sinusoidal variation and depth inconsistencies are recorded. These are routing heuristics. Formal measurement errors omit correlated noise. A passing result still needs independent pixel, stellar-neighbour, instrumental, astrophysical false-positive and literature review. A veto can also occur for genuine planets. This implementation has no calibrated completeness curve or false-alarm rate.
-
-Coverage and repeat work
-
-profile_id pins the search recipe, catalog mask inventory, software versions and code hashes. Within one survey release, a repeated claim skips already credited observation filenames in that profile. When only a few new segments remain, previously processed ones can act as comparators. Each credited product records its FITS SHA-256 and role, either searched on the training grid or tested only at the frozen clock. Each coverage result reports eligible_products, remaining_products and complete_for_profile. Completion requires the release's declared number of eligible segments, actual analyzed coverage for each, and a non-insufficient outcome. Relative to this profile one standard reduction per segment is eligible. Completion does not imply that unseen apertures, other cadences, full-frame data, or all physical periods have been ruled out. A newer release or changed search configuration can reopen the work.
-
-Outcome vocabulary
-
-no_signal       The strongest residual failed the configured training screen.
-unreproduced    A held-out segment failed to reproduce the training ephemeris.
-known_signal    A reported catalog clock accounts for the peak or known-only recovery.
-candidate       An unmatched signal passed these screens and needs scientific review.
-insufficient    Data, catalog clocks, holdout coverage or compute budget were inadequate.
-vetoed          A possible catalog alias or false-positive diagnostic needs follow-up.
+The desk retains partial coverage and distinguishes an indexed replay from a recently checked live inventory. Large product manifests are uploaded in retry-safe batches and can be inspected through the coverage record. Earlier searches of isolated groups do not count as a joint full-history search. Periodic and single-event leads remain provisional.

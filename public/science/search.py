@@ -108,7 +108,7 @@ def fits_series(path, flux_name):
                      else float(meta.get("BJDREFI", 0)) + float(meta.get("BJDREFF", 0)))
         time = np.array(table.data["TIME"], dtype=float) + reference + float(meta.get("TIMEZERO", 0))
         names = set(table.columns.names)
-        quality = next((name for name in ("QUALITY", "SAP_QUALITY") if name in names), None)
+        quality = next((name for name in ("QUALITY", "SAP_QUALITY", "QFLAG") if name in names), None)
         errcol = flux_name + "_ERR"
         series = (time, np.array(table.data[flux_name], dtype=float),
                   np.array(table.data[errcol], dtype=float) if errcol in names else None,
@@ -119,7 +119,20 @@ def fits_series(path, flux_name):
         elif meta.get("KEPLERID"):
             k2 = "CAMPAIGN" in meta or str(meta.get("MISSION", "")).upper() == "K2"
             target = target_id(f"{'EPIC' if k2 else 'KIC'} {meta['KEPLERID']}")
-        return series, {"header_target": target, "flux_column": flux_name, "quality_column": quality,
+        elif meta.get("EPICID"):
+            target = target_id(f"EPIC {meta['EPICID']}")
+        else:
+            try:
+                target = target_id(str(meta.get("OBJECT", "")))
+            except ValueError:
+                pass
+        exposure = meta.get("TIMEDEL")
+        if exposure is not None:
+            try:
+                exposure = float(exposure)
+            except (ValueError, TypeError):
+                exposure = None
+        return series, {"exposure_days": exposure, "header_target": target, "flux_column": flux_name, "quality_column": quality,
                         "bjd_reference": reference, "timezero": float(meta.get("TIMEZERO", 0)),
                         "sector": meta.get("SECTOR"), "quarter": meta.get("QUARTER"),
                         "campaign": meta.get("CAMPAIGN")}
@@ -143,7 +156,7 @@ def csv_series(path, time_format):
         "bjd_reference": OFFSETS[time_format], "input_time_format": time_format}
 
 
-def prepare(series, trend_days):
+def prepare(series, trend_days, minimum_rows=30):
     time, flux, error, quality = series
     mask = np.isfinite(time) & np.isfinite(flux)
     if quality is not None:
@@ -152,8 +165,8 @@ def prepare(series, trend_days):
         mask &= np.isfinite(error) & (error > 0)
     order = np.argsort(time[mask])
     t, f = time[mask][order], flux[mask][order]
-    if len(t) < 30 or np.any(np.diff(t) <= 0):
-        raise ValueError("Each product needs at least 30 usable, distinct cadences.")
+    if len(t) < minimum_rows or np.any(np.diff(t) <= 0):
+        raise ValueError(f"Each product needs at least {minimum_rows} usable, distinct cadences.")
     if np.min(t) < 2_000_000 or np.max(t) > 3_000_000:
         raise ValueError("BJD dates are outside the expected range. Check the declared time convention.")
     trend = np.full(len(t), np.median(f))

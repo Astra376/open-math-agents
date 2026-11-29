@@ -1,0 +1,805 @@
+{
+  "schema": "transit-atlas/field-holdout/2",
+  "discovery_report_sha256": "bd73a4fe0c6d1f94eaaf057f12ac7a03899a659255901f1f381acbfb2337fe4f",
+  "training_sector": 2,
+  "field_id": "tess-ffi-s0002-4-3-36-51",
+  "peak_id": "p001",
+  "ra_deg": 102.5054572,
+  "dec_deg": -70.672857,
+  "fixed_model": {
+    "epoch_bjd_tdb": 2458356.4823850035,
+    "period_days": 4.890841545140815,
+    "duration_hours": 4.95,
+    "depth_ppm": 866.4809897103604
+  },
+  "method": "Fixed discovery ephemeris and separate multi-season event-pair search. All changes remain unvetted.",
+  "scope": "explicit sector subset",
+  "holdouts": [
+    {
+      "sector": 1,
+      "camera": 4,
+      "ccd": 2,
+      "filename": "tess-s0001-4-2_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "021f7799a96dea52371814d91931bbd58dc1a561a1e1348f26d1425a78cec9aa",
+      "status": "measured",
+      "spatial_offset_pixels": 0.3496862275355185,
+      "epochs": 1267,
+      "first_bjd_tdb": 2458325.3242611834,
+      "last_bjd_tdb": 2458353.1572880517,
+      "isolated_dips": [],
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 6,
+          "event_depths_ppm": [
+            39203.209613670966,
+            8789.680441134928,
+            44247.22165586225,
+            10699.236418789003,
+            -7441.786591383837,
+            7828.881832202206
+          ],
+          "median_depth_ppm": 9744.458429961966
+        },
+        {
+          "phase": 0.25,
+          "events": 6,
+          "event_depths_ppm": [
+            -31693.86926931006,
+            -54143.86826592366,
+            7991.758678233096,
+            22115.902883991344,
+            -65813.58919890401,
+            -18732.993774802642
+          ],
+          "median_depth_ppm": -25213.43152205635
+        },
+        {
+          "phase": 0.5,
+          "events": 4,
+          "event_depths_ppm": [
+            25055.89869328506,
+            10732.032910524824,
+            -10630.240503010757,
+            -23790.469039636664
+          ],
+          "median_depth_ppm": 50.89620375703362
+        },
+        {
+          "phase": 0.75,
+          "events": 6,
+          "event_depths_ppm": [
+            -40327.20930232481,
+            -23948.51970813994,
+            22451.298338253324,
+            -54846.33272365347,
+            31814.56476498268,
+            -26539.117205754526
+          ],
+          "median_depth_ppm": -25243.818456947232
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 6,
+        "usable": true,
+        "difference_centroid_offset_pixels": 1.0251331082093946,
+        "delta_x_pixels": -1.0142387720324608,
+        "delta_y_pixels": 0.1490557038597995,
+        "peak_over_border_mad": 3.4984523708144395,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      },
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=1"
+    },
+    {
+      "sector": 3,
+      "camera": 4,
+      "ccd": 3,
+      "filename": "tess-s0003-4-3_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "bb5780cdabe04d179466e29db0dc53183ab08ad2138e30b752355792f584acbe",
+      "status": "measured",
+      "spatial_offset_pixels": 0.20236961155761474,
+      "epochs": 1077,
+      "first_bjd_tdb": 2458382.0521751,
+      "last_bjd_tdb": 2458409.3643776523,
+      "isolated_dips": [
+        {
+          "epoch_bjd_tdb": 2458385.3437989685,
+          "duration_hours": 16,
+          "depth_ppm": 4086.4344609112813,
+          "white_noise_snr": 54.42814319649319,
+          "in_event_cadences": 32
+        },
+        {
+          "epoch_bjd_tdb": 2458395.0103524947,
+          "duration_hours": 16,
+          "depth_ppm": 3297.5724432540155,
+          "white_noise_snr": 42.998472780021295,
+          "in_event_cadences": 29
+        },
+        {
+          "epoch_bjd_tdb": 2458387.364609726,
+          "duration_hours": 16,
+          "depth_ppm": 2293.6300221672036,
+          "white_noise_snr": 31.48981129587249,
+          "in_event_cadences": 33
+        },
+        {
+          "epoch_bjd_tdb": 2458384.5521413856,
+          "duration_hours": 6,
+          "depth_ppm": 3458.461127517021,
+          "white_noise_snr": 28.72020221682545,
+          "in_event_cadences": 13
+        },
+        {
+          "epoch_bjd_tdb": 2458404.6352562685,
+          "duration_hours": 16,
+          "depth_ppm": 1558.6079427968302,
+          "white_noise_snr": 20.67256014947622,
+          "in_event_cadences": 30
+        },
+        {
+          "epoch_bjd_tdb": 2458392.468718703,
+          "duration_hours": 16,
+          "depth_ppm": 1232.5676046933686,
+          "white_noise_snr": 15.925005759947268,
+          "in_event_cadences": 28
+        }
+      ],
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 5,
+          "event_depths_ppm": [
+            4345.129167840911,
+            -208.58639467435935,
+            -1703.6106122034766,
+            -127.74318085728709,
+            -1208.3454636147017
+          ],
+          "median_depth_ppm": -208.58639467435935
+        },
+        {
+          "phase": 0.25,
+          "events": 4,
+          "event_depths_ppm": [
+            106.01341210225712,
+            -539.2814680829083,
+            -979.2261649614886,
+            574.8126890262606
+          ],
+          "median_depth_ppm": -216.6340279903256
+        },
+        {
+          "phase": 0.5,
+          "events": 4,
+          "event_depths_ppm": [
+            268.04813784431224,
+            -0.6340023326334432,
+            712.9088448679655,
+            -254.50361657486377
+          ],
+          "median_depth_ppm": 133.7070677558394
+        },
+        {
+          "phase": 0.75,
+          "events": 6,
+          "event_depths_ppm": [
+            1063.2024483867574,
+            51.135071037933244,
+            -539.6075346950635,
+            -388.98900369566115,
+            -918.034746091756,
+            -1121.2902496469112
+          ],
+          "median_depth_ppm": -464.2982691953623
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 5,
+        "usable": true,
+        "difference_centroid_offset_pixels": 0.8814258478032396,
+        "delta_x_pixels": -0.846589788824688,
+        "delta_y_pixels": -0.24535128822451657,
+        "peak_over_border_mad": 14.99921526366964,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      },
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=3"
+    },
+    {
+      "sector": 61,
+      "camera": 4,
+      "ccd": 1,
+      "filename": "tess-s0061-4-1_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "e04df10ede8afc1f3a12fd85cf3954121944abe0f641bd6a1d5ef3c70c27e1ba",
+      "status": "measured",
+      "spatial_offset_pixels": 0.14341059687931415,
+      "epochs": 10653,
+      "first_bjd_tdb": 2459962.799934373,
+      "last_bjd_tdb": 2459988.2238511643,
+      "isolated_dips": [
+        {
+          "epoch_bjd_tdb": 2459975.70750896,
+          "duration_hours": 16,
+          "depth_ppm": 1815.3850723894304,
+          "white_noise_snr": 34.25986064793087,
+          "in_event_cadences": 270
+        },
+        {
+          "epoch_bjd_tdb": 2459981.649714806,
+          "duration_hours": 16,
+          "depth_ppm": 1368.4664455437812,
+          "white_noise_snr": 23.9534643223992,
+          "in_event_cadences": 240
+        },
+        {
+          "epoch_bjd_tdb": 2459969.330120571,
+          "duration_hours": 16,
+          "depth_ppm": 891.8749705109086,
+          "white_noise_snr": 14.954765591277498,
+          "in_event_cadences": 194
+        },
+        {
+          "epoch_bjd_tdb": 2459983.8233474833,
+          "duration_hours": 16,
+          "depth_ppm": 709.3530895382338,
+          "white_noise_snr": 13.665267789750843,
+          "in_event_cadences": 287
+        },
+        {
+          "epoch_bjd_tdb": 2459974.436659194,
+          "duration_hours": 10,
+          "depth_ppm": 871.867333176346,
+          "white_noise_snr": 13.269137032110375,
+          "in_event_cadences": 179
+        },
+        {
+          "epoch_bjd_tdb": 2459979.11959368,
+          "duration_hours": 16,
+          "depth_ppm": 608.9363672427961,
+          "white_noise_snr": 11.730799016760127,
+          "in_event_cadences": 287
+        }
+      ],
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 5,
+          "event_depths_ppm": [
+            309.8572455557669,
+            112.64608097960593,
+            739.199776576216,
+            126.16577466728617,
+            -516.1356039129483
+          ],
+          "median_depth_ppm": 126.16577466728617
+        },
+        {
+          "phase": 0.25,
+          "events": 5,
+          "event_depths_ppm": [
+            -49.86999704614803,
+            -232.84242438559312,
+            -88.56876001872571,
+            -380.87226927197014,
+            228.14651611968716
+          ],
+          "median_depth_ppm": -88.56876001872571
+        },
+        {
+          "phase": 0.5,
+          "events": 6,
+          "event_depths_ppm": [
+            653.5475753142173,
+            81.85037032792941,
+            -285.4100610438781,
+            96.01604583675538,
+            -114.70920608136481,
+            16.86826075286696
+          ],
+          "median_depth_ppm": 49.359315540398185
+        },
+        {
+          "phase": 0.75,
+          "events": 5,
+          "event_depths_ppm": [
+            -110.08050316951845,
+            60.56396325504476,
+            -15.50032686248315,
+            277.26695106666807,
+            35.61696532938807
+          ],
+          "median_depth_ppm": 35.61696532938807
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 5,
+        "usable": true,
+        "difference_centroid_offset_pixels": 2.0519923498744816,
+        "delta_x_pixels": -0.05878853776523574,
+        "delta_y_pixels": -2.0511500461377326,
+        "peak_over_border_mad": 3.933919867760642,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      },
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=61"
+    },
+    {
+      "sector": 87,
+      "camera": 4,
+      "ccd": 4,
+      "filename": "tess-s0087-4-4_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "47f07d82ea3690e6528a27f20a9b468928c247dc3cc760500ad374f25fa39b76",
+      "status": "measured",
+      "spatial_offset_pixels": 0.19470181987278276,
+      "epochs": 11168,
+      "first_bjd_tdb": 2460663.042390518,
+      "last_bjd_tdb": 2460689.9362275517,
+      "isolated_dips": [
+        {
+          "epoch_bjd_tdb": 2460676.0911340406,
+          "duration_hours": 16,
+          "depth_ppm": 1751.6282340312994,
+          "white_noise_snr": 30.132032789935842,
+          "in_event_cadences": 283
+        },
+        {
+          "epoch_bjd_tdb": 2460689.112142286,
+          "duration_hours": 16,
+          "depth_ppm": 1252.893076910233,
+          "white_noise_snr": 15.823637085783588,
+          "in_event_cadences": 234
+        },
+        {
+          "epoch_bjd_tdb": 2460669.4174615373,
+          "duration_hours": 10,
+          "depth_ppm": 1072.2846337132275,
+          "white_noise_snr": 13.178162591608565,
+          "in_event_cadences": 131
+        },
+        {
+          "epoch_bjd_tdb": 2460663.433598495,
+          "duration_hours": 6,
+          "depth_ppm": 1102.6332007197936,
+          "white_noise_snr": 11.414983907392596,
+          "in_event_cadences": 107
+        },
+        {
+          "epoch_bjd_tdb": 2460667.716055194,
+          "duration_hours": 10,
+          "depth_ppm": 820.2383977373718,
+          "white_noise_snr": 11.246622196082972,
+          "in_event_cadences": 179
+        },
+        {
+          "epoch_bjd_tdb": 2460685.542655571,
+          "duration_hours": 16,
+          "depth_ppm": 587.992916772806,
+          "white_noise_snr": 10.205105848148715,
+          "in_event_cadences": 287
+        }
+      ],
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 6,
+          "event_depths_ppm": [
+            -187.34516448715155,
+            -736.322362485664,
+            -286.12512699544016,
+            -274.4018275955273,
+            -78.37806317767537,
+            284.1556823861557
+          ],
+          "median_depth_ppm": -230.87349604133942
+        },
+        {
+          "phase": 0.25,
+          "events": 5,
+          "event_depths_ppm": [
+            236.59996330016585,
+            -142.86353278225585,
+            -124.18286238857768,
+            410.07726973474325,
+            262.8570818442588
+          ],
+          "median_depth_ppm": 236.59996330016585
+        },
+        {
+          "phase": 0.5,
+          "events": 5,
+          "event_depths_ppm": [
+            -640.4323458240046,
+            763.0575141112095,
+            -442.2537684893868,
+            -477.4222543315609,
+            91.41482621366492
+          ],
+          "median_depth_ppm": -442.2537684893868
+        },
+        {
+          "phase": 0.75,
+          "events": 6,
+          "event_depths_ppm": [
+            -790.2651182158937,
+            525.9780120953072,
+            263.3143876589195,
+            399.61324599635526,
+            55.57298256253507,
+            -115.78115131749556
+          ],
+          "median_depth_ppm": 159.44368511072727
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 6,
+        "usable": true,
+        "difference_centroid_offset_pixels": 0.6979743339445091,
+        "delta_x_pixels": 0.3241353101329052,
+        "delta_y_pixels": -0.6181459953524948,
+        "peak_over_border_mad": 19.501085567368165,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      },
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=87"
+    },
+    {
+      "sector": 98,
+      "camera": 4,
+      "ccd": 4,
+      "filename": "tess-s0098-4-4_102.505457_-70.672857_14x14_astrocut.fits",
+      "fits_sha256": "a1a976315a6db0f81ccb337791664eb2a2ef9da2c52644878267d0b0cf3bad4c",
+      "status": "measured",
+      "spatial_offset_pixels": 0.1713663047175022,
+      "epochs": 24068,
+      "first_bjd_tdb": 2460988.500634681,
+      "last_bjd_tdb": 2461045.8715876252,
+      "isolated_dips": [
+        {
+          "epoch_bjd_tdb": 2461038.6238092524,
+          "duration_hours": 10,
+          "depth_ppm": 3158.086845660657,
+          "white_noise_snr": 33.17340897649876,
+          "in_event_cadences": 82
+        },
+        {
+          "epoch_bjd_tdb": 2461024.281030789,
+          "duration_hours": 6,
+          "depth_ppm": 3273.488253597856,
+          "white_noise_snr": 26.820126407748564,
+          "in_event_cadences": 51
+        },
+        {
+          "epoch_bjd_tdb": 2461003.338683448,
+          "duration_hours": 16,
+          "depth_ppm": 1405.3427688685006,
+          "white_noise_snr": 24.966454469469937,
+          "in_event_cadences": 285
+        },
+        {
+          "epoch_bjd_tdb": 2461009.6581915,
+          "duration_hours": 16,
+          "depth_ppm": 1143.2727831960365,
+          "white_noise_snr": 18.369145629148004,
+          "in_event_cadences": 213
+        },
+        {
+          "epoch_bjd_tdb": 2461044.1470309854,
+          "duration_hours": 16,
+          "depth_ppm": 963.0393298468709,
+          "white_noise_snr": 17.158828029652987,
+          "in_event_cadences": 287
+        },
+        {
+          "epoch_bjd_tdb": 2460995.9937380436,
+          "duration_hours": 10,
+          "depth_ppm": 1105.7061887107534,
+          "white_noise_snr": 14.965620255592803,
+          "in_event_cadences": 165
+        }
+      ],
+      "phase_checks": [
+        {
+          "phase": 0,
+          "events": 11,
+          "event_depths_ppm": [
+            24.393715242099212,
+            -343.78377283550424,
+            162.7536482738945,
+            -231.1023598242645,
+            38.54940299830023,
+            1541.8368205567524,
+            -314.4146983831142,
+            -74.38692825534332,
+            310.29067043830685,
+            201.9986197514534,
+            -1142.9821511743653
+          ],
+          "median_depth_ppm": 24.393715242099212
+        },
+        {
+          "phase": 0.25,
+          "events": 12,
+          "event_depths_ppm": [
+            261.6188066407732,
+            -288.18828218568626,
+            273.86390038219855,
+            694.370700741187,
+            92.16978767989659,
+            -636.2981136427414,
+            245.96786786346138,
+            73.26273737995325,
+            -208.63687177175018,
+            -220.74816709771738,
+            159.5543433492441,
+            351.17420623520525
+          ],
+          "median_depth_ppm": 125.86206551457035
+        },
+        {
+          "phase": 0.5,
+          "events": 12,
+          "event_depths_ppm": [
+            -336.7325038270419,
+            590.0765200718139,
+            -121.0291775970429,
+            -302.45520436689156,
+            661.5097499214073,
+            74.99234615937489,
+            -92.35520023853638,
+            -1359.3220883969525,
+            -303.8904800811704,
+            -205.948777942222,
+            556.9190098798638,
+            174.37124870267607
+          ],
+          "median_depth_ppm": -106.69218891778965
+        },
+        {
+          "phase": 0.75,
+          "events": 12,
+          "event_depths_ppm": [
+            613.9723635743,
+            -225.89602018929787,
+            36.17717017645461,
+            -288.81660336987915,
+            -78.03357106106468,
+            -58.48037425781882,
+            379.1491243921863,
+            -36.991832115029766,
+            -53.78391061139354,
+            -181.18490858998194,
+            -576.998742437329,
+            -118.24133019500138
+          ],
+          "median_depth_ppm": -68.25697265944174
+        }
+      ],
+      "difference_image": {
+        "events_stacked": 11,
+        "usable": true,
+        "difference_centroid_offset_pixels": 2.2602209324814053,
+        "delta_x_pixels": 0.16689387897698005,
+        "delta_y_pixels": 2.254050819477487,
+        "peak_over_border_mad": 3.2601808041613207,
+        "interpretation": "Exploratory pixel diagnostic; a low-contrast difference image cannot localize a source."
+      },
+      "data_url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=102.5054572&dec=-70.672857&x=14&y=14&sector=98"
+    }
+  ],
+  "inventory_complete": false,
+  "all_inventory_products_measured": false,
+  "completed": true,
+  "expected_sectors": [
+    1,
+    3,
+    61,
+    87,
+    98
+  ],
+  "training_first_bjd_tdb": 2458354.1355100037,
+  "training_last_bjd_tdb": 2458381.4893831024,
+  "processed_sectors": 5,
+  "training_curve_verified": true,
+  "long_period_search": {
+    "method": "Chronological event-pair hypotheses with a frozen last-sector test",
+    "min_period_days": 12,
+    "upper_period_rule": "training time span, requiring two distinct observed training events",
+    "exhaustive": false,
+    "overlapping_segments_excluded": [],
+    "curves_used": [
+      1,
+      2,
+      3,
+      61,
+      87,
+      98
+    ],
+    "status": "unvetted hypotheses",
+    "training_sectors": [
+      1,
+      2,
+      3,
+      61,
+      87
+    ],
+    "heldout_sector": 98,
+    "training_span_days": 2364.6119663682766,
+    "series_first_bjd_tdb": 2458325.3242611834,
+    "series_last_bjd_tdb": 2461045.8715876252,
+    "available_training_anchors": 8,
+    "anchor_selection": "up to two per sector and 20 time-stratified anchors across the full training history",
+    "event_anchors": 8,
+    "period_hypotheses_examined": 2827,
+    "models": [
+      {
+        "period_days": 12.903966102671065,
+        "epoch_bjd_tdb": 2458366.2812016625,
+        "duration_hours": 13.0,
+        "matched_training_cycles": 7,
+        "measured_training_events": 10,
+        "training_median_depth_ppm": 346.3260137351876,
+        "training_dimmings": 7,
+        "heldout_phases": [
+          {
+            "phase": 0,
+            "events": 4,
+            "event_depths_ppm": [
+              20.98523275828601,
+              -192.10901270461102,
+              -409.60564729486396,
+              -269.70555420091637
+            ],
+            "median_depth_ppm": -230.9072834527637
+          },
+          {
+            "phase": 0.25,
+            "events": 5,
+            "event_depths_ppm": [
+              -363.6904662516205,
+              -577.7296011133526,
+              -4.587066695815878,
+              172.9030981157953,
+              -99.17216127686146
+            ],
+            "median_depth_ppm": -99.17216127686146
+          },
+          {
+            "phase": 0.5,
+            "events": 5,
+            "event_depths_ppm": [
+              452.0486986454575,
+              -143.1046223849819,
+              -31.62041356685741,
+              -426.0143877641287,
+              722.5017914629373
+            ],
+            "median_depth_ppm": -31.62041356685741
+          },
+          {
+            "phase": 0.75,
+            "events": 4,
+            "event_depths_ppm": [
+              -477.6971363309457,
+              -180.37138507720485,
+              -238.5276288927596,
+              -560.1893024633764
+            ],
+            "median_depth_ppm": -358.11238261185264
+          }
+        ]
+      },
+      {
+        "period_days": 12.904616336796122,
+        "epoch_bjd_tdb": 2460689.112142286,
+        "duration_hours": 13.0,
+        "matched_training_cycles": 7,
+        "measured_training_events": 10,
+        "training_median_depth_ppm": 229.25581142457796,
+        "training_dimmings": 7,
+        "heldout_phases": [
+          {
+            "phase": 0,
+            "events": 4,
+            "event_depths_ppm": [
+              18.114819198333798,
+              170.37049703783057,
+              -448.84062456751474,
+              231.01082456877808
+            ],
+            "median_depth_ppm": 94.24265811808219
+          },
+          {
+            "phase": 0.25,
+            "events": 5,
+            "event_depths_ppm": [
+              -662.7636877787335,
+              -679.1140624531345,
+              -160.43969975787496,
+              216.19609462142364,
+              174.2038014327374
+            ],
+            "median_depth_ppm": -160.43969975787496
+          },
+          {
+            "phase": 0.5,
+            "events": 5,
+            "event_depths_ppm": [
+              432.7269736382755,
+              21.47538635732804,
+              85.99846622436846,
+              -780.1675039700307,
+              1090.4497315856743
+            ],
+            "median_depth_ppm": 85.99846622436846
+          },
+          {
+            "phase": 0.75,
+            "events": 4,
+            "event_depths_ppm": [
+              -309.97163110146886,
+              -468.2684701016182,
+              -247.93954932467165,
+              -431.8468981108214
+            ],
+            "median_depth_ppm": -370.90926460614514
+          }
+        ]
+      },
+      {
+        "period_days": 12.621912198787545,
+        "epoch_bjd_tdb": 2458366.2812016625,
+        "duration_hours": 13.0,
+        "matched_training_cycles": 6,
+        "measured_training_events": 10,
+        "training_median_depth_ppm": 920.1246756967985,
+        "training_dimmings": 8,
+        "heldout_phases": [
+          {
+            "phase": 0,
+            "events": 5,
+            "event_depths_ppm": [
+              -296.74193841722206,
+              -607.104811714665,
+              -410.50559195388024,
+              -162.25654153667614,
+              274.73113365550364
+            ],
+            "median_depth_ppm": -296.74193841722206
+          },
+          {
+            "phase": 0.25,
+            "events": 5,
+            "event_depths_ppm": [
+              131.28222939173816,
+              -573.0198586237912,
+              218.76225168604435,
+              -418.89098060621245,
+              -248.76254038885827
+            ],
+            "median_depth_ppm": -248.76254038885827
+          },
+          {
+            "phase": 0.5,
+            "events": 4,
+            "event_depths_ppm": [
+              -0.03319121977263251,
+              -300.15040468556185,
+              -447.57903695402666,
+              -266.3277060566127
+            ],
+            "median_depth_ppm": -283.23905537108726
+          },
+          {
+            "phase": 0.75,
+            "events": 4,
+            "event_depths_ppm": [
+              400.0026407684487,
+              -213.42325546047647,
+              310.2930685040528,
+              -1204.5094907660036
+            ],
+            "median_depth_ppm": 48.43490652178818
+          }
+        ]
+      }
+    ]
+  }
+}

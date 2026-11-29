@@ -10,6 +10,7 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import zipfile
@@ -146,7 +147,7 @@ def run_worker(argv, minutes):
         [sys.executable, *map(str, argv)],
         text=True,
         capture_output=True,
-        timeout=minutes * 60,
+        timeout=minutes * 60 if minutes is not None else None,
     )
     if result.returncode:
         raise ValueError(
@@ -159,19 +160,20 @@ def run_worker(argv, minutes):
 def reduce(product):
     measurements = []
     for row in product["sources"]:
-        fit = row["search"]
-        di = fit["difference_image"]
+        fit = row["search"] or {}
+        di = fit.get("difference_image",{})
         measurements.append(
             {
                 "source": row["peak_id"],
                 "ra_deg": row["ra_deg"],
                 "dec_deg": row["dec_deg"],
-                "period_days": fit["period_days"],
-                "epoch_bjd_tdb": fit["epoch_bjd_tdb"],
-                "duration_hours": fit["duration_hours"],
-                "depth_ppm": fit["depth_ppm"],
-                "model_snr": fit["model_snr"],
-                "sampled_events": fit["diagnostics"]["events_with_at_least_3_cadences"],
+                "period_days": fit.get("period_days"),
+                "epoch_bjd_tdb": fit.get("epoch_bjd_tdb"),
+                "duration_hours": fit.get("duration_hours"),
+                "depth_ppm": fit.get("depth_ppm"),
+                "model_snr": fit.get("model_snr"),
+                "strongest_isolated_event": next(iter(row.get("isolated_dips",[])),None),
+                "sampled_events": fit.get("diagnostics",{}).get("events_with_at_least_3_cadences",0),
                 "difference_offset_px": di.get("difference_centroid_offset_pixels"),
                 "difference_peak_mad": di.get("peak_over_border_mad"),
             }
@@ -179,56 +181,66 @@ def reduce(product):
     return measurements
 
 
-def holdout(workers, result, args, directory):
-    if not args.holdout_peak:
-        return None
-    model = next(
-        (
-            r
-            for p in result["products"]
-            for r in p["sources"]
-            if r["peak_id"] == args.holdout_peak
-        ),
-        None,
-    )
-    if not model:
-        raise ValueError("Requested peak is absent from the screened core.")
-    argv = [
-        workers / "check-field-peak.py",
-        "--report",
-        directory / "field.json",
-        "--peak",
-        args.holdout_peak,
-        "--sectors",
-        *args.holdout_sectors,
-        "--output",
-        directory / "holdout.json",
-    ]
-    if args.holdout_inputs:
-        argv += ["--inputs", *args.holdout_inputs]
-    run_worker(argv, args.max_minutes)
-    h = json.loads((directory / "holdout.json").read_text())
-    sectors = []
-    for row in h["holdouts"]:
-        check = next((v for v in row.get("phase_checks", []) if v["phase"] == 0), {})
-        sectors.append(
-            {
-                "sector": row["sector"],
-                "source_url": row["data_url"],
-                "fits_sha256": row["fits_sha256"],
-                "status": row["status"],
-                "position_offset_px": row.get("spatial_offset_pixels"),
-                "sampled_events": check.get("events", 0),
-                "locked_depth_ppm": check.get("median_depth_ppm"),
-            }
-        )
-    return {
-        "source": h["peak_id"],
-        "ra_deg": h["ra_deg"],
-        "dec_deg": h["dec_deg"],
-        "sectors": sectors,
-        "report_sha256": digest(directory / "holdout.json"),
-    }
+def followup_sources(result, requested):
+    rows=[r for p in result['products'] for r in p['sources']]
+    if requested:
+        selected=[r for r in rows if r['peak_id']==requested]
+        if not selected:raise ValueError('Requested peak is absent from the screened field')
+        return selected
+    def promising(row):
+        fit=row['search'] or {}
+        periodic=(fit.get('model_snr') or 0)>=7 and fit.get('diagnostics',{}).get('events_with_at_least_3_cadences',0)>=2
+        isolated=any(e['white_noise_snr']>=8 for e in row.get('isolated_dips',[]))
+        return periodic or isolated
+    return [r for r in rows if promising(r)]
+
+
+def histories(workers, result, args, directory):
+    eligible=followup_sources(result,None)
+    selected=followup_sources(result,args.holdout_peak) if args.holdout_peak else eligible
+    reports=[]
+    attempted=selected if args.max_history_sources is None else selected[:args.max_history_sources]
+    for src in attempted:
+        peak=src['peak_id']; output=directory/('holdout.json' if args.holdout_peak else 'history-'+peak+'.json')
+        argv=[workers/'check-field-peak.py','--report',directory/'field.json','--peak',peak,
+              '--output',output,'--cache',args.cache/'history','--max-mib',args.max_mib]
+        if args.no_cache:argv+=['--no-cache']
+        if args.holdout_sectors:argv+=['--sectors',*args.holdout_sectors]
+        if args.holdout_inputs:argv+=['--inputs',*args.holdout_inputs]
+        if args.history_inventory:argv+=['--inventory',args.history_inventory]
+        issue=None
+        try:run_worker(argv,args.history_max_minutes)
+        except (ValueError,OSError,subprocess.TimeoutExpired) as exc:issue=str(exc)[:350]
+        detail=json.loads(output.read_text()) if output.is_file() else {}
+        rows=detail.get('holdouts',[]);long=detail.get('long_period_search',{})
+        summary=dict(source=peak,ra_deg=src['ra_deg'],dec_deg=src['dec_deg'],file=output.name,
+            report_sha256=digest(output) if output.is_file() else None,
+            listed_sectors=detail.get('expected_sectors'),processed_sectors=detail.get('processed_sectors',0),
+            measured_products=sum(r['status']=='measured' for r in rows),
+            inventory_complete=detail.get('inventory_complete',False),completed=detail.get('completed',False),
+            all_inventory_products_measured=detail.get('all_inventory_products_measured',False),
+            min_bjd_tdb=min((t for t in [detail.get('training_first_bjd_tdb'),*[r.get('first_bjd_tdb') for r in rows]] if t is not None),default=None),
+            max_bjd_tdb=max((t for t in [detail.get('training_last_bjd_tdb'),*[r.get('last_bjd_tdb') for r in rows]] if t is not None),default=None),
+            long_period_status=long.get('status'),longest_testable_training_baseline_days=long.get('training_span_days'),
+            long_period_hypotheses=long.get('period_hypotheses_examined',0),
+            unmeasured_sectors=sorted({r['sector'] for r in rows if r['status']!='measured'}),
+            frozen_phase_events=sum(q['events'] for r in rows for q in r.get('phase_checks',[]) if q['phase']==0),
+            long_period_models=[])
+        for model in long.get('models',[]):
+            locked=next((q for q in model.get('heldout_phases',[]) if q['phase']==0),{})
+            summary['long_period_models'].append(dict(period_days=model['period_days'],epoch_bjd_tdb=model['epoch_bjd_tdb'],
+                duration_hours=model['duration_hours'],measured_training_events=model['measured_training_events'],
+                training_median_depth_ppm=model['training_median_depth_ppm'],heldout_sector=long.get('heldout_sector'),
+                heldout_sampled_events=locked.get('events',0),heldout_median_depth_ppm=locked.get('median_depth_ppm')))
+        if issue or detail.get('inventory_error'):summary['error']=issue or detail['inventory_error']
+        reports.append(summary)
+    return dict(mode='explicit subset' if args.holdout_sectors else 'all archive-listed overlapping sectors',
+        threshold='BLS S/N >= 7 with at least two sampled events, or a single trough of white-noise S/N >= 8',
+        selection='manually selected source' if args.holdout_peak else 'threshold-selected sources',
+        eligible_count=len(eligible),selected_count=len(selected),attempted_sources=len(attempted),
+        omitted_sources=[r['peak_id'] for r in eligible if r['peak_id'] not in {p['peak_id'] for p in attempted}],
+        complete_for_selected_positions=not args.holdout_peak and len(selected)==len(attempted) and all(r['completed'] and r['all_inventory_products_measured'] for r in reports),
+        sources=reports)
 
 
 def main():
@@ -275,7 +287,19 @@ def main():
         type=Path,
         help="Exact original 14-pixel cutouts for local holdout replay.",
     )
+    parser.add_argument("--no-cache",action="store_true",help="Discard raw seed and follow-up cubes after extraction, preserving reports, hashes and user-supplied inputs")
+    parser.add_argument("--history-max-minutes",type=float,help="Optional wall-time limit per source history. The default attempts all listed sectors.")
+    parser.add_argument("--history-mode",choices=["all","seed-only"],default="all",help="Follow all overlapping TESS sectors for promising source coordinates")
+    parser.add_argument("--max-history-sources",type=int,help="Bound follow-ups explicitly; omitted sources are reported")
+    parser.add_argument("--history-inventory",type=Path,help="Saved MAST inventory for a single --holdout-peak")
+    parser.add_argument("--min-period",type=float,default=.7)
+    parser.add_argument("--max-period",type=float,help="Optional single-sector periodic seed upper bound, days")
     args = parser.parse_args()
+    if args.history_max_minutes is not None and args.history_max_minutes<=0:parser.error("Positive history time limit required")
+    if args.history_inventory and not args.holdout_peak:parser.error("--history-inventory requires --holdout-peak")
+    if args.max_history_sources is not None and args.max_history_sources<1:parser.error("Positive maximum follow-up sources required")
+    if args.history_mode=="seed-only" and args.holdout_peak:parser.error("A requested holdout requires history mode all")
+
     if (
         args.fits
         and not args.dossier
@@ -287,7 +311,7 @@ def main():
         parser.error(
             "Local FITS inputs require --dossier; choose --dossier or --target."
         )
-    if bool(args.holdout_peak) != bool(args.holdout_sectors) or (
+    if (args.holdout_sectors and not args.holdout_peak) or (
         args.holdout_inputs
         and len(args.holdout_inputs) != len(args.holdout_sectors or [])
     ):
@@ -341,6 +365,7 @@ def main():
         beat = threading.Thread(target=heartbeat, daemon=True)
         beat.start()
     reason = "Interrupted before field screening completed."
+    transient_seed=None
     try:
         fid, url = field_geometry(d, worker, args.index)
         root = args.output / (fid + "-" + uuid4().hex[:10])
@@ -351,6 +376,10 @@ def main():
             "worker_sha256": digest(workerfile),
             "search_sha256": digest(workers / "search.py"),
             "source_limit": args.limit,
+            "history_mode": args.history_mode, "max_history_sources":args.max_history_sources,
+            "history_max_minutes":args.history_max_minutes,"explicit_peak":args.holdout_peak,"explicit_sectors":args.holdout_sectors,
+            "requested_seed_period_days":[args.min_period,args.max_period],
+            "followup_worker_sha256":digest(workers/"check-field-peak.py"),
             "astropy": importlib.metadata.version("astropy"),
             "numpy": importlib.metadata.version("numpy"),
             "scipy": importlib.metadata.version("scipy"),
@@ -372,9 +401,13 @@ def main():
             "sources": [],
         }
         try:
+            if args.no_cache and not args.fits:
+                args.cache.mkdir(parents=True,exist_ok=True)
+                transient_seed=tempfile.TemporaryDirectory(dir=args.cache)
+            seed_cache=Path(transient_seed.name) if transient_seed else args.cache
             cube = args.fits or acquire(
                 url,
-                args.cache / (fid + "-" + fingerprint(url)[:10] + ".zip"),
+                seed_cache / (fid + "-" + fingerprint(url)[:10] + ".zip"),
                 args.max_mib * 2**20,
             )
             validate_container(cube, args.max_mib * 2**20)
@@ -387,13 +420,17 @@ def main():
                 "--fits",
                 cube,
                 "--output",
-                root / "field.json",
+                root / "field.json", "--curves",root/"curves","--min-period",args.min_period,
             ]
+            if args.max_period is not None:argv+=["--max-period",args.max_period]
             if args.limit:
                 argv += ["--limit", args.limit]
             run_worker(argv, args.max_minutes)
             raw = json.loads((root / "field.json").read_text())
             container = digest(cube)
+            if transient_seed:
+                transient_seed.cleanup()
+                transient_seed=None
             screened = skipped = omitted = 0
             for p in raw["products"]:
                 screened += p["sources_screened"]
@@ -415,7 +452,7 @@ def main():
                         "good_cadences": p["cadences_quality_zero"],
                     }
                 )
-            complete = omitted == 0 and (screened > 0 or skipped == 0)
+            complete = omitted == 0 and skipped == 0
             cov.update(
                 outcome="field_screened" if complete else "insufficient",
                 complete_for_profile=complete,
@@ -426,16 +463,41 @@ def main():
                 coverage_scope="This cutout, core cell, spatial contrast threshold and measured apertures only. Each period is an unvetted per-source peak.",
                 parameters=raw["parameters"],
                 min_period_days=raw["parameters"]["min_period"],
-                max_period_days=raw["parameters"]["max_period"],
+                max_period_days=max((r["search"]["grid"]["maximum_period_days"] for p in raw["products"] for r in p["sources"] if r["search"]),default=None),
                 report_sha256=digest(root / "field.json"),
                 summary=f"{fid}: screened {screened} core light curves, skipped {skipped} extractions, omitted {omitted} by source limit. Each period requires independent timing and host localization.",
             )
-            if args.holdout_peak:
-                try:
-                    cov["holdout"] = holdout(workers, raw, args, root)
-                except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
-                    cov["holdout_error"] = str(exc)[:500]
+            cov["seed_complete_for_profile"]=complete
+            if args.history_mode=="all":
+                history=histories(workers,raw,args,root)
+                saved(root/"history-index.json",history)
+                cov["source_history"]={**history,"sources":history["sources"][:32],"sources_truncated":len(history["sources"])>32,
+                    "index_sha256":digest(root/"history-index.json")}
+                ready=complete and history["complete_for_selected_positions"]
+                cov["complete_for_profile"]=ready
+                if not ready:
+                    cov["outcome"]="insufficient";cov["remaining_products"]=1
+                tested=sum(h["processed_sectors"] for h in history["sources"])
+                measured=sum(h["measured_products"] for h in history["sources"])
+                longest=max((h["longest_testable_training_baseline_days"] for h in history["sources"] if h["longest_testable_training_baseline_days"] is not None),default=None)
+                cov["summary"]+=f" Followed {history['attempted_sources']} selected sources ({history['eligible_count']} met threshold); attempted {tested} source-sector observations and measured {measured} additional products."
+                if longest is not None:cov["summary"]+=f" Longest multi-sector training span was {longest:.1f} days."
+                if not ready:cov["summary"]+=" Archive history remains partial."
+                if args.holdout_peak and (root/"holdout.json").is_file():
+                    h=json.loads((root/"holdout.json").read_text())
+                    sectors=[]
+                    for row in h.get("holdouts",[]):
+                        timing=next((v for v in row.get("phase_checks",[]) if v["phase"]==0),{})
+                        sectors.append(dict(sector=row["sector"],source_url=row["data_url"],fits_sha256=row.get("fits_sha256"),
+                            status=row["status"],position_offset_px=row.get("spatial_offset_pixels"),
+                            sampled_events=timing.get("events",0),locked_depth_ppm=timing.get("median_depth_ppm")))
+                    cov["holdout"]=dict(source=args.holdout_peak,ra_deg=h["ra_deg"],dec_deg=h["dec_deg"],
+                        report_sha256=digest(root/"holdout.json"),sectors=sectors)
+            else:
+                cov["summary"]+=" Seed-only mode: other observing sectors and long-period recurrence were not assessed."
+                cov["complete_for_profile"]=False;cov["remaining_products"]=1;cov["outcome"]="insufficient"
         except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+            cov.update(complete_for_profile=False,remaining_products=1,outcome="insufficient")
             cov["summary"] = (
                 f"{fid}: incomplete observation or screening. {str(exc)[:500]}"
             )
@@ -451,6 +513,12 @@ def main():
         cov["sources_truncated"] = cov["source_rows_returned"] < cov.get(
             "sources_screened", 0
         )
+        while (len(json.dumps(cov,separators=(",",":")).encode())>80000 and cov.get("source_history",{}).get("sources")):
+            cov["source_history"]["sources"].pop()
+            cov["source_history"]["sources_truncated"]=True
+        while (len(json.dumps(cov,separators=(",",":")).encode())>80000 and cov.get("holdout",{}).get("sectors")):
+            cov["holdout"]["sectors"].pop()
+            cov["holdout"]["sectors_truncated"]=True
         saved(root / "coverage.json", cov)
         reason = cov["summary"]
         print(reason + "\n" + str(root / "coverage.json"), flush=True)
@@ -458,7 +526,8 @@ def main():
             receipt = api("coverage", {"lease": lease, "report": cov})
             note = cov["summary"]
             for r in cov["sources"][:3]:
-                note += f" {r['source']} at ({r['ra_deg']:.6f}, {r['dec_deg']:.6f}): {r['period_days']:.6f} d."
+                clock=f"{r['period_days']:.6f} d" if r['period_days'] is not None else "isolated dimming"
+                note += f" {r['source']} at ({r['ra_deg']:.6f}, {r['dec_deg']:.6f}): {clock}."
             follow = cov.get("holdout")
             if follow:
                 note += (
@@ -482,6 +551,7 @@ def main():
         reason = "Field work interrupted: " + str(exc)[:500]
         raise
     finally:
+        if transient_seed:transient_seed.cleanup()
         stop.set()
         if beat:
             beat.join(timeout=1)

@@ -1,9 +1,9 @@
-export type Program = { key: string; mission: string; total: number; kind: string };
+export type Program = { key: string; mission: string; total: number; kind: string; [key:string]:string|number };
 export type Product = { segment: number; cadence: string; url: string; filename: string };
 export type Ephemeris = { name: string; period_days?: number | null; epoch_jd?: number | null; epoch_time_standard?: string; disposition?: string; source_title?: string; source: string; source_url?: string; match?: string };
 export type ScientificTarget = {
-  id: string; name: string; mission: string; catalog_id: string; kind: string; disposition: string;
-  ra?: number; dec?: number; sector?: number; geometry?: string; camera?: number; ccd?: number; field_x?: number; field_y?: number;
+  id: string; name: string; mission: string; catalog_id: string | null; kind: string; disposition: string;
+  radius_deg?: number; ra?: number; dec?: number; sector?: number; geometry?: string; camera?: number; ccd?: number; field_x?: number; field_y?: number;
   observation_count?: number; segment_count?: number; segment_type?: string; products?: Product[]; segments?: number[];
   rv_measurements?: number; n?: number; baseline_days?: number; span_days?: number; instruments?: string[];
   source_url?: string; data_url?: string; snapshot_url?: string; magnitude?: number; magnitude_band?: string;
@@ -23,9 +23,11 @@ export type Dossier = {
   coverage:{ id:string; name:string; outcome:string; created:number; report:Record<string,unknown> }[];
   followup:{ name:string; url:string; data_kind:string }[];
 };
-export const methods:Record<string,string> = {blind:'Stellar transits',blind_field:'Full-frame pixels',radial_velocity:'Radial velocities',candidate:'Catalog candidate',positive_control:'Known planet',negative_control:'False positive'};
+export const methods:Record<string,string> = {sky_region:'Sky region',sky_position:'Sky position',blind:'Stellar transits',blind_field:'Full-frame pixels',radial_velocity:'Radial velocities',candidate:'Catalog candidate',positive_control:'Known planet',negative_control:'False positive'};
 export const fmt=(n:number)=>n.toLocaleString('en-US');
 export function describe(t:ScientificTarget) {
+  if(t.kind==='sky_region') return "Search publicly archived observations within "+t.radius_deg+" degrees of the ICRS center. Record the coordinates and association of each measured source.";
+  if(t.kind==='sky_position') return "Inventory public observations at the ICRS position. Identify the source before interpreting any signal.";
   if(t.kind==='blind_field') return 'Search the calibrated image sequence for changing sources in this detector tile. Extract light curves at the measured positions.';
   if(t.kind==='radial_velocity'){
     const n=t.rv_measurements??t.n??t.observation_count, span=t.baseline_days??t.span_days;
@@ -39,5 +41,14 @@ export function describe(t:ScientificTarget) {
 export function safeSource(raw?:string) {
   if(!raw) return undefined;
   if(raw.startsWith('/')&&!raw.startsWith('//')&&!raw.includes('\\')) return raw;
-  try { const u=new URL(raw);return u.protocol==='https:'?u.href:undefined; } catch {return undefined;}
+  try { const u=new URL(raw);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:undefined; } catch {return undefined;}
+}
+
+export function publicReport(value: unknown): string | undefined {
+  if (typeof value!=="string" || !value.startsWith("/research/") || /[\\\x00-\x1f]/.test(value)) return;
+  try {
+    const url=new URL(value,"https://atlas.invalid");
+    if (url.origin==="https://atlas.invalid" && url.pathname.startsWith("/research/") && !/(?:\.\.|[\\?#])/.test(decodeURIComponent(url.pathname)))
+      return url.pathname + url.search + url.hash;
+  } catch {}
 }

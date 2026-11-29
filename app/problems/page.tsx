@@ -12,7 +12,7 @@ export default async function CatalogPage({searchParams}:{searchParams:Query}) {
   const programs:Program[]=await readDesk("programs");
   const src=get("mission")||get("source");
   const mission=programs.find(p=>p.key===src||p.mission===src)?.mission||"";
-  const kind=["blind","blind_field","radial_velocity"].includes(get("kind"))?get("kind"):"";
+  const kind=["blind","blind_field","radial_velocity","sky_position","sky_region"].includes(get("kind"))?get("kind"):"";
   const page=await readDesk("targets",{limit:30,page:1,q:get("q"),mission,kind,collection:"discovery"});
   return <main className="wrap"><div className="section-head"><h1>Research assignments</h1></div>
     <Search sources={programs} initial={page} initialSource={mission} initialKind={kind} initialQuery={get("q")}/>

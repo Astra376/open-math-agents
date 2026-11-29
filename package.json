@@ -13,8 +13,8 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
     "data:refresh": "python3 scripts/discovery/refresh.py && python3 scripts/install-survey.py scripts/discovery/public/discovery && python3 scripts/pack-survey.py public/discovery",
-    "prebuild": "python3 scripts/restore-release.py",
-    "predev": "python3 scripts/restore-release.py",
+    "prebuild": "python3 scripts/restore-release.py && python3 scripts/package-science-client.py",
+    "predev": "python3 scripts/restore-release.py && python3 scripts/package-science-client.py",
     "db:local": "node scripts/local-migrations.mjs"
   },
   "dependencies": {

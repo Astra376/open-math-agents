@@ -71,6 +71,34 @@
       "when": 1795949224588,
       "tag": "0009_velocity_searches",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795949224589,
+      "tag": "0010_full_history_manifests",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795949224590,
+      "tag": "0011_observation_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795949224591,
+      "tag": "0012_verified_observations",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1795949224592,
+      "tag": "0013_world_inventory_scope",
+      "breakpoints": true
     }
   ]
 }

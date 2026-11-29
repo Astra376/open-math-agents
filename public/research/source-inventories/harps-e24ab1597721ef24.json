@@ -1,0 +1,2954 @@
+{
+  "target_id": "harps-e24ab1597721ef24",
+  "target": "51 Peg",
+  "run_id": "public-evidence-51d838c3c84df228e1d360",
+  "recorded_at": "2026-11-29T12:03:08+00:00",
+  "source_file_sha256": "ce0199932f0791f1cd47e405d8b778918395c86e6daef497b0d3aa4c5590d641",
+  "scope": "Exact SIMBAD name aliases, NASA Planetary Systems references, DataCite datasets, supported VizieR tables and Zenodo file inventories. Position-only candidates and publication metadata require further vetting.",
+  "worldwide_inventory": {
+    "observations": [
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...646..505B/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/2006ApJ...646..505B/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Butler et al. 2006"
+      },
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...710A.345C/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/2026A&A...710A.345C/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Cont et al. 2026"
+      },
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/2015A&A...576A.134M/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/2015A&A...576A.134M/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Martins et al. 2015"
+      },
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/1995Natur.378..355M/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/1995Natur.378..355M/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Mayor & Queloz 1995"
+      },
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/2004A&A...414..351N/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/2004A&A...414..351N/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Naef et al. 2004"
+      },
+      {
+        "provider": "NASA Exoplanet Archive",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021ApJS..255....8R/abstract",
+        "provenance_url": "https://ui.adsabs.harvard.edu/abs/2021ApJS..255....8R/abstract",
+        "identity": {
+          "basis": "identifier",
+          "value": "host_reference · 51 Peg"
+        },
+        "note": "Rosenthal et al. 2021"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/576/A134",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/576/A134",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "Radial velocities of 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/153/138",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/153/138",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "Radial velocity curve of 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/646/505",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/646/505",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_reference · 51 Peg"
+        },
+        "note": "Catalog of nearby exoplanets"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cda.cfa.harvard.edu/chaser/?obsid=10825",
+        "provenance_url": "https://cda.cfa.harvard.edu/chaser/?obsid=10825",
+        "identity": {
+          "basis": "unresolved",
+          "value": "target_in_description · 51 Peg"
+        },
+        "note": "Chandra X-ray Observatory ObsId 10825"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cda.cfa.harvard.edu/chaser/?obsid=10826",
+        "provenance_url": "https://cda.cfa.harvard.edu/chaser/?obsid=10826",
+        "identity": {
+          "basis": "unresolved",
+          "value": "target_in_description · 51 Peg"
+        },
+        "note": "Chandra X-ray Observatory ObsId 10826"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/646/A159",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/646/A159",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "Radial velocity measurements of 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://doi.org/10.17909/emgj-gq45",
+        "provenance_url": "https://doi.org/10.17909/emgj-gq45",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "TESS asteroseismology of 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.8381444",
+        "provenance_url": "https://zenodo.org/doi/10.5281/zenodo.8381444",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "LBT/PEPSI Spectropolarimetry of the Exoplanet Host Star 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.8381443",
+        "provenance_url": "https://zenodo.org/doi/10.5281/zenodo.8381443",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "LBT/PEPSI Spectropolarimetry of the Exoplanet Host Star 51 Peg"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://www.datacommons.psu.edu/commonswizard/MetadataDisplay.aspx?Dataset=6419",
+        "provenance_url": "https://www.datacommons.psu.edu/commonswizard/MetadataDisplay.aspx?Dataset=6419",
+        "identity": {
+          "basis": "unresolved",
+          "value": "target_in_description · 51 Peg"
+        },
+        "note": "Assessing the Hallmarks of Migration and In Situ Formation in Multi-Exoplanet Systems"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://doi.org/10.17909/fsvy-a614",
+        "provenance_url": "https://doi.org/10.17909/fsvy-a614",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "51 Peg TESS 120-sec data"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://dace.unige.ch/openData/?record=10.82180/dace-gaia-ohp",
+        "provenance_url": "https://dace.unige.ch/openData/?record=10.82180/dace-gaia-ohp",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "Dataset of the Gaia Splinter Session of the 51 Peg b, 30th anniversary - Cool giant planets and their system - conference at OHP (Oct 6-10, 2025)"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.17565919",
+        "provenance_url": "https://zenodo.org/doi/10.5281/zenodo.17565919",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "CRIRES+ spectroscopy observations of 51 Peg b"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://zenodo.org/doi/10.5281/zenodo.17565920",
+        "provenance_url": "https://zenodo.org/doi/10.5281/zenodo.17565920",
+        "identity": {
+          "basis": "identifier",
+          "value": "target_in_title · 51 Peg"
+        },
+        "note": "CRIRES+ spectroscopy observations of 51 Peg b"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_reference · 51 Peg"
+        },
+        "note": "ELODIE survey for northern extrasolar planets III"
+      },
+      {
+        "provider": "DataCite",
+        "origin_id": null,
+        "classification": "catalog",
+        "status": "found",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_reference · 51 Peg"
+        },
+        "note": "The California Legacy Survey. I. Planet catalog"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/576/A134/51pegrv",
+        "classification": "radial_velocity",
+        "status": "needs_reduction",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F576%2FA134%2F51pegrv&-out.all=&-out.max=unlimited",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/576/A134",
+        "identity": {
+          "basis": "identifier",
+          "value": "single_target_publication · 51 Peg"
+        },
+        "note": "List of radial velocities for the observations of star 51 Peg collected under ESO program 091.C-0271. 90 finite measurement rows. Time column(s): JD; value column(s): RV. The source digest verifies acquired bytes; orbital fitting and deduplication between published releases are still required.",
+        "sha256": "3060ba8dd020feaa8eb80d782c56c61c5c26759136f3ac38ae1a413068f5b26f"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/AJ/153/138/table1",
+        "classification": "radial_velocity",
+        "status": "needs_reduction",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FAJ%2F153%2F138%2Ftable1&-out.all=&-out.max=unlimited",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/153/138",
+        "identity": {
+          "basis": "identifier",
+          "value": "single_target_publication · 51 Peg"
+        },
+        "note": "Stellar radial velocity measurements of 51 Peg from multiple observatories. 639 finite measurement rows. Time column(s): BJD; value column(s): RV. The source digest verifies acquired bytes; orbital fitting and deduplication between published releases are still required.",
+        "sha256": "3c581c18b6ebc32aa652b8144575d56fdba422d1810ae8cb5cd66db16dd90344"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/646/A159/table1",
+        "classification": "radial_velocity",
+        "status": "needs_reduction",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F646%2FA159%2Ftable1&-out.all=&-out.max=unlimited",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/646/A159",
+        "identity": {
+          "basis": "identifier",
+          "value": "single_target_publication · 51 Peg"
+        },
+        "note": "Stellar radial velocity measurements of 51 Peg from multiple observatories. 1259 finite measurement rows. Time column(s): BJD; value column(s): RV, RVr. The source digest verifies acquired bytes; orbital fitting and deduplication between published releases are still required.",
+        "sha256": "4b2a6556e0f346a765e244725935ae429a21d23b093948d154ab3790911ad8a7"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221119.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221119.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221121.020.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221121.020.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/s1s.tab/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/s1s.tab/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "s1s.tab"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221119.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221119.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221201.023.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221201.023.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221123.022.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221123.022.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221127.021.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221127.021.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221118.013.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221118.013.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221130.006.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221130.006.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221126.016.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221126.016.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zv/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.zv/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.zv"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221121.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221121.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221122.022.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221122.022.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.q/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221122.011.dxs.q/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221122.011.dxs.q"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221124.006.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221124.006.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221201.006.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221201.006.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.u/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221118.013.dxs.u/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221118.013.dxs.u"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221127.007.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221127.007.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221126.006.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221126.006.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.v/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221124.012.dxs.v/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221124.012.dxs.v"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221203.005.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221203.005.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.i/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221203.021.dxs.i/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221203.021.dxs.i"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221128.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221128.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zu/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221128.025.dxs.zu/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221128.025.dxs.zu"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsib.20221123.011.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsib.20221123.011.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zq/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/8381444/files/pepsir.20221130.012.dxs.zq/content",
+        "provenance_url": "https://zenodo.org/records/8381444",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "pepsir.20221130.012.dxs.zq"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/17565920/files/51Peg_AO.pickle/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/17565920/files/51Peg_AO.pickle/content",
+        "provenance_url": "https://zenodo.org/records/17565920",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "51Peg_AO.pickle"
+      },
+      {
+        "provider": "Zenodo",
+        "origin_id": "https://zenodo.org/api/records/17565920/files/51Peg_noAO.pickle/content",
+        "classification": "spectrum",
+        "status": "needs_reduction",
+        "url": "https://zenodo.org/api/records/17565920/files/51Peg_noAO.pickle/content",
+        "provenance_url": "https://zenodo.org/records/17565920",
+        "identity": {
+          "basis": "unresolved",
+          "value": "dataset_reference · 51 Peg; dataset association does not establish the identity of each spectrum."
+        },
+        "note": "51Peg_noAO.pickle"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table1",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 9826"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table2",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 74156"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table3",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 75732"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table4",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 95128"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table5",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 117176"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table6",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 145675"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table7",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 187123"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table8",
+        "classification": "catalog",
+        "status": "ambiguous",
+        "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "unresolved",
+          "value": "publication_only · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 209458"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/A+A/414/351/table9",
+        "classification": "radial_velocity",
+        "status": "needs_reduction",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F414%2F351%2Ftable9&-out.all=&-out.max=unlimited",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/414/351",
+        "identity": {
+          "basis": "identifier",
+          "value": "single_target_publication · 51 Peg"
+        },
+        "note": "Radial velocity measurements for HD 217014. 153 finite measurement rows. Time column(s): BJD; value column(s): RV. The source digest verifies acquired bytes; orbital fitting and deduplication between published releases are still required.",
+        "sha256": "d5f162318403bbbfad191f7c9cb0a263d718f707cd9da71845567a908ae32f6f"
+      },
+      {
+        "provider": "CDS VizieR",
+        "origin_id": "J/ApJS/255/8/table6",
+        "classification": "radial_velocity",
+        "status": "needs_reduction",
+        "url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.all=&-out.max=unlimited&CPS=%3D217014",
+        "provenance_url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+        "identity": {
+          "basis": "identifier",
+          "value": "catalogue_crosswalk · 51 Peg"
+        },
+        "note": "Radial velocity data. 697 finite measurement rows. Time column(s): BJD; value column(s): RVel. The source digest verifies acquired bytes; orbital fitting and deduplication between published releases are still required.",
+        "sha256": "40b7e8447b1ffa014d125294a9d7183cd931204c40fdeb1ea3defa37c3034a70"
+      }
+    ],
+    "query_reports": [
+      {
+        "provider": "SIMBAD identity",
+        "query_url": "https://simbad.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+b.oid%2Cb.main_id%2Cb.ra%2Cb.dec+FROM+basic+AS+b+JOIN+ident+AS+i+ON+b.oid%3Di.oidref+WHERE+i.id%3D%2751+Peg%27",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:19+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 74 bytes, SHA-256 d233f84ef32793ce53af9f4a9e0246f5d2c8964cf8e64db578b61695f4cf8262. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "SIMBAD identity",
+        "query_url": "https://simbad.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+300+id+FROM+ident+WHERE+oidref%3D1472090+ORDER+BY+id",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:23+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 712 bytes, SHA-256 2c2de940666c78b2971e55d1e26333107f7e27d7f9f81d466f26ab58728ccb55. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "NASA Exoplanet Archive references",
+        "query_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+DISTINCT+TOP+300+pl_refname+FROM+ps+WHERE+%28hostname+IN+%28%2751+Peg%27%2C%272MASS+J22572795%2B2046077%27%2C%27GJ+882%27%2C%27HD+217014%27%2C%27HIP+113357%27%2C%27LTT+16750%27%2C%27TIC+139298196%27%29+OR+hd_name+IN+%28%2751+Peg%27%2C%272MASS+J22572795%2B2046077%27%2C%27GJ+882%27%2C%27HD+217014%27%2C%27HIP+113357%27%2C%27LTT+16750%27%2C%27TIC+139298196%27%29+OR+hip_name+IN+%28%2751+Peg%27%2C%272MASS+J22572795%2B2046077%27%2C%27GJ+882%27%2C%27HD+217014%27%2C%27HIP+113357%27%2C%27LTT+16750%27%2C%27TIC+139298196%27%29+OR+tic_id+IN+%28%2751+Peg%27%2C%272MASS+J22572795%2B2046077%27%2C%27GJ+882%27%2C%27HD+217014%27%2C%27HIP+113357%27%2C%27LTT+16750%27%2C%27TIC+139298196%27%29%29+AND+pl_refname+IS+NOT+NULL+ORDER+BY+pl_refname",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:28+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 816 bytes, SHA-256 5ff06b8e115adde30c754be614ab01c64513cd7992b258e371a2c9c127558c9b. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "DataCite",
+        "query_url": "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADataset+AND+%28%28titles.title%3A%2251+Peg%22+OR+descriptions.description%3A%2251+Peg%22+OR+subjects.subject%3A%2251+Peg%22%29+OR+%28titles.title%3A%222MASS+J22572795%2B2046077%22+OR+descriptions.description%3A%222MASS+J22572795%2B2046077%22+OR+subjects.subject%3A%222MASS+J22572795%2B2046077%22%29+OR+%28titles.title%3A%22GJ+882%22+OR+descriptions.description%3A%22GJ+882%22+OR+subjects.subject%3A%22GJ+882%22%29+OR+%28titles.title%3A%22HD+217014%22+OR+descriptions.description%3A%22HD+217014%22+OR+subjects.subject%3A%22HD+217014%22%29+OR+%28titles.title%3A%22HIP+113357%22+OR+descriptions.description%3A%22HIP+113357%22+OR+subjects.subject%3A%22HIP+113357%22%29+OR+%28titles.title%3A%22LTT+16750%22+OR+descriptions.description%3A%22LTT+16750%22+OR+subjects.subject%3A%22LTT+16750%22%29+OR+%28titles.title%3A%22TIC+139298196%22+OR+descriptions.description%3A%22TIC+139298196%22+OR+subjects.subject%3A%22TIC+139298196%22%29+OR+relatedIdentifiers.relatedIdentifier%3A%222006ApJ...646..505B%22%29&page%5Bsize%5D=100&page%5Bcursor%5D=1&detail=true",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:32+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 239719 bytes, SHA-256 99cf95aefb7d4198fd109008357b3412f11b94144c2dab22b0f26b718940ca63. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "DataCite",
+        "query_url": "https://api.datacite.org/dois?query=types.resourceTypeGeneral%3ADataset+AND+%28relatedIdentifiers.relatedIdentifier%3A%222026A%26A...710A.345C%22+OR+relatedIdentifiers.relatedIdentifier%3A%222015A%26A...576A.134M%22+OR+relatedIdentifiers.relatedIdentifier%3A%221995Natur.378..355M%22+OR+relatedIdentifiers.relatedIdentifier%3A%222004A%26A...414..351N%22+OR+relatedIdentifiers.relatedIdentifier%3A%222021ApJS..255....8R%22%29&page%5Bsize%5D=100&page%5Bcursor%5D=1&detail=true",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:36+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 40431 bytes, SHA-256 4a5f59f51d2aa111a3270387066721352b0909190729ea192caa9158505e628d. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/576/A134",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F576%2FA134&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:39+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 3636 bytes, SHA-256 f93830a3716d467ff4c8b87a5b3308090c02fc16e9f3402ba09a79fc89708f27. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/576/A134",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F576%2FA134%2F51pegrv&-out.all=&-out.max=unlimited",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:44+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 9544 bytes, SHA-256 3060ba8dd020feaa8eb80d782c56c61c5c26759136f3ac38ae1a413068f5b26f. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/AJ/153/138",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FAJ%2F153%2F138&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:39+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 3981 bytes, SHA-256 b61b39cc6c9e0a17ddbf78d198620ac74a9b7a4b820a4a093a858df04a84d206. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/AJ/153/138",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FAJ%2F153%2F138%2Ftable1&-out.all=&-out.max=unlimited",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:44+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 61713 bytes, SHA-256 3c581c18b6ebc32aa652b8144575d56fdba422d1810ae8cb5cd66db16dd90344. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJ/646/505",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJ%2F646%2F505&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:39+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 18798 bytes, SHA-256 c225ddf4b5143a924234731e68f0cb8b32a36354a0bc3c8e7fa215500df757b5. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/646/A159",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F646%2FA159&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:39+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4396 bytes, SHA-256 e529a1d381cf345e5dca968f91647dd5e3dacec8a106e0bdfd1e51914ea6ee8c. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/646/A159",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F646%2FA159%2Ftable1&-out.all=&-out.max=unlimited",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:44+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 118836 bytes, SHA-256 4b2a6556e0f346a765e244725935ae429a21d23b093948d154ab3790911ad8a7. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 8381444",
+        "query_url": "https://zenodo.org/api/records/8381444",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:40+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 46821 bytes, SHA-256 560558db2f9b7fed0604c61b3b4b5efa5712d93fe3a9b07f6243185f4472c168. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 8381444",
+        "query_url": "https://zenodo.org/api/records/8381444/files",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:45+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 119187 bytes, SHA-256 ebb2ac63193c597d34d8f010b071f4a094664bc623cf81920c87811bb14196c8. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 8381443",
+        "query_url": "https://zenodo.org/api/records/8381443",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:48+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 46821 bytes, SHA-256 560558db2f9b7fed0604c61b3b4b5efa5712d93fe3a9b07f6243185f4472c168. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 8381443",
+        "query_url": "https://zenodo.org/api/records/8381444/files",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:45+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 119187 bytes, SHA-256 ebb2ac63193c597d34d8f010b071f4a094664bc623cf81920c87811bb14196c8. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 17565919",
+        "query_url": "https://zenodo.org/api/records/17565919",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:48+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 7598 bytes, SHA-256 f9138340767ca09554524444b5a7e14bcf9b71b68a97b7f2a2d3cee29dfc5845. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 17565919",
+        "query_url": "https://zenodo.org/api/records/17565920/files",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:51+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 1492 bytes, SHA-256 6b4faec0c521e460cf7a9ae871db4e3f1309bc2fea8b0d8234681fb37668f22e. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 17565920",
+        "query_url": "https://zenodo.org/api/records/17565920",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:47+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 7598 bytes, SHA-256 f9138340767ca09554524444b5a7e14bcf9b71b68a97b7f2a2d3cee29dfc5845. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "Zenodo 17565920",
+        "query_url": "https://zenodo.org/api/records/17565920/files",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:51+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 1492 bytes, SHA-256 6b4faec0c521e460cf7a9ae871db4e3f1309bc2fea8b0d8234681fb37668f22e. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/414/351",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F414%2F351&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:50+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 14232 bytes, SHA-256 e24d6fdc89a2d54834a6ae1fedb022ce312a1c3c5fc4fbe37423a84cf47f01df. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/A+A/414/351",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FA%2BA%2F414%2F351%2Ftable9&-out.all=&-out.max=unlimited",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:00:54+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 14620 bytes, SHA-256 d5f162318403bbbfad191f7c9cb0a263d718f707cd9da71845567a908ae32f6f. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8&-out.max=0&-out.all=&-meta=huD",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:32+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 36987 bytes, SHA-256 ae7ce8ba6911b8ca44c020cfd5cc879da65b370386642a913e46607f2d52e7c1. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Ftable2&-out.all=&-out.max=unlimited&-c=344.36658536+%2B20.76883251&-c.rs=3",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:36+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 8878 bytes, SHA-256 59c3917c85d0dfd330099d9f643f5eeaf031f6c8bb24c095d412440ce8d899fa. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Ftable6&-out.all=&-out.max=unlimited&CPS=%3D217014",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:40+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 108058 bytes, SHA-256 40b7e8447b1ffa014d125294a9d7183cd931204c40fdeb1ea3defa37c3034a70. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3D51+Peg",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:44+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4100 bytes, SHA-256 966bd3226119c7fab6ba1d82d554b4becb30176b7b20e8b7ca29e46f6ab3758d. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3D2MASS+J22572795%2B2046077",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:48+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4119 bytes, SHA-256 b28f2cc567d36ba2e3c5f09a566c1762e3a4539cf508b95c672f5181d5c0a155. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3DGJ+882",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:52+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4100 bytes, SHA-256 fdfc963e1602de7eea269dacdcc31152fda8c3c0014bb17b0b334dd8d5d39890. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3DHD+217014",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:02:57+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4103 bytes, SHA-256 f171f488ff438c4e361d590406008f792f2c8e98df62893eabe582031af60d5d. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3DHIP+113357",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:03:01+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4104 bytes, SHA-256 803be184be8db6759a6dd548142636f3a19f3b1c5885391cd0f754e5eb7c428a. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3DLTT+16750",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:03:05+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4103 bytes, SHA-256 4aca622a462570ad658bccf8458b7a3a91beac547bcd928621771daafe1595b0. The response is one page or metadata query within the named-target publication search."
+      },
+      {
+        "provider": "CDS VizieR J/ApJS/255/8",
+        "query_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FApJS%2F255%2F8%2Fapf50&-out.all=&-out.max=unlimited&Name=%3DTIC+139298196",
+        "status": "complete",
+        "checked_at": "2026-11-29T12:03:08+00:00",
+        "row_count": null,
+        "detail": "Archive response retrieved; 4107 bytes, SHA-256 54e2d3388007ee66db71763b483e59e181308f0cdddb190696be8d5316b97944. The response is one page or metadata query within the named-target publication search."
+      }
+    ],
+    "enabled": false
+  }
+}

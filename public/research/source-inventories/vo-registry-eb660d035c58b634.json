@@ -1,0 +1,1267 @@
+{
+  "schema": "open-exoplanet-agents.vo-inventory-check.v1",
+  "generated_at_utc": "2026-11-29T12:17:30+00:00",
+  "scope_note": "Position-overlap archive metadata. Unavailable, unsupported and unqueried services remain visible. Field overlap does not establish a stellar association. No measurements were analyzed by this check.",
+  "registry_scan": {
+    "checked_through_utc": "2026-11-29T12:16:42+00:00",
+    "scope": {
+      "ra": 26.017,
+      "dec": -15.938,
+      "radius_arcsec": 8.0,
+      "start_mjd": null,
+      "end_mjd": null,
+      "product_types": [],
+      "expand_datalinks": false,
+      "protocol": "RegTAP / ObsCore / DataLink",
+      "match": "spatial overlap",
+      "hosting": "publicly exposed metadata; access rights are recorded per observation",
+      "service_selection": "all registered TAP endpoints, including endpoints without a declared ObsCore model"
+    },
+    "status": "partial",
+    "service_counts": {
+      "complete": 8,
+      "partial": 24,
+      "unavailable": 27,
+      "unsupported": 19,
+      "pending": 76
+    },
+    "returned_rows": 10,
+    "requested_budgets": {
+      "max_rows_per_service": 2,
+      "max_seconds": 110.0
+    },
+    "registered_services": 154,
+    "declared_obscore_services": 0,
+    "registry_endpoint": "https://registry.euro-vo.org/regtap/tap",
+    "registry_status": "complete",
+    "registry_timestamp": "2026-11-29T12:15:18+00:00",
+    "registry_page_queries": [
+      "https://registry.euro-vo.org/regtap/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=51&QUERY=SELECT+DISTINCT+TOP+51+i.access_url+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+WHERE+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Ftap%25%27+AND+i.access_url+IS+NOT+NULL+ORDER+BY+i.access_url",
+      "https://registry.euro-vo.org/regtap/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=51&QUERY=SELECT+DISTINCT+TOP+51+i.access_url+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+WHERE+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Ftap%25%27+AND+i.access_url+IS+NOT+NULL+AND+i.access_url%3E%27https%3A%2F%2Falmascience.nao.ac.jp%2Ftap%27+ORDER+BY+i.access_url",
+      "https://registry.euro-vo.org/regtap/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=51&QUERY=SELECT+DISTINCT+TOP+51+i.access_url+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+WHERE+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Ftap%25%27+AND+i.access_url+IS+NOT+NULL+AND+i.access_url%3E%27https%3A%2F%2Fjwst.esac.esa.int%2Fserver%2Ftap%27+ORDER+BY+i.access_url",
+      "https://registry.euro-vo.org/regtap/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=51&QUERY=SELECT+DISTINCT+TOP+51+i.access_url+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+WHERE+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Ftap%25%27+AND+i.access_url+IS+NOT+NULL+AND+i.access_url%3E%27http%3A%2F%2Ftap.roe.ac.uk%2Fvsa%27+ORDER+BY+i.access_url"
+    ],
+    "services": [
+      {
+        "url": "http://193.87.1.40:8080/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://39.105.187.183:8080/tap/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "timed out"
+      },
+      {
+        "url": "http://archives.ia2.inaf.it/vo/tap/projects",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://archives.ia2.inaf.it:80/vo/tap/projects",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://arvo-registry.sci.am/tap",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "timed out"
+      },
+      {
+        "url": "http://astroweb.projects.phys.ucl.ac.uk:8000/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "timed out"
+      },
+      {
+        "url": "http://dachs.planet.fu-berlin.de/tap",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "http://dachs.sdc.leibniz-kis.de/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://dc.g-vo.org/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "timed out"
+      },
+      {
+        "url": "http://dorotka.ufa.cas.cz/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://esaskylegacy.esac.esa.int/esasky-legacy-sl-tap/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500 from esaskylegacy.esac.esa.int"
+      },
+      {
+        "url": "http://evn-vo.jive.eu/tap",
+        "status": "partial",
+        "rows": 2,
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "http://gavo.aip.de/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://ia2-tap.oats.inaf.it:8080/wgetap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: NullPointerException:"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/AKARI_DR1",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=AKARI_DR1 qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/agn",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=agn qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/catalog/asteroid_flux",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/catalog/slitless_mir_psc",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/ivoa/obscore",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/diffuse_sky_patch",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/galactic_planetary_nebulae",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/slitless_mir_spec",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/alma",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "Archive did not return the ObsCore result schema"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/bsgc/public/image",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=bsgc qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/halca",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/halca_agn",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/hds",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=hds qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/hitomi",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/irsf",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=irsf qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/irts/catalog/irts_mirs_psc_2_1",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=irts qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/irts/catalog/irts_nirs_psc_1_3",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=irts qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/kug2000",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=kug2000 qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/moircs",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=moircs qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/nobeyama",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "centers_only",
+        "error": "Service provided limited footprint geometry"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/saga",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=saga qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/sdf_v1",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=sdf_v1 qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/spcam",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "Archive did not return the ObsCore result schema"
+      },
+      {
+        "url": "http://jvo.nao.ac.jp/skynode/do/tap/sxds_v1",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: table metadata not found for db=sxds_v1 qtname=ivoa.obscore; QUERY=SELECT TOP 3 * FROM ivoa.obscore WHERE 1=INTERSECTS(s_region,CIRCLE('ICRS',26.0170000000,-15.9380000000,0.002222222222))"
+      },
+      {
+        "url": "http://machotap.asvo.nci.org.au/ncitap//tap",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: Unable to interpret query 'Unknown table \"ivoa.obscore\" ! [l.1 c.21 - l.1 c.33] Unknown column \"s_region\" ! [l.1 c.53 - l.1 c.61]'"
+      },
+      {
+        "url": "http://nadir.konkoly.hu:80/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://nova.fcaglp.unlp.edu.ar/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "timed out"
+      },
+      {
+        "url": "http://oirsa.cfa.harvard.edu:8080/tap",
+        "status": "partial",
+        "rows": 2,
+        "pages": 2,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "http://osug-vo.osug.fr:8080/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://padc-tap-rcsed.obspm.fr/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://parsec-europlanet.eu:81/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://pithia.cbk.waw.pl/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://pvol2.ehu.eus:8083/__system__/tap/run/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "HTTP 400: QUERY_STATUS ERROR: 'ascii' codec can't decode byte 0xc3 in position 19: ordinal not in range(128)"
+      },
+      {
+        "url": "http://pvol2.ehu.eus:8083/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "HTTP 400: QUERY_STATUS ERROR: 'ascii' codec can't decode byte 0xc3 in position 19: ordinal not in range(128)"
+      },
+      {
+        "url": "http://simbad.cds.unistra.fr/simbad/sim-tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "HTTP 404 from simbad.cds.unistra.fr"
+      },
+      {
+        "url": "http://tap.roe.ac.uk/osa",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: Incorrect ADQL query: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "http://tap.roe.ac.uk/ssa",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: Incorrect ADQL query: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "http://tap.roe.ac.uk/vsa",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: Incorrect ADQL query: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "http://tap.roe.ac.uk/wsa",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: Incorrect ADQL query: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "http://vespa-ae.oma.be/tap",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "http://vespa.ia2.inaf.it/tap",
+        "status": "partial",
+        "geometry": "centers_only",
+        "error": "Run time budget reached"
+      },
+      {
+        "url": "http://vo.lmd.jussieu.fr/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Cannot connect to the database server. The database library reported: could not connect to server: Connection refused Is the server running on host \"localhost\" (::1) and accepting TCP/IP connections on port 5432? could not connect to server: Connection refused Is the server running on host \"localhost\" (127.0.0.1) and accepting TCP/IP connections on port 5432?"
+      },
+      {
+        "url": "http://vo.projet.latmos.ipsl.fr/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://vogate.obs-nancay.fr/tap",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "http://voparis-tap-astro-m.obspm.fr/tap",
+        "status": "partial",
+        "rows": 2,
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "http://voparis-tap-he.obspm.fr/tap",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "http://voparis-tap-helio.obspm.fr/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://voparis-tap-maser.obspm.fr/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://voparis-tap-planeto.obspm.fr/tap",
+        "status": "unavailable",
+        "geometry": "centers_only",
+        "error": "HTTP 500: QUERY_STATUS ERROR: Field query: Could not locate table 'ivoa.obscore'"
+      },
+      {
+        "url": "http://wiggleztap.asvo.nci.org.au/ncitap//tap",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: Unable to interpret query 'Unknown table \"ivoa.obscore\" ! [l.1 c.21 - l.1 c.33] Unknown column \"s_region\" ! [l.1 c.53 - l.1 c.61]'"
+      },
+      {
+        "url": "https://almascience.eso.org/tap",
+        "status": "partial",
+        "rows": 2,
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "https://almascience.nao.ac.jp/tap",
+        "status": "partial",
+        "rows": 2,
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "https://almascience.nrao.edu/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "HTTP 503 from almascience.nrao.edu"
+      },
+      {
+        "url": "https://api.skymapper.nci.org.au/public/tap",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: QUERY_STATUS ERROR: Unable to interpret query 'Unknown table \"ivoa.obscore\" ! [l.1 c.21 - l.1 c.33] Unknown column \"s_region\" ! [l.1 c.53 - l.1 c.61]'"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jnep-pdr202107",
+        "status": "partial",
+        "geometry": "centers_only",
+        "error": "Run time budget reached"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jpas-e2dr",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jpas-edr",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr1",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr2",
+        "status": "complete",
+        "pages": 2,
+        "geometry": "footprint"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr3",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Run time budget reached"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr4",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Run time budget reached"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/minijpas-pdr201912",
+        "status": "partial",
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Run time budget reached"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/mudehar-dr1",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Invalid table reference 'ivoa.obscore' in FROM clause (at 20)"
+      },
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/mudehar-dr2",
+        "status": "pending"
+      },
+      {
+        "url": "https://archive.eso.org/tap_cat",
+        "status": "pending"
+      },
+      {
+        "url": "https://archive.eso.org/tap_obs",
+        "status": "pending"
+      },
+      {
+        "url": "https://archives.esac.esa.int/hsa/whsa-tap-server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://astro.ulb.ac.be:443/sbx/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://atoavo.atnf.csiro.au/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://casda.csiro.au/casda_vo_tools/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cda.cfa.harvard.edu/csc1tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cda.cfa.harvard.edu/csc21tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cda.cfa.harvard.edu/csc2tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cda.cfa.harvard.edu/csctap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cda.harvard.edu/cxctap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cdpp-epntap.irap.omp.eu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://cdsarc.cds.unistra.fr/saadavizier.tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://dachs.fai.kz/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://dachs.neo.s2p.esa.int/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://dachs.oca.eu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://data.csiro.au/psrdavo/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://data.xao.ac.cn/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://datacentral.org.au:443/vo/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://datalab.noirlab.edu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://eas.esac.esa.int/tap-server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://emds.esac.esa.int/service/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://epntap.climso.ovgso.fr/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://gaia.aip.de/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://gaia.ari.uni-heidelberg.de/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://gea.esac.esa.int/tap-server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://hreda.esac.esa.int/hreda-sl-tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://hst.esac.esa.int/tap-server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://idoc-dachs.ias.u-psud.fr/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://irsa.ipac.caltech.edu/TAP",
+        "status": "pending"
+      },
+      {
+        "url": "https://irsa.ipac.caltech.edu/simulated/TAP",
+        "status": "pending"
+      },
+      {
+        "url": "https://isla.esac.esa.int/tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://jwst.esac.esa.int/server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://koa.ipac.caltech.edu/TAP",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/3dhst",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/candels",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/classy",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/gaiadr3",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/goods",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/hsc",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/missionmast",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr1",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/ps1dr2",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/registry",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/skymapperdr4",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/tic",
+        "status": "pending"
+      },
+      {
+        "url": "https://mast.stsci.edu/vo-tap/api/v0.1/ullyses",
+        "status": "pending"
+      },
+      {
+        "url": "https://mercatorvo.ster.kuleuven.be/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://musewide.aip.de/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://ned.ipac.caltech.edu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://nida.esac.esa.int/nida-sl-tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://nxsa.esac.esa.int/tap-server/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://psa.esa.int/psa-tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://registry.euro-vo.org/eurovo/regtap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://registry.euro-vo.org/regtap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://skvo.science.upjs.sk/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://sky.esa.int/esasky-tap/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://solar-dachs.oca.eu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://tools.ssdc.asi.it/TAPSSDC/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://userquery.linea.org.br/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://vo-pds-ppi.igpp.ucla.edu/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://vo-tap.oma.be/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://vo.astron.nl/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://vo.km3net.de/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://vo.lam.fr/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://ws-uv.canfar.net/youcat",
+        "status": "pending"
+      },
+      {
+        "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+        "status": "pending"
+      },
+      {
+        "url": "https://www.lamost.org/dr10/v2.0/voservice/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://www.lamost.org/dr11/v2.0/voservice/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://www.lamost.org/dr12/v2.0/voservice/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://www.plate-archive.org/tap",
+        "status": "pending"
+      },
+      {
+        "url": "https://xcatdb.unistra.fr/xtapdb",
+        "status": "pending"
+      }
+    ]
+  },
+  "registry_resume": {
+    "checked_through_utc": "2026-11-29T12:17:30+00:00",
+    "scope": {
+      "ra": 26.017,
+      "dec": -15.938,
+      "radius_arcsec": 8.0,
+      "start_mjd": null,
+      "end_mjd": null,
+      "product_types": [],
+      "expand_datalinks": false,
+      "protocol": "RegTAP / ObsCore / DataLink",
+      "match": "spatial overlap",
+      "hosting": "publicly exposed metadata; access rights are recorded per observation",
+      "service_selection": "all registered TAP endpoints, including endpoints without a declared ObsCore model"
+    },
+    "status": "partial",
+    "service_counts": {
+      "complete": 8,
+      "partial": 26,
+      "unavailable": 29,
+      "unsupported": 21,
+      "pending": 70
+    },
+    "returned_rows": 12,
+    "requested_budgets": {
+      "max_services": 6,
+      "max_rows_per_service": 2,
+      "max_seconds": 31.0
+    },
+    "changed_services": [
+      {
+        "url": "https://archive.cefca.es/catalogues/vo/tap/mudehar-dr2",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "QUERY_STATUS ERROR: Invalid table reference 'ivoa.obscore' in FROM clause (at 20)"
+      },
+      {
+        "url": "https://archive.eso.org/tap_cat",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "https://archive.eso.org/tap_obs",
+        "status": "partial",
+        "rows": 2,
+        "pages": 1,
+        "geometry": "footprint",
+        "error": "Per-run row budget reached"
+      },
+      {
+        "url": "https://archives.esac.esa.int/hsa/whsa-tap-server/tap",
+        "status": "unavailable",
+        "geometry": "footprint",
+        "error": "HTTP 503 from archives.esac.esa.int"
+      },
+      {
+        "url": "https://astro.ulb.ac.be:443/sbx/tap",
+        "status": "unsupported",
+        "geometry": "footprint",
+        "error": "Archive reports no ivoa.obscore table: HTTP 400: QUERY_STATUS ERROR: Incorrect ADQL query: 2 unresolved identifiers: obscore [l.1 c.21 - l.1 c.33], s_region [l.1 c.53 - l.1 c.61]! - Unknown table \"ivoa.obscore\" ! - Unknown column \"s_region\" !"
+      },
+      {
+        "url": "https://atoavo.atnf.csiro.au/tap",
+        "status": "partial",
+        "geometry": "centers_only",
+        "error": "Run time budget reached"
+      }
+    ],
+    "registry_cache_hit": true
+  },
+  "fixed_endpoint_resume": [
+    {
+      "checked_through_utc": "2026-11-29T12:08:35+00:00",
+      "scope": {
+        "ra": 26.017,
+        "dec": -15.938,
+        "radius_arcsec": 8.0,
+        "start_mjd": null,
+        "end_mjd": null,
+        "product_types": [],
+        "expand_datalinks": true,
+        "protocol": "RegTAP / ObsCore / DataLink",
+        "match": "spatial overlap",
+        "hosting": "publicly exposed metadata; access rights are recorded per observation",
+        "service_selection": "explicit endpoints"
+      },
+      "status": "partial",
+      "service_counts": {
+        "complete": 0,
+        "partial": 2,
+        "unavailable": 2,
+        "unsupported": 0,
+        "pending": 0
+      },
+      "returned_rows": 4,
+      "requested_budgets": {
+        "max_rows_per_service": 2
+      },
+      "services": [
+        {
+          "url": "https://archive.eso.org/tap_obs",
+          "status": "partial",
+          "rows": 2,
+          "pages": 1,
+          "geometry": "footprint",
+          "error": "Per-run row budget reached"
+        },
+        {
+          "url": "https://dc.g-vo.org/tap",
+          "status": "unavailable",
+          "geometry": "centers_only",
+          "error": "The read operation timed out"
+        },
+        {
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+          "status": "unavailable",
+          "geometry": "centers_only",
+          "error": "HTTP 400: QUERY_STATUS ERROR: Exception translating ADQL: Unexpected issue translating non-geometry section of WHERE constraints: null"
+        },
+        {
+          "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+          "status": "partial",
+          "rows": 2,
+          "pages": 1,
+          "geometry": "footprint",
+          "error": "Per-run row budget reached"
+        }
+      ]
+    },
+    {
+      "checked_through_utc": "2026-11-29T12:15:12+00:00",
+      "scope": {
+        "ra": 26.017,
+        "dec": -15.938,
+        "radius_arcsec": 8.0,
+        "start_mjd": null,
+        "end_mjd": null,
+        "product_types": [],
+        "expand_datalinks": true,
+        "protocol": "RegTAP / ObsCore / DataLink",
+        "match": "spatial overlap",
+        "hosting": "publicly exposed metadata; access rights are recorded per observation",
+        "service_selection": "explicit endpoints"
+      },
+      "status": "partial",
+      "service_counts": {
+        "complete": 0,
+        "partial": 3,
+        "unavailable": 1,
+        "unsupported": 0,
+        "pending": 0
+      },
+      "returned_rows": 14,
+      "requested_budgets": {
+        "max_rows_per_service": 4
+      },
+      "services": [
+        {
+          "url": "https://archive.eso.org/tap_obs",
+          "status": "partial",
+          "rows": 4,
+          "pages": 2,
+          "geometry": "footprint",
+          "error": "Per-run row budget reached"
+        },
+        {
+          "url": "https://dc.g-vo.org/tap",
+          "status": "unavailable",
+          "geometry": "centers_only",
+          "error": "The read operation timed out"
+        },
+        {
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+          "status": "partial",
+          "rows": 4,
+          "pages": 1,
+          "geometry": "centers_only",
+          "error": "Per-run row budget reached"
+        },
+        {
+          "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+          "status": "partial",
+          "rows": 6,
+          "pages": 2,
+          "geometry": "footprint",
+          "error": "Per-run row budget reached"
+        }
+      ]
+    }
+  ],
+  "fixed_endpoint_examples": [
+    {
+      "publisher_did": "ivo://eso.org/ID?ADP.2014-09-16T11:03:37.057",
+      "access_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:37.057",
+      "facility": "ESO-3.6",
+      "instrument": "HARPS",
+      "dataproduct_type": "spectrum",
+      "time_min_mjd": 54099.14344437,
+      "time_max_mjd": 54099.14356011,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://archive.eso.org/tap_obs",
+      "resolved_links": 9
+    },
+    {
+      "publisher_did": "ivo://eso.org/ID?ADP.2014-09-16T11:03:34.617",
+      "access_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:34.617",
+      "facility": "ESO-3.6",
+      "instrument": "HARPS",
+      "dataproduct_type": "spectrum",
+      "time_min_mjd": 54099.10986811,
+      "time_max_mjd": 54099.10998385,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://archive.eso.org/tap_obs",
+      "resolved_links": 9
+    },
+    {
+      "publisher_did": "ivo://eso.org/ID?ADP.2014-09-16T11:03:34.127",
+      "access_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:34.127",
+      "facility": "ESO-3.6",
+      "instrument": "HARPS",
+      "dataproduct_type": "spectrum",
+      "time_min_mjd": 54099.11224069,
+      "time_max_mjd": 54099.11235646,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://archive.eso.org/tap_obs",
+      "resolved_links": 9
+    },
+    {
+      "publisher_did": "ivo://eso.org/ID?ADP.2014-09-16T11:03:32.990",
+      "access_url": "https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2014-09-16T11:03:32.990",
+      "facility": "ESO-3.6",
+      "instrument": "HARPS",
+      "dataproduct_type": "spectrum",
+      "time_min_mjd": 54099.10417348,
+      "time_max_mjd": 54099.10428921,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://archive.eso.org/tap_obs",
+      "resolved_links": 9
+    },
+    {
+      "publisher_did": "ivo://archive.stsci.edu/HLA?HST_7835_07_NIC_NIC2_F180M",
+      "access_url": "https://hla.stsci.edu/cgi-bin/getdata.cgi?dataset=HST_7835_07_NIC_NIC2_F180M_drz.fits",
+      "facility": null,
+      "instrument": "NICMOS/NIC2",
+      "dataproduct_type": "image",
+      "time_min_mjd": 51042.55756,
+      "time_max_mjd": 51042.57478,
+      "datalink_status": "not_applicable",
+      "data_rights": "unknown",
+      "service_url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+      "resolved_links": 0
+    },
+    {
+      "publisher_did": "ivo://archive.stsci.edu/HLA?HST_7835_07_NIC_NIC2_F165M",
+      "access_url": "https://hla.stsci.edu/cgi-bin/getdata.cgi?dataset=HST_7835_07_NIC_NIC2_F165M_drz.fits",
+      "facility": null,
+      "instrument": "NICMOS/NIC2",
+      "dataproduct_type": "image",
+      "time_min_mjd": 51042.55955,
+      "time_max_mjd": 51042.57677,
+      "datalink_status": "not_applicable",
+      "data_rights": "unknown",
+      "service_url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+      "resolved_links": 0
+    },
+    {
+      "publisher_did": "ivo://archive.stsci.edu/HLA?HST_7835_07_NIC_NIC2_F165M",
+      "access_url": "https://hla.stsci.edu/cgi-bin/preview.cgi?dataset=HST_7835_07_NIC_NIC2_F165M",
+      "facility": null,
+      "instrument": "NICMOS/NIC2",
+      "dataproduct_type": "image",
+      "time_min_mjd": 51042.55955,
+      "time_max_mjd": 51042.57677,
+      "datalink_status": "not_applicable",
+      "data_rights": "unknown",
+      "service_url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+      "resolved_links": 0
+    },
+    {
+      "publisher_did": "ivo://archive.stsci.edu/HLA?HST_7835_07_NIC_NIC2_F180M",
+      "access_url": "https://hla.stsci.edu/cgi-bin/preview.cgi?dataset=HST_7835_07_NIC_NIC2_F180M",
+      "facility": null,
+      "instrument": "NICMOS/NIC2",
+      "dataproduct_type": "image",
+      "time_min_mjd": 51042.55756,
+      "time_max_mjd": 51042.57478,
+      "datalink_status": "not_applicable",
+      "data_rights": "unknown",
+      "service_url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+      "resolved_links": 0
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/APASS?s140110.0220/image",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0220%2Fimage",
+      "facility": "ACP->TheSky Cerro Tololo Inter-American Observatory",
+      "instrument": "Apogee USB/Net",
+      "dataproduct_type": "image",
+      "time_min_mjd": 56667.1139583,
+      "time_max_mjd": 56667.1141898,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 3
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/mirror/TESS?tess2025268173921-s0097-1-1-0294-s/tess2025268173921-s0097-1-1-0294-s-RAW_STANDARD",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2Fmirror%2FTESS%3Ftess2025268173921-s0097-1-1-0294-s%2Ftess2025268173921-s0097-1-1-0294-s-RAW_STANDARD",
+      "facility": "TESS",
+      "instrument": "Photometer",
+      "dataproduct_type": "image",
+      "time_min_mjd": 60943.74084792824,
+      "time_max_mjd": 60943.74316251157,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 1
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/APASS?s140110.0221/image",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0221%2Fimage",
+      "facility": null,
+      "instrument": "Apogee USB/Net",
+      "dataproduct_type": "image",
+      "time_min_mjd": 56667.1140046,
+      "time_max_mjd": 56667.1141204,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 3
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/APASS?s140110.0223/image",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0223%2Fimage",
+      "facility": "ACP->TheSky Cerro Tololo Inter-American Observatory",
+      "instrument": "Apogee USB/Net",
+      "dataproduct_type": "image",
+      "time_min_mjd": 56667.1145602,
+      "time_max_mjd": 56667.1152546,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 3
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/mirror/TESS?tess2025268172921-s0097-1-1-0294-s/tess2025268172921-s0097-1-1-0294-s-RAW_STANDARD",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2Fmirror%2FTESS%3Ftess2025268172921-s0097-1-1-0294-s%2Ftess2025268172921-s0097-1-1-0294-s-RAW_STANDARD",
+      "facility": "TESS",
+      "instrument": "Photometer",
+      "dataproduct_type": "image",
+      "time_min_mjd": 60943.733903402775,
+      "time_max_mjd": 60943.73621798611,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 1
+    },
+    {
+      "publisher_did": "ivo://cadc.nrc.ca/APASS?s140110.0222/image",
+      "access_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink?ID=ivo%3A%2F%2Fcadc.nrc.ca%2FAPASS%3Fs140110.0222%2Fimage",
+      "facility": null,
+      "instrument": "Apogee USB/Net",
+      "dataproduct_type": "image",
+      "time_min_mjd": 56667.1143866,
+      "time_max_mjd": 56667.1145023,
+      "datalink_status": "complete",
+      "data_rights": "unknown",
+      "service_url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+      "resolved_links": 3
+    }
+  ],
+  "ukirt_shared_archive_identity_check": {
+    "total_catalog_sources": 15,
+    "source_ids_after_deduplication": 15,
+    "grouped_by_tar": [
+      {
+        "shared_tar_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/UKIRT/metadata/tar/2015/CASU_15_13_1.tar",
+        "distinct_catalog_source_ids": [
+          "ukirt_c_2015_n_13_1_0009135",
+          "ukirt_c_2015_n_13_1_0009242",
+          "ukirt_c_2015_n_13_1_0009389",
+          "ukirt_c_2015_n_13_1_0009470",
+          "ukirt_c_2015_n_13_1_0009524",
+          "ukirt_c_2015_n_13_1_0009663"
+        ]
+      },
+      {
+        "shared_tar_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/UKIRT/metadata/tar/2017/CASU_17_n_23_1.tar",
+        "distinct_catalog_source_ids": [
+          "ukirt_c_2017_n_23_1_0013126",
+          "ukirt_c_2017_n_23_1_0013371",
+          "ukirt_c_2017_n_23_1_0013460",
+          "ukirt_c_2017_n_23_1_0013511",
+          "ukirt_c_2017_n_23_1_0013641"
+        ]
+      },
+      {
+        "shared_tar_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/UKIRT/metadata/tar/2018/CASU_18_n_23_1.tar",
+        "distinct_catalog_source_ids": [
+          "ukirt_c_2018_n_23_1_0010110",
+          "ukirt_c_2018_n_23_1_0010304",
+          "ukirt_c_2018_n_23_1_0010402",
+          "ukirt_c_2018_n_23_1_0010522"
+        ]
+      }
+    ],
+    "source_queries": [
+      "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+sourceid%2Cphot_method%2Cobs_year%2Cbulge%2Cfield%2Cccdid%2Chjdstart%2Chjdstop%2Chjd_ref%2Cra%2Cdec%2Cnpts%2Cogle_id%2Cmoa_id+FROM+ukirttimeseries+WHERE+dec+BETWEEN+-27.9706833333+AND+-27.9690166667+AND+ra+BETWEEN+265.0734254555+AND+265.0753125445+ORDER+BY+sourceid%2Chjdstart%2Chjdstop"
+    ]
+  },
+  "input_report_sha256": {
+    "skyfirst.json": "04276236e13e5745f5df0e30e90b59c43494237daf699fcc818af8f3777fa9ec",
+    "skyresume.json": "d53d84817a27f9f59a859b0f597d55cff471ab177fa44cd6c92d649831131344",
+    "fast-result.json": "0c91235d986adc1d06431702e1b6f744f6506e5721c4792416d47325db04a9cd",
+    "fast-resume.json": "f3e0543ddc64f0a3d6e40e905e9bd4c56614d1fc70f3d97c8918bc3912345426",
+    "ukirt.json": "decc1179188582131b3ca996f96e9700d853af330bab8c2ec8c7898648d7a015"
+  }
+}

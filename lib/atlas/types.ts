@@ -2,7 +2,7 @@ export type Target = {
   id: string;
   name: string;
   mission: string;
-  catalog_id: string;
+  catalog_id: string | null;
   kind: string;
   disposition: string;
   ra: number;

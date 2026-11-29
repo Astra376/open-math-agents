@@ -78,7 +78,7 @@ def main():
     p.add_argument('--input',type=Path,help='Saved exact ESO archive CSV')
     p.add_argument('--save-input',type=Path)
     p.add_argument('--export',type=Path,help='Write converted measurements with original exposure IDs and activity diagnostics')
-    p.add_argument('--min-period',type=float,default=2.);p.add_argument('--max-period',type=float,default=50.)
+    p.add_argument('--min-period',type=float,default=2.);p.add_argument('--max-period',type=float,help='Upper trial period, defaults to half the training baseline')
     p.add_argument('--output',type=Path,default=Path('harps-evidence.json'))
     args=p.parse_args()
     if not args.index.is_file() and args.index==HERE/'harps-index.json':
@@ -105,9 +105,10 @@ def main():
         first_bjd_tdb=float(t.min()),last_bjd_tdb=float(t.max()),instrument_groups=dict(Counter(instruments.tolist())),
         known_companion_models=known,catalog_matches=target[8],
         time_method='Exposure-weighted UTC MJD + elapsed exposure fraction, transformed to TDB and corrected once for barycentric light travel at ESO 3.6m. Fixed SIMBAD ICRS coordinates, builtin Astropy ephemeris; DRS BJD retained separately.',
-        period_window_days=[args.min_period,args.max_period],status='unvetted RV screen')
+        requested_period_window_days=[args.min_period,args.max_period],default_upper_bound='half of discovery-training baseline',status='unvetted RV screen')
     try:
         report['search']=analyse(t,y,err,instruments,known,pmin=args.min_period,pmax=args.max_period)
+        report['period_window_days']=report['search']['training']['period_window_days']
     except ValueError as exc:
         report['status']='insufficient for configured held-out search';report['reason']=str(exc)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')

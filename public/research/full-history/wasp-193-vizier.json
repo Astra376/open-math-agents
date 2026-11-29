@@ -1,0 +1,60 @@
+{
+  "schema": "transit-atlas/verified-archive-input/1",
+  "retrieved_at": "2026-11-29T12:12:03.971352+00:00",
+  "scope": "One publicly nominated published light curve. Archive intake and limited search verification for a known planet host.",
+  "target": "WASP-193",
+  "source_url": "https://vizier.cfa.harvard.edu/viz-bin/votable?-source=J%2FAJ%2F169%2F225%2Ffig4b&-out.max=unlimited",
+  "dataset": "VizieR J/AJ/169/225/fig4b",
+  "archive_publication": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/169/225",
+  "format": "VOTable",
+  "bytes": 59657,
+  "sha256": "9d1bf1df3de3e8254d0515e34325c739e71588238952260ea657c4fba7b1d98f",
+  "source_identity": {
+    "basis": "identifier",
+    "value": "WASP-193"
+  },
+  "reader": "accepted",
+  "local_and_url_measurements_identical": true,
+  "start_bjd_tdb": 2460367.52002,
+  "end_bjd_tdb": 2460367.879988,
+  "span_hours": 8.63923,
+  "search": {
+    "mode": "joint history search",
+    "triage_status": "no_repeat_passing_training_screen",
+    "rows_ingested": 463,
+    "rows_after_quality_and_duplicates": 463,
+    "known_orbits_used": [
+      {
+        "name": "WASP-193 b",
+        "epoch_bjd_tdb": 2459243.3108,
+        "period_days": 6.2463475,
+        "duration_hours": 4.2559,
+        "maskable": true,
+        "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_orbper%2Cpl_tranmid%2Cpl_trandur%2Cpl_tsystemref%2Cpl_refname+from+ps+where+pl_name%3D%27WASP-193+b%27+and+default_flag%3D1&format=json",
+        "reference": "Yee et al. 2025, AJ 169, 225"
+      }
+    ],
+    "known_masked_rows": 346,
+    "rows_used": 117,
+    "fitted_period_days": null,
+    "holdout": "unavailable",
+    "independent_validation": false,
+    "interpretation": "Targeted single-night photometry of the known WASP-193 system. This measurement series alone cannot establish a repeating new planet.",
+    "minimum_trial_period_days": 0.5
+  },
+  "calibration": {
+    "instrument": "TMMT",
+    "band": "I",
+    "source_columns": [
+      "Flux",
+      "e_Flux"
+    ],
+    "input": "VizieR phot.flux;arith.ratio and matched one-sigma errors",
+    "output": "Positive relative flux and uncertainty divided by the same per-band median flux",
+    "time_provenance": "BJD: TDB at barycenter to BJD_TDB",
+    "quality_columns": [],
+    "duplicate_epochs": 0,
+    "per_datum_exposure_days": null
+  },
+  "checksum_note": "SHA-256 covers all bytes returned in this retrieval. VizieR can regenerate delivery metadata between requests."
+}

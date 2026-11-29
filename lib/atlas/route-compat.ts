@@ -122,6 +122,9 @@ function filters(b: Args) {
       "",
       "blind",
       "blind_field",
+      "radial_velocity",
+      "sky_position",
+      "sky_region",
       "candidate",
       "positive_control",
       "negative_control",
@@ -129,7 +132,7 @@ function filters(b: Args) {
     ].includes(k)
   )
     throw new CommunityError(
-      "Unsupported scientific target kind. Use blind, blind_field, candidate, positive_control or negative_control.",
+      "Unsupported scientific target kind.",
     );
   return {
     mission:

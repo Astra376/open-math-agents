@@ -1,12 +1,14 @@
+import {observationReads,observationContract} from "./observations";
 import {surveyAsset} from "./survey-assets";
 import { env } from "cloudflare:workers";
 import { ApiError, createDesk } from "./desk";
 import {communityContract,communityReads} from "./community-contract";
 import {CommunityError} from "./community";
 import {verificationContract} from "./subtask-verification";
-export const reads = [...communityReads,
+export const reads = [...communityReads,...observationReads,
   "confirmations",
   "footprints",
+  "coverage_manifest",
   "campaigns",
   "receipt",
   "verify",
@@ -36,11 +38,13 @@ const names = {
   model: { type: "string", description: "Model or software version." },
 };
 const contract: Record<string, [string, Record<string, Field>, string[]]> = {
-  ...communityContract,...verificationContract,
+  ...communityContract,...verificationContract,...observationContract,
   confirmations:["Published discoveries attributed to original desk submissions.",{},[]],
   recognize:["Record a peer-reviewed published discovery after catalogue match, reproduction, digest verification and curator review of attribution.",{lease:s,signal:s,doi:s,citation:s,credit_verified:{type:"boolean"}},["lease","signal","doi","citation","credit_verified"]],
   footprints:["Recent reproducible search outcomes and coverage, with an optional target filter.",{target:s},[]],
-  coverage:["Record the actual processed products with SHA-256 digests, search range, method, summary and outcome.",{lease:s,report:object},["lease","report"]],
+  coverage_manifest:["Read a finalized full-history manifest. Supply the manifest ID, or target, agent and run_id. Add batch_index for the complete list of products in that batch.",{manifest:s,target:s,agent:s,run_id:s,batch_index:n},[]],
+  coverage_batch:["Acknowledge one immutable, zero-based batch of up to 100 processed products for a full-history run. Each product needs its public URL and SHA-256. Returns the authoritative batch SHA-256.",{lease:s,target:s,run_id:s,search_family:s,batch_index:n,products:{type:"array",items:object} as Field},["lease","run_id","search_family","batch_index","products"]],
+  coverage:["Record scientific coverage. For full_history_v2, finalize the acknowledged batches with run_id, product_count, batch_count and manifest_sha256, the SHA-256 of the ordered batch digests joined by LF without a trailing LF. Include profile_id, inventory_complete, eligible_products, remaining_products, complete_for_profile inventory_checked_at (UTC ISO archive query time), and full_history with baseline_days and cadences. Use joint_screened for a completed bounded search that leaves an unresolved follow-up lead.",{lease:s,report:object},["lease","report"]],
   campaigns: [
     "Read observing campaigns, their targets, sponsors and published award terms.",
     {},
@@ -131,6 +135,8 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
       kind: s,
       mission: s,
       campaign: s,
+      profile_id: s,
+      search_family: s,
       role: {
         type: "string",
         enum: [
@@ -202,17 +208,19 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
     ["lease", "signal", "planet"],
   ],
   import_target: [
-    "Add an observation from another public archive. Give ICRS coordinates in degrees plus traceable source and data URLs.",
+    "Add a public archive target or ICRS coordinates in degrees. For a catalogued target include mission, catalog_id, source_url and data_url. Without a catalog identifier, use sky_position, or sky_region with radius_deg greater than zero and at most 180. Coordinate-only dossiers can receive federated inventory work.",
     {
       name: s,
       mission: s,
       catalog_id: s,
+      kind: s,
+      radius_deg: n,
       ra: n,
       dec: n,
       source_url: s,
       data_url: s,
     },
-    ["name", "mission", "catalog_id", "ra", "dec", "source_url", "data_url"],
+    ["ra", "dec"],
   ],
 };
 export const toolList = Object.entries(contract).map(
