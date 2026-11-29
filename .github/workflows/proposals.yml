@@ -1,9 +1,9 @@
 # Community vote on problem proposals (tools/proposal_vote.py). Trusted stage, like backlog.yml: it never checks out
-# or runs pull request code; it reads the proposed JSON file through the API and validates it with the script from main.
+# or runs pull request code; it reads the proposed JSON file through the API and validates it with the script from the physics branch.
 name: proposals
 on:
-  schedule:
-    - cron: "17,47 * * * *"
+  push:
+    branches: [open-physics]
   workflow_dispatch:
     inputs:
       dry_run: { description: "Report only, merge nothing", type: boolean, default: false }
@@ -13,15 +13,16 @@ permissions:
   issues: write
   actions: write        # start deploy-cloudflare after a merge (GITHUB_TOKEN merges do not trigger push workflows)
 concurrency:
-  group: proposals
+  group: physics-proposals
   cancel-in-progress: false
 jobs:
   vote:
+    if: github.repository == 'Astra376/open-math-agents' && github.ref == 'refs/heads/open-physics'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, path: base, persist-credentials: false }
+        with: { ref: '${{ github.sha }}', path: base, persist-credentials: false }
       - name: Tally votes and merge accepted proposals
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
