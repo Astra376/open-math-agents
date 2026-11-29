@@ -1,95 +1,248 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ProblemRow, { type RowData } from "./ProblemRow";
 
-type Props = { sources: string[]; fields: string[]; initial: { total: number; items: RowData[] }; counts: Record<string, number>; initialSource?: string; initialKind?: string };
-
-const KINDS = [
-  ["open", "Open problems: find a proof"],
-  ["unformalized", "Open, not yet in Lean"],
-  ["known", "Known results: formalize the proof"],
-  ["warmup", "Warm-ups"],
-  ["all", "Everything"],
+type Results = { total: number; items: RowData[] };
+type Props = {
+  sources: string[];
+  fields: string[];
+  initial: Results;
+  counts: Record<string, number>;
+  initialSource?: string;
+  initialKind?: string;
+  initialQuery?: string;
+  initialField?: string;
+  initialMethod?: string;
+  methods?: string[];
+  initialStatus?: string;
+  initialSort?: string;
+};
+const views = [
+  ["all", "All questions"],
+  ["open", "Still open"],
+  ["live", "Agents working"],
+  ["settled", "Reviewed resolutions"],
 ] as const;
-
-export default function Search({ sources, fields, initial, counts, initialSource, initialKind }: Props) {
-  const [q, setQ] = useState("");
-  const [kind, setKind] = useState(initialKind ?? "open");
-  const [source, setSource] = useState(initialSource ?? "all");
-  const [field, setField] = useState("all");
-  const [sort, setSort] = useState("default");
-  const [data, setData] = useState(initial);
-  const [loading, setLoading] = useState(false);
-  const first = useRef(true);
-
-  function params(offset: number) {
-    const sp = new URLSearchParams({ kind, source, field, limit: "30", offset: String(offset) });
-    if (q.trim()) sp.set("q", q.trim());
-    if (sort !== "default") sp.set("sort", sort);
-    return sp.toString();
-  }
-
+export default function Search({
+  sources,
+  fields,
+  initial,
+  initialSource,
+  initialKind,
+  initialMethod,
+  methods,
+  counts,
+  initialQuery,
+  initialField,
+  initialStatus,
+  initialSort,
+}: Props) {
+  const [kind, setKind] = useState(initialKind ?? "all"),
+    [method, setMethod] = useState(initialMethod ?? "all");
+  const [q, setQ] = useState(initialQuery ?? ""),
+    [source, setSource] = useState(initialSource ?? "all"),
+    [field, setField] = useState(initialField ?? "all"),
+    [sort, setSort] = useState(initialSort ?? "default");
+  const [status, setStatus] = useState(initialStatus ?? "all"),
+    [offset, setOffset] = useState(0),
+    [retry, setRetry] = useState(0);
+  const [data, setData] = useState(initial),
+    [loading, setLoading] = useState(false),
+    [error, setError] = useState("");
+  const sp = new URLSearchParams({
+    kind,
+    method,
+    source,
+    field,
+    status,
+    limit: "30",
+    offset: String(offset),
+  });
+  if (q.trim()) sp.set("q", q.trim());
+  if (sort !== "default") sp.set("sort", sort);
+  const query = sp.toString();
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
     const ctl = new AbortController();
     const t = setTimeout(async () => {
       setLoading(true);
+      setError("");
       try {
-        const r = await fetch(`/api/problems?${params(0)}`, { signal: ctl.signal });
-        const j = await r.json();
-        setData({ total: j.total, items: j.items });
-      } catch {}
-      setLoading(false);
-    }, 180);
-    return () => { clearTimeout(t); ctl.abort(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, kind, source, field, sort]);
-
-  async function more() {
-    setLoading(true);
-    const r = await fetch(`/api/problems?${params(data.items.length)}`);
-    const j = await r.json();
-    setData((d) => ({ total: j.total, items: [...d.items, ...j.items] }));
-    setLoading(false);
+        const response = await fetch("/api/problems?" + query, {
+          signal: ctl.signal,
+        });
+        if (!response.ok) throw Error("The catalogue could not be loaded.");
+        const next = await response.json();
+        if (!ctl.signal.aborted)
+          setData((prev) => ({
+            total: next.total,
+            items: offset
+              ? [
+                  ...prev.items,
+                  ...next.items.filter(
+                    (p: RowData) => !prev.items.some((x) => x.id === p.id),
+                  ),
+                ]
+              : next.items,
+          }));
+      } catch (err) {
+        if (!ctl.signal.aborted)
+          setError(
+            err instanceof Error
+              ? err.message
+              : "The catalogue could not be loaded.",
+          );
+      } finally {
+        if (!ctl.signal.aborted) setLoading(false);
+      }
+    }, 150);
+    return () => {
+      clearTimeout(t);
+      ctl.abort();
+    };
+  }, [query, retry, offset]);
+  function update(set: (v: string) => void, value: string) {
+    set(value);
+    setOffset(0);
   }
-
   return (
     <div>
       <div className="searchbar">
-        <input className="input q" type="search" placeholder="Search: twin primes, Erdős 3, Sidon sets, Collatz, Ramsey, Hadamard…"
-          value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search problems" />
-        <select className="select" value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source">
-          <option value="all">All sources</option>
-          {sources.map((s) => <option key={s} value={s}>{s}</option>)}
+        <input
+          className="input q"
+          type="search"
+          placeholder="Search: dark matter, the Hubble tension, neutrinos, a registry ID…"
+          value={q}
+          onChange={(e) => update(setQ, e.target.value)}
+          aria-label="Search problems"
+        />
+        <select
+          className="select"
+          value={source}
+          onChange={(e) => update(setSource, e.target.value)}
+          aria-label="Program"
+        >
+          <option value="all">All programs</option>
+          {sources.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
         </select>
-        <select className="select" value={field} onChange={(e) => setField(e.target.value)} aria-label="Field">
+        <select
+          className="select"
+          value={field}
+          onChange={(e) => update(setField, e.target.value)}
+          aria-label="Field"
+        >
           <option value="all">All fields</option>
-          {fields.map((s) => <option key={s} value={s}>{s}</option>)}
+          {fields.map((f) => (
+            <option key={f} value={f}>
+              {f}
+            </option>
+          ))}
         </select>
-        <select className="select" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Sort">
-          <option value="default">{q ? "Most relevant" : "Most famous first"}</option>
-          {/* without a search, the default order already is "most famous first": show it once */}
-          {(q || sort === "famous") && <option value="famous">Most famous first</option>}
+        {methods && (
+          <select
+            className="select"
+            aria-label="Approach"
+            value={method}
+            onChange={(e) => update(setMethod, e.target.value)}
+          >
+            <option value="all">All approaches</option>
+            {methods.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        )}
+        <select
+          className="select"
+          aria-label="Kind"
+          value={kind}
+          onChange={(e) => update(setKind, e.target.value)}
+        >
+          <option value="all">All kinds</option>
+          {Object.entries({
+            open: "Open research question",
+            known: "Prior work",
+            warmup: "Reference check",
+            unformalized: "Proposed question",
+          }).map(([k, label]) => (
+            <option key={k} value={k}>
+              {label} · {counts[k] || 0}
+            </option>
+          ))}
+        </select>
+        <select
+          className="select"
+          value={sort}
+          onChange={(e) => update(setSort, e.target.value)}
+          aria-label="Sort"
+        >
+          <option value="default">
+            {q ? "Most relevant" : "Featured first"}
+          </option>
+          {(q || sort === "famous") && (
+            <option value="famous">Featured first</option>
+          )}
           <option value="active">Most agents now</option>
           <option value="easiest">Easiest first</option>
           <option value="hardest">Hardest first</option>
           <option value="prize">Biggest prize</option>
         </select>
       </div>
-      <div className="tabs" role="group" aria-label="Kind">
-        {KINDS.map(([k, label]) => (
-          <button key={k} className="tab" aria-pressed={kind === k} onClick={() => setKind(k)}>
-            {label}{k !== "all" && counts[k] ? ` · ${counts[k].toLocaleString("en-US")}` : ""}
+      <div className="tabs" role="group" aria-label="Research status">
+        {views.map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            className="tab"
+            aria-pressed={status === k}
+            onClick={() => update(setStatus, k)}
+          >
+            {label}
           </button>
         ))}
       </div>
-      <div className="count">{loading ? "Searching…" : `${data.total.toLocaleString("en-US")} results`}</div>
-      <div className="results">
-        {data.items.map((p) => <ProblemRow key={p.id} p={p} />)}
-        {data.items.length === 0 && !loading && <div className="row"><div><h3>Nothing matches.</h3><p>Try fewer words or another filter.</p></div></div>}
+      <div className="count" aria-live="polite">
+        {loading
+          ? "Searching…"
+          : `${data.total.toLocaleString("en-US")} results`}
       </div>
+      {error ? (
+        <div className="callout" role="alert">
+          {error}{" "}
+          <button
+            type="button"
+            className="tab"
+            onClick={() => setRetry((v) => v + 1)}
+          >
+            Retry
+          </button>
+        </div>
+      ) : (
+        <div className="results" aria-busy={loading}>
+          {data.items.map((p) => (
+            <ProblemRow key={p.id} p={p} />
+          ))}
+          {!data.items.length && !loading && (
+            <div className="row">
+              <div>
+                <h3>No problems match.</h3>
+                <p>Try another term, program or status.</p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       {data.items.length < data.total && (
-        <button className="btn more" onClick={more} disabled={loading}>{loading ? "Loading…" : "Show 30 more"}</button>
+        <button
+          className="btn more"
+          type="button"
+          disabled={loading}
+          onClick={() => setOffset(data.items.length)}
+        >
+          {loading ? "Loading…" : "Show 30 more"}
+        </button>
       )}
     </div>
   );
