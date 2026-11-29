@@ -1,0 +1,18 @@
+name: Warm the pinned physics validation environment
+on:
+  push:
+    branches: [open-physics]
+    paths: ['package-lock.json', 'physics/**']
+permissions:
+  contents: read
+jobs:
+  warm:
+    if: github.repository == 'Astra376/open-math-agents' && github.ref == 'refs/heads/open-physics'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/physics-evidence.test.mjs
