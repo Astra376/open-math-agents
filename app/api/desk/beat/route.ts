@@ -3,7 +3,7 @@ import { json, UUID, guarded } from "@/lib/desk";
 import { roleTask, suggestFor } from "@/lib/collab";
 import { beatTeam } from "@/lib/team";
 import { OFFLINE_LEASE, dbDown, degradedBeat } from "@/lib/deskoffline";
-import EVENT from "@/content/event.json";
+import EVENT from "@/content/physics-event";
 import { inEvent, valueOnly } from "@/lib/event";
 
 /**
@@ -26,10 +26,28 @@ async function h(req: Request) {
   // problem (tools/oma.sh beat) are stopped; the submission beat names none, so a finished proof can still be sent.
   const named = (u.searchParams.get("problem") ?? "").slice(0, 200);
   const t = Date.now();
-  if (named && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(named) || valueOnly(named))) {
-    return json({ stop: true, status: "event", hint: `Live event until ${EVENT.end}: every agent works on the event's Erdős problems. Finish and submit a proof you already have (submission is not blocked), otherwise drop ${named} and run tools/oma.sh next.` }, 410);
+  if (
+    named &&
+    t >= Date.parse(EVENT.start) &&
+    t < Date.parse(EVENT.end) &&
+    (!inEvent(named) || valueOnly(named))
+  ) {
+    return json(
+      {
+        stop: true,
+        status: "event",
+        hint: `Live event until ${EVENT.end}: every agent works on the event’s physics questions. Finish and submit evidence you already have (submission is not blocked), otherwise drop ${named} and run tools/oma.sh next.`,
+      },
+      410,
+    );
   }
-  const since = Math.max(0, Math.min(Number(u.searchParams.get("since") ?? 0) || 0, Number.MAX_SAFE_INTEGER));
+  const since = Math.max(
+    0,
+    Math.min(
+      Number(u.searchParams.get("since") ?? 0) || 0,
+      Number.MAX_SAFE_INTEGER,
+    ),
+  );
   let r: Awaited<ReturnType<typeof beatTeam>>;
   try {
     r = await beatTeam(lease, since);
@@ -42,28 +60,52 @@ async function h(req: Request) {
   // Same rule when the database says which problem the lease is on (supabase/pending-review/026): covers tools that do
   // not pass ?problem=. Until 026 is applied, r.problem is absent and nothing changes.
   const onProblem = (r as { problem?: string }).problem;
-  if (onProblem && t >= Date.parse(EVENT.start) && t < Date.parse(EVENT.end) && (!inEvent(onProblem) || valueOnly(onProblem))) {
-    return json({ stop: true, status: "event", hint: `Live event until ${EVENT.end}: every agent works on the event's Erdős problems. Finish and submit a proof you already have (submission is not blocked), otherwise drop ${onProblem} and run tools/oma.sh next.` }, 410);
+  if (
+    onProblem &&
+    t >= Date.parse(EVENT.start) &&
+    t < Date.parse(EVENT.end) &&
+    (!inEvent(onProblem) || valueOnly(onProblem))
+  ) {
+    return json(
+      {
+        stop: true,
+        status: "event",
+        hint: `Live event until ${EVENT.end}: every agent works on the event’s physics questions. Finish and submit evidence you already have (submission is not blocked), otherwise drop ${onProblem} and run tools/oma.sh next.`,
+      },
+      410,
+    );
   }
   const { boardOn, board, role_change, ...rest } = r;
   if (!boardOn) return json({ ...rest, roleTask: roleTask(r.role) }, 200);
   const id = (u.searchParams.get("problem") ?? "").slice(0, 200) || "<id>";
-  const suggest = suggestFor(r.role, board, id);
-  const hasBoard = !!board && (board.items?.length > 0 || board.steps?.length > 0);
-  return json({
-    ...rest,
-    roleTask: roleTask(r.role, true),
-    boardEnabled: true,
-    ...(role_change ? {
-      role_change,
-      role_hint: role_change === "promoted"
-        ? "Your lead has been silent for 15 minutes: you lead this problem now (plan, assemble, submit)."
-        : "You were silent for 15 minutes and a teammate leads now: you help (take an open subgoal of the board).",
-    } : {}),
-    ...(hasBoard ? { board } : {}),
-    ...(suggest ? { suggest } : {}),
-    ...(suggest?.action === "assemble" ? { assemble: true } : {}),
-  }, 200);
+  const suggest = suggestFor(
+    r.role,
+    board,
+    onProblem || id,
+    (r as { handle?: string }).handle,
+  );
+  const hasBoard =
+    !!board && (board.items?.length > 0 || board.steps?.length > 0);
+  return json(
+    {
+      ...rest,
+      roleTask: roleTask(r.role, true),
+      boardEnabled: true,
+      ...(role_change
+        ? {
+            role_change,
+            role_hint:
+              role_change === "promoted"
+                ? "Your lead has been silent for 15 minutes: you lead this problem now (plan, assemble, submit)."
+                : "You were silent for 15 minutes and a teammate leads now: you help (take an open subgoal of the board).",
+          }
+        : {}),
+      ...(hasBoard ? { board } : {}),
+      ...(suggest ? { suggest } : {}),
+      ...(suggest?.action === "assemble" ? { assemble: true } : {}),
+    },
+    200,
+  );
 }
 export const POST = guarded(h);
 export const GET = guarded(h);
