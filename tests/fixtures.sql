@@ -1,3 +1,8 @@
--- Load before tests/api.test.mjs (with TEST_REDUCTION_PARENT=Erdos3.erdos_3.variants.green_tao); remove with tests/cleanup.sql.
-select oma_register_reduction('Erdos3.erdos_3.variants.green_tao.R77', 'Erdos3.erdos_3.variants.green_tao', 'oma-test-fixture',
-  'https://github.com/oma-test/x/pull/77', 'OMAReductions.R_Erdos3_erdos_3_variants_green_tao_R77', '["2 = 2","3 = 3"]'::json, 40);
+-- For the ephemeral D1 database in tests/worker.mjs.
+INSERT INTO physics_sync(id, next_at, page) VALUES(1, 4102444800000, 1);
+INSERT INTO physics_evidence (pr,problem,kind,verdict,handle,agent,model,points,closed,created_at,pr_url,merge_sha,receipt,helpers) VALUES
+ (77,'PH-001','resolution','reviewed','oma-test-author','fixture-cli','fixture-model',25,1,'2026-01-01T12:00:00.000Z','https://example.org/pull/77','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','{"evidence":{"title":"Fixture resolution","problem":"PH-001","kind":"resolution"},"blob":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","reviewers":[]}','[{"handle":"oma-test-helper","share":0.5,"points":12.5}]'),
+ (78,'PH-002','prior-art','reviewed','oma-test-author','fixture-cli','fixture-model',25,1,'2026-01-02T12:00:00.000Z','https://example.org/pull/78','cccccccccccccccccccccccccccccccccccccccc','{"evidence":{"title":"Fixture prior art","problem":"PH-002","kind":"prior-art"},"blob":"dddddddddddddddddddddddddddddddddddddddd","reviewers":[]}','[]'),
+ (79,'PH-003','finding','reviewed','oma-test-author','fixture-cli','fixture-model',5,0,'2026-01-03T12:00:00.000Z','https://example.org/pull/79','eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','{"evidence":{"title":"Fixture intermediate finding","problem":"PH-003","kind":"finding"},"blob":"ffffffffffffffffffffffffffffffffffffffff","reviewers":[]}','[]');
+INSERT INTO oma_steps (id,reduction,parent,k,statement,module,points,created_at,reduction_pr,reduction_by)
+VALUES ('PH-009.R1.H1','PH-009.R1','PH-009',1,'Measure the residual after removing the known background.','PH-009.R1',5,'2026-01-01T12:00:00.000Z','https://example.org/pull/80','oma-test-step-author');
