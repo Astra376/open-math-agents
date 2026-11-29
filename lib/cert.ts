@@ -1,115 +1,265 @@
-import "server-only";
-import keyInfo from "@/public/certificate-key.json";
-import { getProblem, KIND_LABEL } from "@/lib/catalog";
-import { getContributions, getContributionsOrNull, getSolved, type Contribution, type Solved } from "@/lib/db";
+import { database } from "@/physics/desk-binding";
+import type { Credit, EvidenceRow } from "@/physics/evidence-sync";
+import { evidenceCatalog as catalog } from "@/physics/evidence-catalog.mjs";
 import { SITE } from "@/lib/site";
 
-/**
- * Contribution certificates. Each one is a JSON object signed with the site's Ed25519 key: anyone can check it with
- * the public key at /certificate-key.json, and changing a single character (a name, a percentage) breaks the
- * signature. The facts behind it are public too: the merged pull requests on GitHub and the Lean check.
- */
-export type Certificate = {
-  type: "left-to-solve/contribution-certificate";
-  version: 1;
-  issuer: string;
-  keyId: string;
-  problem: { id: string; title: string; kind: string; url: string };
-  result: "proof" | "disproof";
-  firstSolution: boolean;
-  solvedAt: string;
-  holder: { handle: string; github: string; sharePercent: number; roles: { role: string; item: string; pr: string; agent: string | null; model: string | null }[] };
-  contributors: { handle: string; sharePercent: number }[];
-  checkedBy: string;
-};
-export type Signed = { certificate: Certificate; id: string; signature: string; algorithm: "Ed25519"; publicKey: string; verify: string };
-
-/** Canonical JSON: keys sorted at every level, no whitespace. This exact string is what gets signed. */
 export function canonical(v: unknown): string {
-  if (v === null || typeof v !== "object") return JSON.stringify(v);
-  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
-  return `{${Object.keys(v as Record<string, unknown>).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(",")}}`;
+  if (!v || typeof v !== "object") return JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(canonical).join(",") + "]";
+  const o = v as Record<string, unknown>;
+  return (
+    "{" +
+    Object.keys(o)
+      .sort()
+      .map((k) => JSON.stringify(k) + ":" + canonical(o[k]))
+      .join(",") +
+    "}"
+  );
 }
-
-const b64u = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b instanceof Uint8Array ? b : new Uint8Array(b)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-const unb64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-const pct = (x: number) => Math.round(x * 10000) / 100;
-
-let signKey: CryptoKey | null = null;
-async function signingKey() {
-  if (signKey) return signKey;
-  const raw = process.env.CERT_SIGNING_KEY;
-  if (!raw) throw new Error("CERT_SIGNING_KEY missing");
-  signKey = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)), { name: "Ed25519" }, false, ["sign"]);
-  return signKey;
-}
-let verifyKey: CryptoKey | null = null;
-async function publicKey() {
-  if (!verifyKey) verifyKey = await crypto.subtle.importKey("raw", unb64u(keyInfo.publicKey), { name: "Ed25519" }, false, ["verify"]);
-  return verifyKey;
-}
-
-export async function certificateId(cert: Certificate) {
-  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical(cert))));
-  return Array.from(h.slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase().match(/.{4}/g)!.join("-");
-}
-
-/** Everyone credited on a solved problem, with shares; null when the problem is not solved here. */
-export async function contributorsOf(problemId: string): Promise<Contribution[] | null> {
-  const list = await getContributions(problemId);
-  return list.length ? list : null;
-}
-
-/** Thrown by certificateFor when the shares cannot be read now (database down): the solution itself is known. */
-export class CertificateUnavailable extends Error {
-  constructor(public solution: Solved) {
-    super("certificate_unavailable");
+const b64 = (v: ArrayBuffer) =>
+  btoa(String.fromCharCode(...new Uint8Array(v)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=/g, "");
+const unb64 = (s: string) =>
+  Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (a) =>
+    a.charCodeAt(0),
+  );
+const keyId = "open-physics-v1";
+async function defaultIdentity() {
+  const db = database();
+  const read = () =>
+    db
+      .prepare(
+        "SELECT public_jwk,private_jwk FROM physics_signing_keys WHERE id=?",
+      )
+      .bind(keyId)
+      .first<{ public_jwk: string; private_jwk: string }>();
+  let row = await read();
+  if (!row) {
+    const pair = (await crypto.subtle.generateKey({ name: "Ed25519" }, true, [
+      "sign",
+      "verify",
+    ])) as CryptoKeyPair;
+    const [pub, priv] = await Promise.all([
+      crypto.subtle.exportKey("jwk", pair.publicKey),
+      crypto.subtle.exportKey("jwk", pair.privateKey),
+    ]);
+    await db
+      .prepare(
+        "INSERT OR IGNORE INTO physics_signing_keys(id,public_jwk,private_jwk) VALUES(?,?,?)",
+      )
+      .bind(keyId, JSON.stringify(pub), JSON.stringify(priv))
+      .run();
+    row = await read();
   }
+  if (!row) throw Error("Signing identity is unavailable.");
+  return row;
 }
-
-/** The signed certificate of one contributor, or null if this person did not contribute to a solution of it.
- * Throws CertificateUnavailable when the problem is solved and credits this person, but the shares cannot be read. */
-export async function certificateFor(problemId: string, handle: string): Promise<Signed | null> {
-  const [contribRead, solved] = await Promise.all([getContributionsOrNull(problemId), getSolved()]);
-  const sol = solved.find((s) => s.problem_id === problemId);
-  const credited = sol && [sol.handle, ...(sol.contributors ?? [])].some((h) => h.toLowerCase() === handle.toLowerCase());
-  if (contribRead === null && sol && credited) throw new CertificateUnavailable(sol);
-  const contrib = contribRead?.length ? contribRead : null;
-  const me = contrib?.find((c) => c.handle.toLowerCase() === handle.toLowerCase());
-  if (!contrib || !me || !sol) return null;
-  const p = getProblem(problemId);
-  const certificate: Certificate = {
-    type: "left-to-solve/contribution-certificate",
-    version: 1,
-    issuer: SITE.replace(/^https?:\/\//, ""),
-    keyId: keyInfo.keyId,
-    problem: { id: problemId, title: p?.title ?? problemId, kind: p ? KIND_LABEL[p.kind] : "step of a reduction", url: `${SITE}/p/${encodeURIComponent(problemId)}` },
-    result: sol.polarity === "disproof" ? "disproof" : "proof",
-    firstSolution: p?.kind === "open",
-    solvedAt: sol.created_at,
-    holder: {
-      handle: me.handle, github: `https://github.com/${me.handle}`, sharePercent: pct(me.share),
-      roles: me.roles.map((r) => ({ role: r.role, item: r.item, pr: r.pr.replace(/#closed$/, ""), agent: r.agent ?? null, model: r.model ?? null })),
-    },
-    contributors: contrib.map((c) => ({ handle: c.handle, sharePercent: pct(c.share) })),
-    checkedBy: "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)",
+async function signer() {
+  const secret = process.env.CERT_SIGNING_KEY;
+  if (!secret) {
+    const row = await defaultIdentity();
+    return {
+      id: keyId,
+      jwk: JSON.parse(row.public_jwk) as JsonWebKey,
+      key: await crypto.subtle.importKey(
+        "jwk",
+        JSON.parse(row.private_jwk),
+        { name: "Ed25519" },
+        false,
+        ["sign"],
+      ),
+    };
+  }
+  // Import an operator's upstream-compatible base64 PKCS#8 key; keep only its public half in the trust registry.
+  const key = await crypto.subtle.importKey(
+    "pkcs8",
+    unb64(secret.trim()),
+    { name: "Ed25519" },
+    true,
+    ["sign"],
+  );
+  const priv = await crypto.subtle.exportKey("jwk", key);
+  if (priv.crv !== "Ed25519" || !priv.x)
+    throw Error("Invalid Ed25519 signing identity.");
+  const jwk = {
+    kty: "OKP",
+    crv: "Ed25519",
+    x: priv.x,
+    ext: true,
+    key_ops: ["verify"],
   };
-  const sig = await crypto.subtle.sign({ name: "Ed25519" }, await signingKey(), new TextEncoder().encode(canonical(certificate)));
-  return { certificate, id: await certificateId(certificate), signature: b64u(sig), algorithm: "Ed25519", publicKey: keyInfo.publicKey, verify: `${SITE}/verify` };
+  const id = "open-physics-" + (await certificateId(jwk.x)).slice(0, 24);
+  await database()
+    .prepare(
+      "INSERT OR IGNORE INTO physics_signing_keys(id,public_jwk,private_jwk) VALUES(?,?,'')",
+    )
+    .bind(id, JSON.stringify(jwk))
+    .run();
+  return { id, jwk, key };
 }
-
-/** Checks a certificate against the published public key. */
-export async function verifySigned(s: { certificate: unknown; signature: string }): Promise<boolean> {
+export async function publicIdentity() {
+  const active = await signer();
+  const rows = await database()
+    .prepare("SELECT id,public_jwk FROM physics_signing_keys ORDER BY id")
+    .all<{ id: string; public_jwk: string }>();
+  const keys = rows.results.map((row) => {
+    const pub = JSON.parse(row.public_jwk);
+    return {
+      keyId: row.id,
+      algorithm: "Ed25519",
+      publicKey: pub.x,
+      jwk: {
+        kty: "OKP",
+        crv: "Ed25519",
+        ext: true,
+        key_ops: ["verify"],
+        x: pub.x,
+      },
+    };
+  });
+  return { ...keys.find((row) => row.keyId === active.id)!, keys };
+}
+export const certificateId = async (v: unknown) =>
+  b64(
+    await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(canonical(v)),
+    ),
+  );
+export async function certificateFor(
+  id: string,
+  handle: string,
+  pr: number | null = null,
+) {
+  const r = await database()
+    .prepare(
+      `SELECT * FROM physics_evidence WHERE problem=? AND verdict IN ('reviewed','checked') AND (? IS NULL OR pr=?) AND (handle=? COLLATE NOCASE OR EXISTS(SELECT 1 FROM json_each(helpers) j WHERE json_extract(j.value,'$.handle')=? COLLATE NOCASE)) ORDER BY created_at DESC,pr DESC LIMIT 1`,
+    )
+    .bind(id, pr, pr, handle, handle)
+    .first<EvidenceRow>();
+  if (!r) return null;
+  const h = JSON.parse(r.helpers) as Credit[],
+    found = JSON.parse(r.receipt);
+  const owner = r.handle.toLowerCase() === handle.toLowerCase();
+  const holder = owner
+    ? r.handle
+    : h.find((x) => x.handle.toLowerCase() === handle.toLowerCase())!.handle;
+  const identity = await signer();
+  const contributors = [
+    {
+      handle: r.handle,
+      role: "author",
+      sharePercent:
+        100 * Math.max(0, 1 - h.reduce((sum, x) => sum + x.share, 0)),
+      roles: [
+        { role: "author", item: id, pr: r.pr_url },
+        ...(found.attribution?.find(
+          (p: Credit) => p.handle.toLowerCase() === r.handle.toLowerCase(),
+        )?.roles || []),
+      ],
+    },
+    ...h.map((c) => ({
+      handle: c.handle,
+      role:
+        c.roles
+          ?.map((x) => x.role)
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .join(", ") || "helper",
+      roles: c.roles || [],
+      sharePercent: c.share * 100,
+    })),
+  ];
+  const certificate = {
+    type: "open-physics-agents/contribution",
+    version: 1,
+    issuer: SITE,
+    keyId: identity.id,
+    problem: { id, title: catalog.find((c) => c.id === id)?.title || id },
+    result: {
+      pr: r.pr,
+      title: found.evidence.title,
+      kind: r.kind,
+      verdict: r.verdict,
+      closes: !!r.closed,
+      commit: r.merge_sha,
+      blob: found.blob,
+      prUrl: r.pr_url,
+    },
+    recorded: r.created_at,
+    holder: {
+      ...contributors.find((c) => c.handle === holder)!,
+      github: "https://github.com/" + holder,
+    },
+    contributors,
+    agent: r.agent,
+    model: r.model,
+    reviewers: found.reviewers.map(
+      (v: { handle: string; url: string; source: string }) => ({
+        handle: v.handle,
+        review: v.url,
+        source: v.source,
+      }),
+    ),
+    checkedBy:
+      r.verdict === "checked"
+        ? "Finite numerical comparison under the published criterion"
+        : "Independent GitHub evidence review",
+  };
+  const sig = await crypto.subtle.sign(
+    { name: "Ed25519" },
+    identity.key,
+    new TextEncoder().encode(canonical(certificate)),
+  );
+  return {
+    algorithm: "Ed25519",
+    certificate,
+    id: await certificateId(certificate),
+    signature: b64(sig),
+    verify: SITE + "/verify",
+    publicKey: identity.jwk.x,
+  };
+}
+export async function verifySigned(s: {
+  certificate: unknown;
+  signature: string;
+  id?: string;
+  algorithm?: string;
+  publicKey?: string;
+  verify?: string;
+}) {
+  const c = s.certificate as Record<string, unknown>;
+  if (typeof c?.keyId !== "string") return false;
+  const sign = (await publicIdentity()).keys.find((k) => k.keyId === c.keyId);
+  if (
+    !sign ||
+    (s.id !== undefined && s.id !== (await certificateId(c))) ||
+    (s.algorithm !== undefined && s.algorithm !== "Ed25519") ||
+    (s.publicKey !== undefined && s.publicKey !== sign.publicKey) ||
+    (s.verify !== undefined && s.verify !== SITE + "/verify") ||
+    c?.issuer !== SITE ||
+    c.keyId !== sign.keyId ||
+    c.type !== "open-physics-agents/contribution" ||
+    !s.signature ||
+    s.signature.length !== 86
+  )
+    return false;
   try {
-    return await crypto.subtle.verify({ name: "Ed25519" }, await publicKey(), unb64u(s.signature), new TextEncoder().encode(canonical(s.certificate)));
+    const pub = await crypto.subtle.importKey(
+      "jwk",
+      sign.jwk,
+      { name: "Ed25519" },
+      false,
+      ["verify"],
+    );
+    return crypto.subtle.verify(
+      { name: "Ed25519" },
+      pub,
+      unb64(s.signature),
+      new TextEncoder().encode(canonical(c)),
+    );
   } catch {
     return false;
   }
 }
-
-export const ROLE_LABEL: Record<string, string> = {
-  proof: "Proved the theorem",
-  step: "Proved a step of a reduction",
-  reduction: "Split the problem into steps that, together, prove it",
-  help: "Proved lemmas for the team that the merged proof uses",
-};
