@@ -6,6 +6,7 @@ import math
 import os
 import tempfile
 import unittest
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -92,7 +93,7 @@ class SkyTest(unittest.TestCase):
                 archive_pass=1,
                 registry={
                     "status": "complete",
-                    "families": {"tap": {}, "image_spectrum": {}},
+                    "families": {name: {} for name in sky.REGIONAL_FAMILIES},
                 },
             )
             return result
@@ -101,6 +102,149 @@ class SkyTest(unittest.TestCase):
             sky.scan(args)
             sky.scan(args)
         self.assertEqual(adapter.call_count, 1)
+
+    def test_completed_two_family_cell_reopens_and_keeps_previous_partial_evidence(
+        self,
+    ):
+        args = sky.parse(self.base)
+        old = reply([observation(1)])
+        old["archive_pass"] = 4
+        old["registry"]["families"] = {"tap": {}, "image_spectrum": {}}
+        sky.scan(args, lambda *a, **kw: old)
+        incomplete = reply([], "partial")
+        incomplete["archive_pass"] = 5
+        incomplete["registry"]["families"] = {
+            "tap": {"status": "complete"},
+            "image_spectrum": {"status": "complete"},
+            "catalog": {"status": "pending"},
+        }
+        with patch.object(sky, "regional_archives", return_value=incomplete) as adapter:
+            self.assertEqual(sky.scan(args)["partial_cells"], 1)
+            self.assertEqual(sky.scan(args)["unique_observation_packets"], 1)
+        self.assertEqual(adapter.call_count, 1)
+        self.assertEqual(adapter.call_args.kwargs["archive_pass"], 5)
+
+    def test_regional_service_rotation_and_product_selection(self):
+        import vo_conesearch
+        import vo_dal
+        import vo_registry
+
+        with ExitStack() as stack:
+            calls = {}
+            for name, mod in zip(
+                sky.REGIONAL_FAMILIES, (vo_registry, vo_dal, vo_conesearch)
+            ):
+                calls[name] = stack.enter_context(
+                    patch.object(mod, "gather_observations", return_value=reply([]))
+                )
+                stack.enter_context(
+                    patch.object(mod, "iter_observations", return_value=iter(()))
+                )
+            options = {
+                "max_services": 1,
+                "concurrency": 1,
+                "max_seconds": 5,
+                "product_types": None,
+                "start_mjd": 50000,
+                "end_mjd": None,
+                "service_urls": None,
+                "expand_datalinks": True,
+                "all_cone_catalogues": True,
+            }
+            for i, expected in enumerate(sky.REGIONAL_FAMILIES):
+                result = sky.regional_archives(
+                    {}, self.root, archive_pass=i + 1, **options
+                )
+                self.assertEqual(
+                    set(result["registry"]["families"]), set(sky.REGIONAL_FAMILIES)
+                )
+                self.assertEqual(calls["catalog"].call_args.kwargs["terms"], ["*"])
+                self.assertNotIn("terms", calls["tap"].call_args.kwargs)
+                self.assertEqual(
+                    [
+                        n
+                        for n, op in calls.items()
+                        if op.call_args.kwargs["max_services"]
+                    ],
+                    [expected],
+                )
+                self.assertTrue(
+                    all(
+                        op.call_args.kwargs["concurrency"] == 1 for op in calls.values()
+                    )
+                )
+                self.assertTrue(
+                    all(
+                        0 < op.call_args.kwargs["max_seconds"] <= 5
+                        for op in calls.values()
+                    )
+                )
+                self.assertFalse(
+                    set(calls["catalog"].call_args.kwargs)
+                    & {
+                        "product_types",
+                        "start_mjd",
+                        "end_mjd",
+                        "expand_datalinks",
+                        "service_urls",
+                    }
+                )
+            calls["catalog"].reset_mock()
+            result = sky.regional_archives(
+                {}, self.root, **{**options, "product_types": ["image"]}
+            )
+            calls["catalog"].assert_not_called()
+            self.assertEqual(
+                result["registry"]["families"]["catalog"]["status"], "excluded_type"
+            )
+
+    def test_catalogue_time_window_and_evidence(self):
+        args = sky.parse([*self.base, "--start", "58999", "--end", "59005"])
+        url = "https://archive.example/cone?RA=359.99&DEC=20&SR=1"
+        row = observation(
+            8,
+            catalog_ivoid="ivo://example/catalog",
+            origin_id="ivo://example/catalog#row",
+            protocol="scs",
+            classification="catalog",
+            s_ra=359.99,
+            s_dec=20.0,
+            t_min=None,
+            t_max=None,
+            dataproduct_type="measurements",
+            query_url=url,
+            access_url=url,
+            access_kind="service",
+        )
+        raw = reply(
+            [
+                row,
+                {**row, "access_url": url + "&VERB=2"},
+                {**row, "s_ra": 20.0, "origin_id": "outside"},
+            ]
+        )
+        raw["registry"]["families"] = {
+            "catalog": {"status": "complete", "coverage_status": "complete"}
+        }
+        summary = sky.scan(args, lambda *a, **kw: raw)
+        self.assertEqual(summary["unique_observation_packets"], 1)
+        self.assertEqual(summary["partial_cells"], 1)
+        info = json.loads((self.root / "source-status.jsonl").read_text())
+        self.assertEqual(
+            info["registry"]["families"]["catalog"]["coverage_status"], "partial"
+        )
+        packet = json.loads((self.root / "observations.jsonl").read_text())
+        self.assertEqual(packet["assignment"]["kind"], "inspect_catalog_entry")
+        self.assertEqual(packet["time_mjd"]["coverage"], "unknown_or_one_sided")
+        self.assertFalse(packet["original_products"])
+        ledger = next(
+            record
+            for kind, record in sky.ledger_items(self.root, summary["scope"], {})
+            if kind == "records"
+        )
+        self.assertEqual(ledger["classification"], "catalog")
+        self.assertEqual(ledger["origin_id"], row["origin_id"])
+        self.assertEqual(ledger["provenance_url"], url)
 
     def test_dal_asset_products_and_provenance(self):
         row = observation(

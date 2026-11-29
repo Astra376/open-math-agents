@@ -3,6 +3,7 @@ export type Product = { segment: number; cadence: string; url: string; filename:
 export type Ephemeris = { name: string; period_days?: number | null; epoch_jd?: number | null; epoch_time_standard?: string; disposition?: string; source_title?: string; source: string; source_url?: string; match?: string };
 export type ScientificTarget = {
   id: string; name: string; mission: string; catalog_id: string | null; kind: string; disposition: string;
+  partition?:{expected_products:number;priority_products:number;ra_min:number;ra_max:number;dec_min:number;dec_max:number};
   radius_deg?: number; ra?: number; dec?: number; sector?: number; geometry?: string; camera?: number; ccd?: number; field_x?: number; field_y?: number;
   observation_count?: number; segment_count?: number; segment_type?: string; products?: Product[]; segments?: number[];
   rv_measurements?: number; n?: number; baseline_days?: number; span_days?: number; instruments?: string[];
@@ -16,6 +17,7 @@ export type ScientificTarget = {
 export type TargetPage = { total:number; items:ScientificTarget[]; page?:number; limit?:number };
 export type Dossier = {
   target:ScientificTarget;
+  ground_progress?:{examined:number;screened:number;leads:number;insufficient:number;unavailable:number;expected_rows:number;status:string};
   agents:{ agent:string; name:string; role:string; expires:number }[];
   events:{ id:number; agent:string; name:string; kind:string; body:string; created:number }[];
   subtasks:{ id:string; title:string; state:string; name?:string; assignee?:string; outcome?:string }[];
@@ -23,9 +25,10 @@ export type Dossier = {
   coverage:{ id:string; name:string; outcome:string; created:number; report:Record<string,unknown> }[];
   followup:{ name:string; url:string; data_kind:string }[];
 };
-export const methods:Record<string,string> = {sky_region:'Sky region',sky_position:'Sky position',blind:'Stellar transits',blind_field:'Full-frame pixels',radial_velocity:'Radial velocities',candidate:'Catalog candidate',positive_control:'Known planet',negative_control:'False positive'};
+export const methods:Record<string,string> = {ground_partition:'Ground survey field',sky_region:'Sky region',sky_position:'Sky position',blind:'Stellar transits',blind_field:'Full-frame pixels',radial_velocity:'Radial velocities',candidate:'Catalog candidate',positive_control:'Known planet',negative_control:'False positive'};
 export const fmt=(n:number)=>n.toLocaleString('en-US');
 export function describe(t:ScientificTarget) {
+  if(t.kind==='ground_partition'&&t.partition) return fmt(t.partition.expected_products)+" archived light-curve products in this field. "+fmt(t.partition.priority_products)+" have at least 1,000 measurements over at least 90 days in the archive metadata.";
   if(t.kind==='sky_region') return "Search publicly archived observations within "+t.radius_deg+" degrees of the ICRS center. Record the coordinates and association of each measured source.";
   if(t.kind==='sky_position') return "Inventory public observations at the ICRS position. Identify the source before interpreting any signal.";
   if(t.kind==='blind_field') return 'Search the calibrated image sequence for changing sources in this detector tile. Extract light curves at the measured positions.';

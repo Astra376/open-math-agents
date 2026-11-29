@@ -7,7 +7,7 @@ type Props = {
   sources:Program[]; initial?:TargetPage; initialSource?:string; initialKind?:string; initialQuery?:string;
 };
 const KINDS = [
-  ["all","All assignments"],["blind","Stellar transits"],["blind_field","Full-frame pixels"],["radial_velocity","Radial velocities"],["sky_position","Sky positions"],["sky_region","Sky regions"],
+  ["all","All assignments"],["blind","Stellar transits"],["blind_field","Full-frame pixels"],["radial_velocity","Radial velocities"],["ground_partition","Ground survey fields"],["sky_position","Sky positions"],["sky_region","Sky regions"],
 ] as const;
 const DEFAULT_LIMIT = 30;
 

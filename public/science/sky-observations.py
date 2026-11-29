@@ -14,9 +14,13 @@ the desk client and published TESS tile geometry. Stage and associate use
 the Python standard library.
 
 Scan writes manifest.json, observations.jsonl, source-status.jsonl and a
-resumable SQLite index. The default scope queries ObsCore tables and registered image and spectrum interfaces
-across all archive dates. Repeat the scan to advance to new
-cells. Use --retry-partial to continue pending services and archive pages.
+resumable SQLite index. The default scope queries ObsCore tables, image and
+spectrum services, and registered planet-related Simple Cone Search catalogues.
+The service cap rotates across these families on repeated passes. Catalogue
+rows are measurements tables. Cone Search accepts sky coordinates and has
+no standard epoch filter. Undated matches in a date-limited search remain
+unverified. Repeat the scan to advance to new cells. Use --retry-partial to
+continue pending services and archive pages.
 Use a new output directory to take a fresh archive snapshot.
 
 Stage writes original bytes and a SHA-256 receipt below staged/. Run the
@@ -67,6 +71,8 @@ if SCIENCE_DIR not in sys.path:
     sys.path.insert(0, SCIENCE_DIR)
 
 PROFILE = "sky-observations/1"
+REGIONAL_FAMILIES = ("tap", "image_spectrum", "catalog")
+DEFAULT_REGIONAL_SERVICE_LIMIT = 24
 TYPES = {
     "image",
     "cube",
@@ -276,6 +282,9 @@ def within_region(row, scope, cell):
 
 
 def identity(row):
+    if row.get("catalog_ivoid") and row.get("origin_id"):
+        # The same catalogue row can appear through adjacent cells' query URLs.
+        return "obs-" + stable_id(["catalog-row", row["origin_id"]])
     if row.get("asset_id"):
         return "obs-" + stable_id(["archive-asset", row["asset_id"]])
     did = row.get("obs_publisher_did") or row.get("publisher_did")
@@ -360,11 +369,28 @@ def direct_products(row):
 def packet(row, scope, cell):
     if row.get("is_simulation"):
         return None
+    catalog = row.get("classification") == "catalog" and row.get("catalog_ivoid")
     relation = (
         tile_overlap(row, scope["field_geometry"])
         if scope.get("field_geometry")
         else within_region(row, scope, cell)
     )
+    if catalog:
+        a, d = number(row.get("s_ra")), number(row.get("s_dec"))
+        if a is None or d is None or not 0 <= a < 360 or not -90 <= d <= 90:
+            relation = "catalog_position_unverified"
+        elif scope.get("field_geometry"):
+            relation = (
+                "catalog_position_inside_tile"
+                if relation == "observation_center_inside_tile"
+                else "outside"
+            )
+        else:
+            relation = (
+                "catalog_position_inside"
+                if separation(scope["ra"], scope["dec"], a, d) <= scope["radius"]
+                else "outside"
+            )
     if relation == "outside":
         return None
     start = number(row.get("t_min", row.get("time_min_mjd")))
@@ -386,6 +412,28 @@ def packet(row, scope, cell):
         kind,
         ("classify_observation", ["inspect_metadata", "identify_supported_observable"]),
     )
+    required = [
+        "product_sha256",
+        "observable_units_and_frame",
+        "measured_source_position_or_unresolved",
+        "calibration_and_uncertainty",
+        "source_localization_evidence",
+        "independent_observation_test",
+    ]
+    if catalog:
+        task = "inspect_catalog_entry"
+        steps = [
+            "check_catalog_column_definitions_and_epoch",
+            "crossmatch_position_and_identifier",
+            "resolve_links_to_observations_or_publications",
+            "verify_measurements_against_original_data",
+        ]
+        required = [
+            "catalog_row_identifier",
+            "catalog_response_sha256",
+            "source_association",
+            "observation_provenance",
+        ]
     return {
         "packet_id": identity(row),
         "profile": PROFILE,
@@ -405,19 +453,14 @@ def packet(row, scope, cell):
             "kind": task,
             "steps": steps,
             "state": "unassessed",
-            "required_outputs": [
-                "product_sha256",
-                "observable_units_and_frame",
-                "measured_source_position_or_unresolved",
-                "calibration_and_uncertainty",
-                "source_localization_evidence",
-                "independent_observation_test",
-            ],
+            "required_outputs": required,
         },
         "rights_status": row.get("data_rights")
         or row.get("access_rights")
         or "unknown",
-        "source_identity": "unlocalized_archive_observation",
+        "source_identity": "catalog_entry_requires_crossmatch"
+        if catalog
+        else "unlocalized_archive_observation",
         "analyzed": False,
     }
 
@@ -438,8 +481,30 @@ def database(out):
 
 def record_cell(db, scope, cell, response):
     idx = cell[0]
-    services = response.get("services") or []
+    services = list(response.get("services") or [])
     registry = response.get("registry") or {}
+    families = registry.get("families") or {}
+    # A time-limited pass can end before a family opens its cache.
+    # Retain that family's last inventory, separately from today's failed or pending attempt.
+    deferred = [
+        name
+        for name, entry in families.items()
+        if entry.get("status") in ("pending", "unavailable")
+        and not entry.get("service_counts")
+    ]
+    if deferred:
+        old = db.execute("SELECT payload FROM cells WHERE id=?", (idx,)).fetchone()
+        if old:
+            previous = json.loads(old[0])
+            for name in deferred:
+                prior = (previous.get("registry", {}).get("families") or {}).get(name)
+                if prior:
+                    families[name]["last_progress"] = prior.get("last_progress", prior)
+                    services.extend(
+                        s
+                        for s in previous.get("services", [])
+                        if s.get("archive_family") == name
+                    )
     status = (
         "complete"
         if response.get("status") == "complete"
@@ -454,13 +519,22 @@ def record_cell(db, scope, cell, response):
     )
     accepted = 0
     returned = 0
+    unknown_catalog_epochs = 0
     if status == "complete":
-        db.execute("DELETE FROM sightings WHERE cell=?", (idx,))
+        db.execute(
+            "CREATE TEMP TABLE IF NOT EXISTS current_sightings (id TEXT PRIMARY KEY)"
+        )
+        db.execute("DELETE FROM current_sightings")
     for row in response.get("observations") or []:
         returned += 1
         p = packet(row, scope, cell)
         if p is None:
             continue
+        if row.get("catalog_ivoid") and (
+            (scope["start_mjd"] is not None and p["time_mjd"]["end"] is None)
+            or (scope["end_mjd"] is not None and p["time_mjd"]["start"] is None)
+        ):
+            unknown_catalog_epochs += 1
         old = db.execute(
             "SELECT payload FROM records WHERE id=?", (p["packet_id"],)
         ).fetchone()
@@ -484,7 +558,22 @@ def record_cell(db, scope, cell, response):
             "INSERT OR REPLACE INTO records VALUES(?,?)", (p["packet_id"], jsonstr(p))
         )
         db.execute("INSERT OR IGNORE INTO sightings VALUES(?,?)", (idx, p["packet_id"]))
+        if status == "complete":
+            db.execute(
+                "INSERT OR IGNORE INTO current_sightings VALUES(?)", (p["packet_id"],)
+            )
         accepted += 1
+    if unknown_catalog_epochs:
+        status = "partial"
+        if "catalog" in families:
+            families["catalog"].update(
+                coverage_status="partial", unverified_epoch_rows=unknown_catalog_epochs
+            )
+    if status == "complete":
+        db.execute(
+            "DELETE FROM sightings WHERE cell=? AND product NOT IN (SELECT id FROM current_sightings)",
+            (idx,),
+        )
     info = {
         "cell": idx,
         "center_ra_deg": cell[1],
@@ -549,6 +638,7 @@ def export(db, out, scope, total, budget):
         "coverage_limits": [
             "Coverage follows responding VO services, advertised capabilities, release rights and supplied query bounds. Nonregistered holdings, unsupported services and proprietary data can be absent.",
             "Tile edges can include archive footprints requiring further intersection checks. Archive pointings and overlaps do not localize a star.",
+            "The default catalogue search selects registered Simple Cone Search holdings by planet-related metadata terms. --all-cone-catalogues enumerates all registered standard cone interfaces. Catalogue rows have product type measurements and no standard epoch filter. Undated rows require inspection for a requested date range.",
             "Each packet is an observation assignment. Source identification, false-positive checks and independent validation require separate measurements.",
         ],
     }
@@ -557,18 +647,41 @@ def export(db, out, scope, total, budget):
 
 
 def regional_archives(target, cache, *, archive_pass=1, **options):
+    import vo_conesearch
     import vo_dal
     import vo_registry
 
-    def query(family, module, folder, cap, workers):
+    cap, workers = options["max_services"], options["concurrency"]
+    all_catalogues = options.pop("all_cone_catalogues", False)
+    budget = options.get("max_seconds")
+    deadline = time.monotonic() + budget if budget is not None else None
+
+    def query(family, module, folder, service_limit, threads):
         kwargs = {
             **options,
-            "max_services": cap,
-            "concurrency": workers,
+            "max_services": service_limit,
+            "concurrency": threads,
             "include_observations": False,
         }
-        if family == "image_spectrum":
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return {
+                    "status": "partial",
+                    "registry": {
+                        "status": "pending",
+                        "error": "Cell time budget reached before this family ran.",
+                    },
+                    "services": [],
+                }, ()
+            kwargs["max_seconds"] = remaining
+        if family != "tap":
             kwargs.pop("expand_datalinks", None)
+        if family == "catalog":
+            if all_catalogues:
+                kwargs["terms"] = ["*"]
+            for name in ("service_urls", "start_mjd", "end_mjd", "product_types"):
+                kwargs.pop(name, None)
         try:
             report = module.gather_observations(target, folder, **kwargs)
             return report, module.iter_observations(report)
@@ -579,44 +692,80 @@ def regional_archives(target, cache, *, archive_pass=1, **options):
                 "services": [],
             }, ()
 
-    cap, workers = options["max_services"], options["concurrency"]
     if options.get("service_urls"):
-        result, rows = query("tap", vo_registry, cache, cap, workers)
-        return {**result, "observations": rows}
-    caps = [None, None] if cap is None else [cap // 2, cap // 2]
-    if cap is not None and cap % 2:
-        caps[(archive_pass - 1) % 2] += 1
+        report, rows = query("tap", vo_registry, cache, cap, workers)
+        return {**report, "observations": rows}
+    if cap is None:
+        cap = DEFAULT_REGIONAL_SERVICE_LIMIT
+
     families = [
-        ("tap", vo_registry, cache, caps[0], (workers + 1) // 2),
-        (
-            "image_spectrum",
-            vo_dal,
-            cache / "image-spectrum",
-            caps[1],
-            max(1, workers // 2),
-        ),
+        ("tap", vo_registry, cache),
+        ("image_spectrum", vo_dal, cache / "image-spectrum"),
+        ("catalog", vo_conesearch, cache / "catalog"),
     ]
-    with ThreadPoolExecutor(max_workers=min(2, workers)) as pool:
-        futures = [pool.submit(query, *params) for params in families]
-        pairs = [future.result() for future in futures]
-    reports = [report for report, _ in pairs]
-    details = {
-        family[0]: report["registry"] for family, report in zip(families, reports)
-    }
+    pairs = {}
+    types = options.get("product_types")
+    if types and "measurements" not in types:
+        families.pop()
+        pairs["catalog"] = (
+            {
+                "status": "complete",
+                "registry": {"status": "excluded_type"},
+                "scope": {
+                    "reason": "Cone Search catalogue entries have product type measurements."
+                },
+                "services": [],
+            },
+            (),
+        )
+    count = len(families)
+    offset = (archive_pass - 1) % count
+    families = families[offset:] + families[:offset]
+    with ThreadPoolExecutor(max_workers=min(workers, count)) as pool:
+        futures = {}
+        for i, (name, mod, folder) in enumerate(families):
+            limit = cap // count + int(i < cap % count)
+            threads = max(1, workers // count + int(i < workers % count))
+            futures[name] = pool.submit(query, name, mod, folder, limit, threads)
+        for name, future in futures.items():
+            pairs[name] = future.result()
+    details = {}
+    services = []
+    for family, (report, _) in pairs.items():
+        states = Counter(s["status"] for s in report["services"])
+        coverage = report["status"]
+        if coverage == "complete" and any(
+            s.get("truncated")
+            or s["status"] not in ("complete", "outside_footprint", "excluded_type")
+            for s in report["services"]
+        ):
+            coverage = "partial"
+        details[family] = {
+            **report["registry"],
+            "coverage_status": coverage,
+            "service_counts": dict(states),
+            "observation_count": report.get("observation_count", 0),
+        }
+        services.extend({**s, "archive_family": family} for s in report["services"])
     return {
         "archive_pass": archive_pass,
         "status": "complete"
-        if all(r["status"] == "complete" for r in reports)
+        if all(d["coverage_status"] == "complete" for d in details.values())
         else "partial",
         "registry": {
             "status": "complete"
-            if all(r["status"] in ("complete", "explicit") for r in details.values())
+            if all(
+                d["status"] in ("complete", "explicit", "excluded_type")
+                for d in details.values()
+            )
             else "partial",
             "families": details,
         },
-        "services": [service for r in reports for service in r["services"]],
-        "scope": {family[0]: r.get("scope") for family, r in zip(families, reports)},
-        "observations": itertools.chain.from_iterable(rows for _, rows in pairs),
+        "services": services,
+        "scope": {name: r.get("scope") for name, (r, _) in pairs.items()},
+        "observations": itertools.chain.from_iterable(
+            rows for _, rows in pairs.values()
+        ),
     }
 
 
@@ -659,6 +808,12 @@ def scan(args, gather=None):
     }
     if getattr(args, "field_geometry", None):
         scope["field_geometry"] = args.field_geometry
+    if getattr(args, "all_cone_catalogues", False):
+        if args.service:
+            raise ValueError(
+                "--all-cone-catalogues requires a registry search; --service selects explicit TAP endpoints."
+            )
+        scope["catalog_selection"] = "all_registered"
     budget = {
         k: getattr(args, k)
         for k in (
@@ -672,6 +827,8 @@ def scan(args, gather=None):
             "expand_datalinks",
         )
     }
+    if federated and budget["max_services"] is None:
+        budget["max_services"] = DEFAULT_REGIONAL_SERVICE_LIMIT
     out = Path(args.out)
     layout = rings(args.radius, args.tile_radius)
     total = sum(r[1] for r in layout)
@@ -685,12 +842,21 @@ def scan(args, gather=None):
             db.execute(
                 "INSERT OR IGNORE INTO config VALUES('scope',?)", (jsonstr(scope),)
             )
-        # A completed TAP-only cell has never been checked against the image/spectrum registry.
+        # Re-open old snapshots when a discovery interface is added to the default scope.
+        outdated = set()
         if federated:
+            missing = " OR ".join(
+                f"json_type(payload,'$.registry.families.{name}') IS NULL"
+                for name in REGIONAL_FAMILIES
+            )
             with db:
+                outdated = {
+                    idx
+                    for (idx,) in db.execute("SELECT id FROM cells WHERE " + missing)
+                }
                 db.execute(
                     "UPDATE cells SET status='partial', payload=json_set(payload,'$.status','partial') "
-                    "WHERE status='complete' AND json_extract(payload,'$.registry.families') IS NULL"
+                    "WHERE status='complete' AND (" + missing + ")"
                 )
         passes = dict(
             db.execute(
@@ -698,9 +864,7 @@ def scan(args, gather=None):
             )
         )
         done = dict(db.execute("SELECT id,status FROM cells"))
-        # Revisit earlier snapshots once when the discovery interface expands.
-        if federated:
-            done = {n: state for n, state in done.items() if passes[n] > 0}
+        done = {n: state for n, state in done.items() if n not in outdated}
         retry_ids = set()
         if args.retry_partial:
             retry_ids = {
@@ -729,11 +893,15 @@ def scan(args, gather=None):
                     target,
                     out / "vo-cache",
                     radius_arcsec=cell[3] * 3600,
-                    max_services=args.max_services,
+                    max_services=budget["max_services"],
                     max_seconds=args.max_seconds_per_cell,
                     include_observations=True,
                     **(
-                        {"archive_pass": passes.get(cell[0], 0) + 1}
+                        {
+                            "archive_pass": passes.get(cell[0], 0) + 1,
+                            "all_cone_catalogues": scope.get("catalog_selection")
+                            == "all_registered",
+                        }
                         if federated
                         else {}
                     ),
@@ -1182,7 +1350,9 @@ def ledger_url(value):
 def archive_record_url(row):
     from urllib.parse import urlencode
 
-    if row.get("protocol") in ("sia1", "sia2", "ssa"):
+    if row.get("protocol") in ("sia1", "sia2", "ssa", "scs") or row.get(
+        "catalog_ivoid"
+    ):
         return ledger_url(row.get("query_url")) or ledger_url(row.get("service_url"))
     service = ledger_url(row.get("service_url"))
     if not service:
@@ -1239,6 +1409,8 @@ def ledger_items(out, scope, skipped):
                 else "needs_reduction"
             )
             detail = f"Unlocalized archive {p['product_type']}. {p['region_relation']}. Packet {p['packet_id']}. Assignment: {p['assignment']['kind']}. Source locations require extraction. Archive access: {r.get('access_kind', 'unknown')}; reported rights: {p.get('rights_status', 'unknown')}."
+            if r.get("catalog_ivoid"):
+                detail = f"Catalogue {r['catalog_ivoid']}, row {r.get('source_identifier') or r.get('obs_id')}. {p['region_relation']}. Check the catalogue epoch, units, source match and original observation links. Cone response SHA-256 {r.get('result_votable_sha256') or 'unavailable'}."
             paths = sorted((out / "staged" / p["packet_id"]).glob("*/evidence.json"))
             receipt = None
             for path in paths:
@@ -1249,10 +1421,15 @@ def ledger_items(out, scope, skipped):
             o = {
                 "provider": urlsplit(origin or url).netloc[:140],
                 "origin_id": str(
-                    r.get("asset_id") or r.get("obs_publisher_did") or p["packet_id"]
+                    r.get("asset_id")
+                    or r.get("obs_publisher_did")
+                    or (r.get("origin_id") if r.get("catalog_ivoid") else None)
+                    or p["packet_id"]
                 )[:512],
                 "url": url,
-                "classification": classes.get(p["product_type"], "other"),
+                "classification": "catalog"
+                if r.get("catalog_ivoid")
+                else classes.get(p["product_type"], "other"),
                 "status": status,
                 "identity": {
                     "basis": "unresolved" if uncertain else "field",
@@ -1304,6 +1481,8 @@ def ledger_items(out, scope, skipped):
                     "pending": "not_queried",
                 }.get(state, "partial")
                 detail = f"VO sky cell {c['cell']} at ICRS RA {c['center_ra_deg']}, Dec {c['center_dec_deg']}, radius {c['radius_deg']} degrees; spatial mode {s.get('spatial_coverage', 'archive declared')}. MJD limits {scope['start_mjd']} to {scope['end_mjd']}; product types {scope['product_types'] or 'all'}. Service status {state}. {s.get('error') or ''}"
+                if s.get("archive_family") == "catalog":
+                    detail += " Simple Cone Search applied a sky-position filter. Catalogue entries use product type measurements. Epochs require inspection of individual entries."
                 attempt = number(s.get("last_attempt")) or number(s.get("checked_at"))
                 if scope.get("field_geometry"):
                     detail += f" Enclosing query for {scope['field_geometry']['field_id']}; edge matches require detector footprint verification."
@@ -1511,6 +1690,7 @@ def run_dossier_region(
     lease=None,
     max_services=None,
     *,
+    all_cone_catalogues=False,
     _gather=None,
     _desk=None,
 ):
@@ -1556,6 +1736,8 @@ def run_dossier_region(
     ]
     if max_services is not None:
         argv += ["--max-services", str(max_services)]
+    if all_cone_catalogues:
+        argv.append("--all-cone-catalogues")
     prev = out / "manifest.json"
     if prev.exists() and json.loads(prev.read_text()).get("unvisited_cells") == 0:
         argv += ["--retry-partial"]
@@ -1828,10 +2010,17 @@ def parse(argv):
         "--max-seconds-per-cell",
         type=positive,
         default=120,
-        help="soft acquisition time budget per cell in seconds",
+        help="soft acquisition time budget shared among archive families per cell, in seconds; in-flight requests may overrun",
     )
     p.add_argument(
-        "--max-services", type=positive, help="optional provider cap per cell"
+        "--max-services",
+        type=positive,
+        help="provider cap per cell and pass; default 24 for registry searches",
+    )
+    p.add_argument(
+        "--all-cone-catalogues",
+        action="store_true",
+        help="Page every registered standard cone catalogue; default planet-related titles and subjects. Use a separate output directory for the broader scope.",
     )
     p.add_argument(
         "--max-rows-per-service",

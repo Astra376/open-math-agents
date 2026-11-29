@@ -27,11 +27,13 @@ PROVIDERS = {
     ),
     "vo_registry": ("IVOA ObsCore registry", "https://dc.g-vo.org/tap"),
     "vo_dal": ("IVOA image and spectrum services", "https://dc.g-vo.org/tap"),
+    "vo_conesearch": ("IVOA planet-related catalogues", "https://dc.g-vo.org/tap"),
     "publications_inventory": (
         "Publication and dataset archives",
         "https://api.datacite.org/dois",
     ),
     "specialist_archives": ("Instrument archives", "https://archive.eso.org/"),
+    "koa_hires": ("Keck Observatory Archive", "https://koa.ipac.caltech.edu/TAP/sync"),
 }
 
 
@@ -291,6 +293,8 @@ def search_web(target):
 
 
 def classification(o):
+    if o.get("catalog_ivoid") and o.get("classification") == "catalog":
+        return "catalog"
     k = str(
         o.get("kind") or o.get("dataproduct_type") or o.get("classification") or ""
     ).lower()
@@ -410,6 +414,12 @@ def observation(raw, target, provider):
         ),
         "note": str(first(raw, ["title", "collection", "kind"]) or association)[:900],
     }
+    if category == "catalog" and raw.get("catalog_ivoid"):
+        row["note"] = (
+            f"Catalogue {raw['catalog_ivoid']}, row {raw.get('source_identifier') or origin}. "
+            f"Verify the source match, epoch, units and linked observations. "
+            f"Cone response SHA-256 {raw.get('result_votable_sha256') or 'unavailable'}."
+        )[:900]
     if origin:
         row["origin_id"] = str(origin)[:512]
     if raw.get("instrument"):
@@ -518,7 +528,15 @@ def provider_records(entries, default_name, endpoint):
             }
 
 
-def collect(target, cache, nominations=(), max_services=None, adapters=None):
+def collect(
+    target,
+    cache,
+    nominations=(),
+    max_services=None,
+    adapters=None,
+    *,
+    all_cone_catalogues=False,
+):
     rows = []
     providers = []
     inventory = {}
@@ -530,9 +548,12 @@ def collect(target, cache, nominations=(), max_services=None, adapters=None):
             mod = importlib.import_module(name)
             kwargs = (
                 {"max_services": max_services}
-                if name in ("vo_registry", "vo_dal") and max_services is not None
+                if name in ("vo_registry", "vo_dal", "vo_conesearch")
+                and max_services is not None
                 else {}
             )
+            if name == "vo_conesearch" and all_cone_catalogues:
+                kwargs["terms"] = ["*"]
             out = mod.gather_observations(target, Path(cache) / name, **kwargs)
             return name, label, endpoint, out
         except (
@@ -569,7 +590,7 @@ def collect(target, cache, nominations=(), max_services=None, adapters=None):
     for name, label, endpoint, data in results:
         sources = data.get("sources") or data.get("services") or []
         registry = data.get("registry")
-        if isinstance(registry, dict):
+        if isinstance(registry, dict) and registry not in sources:
             sources = [registry, *sources]
         if not sources:
             sources = [
@@ -1092,7 +1113,12 @@ def region_run(dossier, args, lease):
     spec.loader.exec_module(client)
     folder = args.output / re.sub("[^A-Za-z0-9_.-]", "-", str(dossier["target"]["id"]))
     result = client.run_dossier_region(
-        dossier, folder, args.site, lease=lease, max_services=args.max_services
+        dossier,
+        folder,
+        args.site,
+        lease=lease,
+        max_services=args.max_services,
+        all_cone_catalogues=getattr(args, "all_cone_catalogues", False),
     )
     print(json.dumps(result, default=str), flush=True)
     return f"Regional observation inventory recorded at {folder}."
@@ -1130,6 +1156,11 @@ def main():
     parser.add_argument("--name")
     parser.add_argument("--observation-url", action="append", default=[])
     parser.add_argument("--max-services", type=int)
+    parser.add_argument(
+        "--all-cone-catalogues",
+        action="store_true",
+        help="Enumerate all registered Simple Cone Search catalogues. The default selects planet-related registry titles and subjects.",
+    )
     parser.add_argument("--max-products", type=int)
     parser.add_argument("--max-mib", type=int)
     parser.add_argument("--cache", type=Path, default=Path("atlas-data"))

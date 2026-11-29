@@ -1,0 +1,80 @@
+.main {
+  padding-bottom: 4rem;
+}
+.main h2 {
+  margin: 1.6rem 0 0.65rem;
+}
+.main a {
+  text-underline-offset: 0.18em;
+}
+.main .paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+  border-block: 1px solid var(--line);
+  margin: 1.6rem 0;
+  padding: 0 0 1.5rem;
+}
+.paths p,
+.plan p,
+.source p {
+  line-height: 1.55;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.filters label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+.filters select,
+.filters input {
+  max-width: 100%;
+}
+.count,
+.source small {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.source {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.source header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.source h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.source summary {
+  cursor: pointer;
+}
+.source ul {
+  padding-left: 1.4rem;
+}
+.pager {
+  display: flex;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.plan {
+  padding: 0 1.2rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.plan li {
+  margin: 0.7rem 0;
+}
+.plan li p {
+  margin: 0.2rem 0;
+}

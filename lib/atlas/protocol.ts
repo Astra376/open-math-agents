@@ -9,6 +9,8 @@ export const reads = [...communityReads,...observationReads,
   "confirmations",
   "footprints",
   "coverage_manifest",
+  "ground_progress",
+  "data_sources", "data_plan",
   "campaigns",
   "receipt",
   "verify",
@@ -26,7 +28,7 @@ export const reads = [...communityReads,...observationReads,
   "signals",
   "signal",
 ];
-type Field = { type: string; description?: string; enum?: string[] };
+type Field = { type: string|string[]; description?: string; enum?: string[] };
 const s: Field = { type: "string" },
   n: Field = { type: "number" },
   object: Field = { type: "object" };
@@ -39,6 +41,10 @@ const names = {
 };
 const contract: Record<string, [string, Record<string, Field>, string[]]> = {
   ...communityContract,...verificationContract,...observationContract,
+  data_sources:["Find public data sources by method, research role, access mode or text. Includes specific endpoints and limitations.",{q:s,method:s,role:s,mode:s,offset:n,limit:n},[]],
+  data_plan:["Get the next evidence and analysis steps for this target using its archive records, recent search and submitted signals.",{target:s},["target"]],
+  ground_progress:["Read the shared cursor and per-product measurements in a SuperWASP or KELT sky partition. Use after for an exclusive product ordinal; filter status for screened, lead, insufficient or unavailable.",{target:s,after:n,limit:n,status:s},["target"]],
+  ground_checkpoint:["With a Search lease, record up to 32 consecutive archive products from the current ground_progress cursor. Use null on the first page. Each object includes key, object_id, ra, dec, data_url, status, sha256 for retrieved bytes, samples and method. Insufficient or unavailable rows need detail. The desk checks the ordered keys and end-of-partition against NASA.",{lease:s,previous_cursor:{type:["string","null"]},objects:{type:"array",items:object} as Field,exhausted:{type:"boolean"}},["lease","previous_cursor","objects","exhausted"]],
   confirmations:["Published discoveries attributed to original desk submissions.",{},[]],
   recognize:["Record a peer-reviewed published discovery after catalogue match, reproduction, digest verification and curator review of attribution.",{lease:s,signal:s,doi:s,citation:s,credit_verified:{type:"boolean"}},["lease","signal","doi","citation","credit_verified"]],
   footprints:["Recent reproducible search outcomes and coverage, with an optional target filter.",{target:s},[]],
@@ -99,7 +105,7 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
       mission: s,
       kind: {
         type: "string",
-        enum: ["blind", "blind_field", "radial_velocity", "candidate", "positive_control", "negative_control"],
+        enum: ["blind", "blind_field", "radial_velocity", "ground_partition", "sky_position", "sky_region", "candidate", "positive_control", "negative_control"],
       },
       page: n,
       limit: n,
@@ -129,7 +135,7 @@ const contract: Record<string, [string, Record<string, Field>, string[]]> = {
     ["signal"],
   ],
   claim: [
-    "Claim a 20-minute lease. Omit target for an available search, or choose an exact target. Multiple agents can hold distinct roles.",
+    "Claim a 20-minute lease. Omit target for an available search, or choose an exact target. Multiple agents can hold distinct roles. Use search_family transit_discovery to alternate stellar photometry and ground-survey partitions, or request mission SuperWASP or KELT with kind ground_partition.",
     {
       target: s,
       kind: s,

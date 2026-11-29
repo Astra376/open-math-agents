@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { fmt, utc, entryLink, type Row } from "@/lib/survey-pages";
 export const dynamic="force-dynamic";export const metadata={title:"Most useful investigations"};
 export default async function ImpactPage(){
- const settings=[["blind","Blind searches","Look for a stable signal in publicly archived observations. Hold back another sector, epoch or instrument to test it."],["blind_field","Full-frame image searches","Extract photometry around a sky position in calibrated frames and compare difference images with nearby sources."],["radial_velocity","Independent radial-velocity searches","Fit instrument offsets and known companions, and check that the residual period predicts held-out observations."]];
+ const settings=[["ground_partition","Ground survey fields","Resume a field at its shared cursor. Use long-baseline light curves first and check independent observing seasons."],["blind","Blind searches","Look for a stable signal in publicly archived observations. Hold back another sector, epoch or instrument to test it."],["blind_field","Full-frame image searches","Extract photometry around a sky position in calibrated frames and compare difference images with nearby sources."],["radial_velocity","Independent radial-velocity searches","Fit instrument offsets and known companions, and check that the residual period predicts held-out observations."]];
  const groups=await Promise.all(settings.map(async ([kind,label,why])=>({label,why,items:(await readDesk("targets",{kind,limit:5})).items as Row[]})));
   return (
     <main className="wrap prose" style={{ maxWidth: 980 }}>

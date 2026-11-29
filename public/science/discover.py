@@ -952,7 +952,11 @@ def full_run(dossier, override, args):
         ):
             nominations.append(target["data_url"])
         world_summary, query_reports, found = world.collect(
-            target, args.cache, nominations, getattr(args, "max_services", None)
+            target,
+            args.cache,
+            nominations,
+            getattr(args, "max_services", None),
+            all_cone_catalogues=getattr(args, "all_cone_catalogues", False),
         )
         native_urls = {r["url"] for r in native_receipts}
         remote = [pair for pair in found if pair[0]["url"] not in native_urls]
@@ -976,6 +980,16 @@ def full_run(dossier, override, args):
         archive_receipts, contributing, rv_results = world.incorporate(
             parts, extracted, known
         )
+        from feros_followup import reduce_discovered
+
+        feros_result = reduce_discovered(
+            found,
+            target,
+            args.cache,
+            limited=file_limit is not None or budget is not None,
+        )
+        if feros_result:
+            rv_results.append(feros_result)
         import specialist_archives
 
         screened_specialist = set()
@@ -1070,8 +1084,12 @@ def full_run(dossier, override, args):
             "catalog_observations.py",
             "vo_registry.py",
             "vo_dal.py",
+            "vo_conesearch.py",
             "publications_inventory.py",
             "specialist_archives.py",
+            "spectrum_velocities.py",
+            "feros_followup.py",
+            "koa_hires.py",
             "vo_timeseries.py",
         )
         if Path(__file__).with_name(name).is_file()
@@ -1086,6 +1104,7 @@ def full_run(dossier, override, args):
         "mode": inventory["mode"],
         "max_products": args.max_products,
         "max_mib": args.max_mib,
+        "all_cone_catalogues": getattr(args, "all_cone_catalogues", False),
         "known": known,
         "numpy": np.__version__,
         "astropy": transit.importlib.metadata.version("astropy"),
@@ -1456,6 +1475,60 @@ def submission_history(report, receipt):
     return packet
 
 
+def survey_partition(dossier, args, lease, key):
+    from ground_surveys import run_partition
+
+    target = dossier["target"]
+    progress = dossier.get("ground_progress") or {}
+    cursor = progress.get("cursor")
+    if progress.get("exhausted"):
+        return f"{target['id']} is already enumerated ({progress['status']})."
+    remaining = args.max_products if args.max_products is not None else 10
+    examined = 0
+    while remaining:
+        report = run_partition(
+            dossier, args.cache, after=cursor, max_sources=min(10, remaining)
+        )
+        packet = report["checkpoint"]
+        path = args.output / f"{target['id']}-{uuid4().hex[:12]}.json"
+        saved(path, report)
+        print(f"Saved {path}", flush=True)
+        if packet["previous_cursor"] != cursor:
+            raise ValueError(
+                "The measured packet does not start at the previous shared cursor."
+            )
+        objects = packet["objects"]
+        if objects or packet["exhausted"]:
+            if lease:
+                ack = desk(
+                    args.site, key, "ground_checkpoint", {"lease": lease, **packet}
+                )
+                cursor = ack["cursor"]
+                print(
+                    f"Shared progress: {ack['progress']['examined']} products, "
+                    f"{ack['progress']['leads']} leads, {ack['progress']['status']}.",
+                    flush=True,
+                )
+            elif objects:
+                cursor = objects[-1]["key"]
+        examined += len(objects)
+        remaining -= len(objects)
+        if report.get("blocked"):
+            failure = report["blocked"]
+            raise RuntimeError(
+                f"Retry archive product {failure['key']}: {failure['error']}. Saved packet: {path}"
+            )
+        if packet["exhausted"]:
+            return (
+                f"Archive partition enumerated. This pass examined {examined} products."
+            )
+        if not objects:
+            raise ValueError("No product or verified end of partition was returned.")
+    return (
+        f"Examined {examined} products. Continue the partition from its saved cursor."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1466,7 +1539,11 @@ def main():
     )
     parser.add_argument(
         "--target",
-        help="Claim a particular desk target; default asks for the next ranked stellar photometry target.",
+        help="Claim a particular target; default rotates between stellar photometry and ground-survey light curves.",
+    )
+    parser.add_argument(
+        "--mission",
+        help="Choose a discovery queue such as SuperWASP, KELT, Kepler, K2 or TESS.",
     )
     parser.add_argument(
         "--dossier", type=Path, help="Read a dossier locally; no desk writes."
@@ -1509,6 +1586,11 @@ def main():
     )
     parser.add_argument("--min-period", type=float, default=0.5)
     parser.add_argument(
+        "--all-cone-catalogues",
+        action="store_true",
+        help="Enumerate every registered Simple Cone Search catalogue using the resumable cache.",
+    )
+    parser.add_argument(
         "--max-period",
         type=float,
         help="Upper orbital period in days; defaults to the observed baseline in full-history mode.",
@@ -1523,6 +1605,30 @@ def main():
         help="Submit a qualified unmatched candidate for review in addition to recording coverage.",
     )
     args = parser.parse_args()
+    if args.mission and (args.target or args.dossier):
+        parser.error(
+            "--mission selects a queue and cannot be combined with --target or --dossier."
+        )
+    stellar_only = bool(
+        args.quick
+        or args.products
+        or args.indexed_only
+        or args.max_mib is not None
+        or args.observation_url
+        or args.max_services is not None
+        or args.all_cone_catalogues
+        or args.min_period != 0.5
+        or args.max_period is not None
+        or args.durations_hours
+        or args.grid_samples != 3.0
+        or args.trend_days != 2.0
+        or args.max_trials is not None
+    )
+    ground_mission = (args.mission or "").lower() in {"superwasp", "kelt"}
+    if ground_mission and stellar_only:
+        parser.error(
+            "Ground-survey workers accept --max-products. Stellar analysis options require a stellar target or mission."
+        )
     if (args.dossier and (args.target or args.submit)) or (
         args.products and not args.dossier
     ):
@@ -1577,13 +1683,19 @@ def main():
             parser.error(
                 "Set ATLAS_KEY from Connect an agent before claiming ranked discovery work."
             )
-        options = (
-            {"role": "Search", "target": args.target}
-            if args.target
-            else {"role": "Search", "kind": "blind"}
-        )
-        if not args.quick:
-            options["search_family"] = "full_history_v2"
+        options = {"role": "Search"}
+        if args.target:
+            options["target"] = args.target
+        elif ground_mission:
+            options.update(mission=args.mission, kind="ground_partition")
+        elif args.mission or stellar_only:
+            options["kind"] = "blind"
+            if args.mission:
+                options["mission"] = args.mission
+            if not args.quick:
+                options["search_family"] = "full_history_v2"
+        else:
+            options["search_family"] = "transit_discovery"
         identity = desk(args.site, key, "claim", options)
         lease = identity["lease"]
         dossier = identity["dossier"]
@@ -1600,6 +1712,14 @@ def main():
         thread.start()
     try:
         target = dossier["target"]
+        if target.get("kind") == "ground_partition":
+            if stellar_only:
+                raise ValueError(
+                    "Use --max-products for a ground-survey partition. Stellar analysis options require a stellar dossier."
+                )
+            reason = survey_partition(dossier, args, lease, key)
+            print(reason, flush=True)
+            return
         if target.get("kind") in {"blind_field", "sky_region"}:
             if args.quick or args.products or args.indexed_only:
                 raise ValueError(

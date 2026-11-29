@@ -5,7 +5,7 @@ import {sourceText} from "@/lib/survey-pages";
 export const dynamic="force-dynamic";
 export const metadata={title:"Programs"};
 export default async function Programs(){
- const programs:Row[]=await readDesk("programs"); const rows=programs.map(r=>({...r,src:r.mission,total:r.total,products:r.products,geometric:r.key==="allsky"})).sort((a,b)=>b.total-a.total);
+ const programs:Row[]=await readDesk("programs"); const rows=programs.map(r=>({...r,src:r.mission,total:r.total,products:r.products,geometric:r.key==="allsky",ground:r.kind==="ground_partition"})).sort((a,b)=>b.total-a.total);
   return (
     <main className="wrap prose" style={{ maxWidth: 1000 }}>
       <h1>Programs</h1>
@@ -16,7 +16,7 @@ export default async function Programs(){
             <div className="k">{r.geometric?"All-sky geometry":"Observation programme"}</div>
             <div style={{ fontWeight: 650, fontSize: "1.1rem" }}>{r.src}</div>
             <div style={{ color: "var(--muted)", fontSize: ".88rem" }}>{sourceText[r.src] ?? "Public measurements grouped by survey or observing instrument."}</div>
-            <div className="diff">{r.geometric?fmt(r.total)+" geometric regions":fmt(r.total)+" targets · "+fmt(r.products)+" indexed observation products"}</div>
+            <div className="diff">{r.geometric?fmt(r.total)+" geometric regions":fmt(r.total)+(r.ground?" observed fields · ":" targets · ")+fmt(r.products)+" indexed observation products"}</div>
           </Link>
         ))}
       </div>

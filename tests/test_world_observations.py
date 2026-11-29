@@ -16,6 +16,58 @@ from history_products import fresh_exposures, occupied_intervals
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_default_cone_catalogue_provider_preserves_row_identity_and_explicit_budget(
+        self,
+    ):
+        import vo_conesearch
+
+        provider = w.PROVIDERS["vo_conesearch"]
+        url = "https://example.org/survey/cone?RA=1&DEC=2&SR=0.01"
+        row = {
+            "obs_id": "ivo://example/catalog#row",
+            "classification": "catalog",
+            "dataproduct_type": "measurements",
+            "catalog_ivoid": "ivo://example/catalog",
+            "source_identifier": "star-12",
+            "result_votable_sha256": "f" * 64,
+            "query_url": url,
+            "access_url": url,
+            "access_kind": "service",
+            "match_status": "Catalog cone match",
+        }
+        registry = {"status": "complete", "registry_url": "https://example.org/tap"}
+        data = {
+            "status": "complete",
+            "registry": registry,
+            "sources": [registry, {"status": "complete", "query_url": url}],
+            "observations": [row],
+        }
+        with (
+            tempfile.TemporaryDirectory() as cache,
+            mock.patch.object(
+                vo_conesearch, "gather_observations", return_value=data
+            ) as adapter,
+            mock.patch.object(w, "search_web", return_value={}),
+        ):
+            _, providers, rows = w.collect(
+                {"ra": 1, "dec": 2},
+                cache,
+                max_services=2,
+                adapters={"vo_conesearch": provider},
+                all_cone_catalogues=True,
+            )
+        self.assertEqual(adapter.call_args.kwargs["max_services"], 2)
+        self.assertEqual(adapter.call_args.kwargs["terms"], ["*"])
+        self.assertEqual(
+            sum(p["query_url"] == registry["registry_url"] for p in providers), 1
+        )
+        normalized, original = rows[0]
+        self.assertEqual(normalized["classification"], "catalog")
+        self.assertEqual(normalized["origin_id"], row["obs_id"])
+        self.assertEqual(normalized["identity"]["basis"], "position")
+        self.assertIn(row["result_votable_sha256"], normalized["note"])
+        self.assertFalse(w.supported_candidate(original))
+
     def test_registry_status_and_asset_identity(self):
         base = {
             "service_url": "http://archive.example.org:8080/sia",

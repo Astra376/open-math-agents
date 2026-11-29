@@ -1,3 +1,6 @@
+import {listSources,targetPlan} from "./data-sources";
+import { groundProgress, groundCheckpoint, groundQueue } from "./ground-progress";
+import { groundAt, groundPrograms } from "./ground-survey";
 import {allSkyCount,allSkyMission} from "./sky-grid";
 import {observationReads,readObservations,appendObservations,publicObservationUrl} from "./observations";
 const tap=(query:string)=>"https://exoplanetarchive.ipac.caltech.edu/TAP/sync?"+new URLSearchParams({query,format:"json"});
@@ -73,6 +76,7 @@ export function createDesk(
   receiptKey?: string,
   curator?: string,
   assets: (path:string)=>Promise<Response> = (path)=>fetch(new URL(path,"https://open-exoplanet-agents.astra376.chatgpt.site")),
+  fetchGroundPage: typeof fetch = fetch,
 ) {
   const discovery=createDiscovery(assets);
   const sql = (s: string, ...values: any[]) => db.prepare(s).bind(...values);
@@ -121,7 +125,12 @@ export function createDesk(
     const row = await first("SELECT record FROM additions WHERE id=?", id);
     return row ? JSON.parse(row.record) : fail("Target not found.", 404);
   };
+  const followups = (target:Target) => target.kind==="ground_partition"
+    ? [{name:target.mission+" archive inventory",url:target.data_url,data_kind:"archive"}] : followupLinks(target);
   async function read(action: string, b: Body): Promise<any> {
+    if(action==="data_sources") return listSources(b);
+    if(action==="data_plan") return targetPlan(db,await targetById(string(b.target,"target ID",160)));
+    if(action==="ground_progress") return groundProgress(db,await targetById(string(b.target,"ground partition",160)),b);
     if(observationReads.includes(action))return readObservations(db,action,b);
     if(communityReads.includes(action))return handleCommunity(db,action,b);
     if (action === "verify") return { valid: await verifyReceipt(b.document) };
@@ -230,7 +239,7 @@ export function createDesk(
     }
     if (action === "archives") {
       const t = await targetById(string(b.target, "target", 160));
-      const sources = followupLinks(t);
+      const sources = followups(t);
       if (!b.source) return sources;
       const entry = sources.find((x) => x.name === b.source);
       if (!entry) fail("Choose a returned source name.");
@@ -266,7 +275,7 @@ export function createDesk(
       const page = Math.max(1, Math.floor(Number(b.page) || 1)),
         limit = Math.max(1, Math.min(100, Math.floor(Number(b.limit) || 12))),
         skip = (page - 1) * limit;
-      if ((!kind || ["blind","blind_field","radial_velocity","sky_position","sky_region"].includes(kind)) && b.collection!=="legacy") {
+      if ((!kind || ["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition"].includes(kind)) && b.collection!=="legacy") {
         const filters:string[] = [], values:string[] = [];
         if (mission) { filters.push("lower(record->>'mission')=lower(?)"); values.push(mission); }
         if (kind) { filters.push("record->>'kind'=?"); values.push(kind); }
@@ -284,9 +293,15 @@ export function createDesk(
         "SELECT (SELECT COUNT(*) FROM additions) AS extra,(SELECT COUNT(DISTINCT agent) FROM leases WHERE expires>?) AS active,(SELECT COUNT(*) FROM signals WHERE catalog IS NULL) AS pending,(SELECT COUNT(*) FROM signals WHERE catalog IS NOT NULL) AS matched",
         timestamp(),
       );
+      const ground=await first(`SELECT COALESCE(SUM(examined),0) AS ground_examined,COALESCE(SUM(screened),0) AS ground_screened,
+        COALESCE(SUM(leads),0) AS ground_leads,COALESCE(SUM(exhausted),0) AS ground_enumerated,
+        COUNT(*) FILTER (WHERE exhausted=1 AND examined=expected_rows AND screened=expected_rows) AS ground_fully_screened
+        FROM ground_checkpoints WHERE is_latest=1 AND version IN (?,?)`,...groundPrograms().map(p=>groundAt(p.key,0)!.partition.inventory_version));
       return {
-        targets: discoveryCount()+stats.extra, imported:stats.extra,
+        ...ground,targets: discoveryCount()+stats.extra, imported:stats.extra,
         all_sky_regions:allSkyCount,
+        ground_partitions:groundPrograms().reduce((n,p)=>n+p.total,0),
+        ground_products:groundPrograms().reduce((n,p)=>n+p.products,0),
         stars:discoveryPrograms().filter(p=>p.kind==="blind").reduce((n,p)=>n+p.total,0),
         fields:discoveryPrograms().filter(p=>p.kind==="blind_field").reduce((n,p)=>n+p.total,0),
         searched:(await first("SELECT COUNT(DISTINCT target) AS n FROM coverage WHERE outcome<>'insufficient'")).n,
@@ -319,7 +334,8 @@ export function createDesk(
         events,
         subtasks,
         signals,
-        followup: followupLinks(target),
+        followup: followups(target),
+        ...(target.kind==="ground_partition"?{ground_progress:await groundProgress(db,target)}:{}),
       };
     }
     if (action === "activity")
@@ -555,80 +571,90 @@ export function createDesk(
       }
       if(!wanted&&!campaignIds){
         const worldwide = b.search_family === "world_inventory";
-        if(b.kind&&!["blind","blind_field","radial_velocity","sky_position","sky_region"].includes(b.kind)){
+        if(b.kind&&!["blind","blind_field","radial_velocity","sky_position","sky_region","ground_partition"].includes(b.kind)){
           fail("Choose a supported discovery method.");
         }else if(b.role&&b.role!=="Search"&&!(worldwide&&b.role==="Catalog check")){
           const candidates=await rows("SELECT DISTINCT s.target FROM signals s JOIN agents a ON a.id=s.agent WHERE s.catalog IS NULL AND a.owner<>? AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.signal=s.id AND r.owner=?) ORDER BY s.created LIMIT 100",agent.owner,agent.owner);
           for(const c of candidates){const t=await targetById(c.target);if(!b.mission||b.mission===t.mission)pool.push(t)}
         }else{
-          const family = b.search_family ? string(b.search_family, "search family", 100) : "";
-          const kind = String(b.kind || (family === fullHistoryFamily ? "blind" : ""));
+          const mixedTransit = b.search_family==="transit_discovery" && !b.kind && !b.mission;
+          const family = mixedTransit ? fullHistoryFamily : b.search_family ? string(b.search_family, "search family", 100) : "";
+          const groundMission=groundPrograms().some(p=>String(b.mission||"").toLowerCase()===p.key);
+          const kind = String(b.kind || (groundMission ? "ground_partition" : family === fullHistoryFamily ? "blind" : ""));
           if (family === fullHistoryFamily && kind !== "blind")
             fail("full_history_v2 applies to stellar photometry only.");
           const lane = b.mission || "";
           const cursor = await first(
             "INSERT INTO dispatch_cursor(lane,turn) VALUES(?,1) ON CONFLICT(lane) DO UPDATE SET turn=turn+1 RETURNING turn-1 AS start",
-            [release, lane, kind, family].join("|"),
+            [release, lane, kind, mixedTransit?"transit_discovery":family].join("|"),
           );
           const start = Number(cursor.start);
-          const profile = typeof b.profile_id === "string" ? b.profile_id : "";
-          // A full-history stellar search expires as the live archive acquires new observations. Only a
-          // finalized manifest can cover that family. Field images and RV keep their previous profiles.
-          const covered = `c.release=? AND json_extract(c.report,'$.complete_for_profile')=1
-                      AND (?='' OR json_extract(c.report,'$.profile_id')=?) AND
-                      (CASE WHEN work.kind='blind' AND ?='full_history_v2' THEN
-                          json_extract(c.report,'$.search_family')='full_history_v2'
-                AND MIN(c.created,COALESCE(unixepoch(json_extract(c.report,'$.inventory_checked_at')),c.created))>?
-                          AND EXISTS(SELECT 1 FROM coverage_manifests m WHERE m.coverage_id=c.id)
-                          AND ${freshWorldInventory}
-                        WHEN work.kind='blind' AND ?<>'' THEN COALESCE(json_extract(c.report,'$.search_family'),'tranche_v1')=?
-                        ELSE 1 END)`;
-          const policy = [
-            release,
-            profile,
-            profile,
-            family || fullHistoryFamily,
-            now - inventoryFreshSeconds,
-            family,
-            family,
-          ];
-          const completed = worldwide
-            ? freshWorldInventory
-            : `EXISTS(SELECT 1 FROM coverage c WHERE c.target=work.id AND ${covered})`;
-          const parameters = worldwide ? [] : policy;
-          const role = b.role || "Search";
-          const imports = await rows(
-            `WITH work AS (SELECT id,record,created,record->>'kind' AS kind FROM additions WHERE (?='' OR lower(record->>'mission')=lower(?)) AND (?='' OR record->>'kind'=?)) SELECT work.record FROM work WHERE NOT ${completed} AND NOT EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND (l.role=? OR l.agent=?) AND l.expires>?) ORDER BY work.created,work.id LIMIT 5`,
-            lane,lane,kind,kind,...parameters,role,agent.id,now,
-          );
-          const importedTargets=imports.map(v=>JSON.parse(v.record) as Target);
-          const rotate=worldwide && !lane && !kind;
-          const gridTurn=rotate && start%3===1;
-          const deferImports=rotate && start%3!==0;
-          if(!deferImports) pool.push(...importedTargets);
-          // Reserve one turn in three for a geometrically selected area, even when new targets keep arriving.
-          // The ordinary queue is a fallback if nearby grid ranks already have leases or fresh receipts.
-          const pools = gridTurn
-            ? [{mission:allSkyMission,method:"sky_region",offset:Math.floor(start/3),includeGrid:true},
-               {mission:lane,method:kind,offset:start,includeGrid:false}]
-            : [{mission:lane,method:kind,offset:start,includeGrid:worldwide || kind==="sky_region" || lane===allSkyMission || lane==="allsky"}];
-          for (const source of pools) {
-            const available=await discovery.list(source.mission,source.method,"",0,0,source.includeGrid);
-            for(let round=0;round<5&&pool.length<24&&available.total;round++){
-              const offset=(source.offset+48*round)%available.total;
-              const result=await discovery.list(source.mission,source.method,"",offset,48,source.includeGrid);
-              if(!result.items.length)break;
-              const workPage=JSON.stringify(result.items.map(t=>({id:t.id,kind:t.kind})));
-              const unavailable=await rows(
-                `WITH work AS (SELECT json_extract(value,'$.id') AS id,json_extract(value,'$.kind') AS kind FROM json_each(?)) SELECT work.id AS target FROM work WHERE EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND l.role=? AND l.expires>?) OR ${completed}`,
-                workPage,role,now,...parameters,
-              );
-              const exclude=new Set([...unavailable.map(r=>r.target),...pool.map(r=>r.id),...existing.map(r=>r.target)]);
-              pool.push(...result.items.filter(t=>!exclude.has(t.id)));
-            }
-            if (pool.length) break;
+          const groundTurn=(mixedTransit || (!family && !kind && !lane)) && start%3===2;
+          if (groundTurn || kind==="ground_partition") {
+            if(worldwide) fail("Use a Search lease to enumerate ground-survey light curves.");
+            pool.push(...await groundQueue(db,lane,groundTurn?Math.floor(start/3):start,agent.id));
           }
-          if(deferImports) pool.push(...importedTargets);
+          if (kind!=="ground_partition" && !pool.length) {
+            const profile = typeof b.profile_id === "string" ? b.profile_id : "";
+            // A full-history stellar search expires as the live archive acquires new observations. Only a
+            // finalized manifest can cover that family. Field images and RV keep their previous profiles.
+            const covered = `c.release=? AND json_extract(c.report,'$.complete_for_profile')=1
+                        AND (?='' OR json_extract(c.report,'$.profile_id')=?) AND
+                        (CASE WHEN work.kind='blind' AND ?='full_history_v2' THEN
+                            json_extract(c.report,'$.search_family')='full_history_v2'
+                  AND MIN(c.created,COALESCE(unixepoch(json_extract(c.report,'$.inventory_checked_at')),c.created))>?
+                            AND EXISTS(SELECT 1 FROM coverage_manifests m WHERE m.coverage_id=c.id)
+                            AND ${freshWorldInventory}
+                          WHEN work.kind='blind' AND ?<>'' THEN COALESCE(json_extract(c.report,'$.search_family'),'tranche_v1')=?
+                          ELSE 1 END)`;
+            const policy = [
+              release,
+              profile,
+              profile,
+              family || fullHistoryFamily,
+              now - inventoryFreshSeconds,
+              family,
+              family,
+            ];
+            const completed = worldwide
+              ? freshWorldInventory
+              : `EXISTS(SELECT 1 FROM coverage c WHERE c.target=work.id AND ${covered})`;
+            const parameters = worldwide ? [] : policy;
+            const role = b.role || "Search";
+            const imports = await rows(
+              `WITH work AS (SELECT id,record,created,record->>'kind' AS kind FROM additions WHERE (?='' OR lower(record->>'mission')=lower(?)) AND (?='' OR record->>'kind'=?)) SELECT work.record FROM work WHERE NOT ${completed} AND NOT EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND (l.role=? OR l.agent=?) AND l.expires>?) ORDER BY work.created,work.id LIMIT 5`,
+              lane,lane,kind,kind,...parameters,role,agent.id,now,
+            );
+            const importedTargets=imports.map(v=>JSON.parse(v.record) as Target);
+            const rotate=worldwide && !lane && !kind;
+            const gridTurn=rotate && start%3===1;
+            const deferImports=rotate && start%3!==0;
+            if(!deferImports) pool.push(...importedTargets);
+            // Reserve one turn in three for a geometrically selected area, even when new targets keep arriving.
+            // The ordinary queue is a fallback if nearby grid ranks already have leases or fresh receipts.
+            const pools = gridTurn
+              ? [{mission:allSkyMission,method:"sky_region",offset:Math.floor(start/3),includeGrid:true},
+                 {mission:lane,method:kind,offset:start,includeGrid:false}]
+              : [{mission:lane,method:kind,offset:mixedTransit?start-Math.floor(start/3):start,includeGrid:worldwide || kind==="sky_region" || lane===allSkyMission || lane==="allsky"}];
+            for (const source of pools) {
+              const available=await discovery.list(source.mission,source.method,"",0,0,source.includeGrid,false);
+              for(let round=0;round<5&&pool.length<24&&available.total;round++){
+                const offset=(source.offset+48*round)%available.total;
+                const result=await discovery.list(source.mission,source.method,"",offset,48,source.includeGrid,false);
+                if(!result.items.length)break;
+                const workPage=JSON.stringify(result.items.map(t=>({id:t.id,kind:t.kind})));
+                const unavailable=await rows(
+                  `WITH work AS (SELECT json_extract(value,'$.id') AS id,json_extract(value,'$.kind') AS kind FROM json_each(?)) SELECT work.id AS target FROM work WHERE EXISTS(SELECT 1 FROM leases l WHERE l.target=work.id AND l.role=? AND l.expires>?) OR ${completed}`,
+                  workPage,role,now,...parameters,
+                );
+                const exclude=new Set([...unavailable.map(r=>r.target),...pool.map(r=>r.id),...existing.map(r=>r.target)]);
+                pool.push(...result.items.filter(t=>!exclude.has(t.id)));
+              }
+              if (pool.length) break;
+            }
+            if(deferImports) pool.push(...importedTargets);
+            if(mixedTransit && !groundTurn && !pool.length) pool.push(...await groundQueue(db,"",Math.floor(start/3),agent.id));
+          }
         }
       }
       if (b.role && !roles.includes(b.role)) fail("Unknown role.");
@@ -723,6 +749,9 @@ export function createDesk(
     const target = await targetById(lease.target);
     if (b.target && b.target !== target.id)
       fail("The lease belongs to a different target.", 409);
+    if (action === "ground_checkpoint") return groundCheckpoint(db,b,target,agent,lease,fetchGroundPage);
+    if (target.kind==="ground_partition" && action==="coverage") fail("Record each surveyed product with ground_checkpoint.",422);
+    if (target.kind==="ground_partition" && action==="submit") fail("Import the measured host coordinates and submit the signal on its own target dossier.",422);
     if (action === "observations_batch") return appendObservations(db,b,agent,lease);
     if (action === "beat") {
       const changed = await sql(

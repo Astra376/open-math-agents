@@ -18,6 +18,7 @@ export type Target = {
 };
 export const kindLabels: Record<string, string> = {
   blind: "Blind search",
+  ground_partition: "Ground-survey light curves",
   candidate: "Candidate",
   positive_control: "Known planet",
   negative_control: "False positive",

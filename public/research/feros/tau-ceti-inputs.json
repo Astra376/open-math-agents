@@ -1,0 +1,742 @@
+{
+  "records": [
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03411.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03411.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03421.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03421.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03931.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03931.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03951.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f03951.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f05421.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f05421.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06001.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06001.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06021.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06021.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06891.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f06891.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f07251.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f07251.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09241.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09241.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09251.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09251.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09261.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09261.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09271.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09271.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09281.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09281.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09291.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09291.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09301.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09301.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09311.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09311.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09331.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09331.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09391.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09391.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09401.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09401.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09411.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09411.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09421.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09421.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09431.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09431.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09441.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09441.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09451.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09451.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09461.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09461.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09471.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09471.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09481.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09481.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09801.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09801.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09811.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09811.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09821.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09821.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09831.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09831.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09841.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09841.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09851.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09851.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09861.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09861.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09871.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09871.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09881.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09881.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09891.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09891.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09901.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09901.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09911.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09911.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09921.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09921.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09931.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09931.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09941.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09941.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09951.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09951.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09961.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09961.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09971.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09971.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09981.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09981.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09991.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f09991.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f10601.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f10601.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11361.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11361.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11371.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11371.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11381.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11381.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11391.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11391.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11401.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11401.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11411.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11411.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11421.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11421.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11431.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11431.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11441.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11441.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11451.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11451.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11871.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11871.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11881.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11881.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11891.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11891.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11901.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11901.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11911.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11911.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11921.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11921.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11931.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11931.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11941.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11941.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11951.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11951.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12281.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12281.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12291.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12291.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12301.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12301.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12311.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12311.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12321.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12321.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12701.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12701.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12711.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12711.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12721.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12721.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12731.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12731.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12741.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12741.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12791.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12791.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12801.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12801.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12811.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12811.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12821.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12821.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12831.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f12831.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13191.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13191.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13201.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13201.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13211.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13211.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13221.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13221.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13231.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13231.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13241.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13241.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13251.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13251.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13571.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13571.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13581.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13581.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13591.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13591.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13601.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13601.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13611.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f13611.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14081.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14081.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14091.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14091.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14101.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14101.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14111.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14111.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14121.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14121.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14131.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14131.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14141.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14141.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14541.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14541.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14551.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14551.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14561.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14561.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14571.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14571.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14581.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14581.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14991.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f14991.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15001.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15001.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15011.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15011.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15021.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15021.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15031.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15031.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15451.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15451.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15461.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15461.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15471.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15471.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15481.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15481.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15491.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15491.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15891.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15891.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15901.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15901.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15911.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15911.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15921.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15921.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15931.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f15931.fits.vot"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f29851.fits"
+    },
+    {
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f29851.fits.vot"
+    }
+  ]
+}

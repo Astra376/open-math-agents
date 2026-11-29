@@ -1,0 +1,178 @@
+{
+  "target": "harps-eba925839512443e",
+  "coordinate": {
+    "ra_deg": 26.017,
+    "dec_deg": -15.938,
+    "radius_arcsec": 126
+  },
+  "product_count": 2319,
+  "by_instrument": {
+    "HIRES": 1280,
+    "KPF": 865,
+    "NIRC2": 130,
+    "NIRSPEC": 44
+  },
+  "associations": {
+    "position_cone": 2091,
+    "exact_identifier": 228
+  },
+  "first_date": "1995-09-12 14:34:53",
+  "last_date": "2025-11-06 11:23:24.090000",
+  "scope": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+  "sources": [
+    {
+      "name": "Keck Observatory Archive / HIRES",
+      "service_url": "https://koa.ipac.caltech.edu/TAP/sync",
+      "status": "complete",
+      "queries": [
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3C%27HI.2%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3C%27HI.2%27+ORDER+BY+koaid&MAXREC=5",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3C%27HI.201%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3E%3D%27HI.201%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3C%27HI.201%27+ORDER+BY+koaid&MAXREC=668",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3E%3D%27HI.201%27+ORDER+BY+koaid&MAXREC=610"
+      ],
+      "responses": [
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+          "sha256": "cfc7d9a013a3af24b315526af882d9321964ee0744a579dccf14d97b95a2bad6",
+          "bytes": 74,
+          "retrieved_utc": "2026-11-29T15:17:25.810170+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3C%27HI.2%27",
+          "sha256": "6ad6fcaae6b3c5fbb7f10844cbba4980cd2afd75c3a74e1b0c4d25fb2b5b5209",
+          "bytes": 68,
+          "retrieved_utc": "2026-11-29T15:17:33.300857+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27",
+          "sha256": "6e322e2b719b26893aa9856ba0a288e028c8da6bdfb62f4647675c5f2630c40b",
+          "bytes": 74,
+          "retrieved_utc": "2026-11-29T15:17:40.856931+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3C%27HI.2%27+ORDER+BY+koaid&MAXREC=5",
+          "sha256": "00f3fe37bfa27387b643b3c2e64c6b778f20d68628f0b0cd3c2b743a2fb5404f",
+          "bytes": 1066,
+          "retrieved_utc": "2026-11-29T15:17:47.925405+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3C%27HI.201%27",
+          "sha256": "93d70126c1859072959e409068ae5e08e0d2e9ff3481ecfcac270e5853473f5c",
+          "bytes": 70,
+          "retrieved_utc": "2026-11-29T15:17:55.304580+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3E%3D%27HI.201%27",
+          "sha256": "fa133ca6b244d8d7f84b40c802f49a7375c60c58c404b802acf59670f0319204",
+          "bytes": 73,
+          "retrieved_utc": "2026-11-29T15:18:03.118996+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3C%27HI.201%27+ORDER+BY+koaid&MAXREC=668",
+          "sha256": "686a289bc44d8ed1183735333630a864e2b6335156c18fd927a91be918e899ed",
+          "bytes": 166988,
+          "retrieved_utc": "2026-11-29T15:18:10.627710+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ciodin%2Ciodout%2Cslitname+FROM+koa_hires+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+AND+koaid%3E%3D%27HI.2%27+AND+koaid%3E%3D%27HI.201%27+ORDER+BY+koaid&MAXREC=610",
+          "sha256": "98a500a5b23b8ffa11981f2a4114b34d299bf0d49a31f3e6017f43de9c76abab",
+          "bytes": 153494,
+          "retrieved_utc": "2026-11-29T15:18:18.436977+00:00"
+        }
+      ],
+      "scope": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "detail": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "reported_rows": 1280,
+      "rows": 1280
+    },
+    {
+      "name": "Keck Observatory Archive / KPF",
+      "service_url": "https://koa.ipac.caltech.edu/TAP/sync",
+      "status": "complete",
+      "queries": [
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_kpf+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Cmjd_obs%2Cdatalvl%2Cobsmode+FROM+koa_kpf+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=866"
+      ],
+      "responses": [
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_kpf+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+          "sha256": "f8f2c5ab8439534767309d729c24b04f24c5886686033c7a30408f33b6fed8b1",
+          "bytes": 76,
+          "retrieved_utc": "2026-11-29T15:17:25.799076+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Cmjd_obs%2Cdatalvl%2Cobsmode+FROM+koa_kpf+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=866",
+          "sha256": "c59c65b367f0f9649de3b275612f23d0ffc854df156794b9dc8032e87e86f8b1",
+          "bytes": 209807,
+          "retrieved_utc": "2026-11-29T15:17:33.562547+00:00"
+        }
+      ],
+      "scope": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "detail": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "reported_rows": 865,
+      "rows": 865
+    },
+    {
+      "name": "Keck Observatory Archive / NIRC2",
+      "service_url": "https://koa.ipac.caltech.edu/TAP/sync",
+      "status": "complete",
+      "queries": [
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_nirc2+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Cmjd_obs%2Ccamera%2Cfilter%2Csimdata%2Cslitname%2Cgrsname+FROM+koa_nirc2+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=131"
+      ],
+      "responses": [
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_nirc2+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+          "sha256": "efefc0a41c58b5e45db5b6fe2f5aabe5d385c92e0e3de96d52535ae0a33c3380",
+          "bytes": 77,
+          "retrieved_utc": "2026-11-29T15:17:25.784209+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Cmjd_obs%2Ccamera%2Cfilter%2Csimdata%2Cslitname%2Cgrsname+FROM+koa_nirc2+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=131",
+          "sha256": "9bb96a060cb6923902ec05af3941b12f31727e89d5f34a2e16072595fc0c30f0",
+          "bytes": 34677,
+          "retrieved_utc": "2026-11-29T15:17:33.605034+00:00"
+        }
+      ],
+      "scope": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "detail": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "reported_rows": 130,
+      "rows": 130
+    },
+    {
+      "name": "Keck Observatory Archive / NIRSPEC",
+      "service_url": "https://koa.ipac.caltech.edu/TAP/sync",
+      "status": "complete",
+      "queries": [
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_nirspec+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+        "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ccamera%2Cobsmode%2Cfilter%2Cslitname+FROM+koa_nirspec+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=45"
+      ],
+      "responses": [
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n%2CMIN%28koaid%29+AS+min_id%2CMAX%28koaid%29+AS+max_id+FROM+koa_nirspec+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27",
+          "sha256": "17f05d482053343b8eff58423927c83fc43a87f6d59294f14282829c51e828a6",
+          "bytes": 69,
+          "retrieved_utc": "2026-11-29T15:17:26.138886+00:00"
+        },
+        {
+          "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+koaid%2Cra%2Cdec%2Cobject%2Ctargname%2Cutdatetime%2Cdate_obs%2Cpropint%2Ckoaimtyp%2Cfilehand%2Celaptime%2Cinstrume%2Cprogid%2Cprogpi%2Ccamera%2Cobsmode%2Cfilter%2Cslitname+FROM+koa_nirspec+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.0170000000%2C-15.9380000000%2C0.035000000000%29%29+AND+koaimtyp%3D%27object%27+ORDER+BY+koaid&MAXREC=45",
+          "sha256": "77aaa32dfb23199693b9b4853777c672617275fcf4e7d39e2e4a809565c2622b",
+          "bytes": 11842,
+          "retrieved_utc": "2026-11-29T15:17:33.339256+00:00"
+        }
+      ],
+      "scope": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "detail": "Publicly returned object pointings within 126 arcsec, all observation dates. Header names and coordinates are retained for identity checks. Native archived exposures require reduction.",
+      "reported_rows": 44,
+      "rows": 44
+    }
+  ],
+  "archive": "/research/source-inventories/keck/tau-ceti.json.gz",
+  "archive_sha256": "ccbd88b22d199a710aa9efc6a74e435d87b745b6908ae465ef477c45c97c604d",
+  "uncompressed_sha256": "3ca716d36c85137d99a0ee4e8f34a6c0030ae5a984fcda5164e9f0d42707c92a",
+  "scientific_use": "Original spectra and images identified in a cone. Match each exposure to its host and calibration before numerical use."
+}

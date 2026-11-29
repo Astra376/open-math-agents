@@ -1,0 +1,286 @@
+{
+  "survey": "kelt",
+  "query_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+TOP+3+kelt_sourceid%2Ckelt_orientation%2Cproc_type%2Ckelt_proc_version%2Cra%2Cdec%2Cnpts%2Ckelt_field%2Cbjdstart%2Cbjdstop%2Cmedian%2Cmean%2Cminvalue%2Cmaxvalue+FROM+kelttimeseries+WHERE+ra+%3E%3D+0+AND+ra+%3C+1+AND+dec+%3E%3D+-65+AND+dec+%3C+-64+ORDER+BY+kelt_sourceid%2Ckelt_orientation%2Cproc_type%2Ckelt_proc_version&format=json",
+  "started_utc": "2026-11-29T15:19:00.091863+00:00",
+  "software": {
+    "astropy": "7.1.1",
+    "numpy": "1.26.4",
+    "worker_sha256": "7ecfe6f63bce9eda8fc86bd2b68e0d260dca53ba95d96063b20235e719490994"
+  },
+  "checkpoint": {
+    "previous_cursor": null,
+    "objects": [
+      {
+        "key": "KELT_S17_lc_055224_V01_east|east|raw|V01",
+        "object_id": "KELT_S17_lc_055224_V01_east",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl",
+        "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+        "samples": 3318,
+        "status": "screened",
+        "method": "Ground photometry BLS v1; chronological locked-ephemeris holdout",
+        "detail": "Screened within the reported period and duration grid; no retained locked-ephemeris lead."
+      },
+      {
+        "key": "KELT_S17_lc_055224_V01_east|west|raw|V01",
+        "object_id": "KELT_S17_lc_055224_V01_east",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl",
+        "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+        "samples": 4356,
+        "status": "screened",
+        "method": "Ground photometry BLS v1; chronological locked-ephemeris holdout",
+        "detail": "Screened within the reported period and duration grid; no retained locked-ephemeris lead."
+      }
+    ],
+    "exhausted": true
+  },
+  "results": [
+    {
+      "archive_row": {
+        "kelt_sourceid": "KELT_S17_lc_055224_V01_east",
+        "kelt_orientation": "east",
+        "proc_type": "raw",
+        "kelt_proc_version": "V01",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "npts": 3318,
+        "kelt_field": "S17",
+        "bjdstart": 2455692.656068,
+        "bjdstop": 2457256.487787,
+        "median": 16.092955,
+        "mean": 16.105702,
+        "minvalue": 14.57288,
+        "maxvalue": 18.30535
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl",
+      "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+      "archive_rows": 3318,
+      "method": "Ground photometry BLS v1; chronological locked-ephemeris holdout",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT east raw magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 3318,
+      "discarded": 0,
+      "first_archive_day": 2455692.656068,
+      "last_archive_day": 2457256.487787,
+      "status": "screened",
+      "detail": "Screened within the reported period and duration grid; no retained locked-ephemeris lead.",
+      "train_samples": 2596,
+      "holdout_samples": 722,
+      "train_nights": 371,
+      "holdout_nights": 124,
+      "holdout_start_archive_day": 2456895.0,
+      "training_noise_floor_relative": 0.11951782305728312,
+      "discovery_clip_noise_sigma": 12,
+      "period_range_days": [
+        0.5,
+        60.0
+      ],
+      "trial_periods": 10000,
+      "refinement_periods": 648,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "best_peak": {
+        "period_days": 1.0321379300449995,
+        "epoch_archive_day": 2455693.580068,
+        "duration_hours": 5.76,
+        "depth_ppm": 74150.97724743515,
+        "train_bls_depth_snr": 10.613310987360457,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "locked_holdout": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        }
+      }
+    },
+    {
+      "archive_row": {
+        "kelt_sourceid": "KELT_S17_lc_055224_V01_east",
+        "kelt_orientation": "west",
+        "proc_type": "raw",
+        "kelt_proc_version": "V01",
+        "ra": 0.51898,
+        "dec": -64.63406,
+        "npts": 4356,
+        "kelt_field": "S17",
+        "bjdstart": 2455378.677129,
+        "bjdstop": 2457256.673886,
+        "median": 16.27522,
+        "mean": 16.284196,
+        "minvalue": 14.12532,
+        "maxvalue": 19.07482
+      },
+      "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl",
+      "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+      "archive_rows": 4356,
+      "method": "Ground photometry BLS v1; chronological locked-ephemeris holdout",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT west raw magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 4356,
+      "discarded": 0,
+      "first_archive_day": 2455378.677129,
+      "last_archive_day": 2457256.673886,
+      "status": "screened",
+      "detail": "Screened within the reported period and duration grid; no retained locked-ephemeris lead.",
+      "train_samples": 3135,
+      "holdout_samples": 1221,
+      "train_nights": 406,
+      "holdout_nights": 136,
+      "holdout_start_archive_day": 2456656.0,
+      "training_noise_floor_relative": 0.14508088999331692,
+      "discovery_clip_noise_sigma": 12,
+      "period_range_days": [
+        0.5,
+        60.0
+      ],
+      "trial_periods": 10000,
+      "refinement_periods": 648,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "best_peak": {
+        "period_days": 0.96471171818343,
+        "epoch_archive_day": 2455379.513129,
+        "duration_hours": 5.76,
+        "depth_ppm": 73889.15913580648,
+        "train_bls_depth_snr": 9.107564083035877,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 0,
+          "positive_events": 0,
+          "median_depth_ppm": null,
+          "event_score": 0.0,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": null
+        },
+        "locked_holdout": {
+          "sampled_events": 1,
+          "positive_events": 0,
+          "median_depth_ppm": -232662.5808890248,
+          "event_score": -1.6036748940521546,
+          "odd_depth_ppm": null,
+          "even_depth_ppm": -232662.5808890248
+        }
+      }
+    }
+  ],
+  "blocked": null,
+  "scope": "One reduction per native archive product. Coincident east/west or raw/TFA reductions require cross-matching. BLS is a periodic-box screen on a finite grid. Nightly systematics, cadence gaps, blends, eclipsing binaries and unsearched or single-event periods limit completeness. Epochs use the declared native archive clock and must be converted before cross-instrument fitting.",
+  "archive_doi": "10.26133/NEA8",
+  "manifest_url": "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/KELT_wget.tar.gz",
+  "time_reference": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kelt_columns.html",
+  "deployment_reference": "https://astronomy.osu.edu/ISL/instruments/kelt",
+  "joint_source_checks": [
+    {
+      "archive_rows": 7674,
+      "method": "Ground photometry BLS v1; chronological locked-ephemeris holdout",
+      "pre_deployment_rows": 0,
+      "time_system": "archive BJD",
+      "photometry": "KELT combined east/west unique TFA-preferred magnitudes; MAG_ERR propagated to relative flux",
+      "samples": 7674,
+      "discarded": 0,
+      "first_archive_day": 2455378.677129,
+      "last_archive_day": 2457256.673886,
+      "training_calibration": {
+        "KELT_S17_lc_055224_V01_east|east|raw|V01": {
+          "median_mag": 16.09589,
+          "training_points": 2431
+        },
+        "KELT_S17_lc_055224_V01_east|west|raw|V01": {
+          "median_mag": 16.280365,
+          "training_points": 3174
+        }
+      },
+      "status": "screened",
+      "detail": "Screened within the reported period and duration grid; no retained locked-ephemeris lead.",
+      "train_samples": 5605,
+      "holdout_samples": 2069,
+      "train_nights": 538,
+      "holdout_nights": 180,
+      "holdout_start_archive_day": 2456853.0,
+      "training_noise_floor_relative": 0.13246873051264607,
+      "discovery_clip_noise_sigma": 12,
+      "period_range_days": [
+        0.5,
+        60.0
+      ],
+      "trial_periods": 10000,
+      "refinement_periods": 648,
+      "trial_durations_hours": [
+        0.96,
+        1.92,
+        3.84,
+        5.76
+      ],
+      "best_peak": {
+        "period_days": 1.03510730078199,
+        "epoch_archive_day": 2455379.613129,
+        "duration_hours": 5.76,
+        "depth_ppm": 56283.24337792589,
+        "train_bls_depth_snr": 11.191416978880651,
+        "near_solar_or_sidereal_alias": false,
+        "train_events": {
+          "sampled_events": 34,
+          "positive_events": 17,
+          "median_depth_ppm": -1593.872091724069,
+          "event_score": -0.003457566450790144,
+          "odd_depth_ppm": -24172.190773350754,
+          "even_depth_ppm": 21308.151974533175
+        },
+        "locked_holdout": {
+          "sampled_events": 10,
+          "positive_events": 4,
+          "median_depth_ppm": -10180.970228071295,
+          "event_score": 0.6736807191711782,
+          "odd_depth_ppm": 64062.660537719974,
+          "even_depth_ppm": -24485.585255895727
+        }
+      },
+      "source_id": "KELT_S17_lc_055224_V01_east",
+      "products": [
+        {
+          "key": "KELT_S17_lc_055224_V01_east|east|raw|V01",
+          "sha256": "a8048fea1d21047295205da36e768786e11916d79cda16027490ec3dad5ffbe7",
+          "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_055224_V01_east_raw_lc.tbl"
+        },
+        {
+          "key": "KELT_S17_lc_055224_V01_east|west|raw|V01",
+          "sha256": "0f48da152b563344a92de7a9f9f6db9543aa3179a6bf79837f5ac3469b8371fc",
+          "data_url": "https://exoplanetarchive.ipac.caltech.edu/data/ETSS/KELT2/013/626/57/KELT_S17_lc_063558_V01_west_raw_lc.tbl"
+        }
+      ],
+      "input_rows": 7674,
+      "invalid_input_rows": 0,
+      "duplicate_measurements_removed": 0,
+      "tfa_selected": 0,
+      "raw_selected": 7674,
+      "scope": "One timestamp per exposure across reductions and mount orientations. The last quarter of observing dates is held out jointly. Zero points use each product's discovery-window observations only. Raw-only exposures can retain points the TFA reduction removed."
+    }
+  ],
+  "target": "kelt-r000-d025",
+  "partition_key": "kelt-r000-d025",
+  "inventory_version": "ac58d9ce63ce74cc73bb1af4e8dc3628bb72694a36d00c4e9d80899d0f04077b"
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "feros-relative-velocities/1",
+  "target": "Tau Ceti",
+  "ra_icrs_deg": 26.017,
+  "dec_icrs_deg": -15.938,
+  "accepted_fits_aliases": [
+    "Tau Ceti",
+    "tau Cet",
+    "HR 509"
+  ],
+  "representation_count": 246,
+  "supplied_records": 246,
+  "original_fits_count": 123,
+  "measured_exposures": 117,
+  "screened_exposures": 111,
+  "independent_nights": 17,
+  "reference_url": "https://dc.g-vo.org/getproduct/feros/data/f11881.fits",
+  "reference_sha256": "16d0eed02993466ed6bdd6adf2faf38aadc8313c5ac8f3b14fd0612f3de5c94e",
+  "velocities": "Differential optical radial velocities against one FEROS object-fibre exposure, expressed as c times the difference of logarithmic Doppler factors, in m/s. The convention assigns the reference exposure zero.",
+  "method": "Cross-correlate continuum-normalized spectra on a 1400 m/s logarithmic grid. Refine subpixel offsets by cubic interpolation and aggregate disjoint windows using a clipped median. Subtract the simultaneous atmospheric O2 displacement and add the relative mid-exposure barycentric velocity correction. The alternate column removes the archived MIDAS correction from the stellar displacement and applies the modern correction instead.",
+  "uncertainty": "Screening weights combine the internal stellar and atmospheric region errors, floored at robust same-night repeatability when measurable. Nightly weights retain per-exposure errors and measured within-night scatter. Shared-template errors, atmospheric winds, chromatic offsets and unmeasured night-to-night systematics are not included. No absolute velocity or precision-planet calibration is claimed.",
+  "time": "FITS MJD-OBS agrees with TM-START, in UTC. Use start plus half of EXPTIME; convert to BJD TDB with astropy and the built-in solar-system ephemeris. Observatory coordinates are approximate for La Silla; no photon-weighted midpoints are available.",
+  "la_silla": {
+    "longitude_deg": -70.73333333333333,
+    "latitude_deg": -29.25,
+    "height_m": 2400
+  },
+  "wavelength_frame_check": {
+    "pass": true,
+    "well_conditioned_nonreference_exposures": 111,
+    "archived_correction_span_ms": 26783.833283113472,
+    "observed_vs_expected_telluric_slope": 0.9952932681200851
+  },
+  "same_night_repeatability_ms": 5.634051896270922,
+  "drift_limit": "The input merged spectra are object fibre 1. Simultaneous ThAr comparison fibre 2 products were not supplied; atmospheric lines give an empirical common-mode drift reference. Verify any trend using independent calibrated epochs.",
+  "selection": "Eligible exposures require agreement between the archive corrections, atmospheric lines and recomputed barycentric corrections. The reference exposure and failed quality checks do not enter the period search. Input date range is unrestricted.",
+  "stellar_windows_angstrom": [
+    [
+      4450,
+      4505
+    ],
+    [
+      4525,
+      4580
+    ],
+    [
+      4630,
+      4685
+    ],
+    [
+      4725,
+      4780
+    ],
+    [
+      4900,
+      4955
+    ],
+    [
+      4980,
+      5035
+    ],
+    [
+      5055,
+      5110
+    ],
+    [
+      5130,
+      5185
+    ],
+    [
+      5230,
+      5285
+    ],
+    [
+      5310,
+      5365
+    ],
+    [
+      5400,
+      5455
+    ],
+    [
+      5480,
+      5535
+    ],
+    [
+      5560,
+      5615
+    ],
+    [
+      5640,
+      5695
+    ],
+    [
+      6030,
+      6085
+    ],
+    [
+      6110,
+      6165
+    ]
+  ],
+  "telluric_windows_angstrom": [
+    [
+      6867,
+      6882
+    ],
+    [
+      6883,
+      6898
+    ],
+    [
+      7596,
+      7615
+    ],
+    [
+      7620,
+      7640
+    ],
+    [
+      7642,
+      7662
+    ]
+  ],
+  "calibration_references": [
+    "https://www.eso.org/sci/facilities/lasilla/instruments/feros/doc/manual/FEROSII-UserManual-1.4.pdf",
+    "https://www.eso.org/sci/publications/messenger/archive/no.102-dec00/messenger-no102.pdf",
+    "https://doi.org/10.1093/mnras/stv1144",
+    "https://www.eso.org/sci/facilities/lasilla/site/aboutls.html"
+  ],
+  "archive_credit": "FEROS Consortium and European Southern Observatory. Kaufer et al. (1999), The Messenger 95, 8. Heidelberg/GAVO public FEROS collection.",
+  "archive_reference": "https://dc.g-vo.org/feros/q/ssa/info",
+  "code_sha256": "f6f2002be4b34e7ab00d432375db601622d74056d9472c211a9cef6ebb122c87",
+  "software": {
+    "numpy": "1.26.4",
+    "astropy": "7.1.1",
+    "scipy": "1.17.0"
+  },
+  "velocity_span_days": 93.84000770375133,
+  "diagnostic_periodogram": {
+    "status": "exploratory_nightly_sinusoid",
+    "independent_observing_nights": 17,
+    "fit": {
+      "period_days": 3.420714467687626,
+      "semi_amplitude_ms": 18.385818791958375,
+      "conditional_amplitude_error_ms": 10.7106757212195,
+      "observations": 17,
+      "baseline_days": 93.83665701234713,
+      "instruments": [
+        {
+          "instrument_or_epoch": "FEROS-1.52m-atmospheric-reference",
+          "measurements": 17,
+          "offset_ms": -21.895330306296355,
+          "weighted_rms_ms": 10.24958022215564,
+          "median_reported_uncertainty_ms": 66.04283975644036
+        }
+      ],
+      "fit": {
+        "time_origin_bjd_tdb": 2451098.677039169,
+        "cos_coefficient_ms": -4.48681724781995,
+        "sin_coefficient_ms": -17.829941212337047,
+        "null_chi2": 13.641386445204889,
+        "model_chi2": 8.710493271865731,
+        "fractional_chi2_reduction": 0.3614656906866256,
+        "reduced_chi2_conditional_on_period": 0.6221780908475523,
+        "residual_degrees_of_freedom_conditional_on_period": 14
+      },
+      "grid": {
+        "min_period_days": 2,
+        "max_period_days": 46.918328506173566,
+        "frequencies": 541,
+        "samples_per_inverse_baseline": 12,
+        "frequency_refinement": "three local grids of 33"
+      }
+    },
+    "assessment": "A periodogram maximum is expected even for noise. No calibrated detection significance, activity vetting, independent instrument confirmation or known-signal subtraction is supplied. No candidate is nominated."
+  },
+  "target_reference": "https://exoplanetarchive.ipac.caltech.edu/overview/HR_509",
+  "input_manifest": "tau-ceti-inputs.json",
+  "reproduce_args": [
+    "python",
+    "spectrum_velocities.py",
+    "--records",
+    "tau-ceti-inputs.json",
+    "--target",
+    "Tau Ceti",
+    "--alias",
+    "tau Cet",
+    "--alias",
+    "HR 509",
+    "--ra",
+    "26.017",
+    "--dec",
+    "-15.938",
+    "--output",
+    "feros-results"
+  ]
+}

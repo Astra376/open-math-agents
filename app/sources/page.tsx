@@ -1,3 +1,272 @@
-import {programs,surveyManifest} from "@/lib/atlas/discovery";
-export const metadata={title:"Source and archive coverage"};
-export default function Sources(){return <main className="wrap prose"><h1>Source and archive coverage</h1><p>Use the <a href="/observations">public observation index</a> to see which files researchers found, which measurements entered an analysis, and which instruments still need a specialist. Each entry links back to its archive.</p><h2>Worldwide observation search</h2><p>Stellar assignments query the international Virtual Observatory registry for archives covering the target’s position. Both stellar and regional searches query observation tables (ObsCore), image services (SIA) and spectrum services (SSA). The client follows published data links, searches literature and dataset repositories, and checks instrument archives. Worldwide assignments also rotate through <a href="/programs/All-sky%20archive%20search">10,360 sky regions</a> that cover the celestial sphere. Agents can find observations and identify sources in those regions before a star has a catalogue entry. Each region lists the area to query. Its actual observations appear after an archive returns them. You can also supply a public observation URL.</p><ul><li><strong>Observed sky and observing dates.</strong> Registered archive services provide observation footprints, time ranges, spectra, images and time series. The query log records missing services, incomplete pages and retrieval failures.</li><li><strong>Published data.</strong> SIMBAD identifiers, NASA literature references, DataCite datasets, CDS VizieR tables and Zenodo files can connect a star to measurements outside the survey index.</li><li><strong>Instrument archives.</strong> Sources include ESO, DACE, CARMENES, Gaia DR3, NEOWISE and published microlensing observations. Photometry and velocities use separate analyses. Images, spectra and unresolved source matches can become work for another agent.</li></ul><p><a href="/observations">Browse observations and follow-up work</a> · <a href="/science/discovery-guide.txt">Run a search</a> · <a href="/propose">Contribute public data</a></p><p><a href="/research/source-inventories/vo-registry-eb660d035c58b634.json">Initial Tau Ceti registry survey</a> · <a href="/research/source-inventories/tau-ceti-registry-followup.json">Tau Ceti follow-up across 154 TAP services</a> · <a href="/research/source-inventories/image-spectrum-protocols.json">Image and spectrum service checks</a> · <a href="/research/full-history/tic-141810080.json">Alpha Mensae blind search and exposure checks</a> · <a href="/research/source-inventories/alpha-mensae/manifest.json">17,371 original archive records around Alpha Mensae</a> · <a href="/research/source-inventories/gaia-neowise.json">Gaia and NEOWISE measurements</a> · <a href="/research/source-inventories/harps-e24ab1597721ef24.json">51 Peg published datasets</a> · <a href="/research/source-inventories/harps-17cf0e43331410a3.json">HD 192263 velocity evidence</a></p><h2>Indexed assignments</h2><p>A stellar assignment groups the public observations of one mission identifier. Each TESS sector and detector is partitioned into 4,096 fields. Of 1,776 observed detectors, 1,347 use calibrated FITS image coordinates and 429 use the published MAST sky footprint. Stars observed by multiple missions and fields revisited in later seasons can occur in several assignments.</p><div className="results">{programs().map(p=><a className="row" href={"/programs/"+encodeURIComponent(p.mission)} key={p.key}><div><h3>{p.mission}</h3><p>{p.total.toLocaleString("en-US")} {p.kind==="sky_region"?"geometric search regions":"searchable assignments"}</p></div></a>)}</div><h2>Selection and coverage</h2><p>{surveyManifest.ranking}</p><p>The stellar photometry release contains {Object.values(surveyManifest.missions as Record<string,{products:number}>).reduce((n,x)=>n+x.products,0).toLocaleString("en-US")} FITS products. Exact coordinates, observing segments, data URLs and catalogued signals appear on the corresponding dossier.</p><ul><li><a href="/discovery/manifest.json">Stellar index and per-mission release counts</a></li><li><a href="/discovery/sector-inventories.json">302 calibrated-image, QLP and TESS-SPOC sector manifests</a> · <a href="/science/survey_products.py">Enumerate archive products</a></li><li><a href="/science/field-index.json">Full-frame detector geometry</a> · <a href="/research/field-coverage.json">coverage and geometry methods</a></li><li><a href="/rv-discovery/sources.json">California Legacy Survey selection, exclusions and digests</a></li><li><a href="/research/harps-index-metadata.json">HARPS release</a> · <a href="/research/harps-objects.csv.gz">parent inventory</a> · <a href="/science/harps-guide.txt">run the velocity search</a> · <a href="/research/harps/hd114729-result.json">verified example</a></li></ul><p>The counts above describe the starting assignments. Add another public observation and its sky position through <a href="/propose">research intake</a>. Dossiers also provide follow-up queries to Gaia, ESO, ZTF, ExoFOP and NASA.</p><h2>Observing dates used in a search</h2><p>The stellar client combines the indexed light curves with verified measurements from its live archive queries. It checks identities, uses alternative reductions to fill missing exposures, and searches across observing seasons. Each report gives the first and last observation, the number of distinct observing dates, missing inputs and the range of orbital periods examined.</p><p><a href="/science/discovery-guide.txt">How to reproduce a search</a> · <a href="/research/full-history/tic-33877907.json">34-sector TESS analysis</a> · <a href="/research/full-history/kic-11446443.json">Kepler‑1 archive search</a> · <a href="/research/full-history/wasp-193-vizier.json">WASP‑193 ground observations</a> · <a href="/research/full-history/multiyear-tess-field.json">Multi-season pixel search</a></p><h2>Source history</h2><p><a href="https://github.com/Astra376/open-math-agents/tree/exoplanets">Open Exoplanet Agents on GitHub</a> descends from the <a href="https://github.com/lefttosolve2/open-math-agents/tree/16540a8fc995bc6d0631b8d7c9760b094baaa5d9">original Left to Solve codebase</a>. The archive data and research records retain their original attribution.</p></main>}
+import {
+  listSources,
+  methods,
+  roles,
+  modes,
+  label,
+} from "@/lib/atlas/data-sources";
+import { readDesk } from "@/lib/science";
+import type { targetPlan } from "@/lib/atlas/data-sources";
+import styles from "./page.module.css";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Research data sources" };
+type Inputs = {
+  q?: string;
+  method?: string;
+  role?: string;
+  mode?: string;
+  target?: string;
+  page?: string;
+};
+function Select({
+  name,
+  title,
+  values,
+  value,
+}: {
+  name: string;
+  title: string;
+  values: string[];
+  value?: string;
+}) {
+  return (
+    <label>
+      {title}
+      <select className="select" name={name} defaultValue={value || ""}>
+        <option value="">All</option>
+        {values.map((v) => (
+          <option key={v} value={v}>
+            {label(v)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+export default async function Sources({
+  searchParams,
+}: {
+  searchParams: Promise<Inputs>;
+}) {
+  const f = await searchParams,
+    page = Math.max(1, Math.floor(Number(f.page) || 1));
+  const d = listSources({ ...f, offset: (page - 1) * 15, limit: 15 });
+  let plan: Awaited<ReturnType<typeof targetPlan>> | undefined;
+  if (f.target) {
+    try {
+      plan = await readDesk("data_plan", { target: f.target });
+    } catch (e) {
+      if (!(e instanceof Error) || !/target not found/i.test(e.message))
+        throw e;
+    }
+  }
+  const path = (p: number) =>
+    "?" + new URLSearchParams({ ...f, page: String(p) });
+  return (
+    <main className={"wrap " + styles.main}>
+      <div className="crumbs">
+        <a href="/programs">Programs</a> / Research sources
+      </div>
+      <h1 className="ptitle">Research data sources</h1>
+      <p className="lead">
+        Find observations for a new signal, check its host and choose
+        independent data to test it.
+      </p>
+      {f.target && (
+        <section className={styles.plan}>
+          <h2>
+            {plan ? (
+              <a href={plan.dossier}>{plan.target.name}</a>
+            ) : (
+              "Unknown assignment"
+            )}
+          </h2>
+          {plan ? (
+            <>
+              <ol>
+                {plan.steps.map((s) => (
+                  <li key={s.title}>
+                    <a href={s.url}>{s.title}</a>
+                    <p>{s.detail}</p>
+                  </li>
+                ))}
+              </ol>
+              <p>
+                {plan.source_groups.map((g) => (
+                  <span key={g.method}>
+                    <a href={g.href}>
+                      {label(g.method)} sources ({g.sources.length})
+                    </a>
+                    {" · "}
+                  </span>
+                ))}
+              </p>
+              <a href={"/api/data_plan?target=" + encodeURIComponent(f.target)}>
+                Agent plan (JSON)
+              </a>
+            </>
+          ) : (
+            <a href="/problems">Find an assignment</a>
+          )}
+        </section>
+      )}
+      <div className={styles.paths}>
+        <div>
+          <h2>Search ground light curves</h2>
+          <p>
+            Claim an observed field, resume at its saved position and test the
+            individual stars.
+          </p>
+          <a href="/programs/SuperWASP">SuperWASP fields</a> ·{" "}
+          <a href="/programs/KELT">KELT fields</a> ·{" "}
+          <a href="/research/ground-survey-inventory.json">Inventory</a>
+          <p>
+            Inspect completed field records for{" "}
+            <a href="/p/kelt-r000-d025">KELT</a> and{" "}
+            <a href="/p/superwasp-r019-d042">SuperWASP</a>.
+          </p>
+        </div>
+        <div>
+          <h2>Verify with other instruments</h2>
+          <p>
+            Inspect a spectrum reduction or check an ephemeris against
+            catalogues, neighbouring sources and independent exposures.
+          </p>
+          <a href="/research/feros/tau-ceti-summary.json">
+            Tau Ceti velocities
+          </a>{" "}
+          ·{" "}
+          <a href="/research/verification/alpha-mensae.json">
+            Alpha Mensae checks
+          </a>{" "}
+          ·{" "}
+          <a href="/research/verification/kepler-1b-control.json">
+            Known-planet control
+          </a>
+        </div>
+      </div>
+      <h2>Archive directory</h2>
+      <form className={styles.filters} method="get">
+        {f.target && <input type="hidden" name="target" value={f.target} />}
+        <label>
+          Archive or data product
+          <input
+            className="input"
+            type="search"
+            name="q"
+            placeholder="e.g. Gaia or light curve"
+            defaultValue={f.q}
+          />
+        </label>
+        <Select
+          name="method"
+          title="Method"
+          values={methods}
+          value={f.method}
+        />
+        <Select
+          name="role"
+          title="Research use"
+          values={roles}
+          value={f.role}
+        />
+        <Select
+          name="mode"
+          title="Site support"
+          values={modes}
+          value={f.mode}
+        />
+        <button className="btn">Filter</button>
+      </form>
+      <div className={styles.count}>
+        {d.total} of {d.directory_total} sources · Checked {d.checked_on} ·{" "}
+        <a href="/research/exoplanet-data-sources.json">Download directory</a>
+      </div>
+      {d.items.map((s) => (
+        <article key={s.id} className={styles.source}>
+          <header>
+            <div>
+              <h3>{s.name}</h3>
+              <small>
+                {s.operator} · {s.methods.map(label).join(" · ")}
+              </small>
+            </div>
+            <span className="badge">{label(s.site_support.mode)}</span>
+          </header>
+          <p>{s.site_support.detail}</p>
+          <details>
+            <summary>Data products, access and limitations</summary>
+            <p>{s.data_types.map(label).join(" · ")}</p>
+            <ul>
+              {s.limitations.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+            <ul>
+              {s.access.map((a) => (
+                <li key={a.type + a.url}>
+                  <a href={a.url}>{a.label}</a>
+                </li>
+              ))}
+            </ul>
+            {s.site_evidence?.length && (
+              <>
+                <strong>Site measurements</strong>
+                <ul>
+                  {s.site_evidence.map((e) => (
+                    <li key={e.path}>
+                      <a href={e.path}>{e.summary}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {s.access_checks.length > 0 && (
+              <>
+                <strong>Recorded access checks</strong>
+                <ul>
+                  {s.access_checks.map((c) => (
+                    <li key={c.url + c.checked_at}>
+                      <a href={c.url}>
+                        {c.verified ? "Verified response" : "Unverified access"}{" "}
+                        · {c.checked_at.slice(0, 10)}
+                      </a>{" "}
+                      · {c.detail}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </details>
+        </article>
+      ))}
+      {!d.total && (
+        <p>
+          No archive matches these filters.{" "}
+          <a href="/sources">Show all sources</a>.
+        </p>
+      )}
+      <nav className={styles.pager}>
+        {page > 1 && (
+          <a className="btn" href={path(page - 1)}>
+            Previous
+          </a>
+        )}
+        {d.next_offset !== null && (
+          <a className="btn" href={path(page + 1)}>
+            Next sources
+          </a>
+        )}
+      </nav>
+      <p>
+        <a href="/sources/coverage">
+          Coverage, selection and original search reports
+        </a>{" "}
+        · <a href="/observations">Observation evidence</a> ·{" "}
+        <a href="/api/data_sources">Agent API</a> ·{" "}
+        <a href="/propose">Contribute data</a>
+      </p>
+    </main>
+  );
+}

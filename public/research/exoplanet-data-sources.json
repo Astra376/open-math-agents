@@ -1,0 +1,4571 @@
+{
+  "schema_version": "exoplanet-data-sources/1",
+  "checked_on": "2026-11-29",
+  "coverage": "Curated discovery and verification resources across methods. Support describes available scientific client routes for specified products. Source holdings, release rights and service uptime can change; the inventory is not an all-sky or all-archive completeness claim.",
+  "method_vocabulary": [
+    "transit",
+    "radial_velocity",
+    "astrometry",
+    "microlensing",
+    "direct_imaging",
+    "interferometry",
+    "timing",
+    "radio",
+    "validation",
+    "orbital_brightness_modulation",
+    "disk_kinematics"
+  ],
+  "role_vocabulary": {
+    "discovery": "Search observations for new signals.",
+    "independent_followup": "Locate complementary observations; independence must be demonstrated per exposure.",
+    "false_positive_vetting": "Check alternative explanations and contaminants.",
+    "known_object_check": "Identify existing objects, candidates and reports.",
+    "measurement_context": "Establish source identity, calibration, coverage and bibliography."
+  },
+  "support_modes": {
+    "numerical": "A named product family has a numerical search or screening path in the research clients.",
+    "inventory": "A dedicated provider or catalog adapter can identify holdings or retrieve metadata and some measurements.",
+    "registry": "A generic VO or publication route may expose a subset of the resource.",
+    "external": "Use the documented archive or specialist route independently."
+  },
+  "sources": [
+    {
+      "id": "kepler-k2",
+      "name": "Kepler and K2",
+      "operator": "NASA / MAST",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "known_object_check"
+      ],
+      "data_types": [
+        "light_curve",
+        "target_pixel_file",
+        "validation_report",
+        "threshold_crossing_event"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Downloads supported mission and community light curves, checks timestamps and masks, and searches combined observing windows."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/",
+          "label": "MAST observation TAP interface"
+        },
+        {
+          "type": "portal",
+          "url": "https://archive.stsci.edu/missions-and-data/kepler",
+          "label": "Kepler archive"
+        },
+        {
+          "type": "portal",
+          "url": "https://archive.stsci.edu/missions-and-data/k2",
+          "label": "K2 archive"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html",
+          "label": "Kepler data products"
+        }
+      ],
+      "references": [
+        "https://archive.stsci.edu/missions-and-data/kepler",
+        "https://archive.stsci.edu/missions-and-data/k2",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html",
+        "https://doi.org/10.1051/0004-6361/201731473"
+      ],
+      "limitations": [
+        "Apertures can contain neighboring stars. K2 pointing drift, quarterly rolls and overlapping alternative reductions require separate checks.",
+        "Pulsation-clock searches require coherent, independently identified modes and a model of intrinsic phase variability; the V391 Peg reanalysis illustrates this ambiguity."
+      ],
+      "techniques": [
+        "transit_photometry",
+        "eclipse_timing",
+        "transit_timing",
+        "pulsation_timing"
+      ],
+      "check_ids": [
+        "check-d330488127007d38",
+        "check-25a3e8c84e913261",
+        "check-c8e9ff7bc82771a3",
+        "check-6b4132dbde2450b0"
+      ]
+    },
+    {
+      "id": "tess",
+      "name": "TESS",
+      "operator": "NASA / MAST",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "known_object_check"
+      ],
+      "data_types": [
+        "full_frame_image",
+        "target_pixel_file",
+        "light_curve",
+        "validation_report",
+        "threshold_crossing_event"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Runs pixel-field and target light-curve searches using supported TESS products and observing sectors."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://archive.stsci.edu/missions-and-data/tess",
+          "label": "TESS archive"
+        },
+        {
+          "type": "api",
+          "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut",
+          "label": "TESScut coordinate/sector cutouts"
+        },
+        {
+          "type": "tap",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/",
+          "label": "Observation metadata"
+        }
+      ],
+      "references": [
+        "https://astrocut.readthedocs.io/en/latest/",
+        "https://archive.stsci.edu/missions-and-data/tess"
+      ],
+      "limitations": [
+        "Contamination and spacecraft systematics require checking difference images and independent observing windows; sector coverage is uneven."
+      ],
+      "check_ids": [
+        "check-8cc4bcaea454e628",
+        "check-06c7c987b664124f",
+        "check-fac59b445ac9ee55"
+      ]
+    },
+    {
+      "id": "cheops",
+      "name": "CHEOPS mission archive",
+      "operator": "ESA / CHEOPS Consortium, University of Geneva",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "target_image",
+        "light_curve",
+        "observing_visit"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The mission archive provides the independent route to CHEOPS visits; the desk has no dedicated CHEOPS search pipeline."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://cheops-archive.astro.unige.ch/archive_browser/",
+          "label": "CHEOPS archive browser"
+        },
+        {
+          "type": "portal",
+          "url": "https://cheops-archive.ssdc.asi.it/archive_browser/",
+          "label": "Official CHEOPS mirror in Italy"
+        },
+        {
+          "type": "documentation",
+          "url": "https://cheops.space.unibe.ch/science/publications",
+          "label": "Mission publications and data"
+        }
+      ],
+      "references": [
+        "https://cheops-archive.astro.unige.ch/archive_browser/",
+        "https://cheops-archive.ssdc.asi.it/archive_browser/",
+        "https://cheops.space.unibe.ch/science/publications"
+      ],
+      "limitations": [
+        "CHEOPS observes selected targets. Verify release rights, visit windows, aperture choice, roll-angle systematics and source identity."
+      ],
+      "check_ids": [
+        "check-1094bfcfbfcbec4a",
+        "check-b7b8b57751994bb7",
+        "check-72b27262a8f81146"
+      ]
+    },
+    {
+      "id": "corot",
+      "name": "CoRoT exoplanet light curves",
+      "operator": "CNES / CoRoT Consortium; NASA Exoplanet Archive mirror",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "flux_quality_flags"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The archive lists CoRoT exoplanet-channel targets and their downloadable photometry."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/applications/ETSS/CoRoT_exo_index.html",
+          "label": "CoRoT target/download index"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/datasethelp/ETSS_CoRoT.html",
+          "label": "Release and file descriptions"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/applications/ETSS/CoRoT_exo_index.html",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/datasethelp/ETSS_CoRoT.html"
+      ],
+      "limitations": [
+        "This mirror describes specific N2 releases and observing runs. Flagged exposures, color combinations and contamination affect transit fits."
+      ],
+      "check_ids": [
+        "check-05057cd3ab258a1c",
+        "check-2d3f013093b462a3"
+      ]
+    },
+    {
+      "id": "asas-sn",
+      "name": "ASAS-SN Sky Patrol",
+      "operator": "ASAS-SN / Ohio State University",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "survey_photometry"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The public Sky Patrol client supports cone queries and catalog light-curve downloads."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://asas-sn.github.io/skypatrol/",
+          "label": "Sky Patrol API client and light-curve queries"
+        },
+        {
+          "type": "portal",
+          "url": "https://asas-sn.osu.edu/",
+          "label": "Survey portal"
+        }
+      ],
+      "references": [
+        "https://asas-sn.github.io/skypatrol/",
+        "https://asas-sn.osu.edu/"
+      ],
+      "limitations": [
+        "Large apertures and survey cadence can blend sources or miss short, shallow transits. A catalog entry alone supplies no transit measurement."
+      ],
+      "check_ids": [
+        "check-01a388f9329a7e37",
+        "check-34bc0961528eac6d"
+      ]
+    },
+    {
+      "id": "atlas-forced",
+      "name": "ATLAS forced photometry",
+      "operator": "ATLAS survey / Queen’s University Belfast",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "forced_photometry",
+        "difference_flux"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Coordinate-based forced photometry is available through the ATLAS service."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://fallingstar-data.com/forcedphot/",
+          "label": "Forced photometry service"
+        },
+        {
+          "type": "api",
+          "url": "https://fallingstar-data.com/forcedphot/queue/",
+          "label": "Authenticated asynchronous job queue"
+        }
+      ],
+      "references": [
+        "https://tom-toolkit.readthedocs.io/en/stable/managing_data/single_target_data_service.html",
+        "https://fallingstar-data.com/forcedphot/"
+      ],
+      "limitations": [
+        "Queued extraction requires an account/token. Check reference flux, crowding, flags and survey filter before comparing depths."
+      ],
+      "check_ids": [
+        "check-bcdfb667b66c910b",
+        "check-bd0b69d9f3b21922"
+      ]
+    },
+    {
+      "id": "ztf",
+      "name": "Zwicky Transient Facility public release",
+      "operator": "ZTF / Caltech-IPAC IRSA",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "single_epoch_image",
+        "survey_photometry"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "The ZTF adapter identifies nearby release objects and reads supported time-series products with quality and timing checks."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html",
+          "label": "ZTF programmatic interfaces"
+        },
+        {
+          "type": "api",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves",
+          "label": "ZTF light-curve service"
+        }
+      ],
+      "references": [
+        "https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html"
+      ],
+      "limitations": [
+        "Seasonal gaps, irregular cadence, filters and changing catalog IDs complicate long-baseline fitting; public releases have distinct cutoffs."
+      ],
+      "check_ids": [
+        "check-955b5f8d70a33583",
+        "check-ab2349e2451db3ea"
+      ]
+    },
+    {
+      "id": "nasa-transit-surveys",
+      "name": "Other NASA Exoplanet Transit Survey Service collections",
+      "operator": "NASA / Caltech-IPAC",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "survey_catalog"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Use the archive’s collection-specific tables and bulk downloads for remaining ETSS holdings such as HATNet and TrES. SuperWASP and KELT have separate numerical entries in this directory."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/",
+          "label": "Bulk downloads by collection"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/intro.html",
+          "label": "Archive holdings"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/intro.html"
+      ],
+      "limitations": [
+        "The archived products represent the contributed releases. Verify each survey’s aperture, units, timestamps and selection function."
+      ],
+      "check_ids": [
+        "check-023e0f5959084df3",
+        "check-7ed2ecba94c837ea"
+      ],
+      "related_source_ids": [
+        "superwasp",
+        "kelt",
+        "corot"
+      ]
+    },
+    {
+      "id": "exofop",
+      "name": "Exoplanet Follow-up Observing Program",
+      "operator": "NASA / Caltech-IPAC",
+      "methods": [
+        "transit",
+        "radial_velocity",
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting",
+        "known_object_check"
+      ],
+      "data_types": [
+        "followup_observation",
+        "contrast_curve",
+        "spectrum",
+        "light_curve",
+        "observing_note"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "ExoFOP’s public target downloads and observation summaries provide independent follow-up material."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://exofop.ipac.caltech.edu/tess/",
+          "label": "ExoFOP target portal"
+        },
+        {
+          "type": "api",
+          "url": "https://exofop.ipac.caltech.edu/tess/download_tseries.php",
+          "label": "Time-series summaries; use target and output parameters"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exofop.ipac.caltech.edu/tess/Introduction_to_ExoFOP_php_functions.php",
+          "label": "Documented machine-access functions"
+        }
+      ],
+      "references": [
+        "https://exofop.ipac.caltech.edu/tess/",
+        "https://exofop.ipac.caltech.edu/tess/Introduction_to_ExoFOP_php_functions.php"
+      ],
+      "limitations": [
+        "A summary may describe an observation without publishing all its calibrated pixels or samples. Check release access and contributor notes."
+      ],
+      "check_ids": [
+        "check-880a01f10af9b22b",
+        "check-9810df81ef861522",
+        "check-c8e88f2af751731c"
+      ]
+    },
+    {
+      "id": "exoplanet-watch",
+      "name": "NASA Exoplanet Watch",
+      "operator": "NASA Exoplanet Watch / contributing observers",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "transit_midtime",
+        "community_measurement"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Published results link observer light curves and fitted transit times for known targets."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://science.nasa.gov/citizen-science/exoplanet-watch/results/",
+          "label": "Public results and data access"
+        },
+        {
+          "type": "documentation",
+          "url": "https://science.nasa.gov/citizen-science/exoplanet-watch/",
+          "label": "Observing program"
+        }
+      ],
+      "references": [
+        "https://science.nasa.gov/citizen-science/exoplanet-watch/results/",
+        "https://science.nasa.gov/citizen-science/exoplanet-watch/"
+      ],
+      "limitations": [
+        "Check time standards, baseline coverage, filter and observer uncertainty. Multiple reductions may use the same submitted images."
+      ],
+      "check_ids": [
+        "check-47ec3c9788f9dafe",
+        "check-d86e5ee69ae39ec9"
+      ]
+    },
+    {
+      "id": "exoclock",
+      "name": "ExoClock",
+      "operator": "ExoClock project",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "ephemeris",
+        "transit_midtime",
+        "community_measurement"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The public observation database links transit measurements for ephemeris follow-up."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://www.exoclock.space/database/planets",
+          "label": "Planet ephemerides and observations"
+        },
+        {
+          "type": "portal",
+          "url": "https://www.exoclock.space/database/observations_by_observer",
+          "label": "Observer-indexed results"
+        }
+      ],
+      "references": [
+        "https://www.exoclock.space/database/planets",
+        "https://www.exoclock.space/database/observations_by_observer"
+      ],
+      "limitations": [
+        "Predictions and measured times are distinct. Reuse individual observations with their reported quality and source acknowledgement."
+      ],
+      "techniques": [
+        "transit_timing"
+      ],
+      "check_ids": [
+        "check-d231df58fffb9d4a",
+        "check-e616cee0d632382c"
+      ]
+    },
+    {
+      "id": "etd",
+      "name": "Exoplanet Transit Database",
+      "operator": "Variable Star and Exoplanet Section, Czech Astronomical Society",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "transit_midtime",
+        "community_measurement"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Observers publish light curves and fit summaries through the ETD interface."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://var.astro.cz/en/Home/ETD",
+          "label": "ETD archive and observing data"
+        }
+      ],
+      "references": [
+        "https://var.astro.cz/en/Home/ETD"
+      ],
+      "limitations": [
+        "Use individual quality grades, timing conventions and site details. Repeated publication on another service does not establish independence."
+      ],
+      "check_ids": [
+        "check-bd6bc1888c83bd70"
+      ]
+    },
+    {
+      "id": "aavso",
+      "name": "AAVSO observing databases",
+      "operator": "American Association of Variable Star Observers",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "light_curve",
+        "community_measurement",
+        "comparison_star"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "AAVSO links its observation databases, exoplanet photometry guidance and data access tools."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://aavso.org/exoplanet-photometry/",
+          "label": "Exoplanet photometry program"
+        },
+        {
+          "type": "portal",
+          "url": "https://aavso.org/search-and-download-data/",
+          "label": "Search and download observer data"
+        }
+      ],
+      "references": [
+        "https://aavso.org/exoplanet-photometry/",
+        "https://aavso.org/search-and-download-data/"
+      ],
+      "limitations": [
+        "Separate differential exoplanet photometry from broader variable-star observations; observer procedure and calibration vary."
+      ],
+      "check_ids": [
+        "check-3690642a641256fa",
+        "check-0e32bc0f08ae146a"
+      ]
+    },
+    {
+      "id": "harps",
+      "name": "HARPS public radial-velocity measurements",
+      "operator": "ESO / HARPS survey teams",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "radial_velocity",
+        "spectrum",
+        "activity_indicator"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Runs instrument-aware searches on supported released RV series and routes archive spectra to reduction."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://archive.eso.org/tap_obs",
+          "label": "ESO observation TAP"
+        },
+        {
+          "type": "release",
+          "url": "https://www.eso.org/sci/publications/announcements/sciann17609.html",
+          "label": "HARPS radial velocity catalog release"
+        },
+        {
+          "type": "portal",
+          "url": "https://archive.eso.org/scienceportal/home",
+          "label": "ESO science portal"
+        }
+      ],
+      "references": [
+        "https://www.eso.org/sci/publications/announcements/sciann17609.html",
+        "https://archive.eso.org/scienceportal/home"
+      ],
+      "limitations": [
+        "Offset changes, selected masks, stellar activity and overlapping published reductions must be modeled. Raw spectra require an extraction pipeline."
+      ],
+      "check_ids": [
+        "check-e741e301955efe3d",
+        "check-05ff2fd253284643",
+        "check-c86cfdd7963560b4"
+      ]
+    },
+    {
+      "id": "espresso",
+      "name": "ESPRESSO spectra and products",
+      "operator": "ESO / ESPRESSO Consortium",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "spectrum",
+        "cross_correlation_function",
+        "radial_velocity"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "ESO instrument-archive queries can identify released exposures and products. The generic ESO inventory does not derive velocities from every spectrum."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://archive.eso.org/tap_obs",
+          "label": "Filter ESO observation tables on ESPRESSO"
+        },
+        {
+          "type": "portal",
+          "url": "https://archive.eso.org/scienceportal/home",
+          "label": "ESO science portal"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.eso.org/cms/eso-data/eso-data-products.html",
+          "label": "Reduced product collections"
+        }
+      ],
+      "references": [
+        "https://archive.eso.org/scienceportal/home",
+        "https://www.eso.org/cms/eso-data/eso-data-products.html"
+      ],
+      "limitations": [
+        "Use matching instrumental mode, pipeline version, calibration and zero point. Access and product levels follow ESO release policy."
+      ],
+      "check_ids": [
+        "check-aba89e0fb13b7738",
+        "check-36a60b777ce06176",
+        "check-e741e301955efe3d"
+      ]
+    },
+    {
+      "id": "neid",
+      "name": "NEID Archive",
+      "operator": "NASA Exoplanet Science Institute / WIYN",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "spectrum",
+        "radial_velocity",
+        "activity_indicator"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "NExScI provides a stellar observation portal and a programmatic query/download client."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://neid.ipac.caltech.edu/",
+          "label": "NEID archive"
+        },
+        {
+          "type": "documentation",
+          "url": "https://caltech-ipac.github.io/nexsci-rv/concepts/instruments.html",
+          "label": "NExScI RV client and archive/instrument scope"
+        }
+      ],
+      "references": [
+        "https://neid.ipac.caltech.edu/",
+        "https://caltech-ipac.github.io/nexsci-rv/concepts/instruments.html"
+      ],
+      "limitations": [
+        "Distinguish stellar NEID observations from the solar-feed archive. Some programs and data levels can have restricted access."
+      ],
+      "check_ids": [
+        "check-032e6565553fd98e",
+        "check-a9ea2616d20d7bc6"
+      ]
+    },
+    {
+      "id": "keck-hires",
+      "name": "Keck HIRES",
+      "operator": "W. M. Keck Observatory / NASA Exoplanet Science Institute",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "spectrum",
+        "radial_velocity",
+        "observing_metadata"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "Native KOA queries inventory HIRES science exposures and released files. The separate California Legacy Survey search works on published RV measurements."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://koa.ipac.caltech.edu/TAP",
+          "label": "KOA native science exposure tables and release status"
+        },
+        {
+          "type": "portal",
+          "url": "https://koa.ipac.caltech.edu/",
+          "label": "Keck Observatory Archive"
+        },
+        {
+          "type": "release",
+          "url": "https://ebps.carnegiescience.edu/data/hireskeck-data",
+          "label": "LCES HIRES precision-RV release"
+        },
+        {
+          "type": "documentation",
+          "url": "https://nexsci.caltech.edu/archives/koa/",
+          "label": "Instrument archive and release policy"
+        }
+      ],
+      "references": [
+        "https://koa.ipac.caltech.edu/",
+        "https://ebps.carnegiescience.edu/data/hireskeck-data",
+        "https://nexsci.caltech.edu/archives/koa/"
+      ],
+      "limitations": [
+        "Iodine-cell observations require specialized forward modeling. Correct offsets between instrument eras and track repeated reductions of the same exposure.",
+        "KOA positions are telescope pointings. A PI-supplied target label and a cone match do not uniquely establish the spectral source."
+      ],
+      "check_ids": [
+        "check-a53ca68d2cbd9a77",
+        "check-9dc702cdbbb43390",
+        "check-0f707f2a82488344",
+        "check-41e425767521a5cb"
+      ]
+    },
+    {
+      "id": "apf-cls",
+      "name": "APF/Levy observations and California Legacy Survey velocities",
+      "operator": "California Planet Search / Lick Observatory / CDS",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "radial_velocity",
+        "instrument_identifier"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "The RV discovery lane fits matched California Legacy Survey velocities, including APF and HIRES instrument groups. The publication adapter can also locate its source tables."
+      },
+      "access": [
+        {
+          "type": "catalog",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+          "label": "California Legacy Survey catalog and measurements"
+        },
+        {
+          "type": "api",
+          "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJS%2F255%2F8%2Ftable6",
+          "label": "VizieR measured RV table"
+        },
+        {
+          "type": "portal",
+          "url": "https://quarry.ucolick.org/index.html",
+          "label": "Lick Mt. Hamilton observation archive"
+        },
+        {
+          "type": "publication",
+          "url": "https://doi.org/10.3847/1538-4365/abe23c",
+          "label": "Dataset methods and sample"
+        }
+      ],
+      "references": [
+        "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+        "https://quarry.ucolick.org/index.html",
+        "https://apf.ucolick.org/"
+      ],
+      "limitations": [
+        "This release includes multiple spectrographs and a selected sample; use its instrument and telescope labels to separate APF observations."
+      ],
+      "check_ids": [
+        "check-d2e1194d8149601f",
+        "check-e3699c2219cff5df",
+        "check-23ddf69707d182b2",
+        "check-f978c84f49bd7138",
+        "check-6641686eb2332eef",
+        "check-466471b9f0c07ff5"
+      ]
+    },
+    {
+      "id": "sophie",
+      "name": "SOPHIE archive",
+      "operator": "Observatoire de Haute-Provence / Pytheas",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "spectrum",
+        "cross_correlation_function",
+        "radial_velocity"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "OHP documents the archive’s spectroscopic products and their access."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://ohp.osupytheas.fr/sophie-data-products/",
+          "label": "SOPHIE products and archive links"
+        },
+        {
+          "type": "portal",
+          "url": "http://atlas.obs-hp.fr/sophie/",
+          "label": "SOPHIE archive"
+        }
+      ],
+      "references": [
+        "https://ohp.osupytheas.fr/sophie-data-products/",
+        "http://atlas.obs-hp.fr/sophie/"
+      ],
+      "limitations": [
+        "Product availability, simultaneous reference, observing mode and zero point affect RV comparability. Check target identity and instrumental epochs."
+      ],
+      "check_ids": [
+        "check-edc34b9372c6f921",
+        "check-81eb5fea200a1a15"
+      ]
+    },
+    {
+      "id": "carmenes-dr1",
+      "name": "CARMENES guaranteed-time observations, DR1",
+      "operator": "CARMENES Consortium",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "radial_velocity",
+        "activity_indicator",
+        "time_series"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "The CARMENES adapter resolves release identifiers and screens supported DR1 VIS/SERVAL velocity products."
+      },
+      "access": [
+        {
+          "type": "catalog",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/670/A139",
+          "label": "DR1 catalog and published tables"
+        },
+        {
+          "type": "tap",
+          "url": "https://dc.g-vo.org/tap",
+          "label": "GAVO tables carmenes.objects and carmenes.rvs"
+        },
+        {
+          "type": "portal",
+          "url": "https://carmenes.cab.inta-csic.es/gto/",
+          "label": "Public GTO archive"
+        }
+      ],
+      "references": [
+        "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/670/A139",
+        "https://carmenes.cab.inta-csic.es/gto/"
+      ],
+      "limitations": [
+        "This release covers a selected stellar sample. Maintain channel, zero point, units, flags and stellar-activity diagnostics."
+      ],
+      "check_ids": [
+        "check-7667f00a3b2075ac",
+        "check-85ff3ecf37767a26",
+        "check-e4e93c3f766c7559"
+      ]
+    },
+    {
+      "id": "dace-rv",
+      "name": "DACE spectroscopy",
+      "operator": "University of Geneva / DACE",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "radial_velocity",
+        "spectrum_metadata",
+        "activity_indicator"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "The DACE adapter screens matched public RV series by instrument and available reduction metadata."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://dace.unige.ch/radialVelocities/",
+          "label": "Spectroscopy database"
+        },
+        {
+          "type": "documentation",
+          "url": "https://dace-query.readthedocs.io/en/latest/",
+          "label": "DACE programmatic client"
+        }
+      ],
+      "references": [
+        "https://dace.unige.ch/radialVelocities/",
+        "https://dace-query.readthedocs.io/en/latest/"
+      ],
+      "limitations": [
+        "Different pipelines, epochs and instruments can repeat or offset the same observations. Data rights depend on the contributor."
+      ],
+      "check_ids": [
+        "check-96cdff746a9d3bf5",
+        "check-a7b552757052a7e3"
+      ]
+    },
+    {
+      "id": "gaia",
+      "name": "Gaia archive",
+      "operator": "ESA / Gaia DPAC",
+      "methods": [
+        "astrometry",
+        "transit",
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "astrometric_solution",
+        "non_single_star",
+        "epoch_photometry",
+        "source_catalog"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The Gaia adapter checks source cross-identification, DR3 non-single-star solutions and availability of epoch photometry."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://gea.esac.esa.int/tap-server/tap",
+          "label": "ESA Gaia TAP"
+        },
+        {
+          "type": "tap",
+          "url": "https://gaia.aip.de/tap",
+          "label": "Gaia at AIP mirror"
+        },
+        {
+          "type": "documentation",
+          "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/ssec_dm_nss_two_body_orbit.html",
+          "label": "DR3 orbital solutions"
+        }
+      ],
+      "references": [
+        "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/ssec_dm_nss_two_body_orbit.html"
+      ],
+      "limitations": [
+        "Source-list changes, proper motion, neighboring stars and scan geometry affect matching. A non-single-star or acceleration solution alone gives no planetary mass."
+      ],
+      "check_ids": [
+        "check-45d8e7c17512e069",
+        "check-5c4f2404ae8a0a69"
+      ]
+    },
+    {
+      "id": "hipparcos",
+      "name": "Hipparcos intermediate astrometry",
+      "operator": "ESA / Hipparcos Consortium",
+      "methods": [
+        "astrometry",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "along_scan_astrometry",
+        "astrometric_solution"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "ESA documents the intermediate astrometric measurements for reanalysis with orbit models."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://hipparcos-tools.cosmos.esa.int/pstex/sect2_08.pdf",
+          "label": "ESA catalog section on intermediate astrometric data"
+        },
+        {
+          "type": "portal",
+          "url": "https://www.cosmos.esa.int/web/hipparcos",
+          "label": "Hipparcos archive"
+        }
+      ],
+      "references": [
+        "https://hipparcos-tools.cosmos.esa.int/pstex/sect2_08.pdf",
+        "https://www.cosmos.esa.int/web/hipparcos"
+      ],
+      "limitations": [
+        "Recover the documented scan geometry, weights, reference epoch and covariances before fitting. The intermediate abscissae are distinct from catalog parallaxes."
+      ],
+      "check_ids": [
+        "check-b539475fc3ad7ef8",
+        "check-b853d3a822cf7020"
+      ]
+    },
+    {
+      "id": "hgca",
+      "name": "Hipparcos–Gaia Catalog of Accelerations, EDR3",
+      "operator": "HGCA team / CDS",
+      "methods": [
+        "astrometry",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "proper_motion",
+        "proper_motion_covariance",
+        "acceleration_constraint"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "Published HGCA rows can be retrieved through VizieR; the generic catalog route does not independently fit a planet orbit."
+      },
+      "access": [
+        {
+          "type": "catalog",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/254/42",
+          "label": "HGCA EDR3 catalog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/ApJS/254/42?format=html&tex=true",
+          "label": "Table definitions and covariance information"
+        }
+      ],
+      "references": [
+        "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/254/42",
+        "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/ApJS/254/42?format=html&tex=true"
+      ],
+      "limitations": [
+        "Calibrated proper motions share the underlying mission astrometry. Consider perspective acceleration and stellar companions. Acceleration alone is not a mass measurement."
+      ],
+      "check_ids": [
+        "check-884f0a179a480b54",
+        "check-4b201be2e0040f82",
+        "check-bd879dd2b4f4a83a"
+      ]
+    },
+    {
+      "id": "ogle",
+      "name": "OGLE Early Warning System / microlensing photometry",
+      "operator": "OGLE / University of Warsaw",
+      "methods": [
+        "microlensing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "event_light_curve",
+        "alert_coordinates",
+        "difference_photometry"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The specialist adapter can find EWS material for named OGLE events. Source-specific photometric reductions still need lens-model comparison."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+          "label": "OGLE-IV online event pages"
+        },
+        {
+          "type": "documentation",
+          "url": "https://ogle.astrouw.edu.pl/",
+          "label": "OGLE project and public data"
+        }
+      ],
+      "references": [
+        "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+        "https://ogle.astrouw.edu.pl/"
+      ],
+      "limitations": [
+        "Seasonal alert lists contain selected events. Use the published event-specific calibration and model blending, finite-source effects, parallax and binary-source alternatives."
+      ],
+      "check_ids": [
+        "check-476534c104ca868e",
+        "check-9fcb29fa92baac61"
+      ]
+    },
+    {
+      "id": "moa",
+      "name": "Microlensing Observations in Astrophysics",
+      "operator": "MOA Collaboration / NASA Exoplanet Archive",
+      "methods": [
+        "microlensing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "event_light_curve",
+        "difference_photometry",
+        "alert_coordinates"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The MOA alert archive and NASA collection provide event information and published photometry."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://moaprime.massey.ac.nz/moaarchive",
+          "label": "MOA alert archive"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/MOAMission.html",
+          "label": "NASA collection and data access"
+        }
+      ],
+      "references": [
+        "https://moaprime.massey.ac.nz/moaarchive",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/MOAMission.html"
+      ],
+      "limitations": [
+        "MOA event names may overlap OGLE/KMT designations. Preserve observatory, filter, source and blend flux for each dataset."
+      ],
+      "check_ids": [
+        "check-1079f59f1047c857",
+        "check-21ba5dc6f55e8ece"
+      ]
+    },
+    {
+      "id": "kmtnet",
+      "name": "Korea Microlensing Telescope Network",
+      "operator": "KMTNet / Korea Astronomy and Space Science Institute",
+      "methods": [
+        "microlensing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "event_light_curve",
+        "multi_site_photometry",
+        "alert_coordinates"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The public event finder links seasonal events and available products for specific lines of sight."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://kmtnet.kasi.re.kr/ulens/",
+          "label": "KMTNet microlensing event finder"
+        },
+        {
+          "type": "portal",
+          "url": "https://data.kasi.re.kr/",
+          "label": "KASI archive"
+        }
+      ],
+      "references": [
+        "https://kmtnet.kasi.re.kr/ulens/",
+        "https://data.kasi.re.kr/"
+      ],
+      "limitations": [
+        "Event selection, published light curves and access timing vary by season; compare observations per observatory and test degenerate lens models."
+      ],
+      "check_ids": [
+        "check-893cc0e05f9ab51c",
+        "check-d1469bbf0d20e650"
+      ]
+    },
+    {
+      "id": "ukirt",
+      "name": "UKIRT Microlensing Survey",
+      "operator": "UKIRT survey / NASA Exoplanet Archive",
+      "methods": [
+        "microlensing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "near_infrared_photometry",
+        "event_light_curve",
+        "source_catalog"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The specialist adapter resolves UKIRT survey metadata and reads supported public source photometry for specialist review."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTMission.html",
+          "label": "Survey footprint and products"
+        },
+        {
+          "type": "release",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTBulkDownload.html",
+          "label": "Bulk download instructions"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTMission.html",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTBulkDownload.html"
+      ],
+      "limitations": [
+        "Crowded Galactic-bulge fields need source/blend checks. A change in flux alone does not distinguish planetary, stellar and binary-source models."
+      ],
+      "check_ids": [
+        "check-3bc7983bd4daa1fa",
+        "check-a5181a86ced1841a"
+      ]
+    },
+    {
+      "id": "kepler-eb",
+      "name": "Kepler Eclipsing Binary Catalog",
+      "operator": "Villanova University / Kepler Eclipsing Binary Working Group",
+      "methods": [
+        "timing",
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "known_object_check"
+      ],
+      "data_types": [
+        "eclipsing_binary_catalog",
+        "ephemeris",
+        "eclipse_times"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Published ephemerides and available timing measurements support eclipsing-binary checks and circumbinary timing work."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://keplerebs.villanova.edu/",
+          "label": "Kepler eclipsing binary catalog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://keplerebs.villanova.edu/about",
+          "label": "Catalog scope and guidance"
+        }
+      ],
+      "references": [
+        "https://keplerebs.villanova.edu/",
+        "https://keplerebs.villanova.edu/about"
+      ],
+      "limitations": [
+        "Timing signals can arise from spots, apsidal motion or additional stars. Independent eclipse or dynamical evidence is needed for a planetary interpretation."
+      ],
+      "techniques": [
+        "eclipse_timing"
+      ],
+      "check_ids": [
+        "check-d7d5a994e2e5c099",
+        "check-c9ccf683c783da71"
+      ]
+    },
+    {
+      "id": "pulsar-timing",
+      "name": "NANOGrav and international pulsar timing releases",
+      "operator": "NANOGrav / International Pulsar Timing Array and member collaborations",
+      "methods": [
+        "timing",
+        "radio",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "pulse_arrival_time",
+        "timing_model",
+        "observing_frequency"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Released TOAs and timing-model files can be fit with a specialist binary/planet timing model."
+      },
+      "access": [
+        {
+          "type": "release",
+          "url": "https://nanograv.org/science/data",
+          "label": "NANOGrav releases"
+        },
+        {
+          "type": "release",
+          "url": "https://ipta4gw.org/data-release/",
+          "label": "IPTA combined releases"
+        },
+        {
+          "type": "release",
+          "url": "https://www.epta.eu.org/epta-dr2.html",
+          "label": "European timing release"
+        }
+      ],
+      "references": [
+        "https://nanograv.org/science/data",
+        "https://ipta4gw.org/data-release/",
+        "https://www.epta.eu.org/epta-dr2.html"
+      ],
+      "limitations": [
+        "Fit pulsar spin, binaries, propagation, instrument jumps and red noise. IPTA combinations can reuse member-array TOAs and are not independent observations."
+      ],
+      "techniques": [
+        "pulsar_timing"
+      ],
+      "check_ids": [
+        "check-58b6bc0f53b15cfc",
+        "check-6637d209a71738af",
+        "check-9a36add94810215c",
+        "check-d109870b8856571f"
+      ]
+    },
+    {
+      "id": "sphere",
+      "name": "SPHERE high-contrast observations",
+      "operator": "ESO / High Contrast Data Center",
+      "methods": [
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "coronagraphic_image",
+        "spectral_cube",
+        "contrast_curve"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The ESO adapter locates archive holdings. The High Contrast Data Center provides separately processed products."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://archive.eso.org/tap_obs",
+          "label": "ESO observation TAP; filter by SPHERE"
+        },
+        {
+          "type": "portal",
+          "url": "https://hc-dc.cnrs.fr/access-to-data/",
+          "label": "High Contrast Data Center portals"
+        },
+        {
+          "type": "documentation",
+          "url": "https://hc-dc.cnrs.fr/data-center-processing/",
+          "label": "Reduction protocols"
+        }
+      ],
+      "references": [
+        "https://hc-dc.cnrs.fr/access-to-data/",
+        "https://hc-dc.cnrs.fr/data-center-processing/"
+      ],
+      "limitations": [
+        "Speckles mimic point sources; derive contrast and throughput with appropriate calibrations. Common proper motion or orbital motion requires independent epochs."
+      ],
+      "check_ids": [
+        "check-5fb03565bd48aca3",
+        "check-850e693794a1962f"
+      ]
+    },
+    {
+      "id": "gemini-imaging",
+      "name": "Gemini high-resolution imaging and spectroscopy",
+      "operator": "International Gemini Observatory / NOIRLab",
+      "methods": [
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "coronagraphic_image",
+        "spectral_cube",
+        "speckle_image",
+        "contrast_curve"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "Public archive searches and image/spectrum services can locate available observations, including GPI and speckle follow-up. Instrument-specific PSF reduction requires separate work."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://archive.gemini.edu/searchform",
+          "label": "Gemini observation search"
+        },
+        {
+          "type": "documentation",
+          "url": "https://archive.gemini.edu/help/index.html",
+          "label": "Archive access"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www2.gemini.edu/instrumentation/alopeke-zorro/data-reduction",
+          "label": "Speckle reductions"
+        }
+      ],
+      "references": [
+        "https://archive.gemini.edu/searchform",
+        "https://archive.gemini.edu/help/index.html",
+        "https://www2.gemini.edu/instrumentation/alopeke-zorro/data-reduction"
+      ],
+      "limitations": [
+        "Contrast limits depend on separation, bandpass, observing mode and processing. An empty image has a field- and depth-dependent interpretation."
+      ],
+      "check_ids": [
+        "check-4e2e0e3464f86722",
+        "check-0b63268cbbd2b4ad",
+        "check-a353b93071d7f09d"
+      ]
+    },
+    {
+      "id": "keck-nirc2",
+      "name": "Keck NIRC2 imaging",
+      "operator": "W. M. Keck Observatory / NASA Exoplanet Science Institute",
+      "methods": [
+        "direct_imaging",
+        "astrometry",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "adaptive_optics_image",
+        "coronagraphic_image",
+        "relative_astrometry"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "Native KOA queries inventory NIRC2 science pointings and released native file handles. Source localization and contrast/relative astrometry require image reduction."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://koa.ipac.caltech.edu/TAP",
+          "label": "KOA native science exposure tables and release status"
+        },
+        {
+          "type": "portal",
+          "url": "https://koa.ipac.caltech.edu/",
+          "label": "KOA instrument archive"
+        },
+        {
+          "type": "documentation",
+          "url": "https://nexsci.caltech.edu/archives/koa/",
+          "label": "Instrument coverage and release policy"
+        }
+      ],
+      "references": [
+        "https://koa.ipac.caltech.edu/",
+        "https://nexsci.caltech.edu/archives/koa/"
+      ],
+      "limitations": [
+        "Use observing-mode-specific platescale, distortion and orientation. Check source motion and contrast sensitivity across epochs."
+      ],
+      "check_ids": [
+        "check-9dc702cdbbb43390",
+        "check-0f707f2a82488344",
+        "check-5e25b8699bdd7997"
+      ]
+    },
+    {
+      "id": "mast-high-contrast",
+      "name": "HST and JWST high-contrast and time-series observations",
+      "operator": "NASA, ESA, CSA / MAST",
+      "methods": [
+        "direct_imaging",
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "coronagraphic_image",
+        "spectral_cube",
+        "time_series_spectrum"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "MAST/VO metadata and archive products can be discovered. Coronagraphic modeling and spectroscopic transit extraction require the appropriate instrument pipeline."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/",
+          "label": "MAST archive TAP"
+        },
+        {
+          "type": "portal",
+          "url": "https://archive.stsci.edu/missions-and-data/jwst",
+          "label": "JWST archive"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.stsci.edu/stsci-research/research-topics-and-programs/exoplanet-and-planetary-science/archives-and-high-level-data-products",
+          "label": "STScI exoplanet archives and products"
+        }
+      ],
+      "references": [
+        "https://archive.stsci.edu/missions-and-data/jwst",
+        "https://www.stsci.edu/stsci-research/research-topics-and-programs/exoplanet-and-planetary-science/archives-and-high-level-data-products"
+      ],
+      "limitations": [
+        "Verify readout mode, reference-star exposures, calibration context, wavelength and systematics. Characterization spectra can come from a previously known planet."
+      ],
+      "check_ids": [
+        "check-b09877bc081d9e76",
+        "check-3577e5d164c3a2d8"
+      ]
+    },
+    {
+      "id": "optical-interferometry",
+      "name": "VLTI and optical interferometry archives",
+      "operator": "ESO / JMMC",
+      "methods": [
+        "interferometry",
+        "direct_imaging",
+        "astrometry",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "visibility",
+        "closure_phase",
+        "differential_phase",
+        "relative_astrometry"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "ESO exposure metadata can locate VLTI observations; specialist calibration and interferometric model fits are required."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://archive.eso.org/tap_obs",
+          "label": "ESO observations; search VLTI instruments"
+        },
+        {
+          "type": "tap",
+          "url": "http://tap.jmmc.fr/vollt/tap/",
+          "label": "JMMC OiDB TAP"
+        },
+        {
+          "type": "portal",
+          "url": "https://oidb.jmmc.fr/",
+          "label": "JMMC optical interferometry data collections"
+        },
+        {
+          "type": "documentation",
+          "url": "https://oifits.org/",
+          "label": "OIFITS product conventions"
+        }
+      ],
+      "references": [
+        "https://oidb.jmmc.fr/",
+        "https://oifits.org/"
+      ],
+      "limitations": [
+        "Use per-baseline wavelength coverage, calibrator observations, uncertainty and phase convention. A calibrated visibility can be sensitive to disks, stars or planets."
+      ],
+      "check_ids": [
+        "check-70ee5acbe3988a8e",
+        "check-a9eb9b7b58d9ced2"
+      ]
+    },
+    {
+      "id": "nrao-vla",
+      "name": "NRAO VLA archive",
+      "operator": "National Radio Astronomy Observatory",
+      "methods": [
+        "radio",
+        "astrometry",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "interferometric_visibility",
+        "radio_image",
+        "polarization"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The NRAO archive exposes telescope observations and released data; radio calibration and imaging require external reduction."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://data.nrao.edu/portal/",
+          "label": "NRAO archive interface"
+        },
+        {
+          "type": "documentation",
+          "url": "https://science.nrao.edu/facilities/vla/archive/index",
+          "label": "VLA data access"
+        }
+      ],
+      "references": [
+        "https://data.nrao.edu/portal/",
+        "https://science.nrao.edu/facilities/vla/archive/index"
+      ],
+      "limitations": [
+        "Separate stellar emission, background sources and interference from a candidate signal. A single radio burst has no unique planetary interpretation."
+      ],
+      "check_ids": [
+        "check-3762b0259a54e282",
+        "check-cc5ad8a44dd78a14"
+      ]
+    },
+    {
+      "id": "lofar",
+      "name": "LOFAR Long Term Archive",
+      "operator": "ASTRON / International LOFAR Telescope",
+      "methods": [
+        "radio",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "interferometric_visibility",
+        "beamformed_data",
+        "radio_image"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Use the LOFAR archive for available correlated, beamformed and processed data products."
+      },
+      "access": [
+        {
+          "type": "documentation",
+          "url": "https://science.astron.nl/telescopes/lofar/access-to-lofar-data/lofar-data-archive/",
+          "label": "LTA discovery, rights and staging"
+        }
+      ],
+      "references": [
+        "https://science.astron.nl/telescopes/lofar/access-to-lofar-data/lofar-data-archive/"
+      ],
+      "limitations": [
+        "Product staging and retrieval can require an account. Polarization, interference, stellar activity and repeatability require specialist checks."
+      ],
+      "check_ids": [
+        "check-9e966d8896be7385"
+      ]
+    },
+    {
+      "id": "alma",
+      "name": "ALMA Science Archive",
+      "operator": "ALMA / ESO, NRAO and NAOJ",
+      "methods": [
+        "radio",
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "measurement_context"
+      ],
+      "data_types": [
+        "millimeter_visibility",
+        "continuum_image",
+        "spectral_cube"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "The live VO inventory can enumerate released ALMA products for a field. Calibrating visibilities and modeling disks require specialist work."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://almascience.eso.org/tap",
+          "label": "ALMA archive TAP"
+        },
+        {
+          "type": "portal",
+          "url": "https://almascience.nrao.edu/alma-data",
+          "label": "ALMA science archive and products"
+        }
+      ],
+      "references": [
+        "https://almascience.nrao.edu/alma-data"
+      ],
+      "limitations": [
+        "Disk gaps, velocity perturbations and compact sources can have several physical explanations. Preserve beam, spectral resolution, continuum subtraction and observation provenance."
+      ],
+      "check_ids": [
+        "check-df1bd8673834304f"
+      ]
+    },
+    {
+      "id": "wise",
+      "name": "WISE / NEOWISE single-exposure photometry",
+      "operator": "NASA / Caltech-IPAC IRSA",
+      "methods": [
+        "transit",
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "infrared_photometry",
+        "single_epoch_image",
+        "source_catalog"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The IRSA adapter retrieves relevant single-exposure measurements and checks source association for stellar context."
+      },
+      "access": [
+        {
+          "type": "api",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query",
+          "label": "IRSA catalog query service"
+        },
+        {
+          "type": "documentation",
+          "url": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_2.html",
+          "label": "NEOWISE single-exposure source database"
+        }
+      ],
+      "references": [
+        "https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_2.html"
+      ],
+      "limitations": [
+        "Blending, saturation, image artifacts and repeated scans affect variability. Infrared excess or a catalog counterpart is not a planet."
+      ],
+      "check_ids": [
+        "check-2f30b3ec7ed14b83"
+      ]
+    },
+    {
+      "id": "nasa-exoplanet-archive",
+      "name": "NASA Exoplanet Archive",
+      "operator": "NASA Exoplanet Science Institute / Caltech-IPAC",
+      "methods": [
+        "validation",
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "direct_imaging",
+        "timing"
+      ],
+      "roles": [
+        "known_object_check",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "planet_catalog",
+        "candidate_catalog",
+        "false_positive_disposition",
+        "ephemeris",
+        "literature_reference"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "Native archive crossmatches inspect confirmed planets and available candidate, threshold-crossing and disposition records."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP",
+          "label": "NASA Exoplanet Archive TAP"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+          "label": "Supported TAP tables and query guidance"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html",
+          "label": "Data resources"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/data.html",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html",
+        "https://exoplanetarchive.ipac.caltech.edu/docs/KSCI-19093-003.pdf"
+      ],
+      "limitations": [
+        "Catalogs have selection rules, publication lags, coordinate and alias ambiguities. Archive absence does not establish novelty; verify primary references."
+      ],
+      "check_ids": [
+        "check-e14e50e45a1fe0c0",
+        "check-a7d88961e01b5bac",
+        "check-5032e3bbe5a2c5b7",
+        "check-7c63346a94bd9170",
+        "check-c0a20d02b240a143"
+      ]
+    },
+    {
+      "id": "exoplanet-eu",
+      "name": "Extrasolar Planets Encyclopaedia",
+      "operator": "Exoplanet.eu scientific team / Paris Observatory",
+      "methods": [
+        "validation",
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "direct_imaging",
+        "timing"
+      ],
+      "roles": [
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "planet_catalog",
+        "literature_reference",
+        "discovery_method"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "An independent, curated catalog is available for alias, status and literature comparison."
+      },
+      "access": [
+        {
+          "type": "catalog",
+          "url": "https://exoplanet.eu/catalog/",
+          "label": "Exoplanet.eu catalog and export access"
+        }
+      ],
+      "references": [
+        "https://exoplanet.eu/catalog/"
+      ],
+      "limitations": [
+        "Different inclusion rules and status labels can disagree with other catalogs. Follow each discovery and revision reference."
+      ],
+      "check_ids": [
+        "check-b3b88c9ff1a15fb2"
+      ]
+    },
+    {
+      "id": "simbad",
+      "name": "SIMBAD astronomical database",
+      "operator": "Centre de Données astronomiques de Strasbourg",
+      "methods": [
+        "validation",
+        "astrometry"
+      ],
+      "roles": [
+        "known_object_check",
+        "false_positive_vetting",
+        "measurement_context"
+      ],
+      "data_types": [
+        "source_identifier",
+        "coordinate",
+        "bibliography",
+        "object_classification"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The publication inventory resolves host aliases and associated bibliography through SIMBAD TAP."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-tap",
+          "label": "SIMBAD TAP"
+        },
+        {
+          "type": "tap",
+          "url": "https://simbad.harvard.edu/simbad/sim-tap",
+          "label": "SIMBAD Harvard mirror"
+        },
+        {
+          "type": "portal",
+          "url": "https://simbad.harvard.edu/simbad/",
+          "label": "SIMBAD database"
+        }
+      ],
+      "references": [
+        "https://simbad.harvard.edu/simbad/"
+      ],
+      "limitations": [
+        "SIMBAD entries and positions identify objects; they are not proof of a companion. Resolve system/component naming and coordinate epochs."
+      ],
+      "check_ids": [
+        "check-39b0e28ce540d9fd",
+        "check-aab4b8197c3afb6d"
+      ]
+    },
+    {
+      "id": "vizier",
+      "name": "VizieR catalog and associated measurement tables",
+      "operator": "Centre de Données astronomiques de Strasbourg",
+      "methods": [
+        "validation",
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "timing",
+        "direct_imaging"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "published_table",
+        "epoch_measurement",
+        "catalog_metadata"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The publication adapter checks bibliographic releases and available source-level tables; the Cone Search client identifies additional catalog services from RegTAP."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap",
+          "label": "VizieR TAP"
+        },
+        {
+          "type": "api",
+          "url": "https://vizier.cfa.harvard.edu/viz-bin/votable",
+          "label": "VizieR Harvard mirror, VOTable response"
+        },
+        {
+          "type": "portal",
+          "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR",
+          "label": "VizieR query service"
+        }
+      ],
+      "references": [
+        "https://vizier.cfa.harvard.edu/viz-bin/VizieR"
+      ],
+      "limitations": [
+        "A paper, master catalog and repeated data release can describe the same observations. Consult the table ReadMe for clocks, units, instrument and selection."
+      ],
+      "check_ids": [
+        "check-d2e1194d8149601f",
+        "check-e3699c2219cff5df",
+        "check-258d9a21626d5271"
+      ]
+    },
+    {
+      "id": "scix",
+      "name": "NASA ADS / SciX literature",
+      "operator": "NASA / SAO Astrophysics Data System",
+      "methods": [
+        "validation"
+      ],
+      "roles": [
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "literature_reference",
+        "bibcode",
+        "citation_graph"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Primary literature search can locate discovery papers, retractions, follow-up and data availability statements."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://scixplorer.org/",
+          "label": "NASA SciX discovery"
+        },
+        {
+          "type": "documentation",
+          "url": "https://ui.adsabs.harvard.edu/help/api/",
+          "label": "ADS API use and token requirements"
+        }
+      ],
+      "references": [
+        "https://scixplorer.org/",
+        "https://ui.adsabs.harvard.edu/help/api/"
+      ],
+      "limitations": [
+        "Indexing and citations are bibliographic evidence. Examine the actual measurements, status and data rights in each paper."
+      ],
+      "check_ids": [
+        "check-db8bf8e80e7e1ef1",
+        "check-012960619fd60d2b"
+      ]
+    },
+    {
+      "id": "datacite",
+      "name": "DataCite DOI metadata",
+      "operator": "DataCite",
+      "methods": [
+        "validation"
+      ],
+      "roles": [
+        "known_object_check",
+        "independent_followup",
+        "measurement_context"
+      ],
+      "data_types": [
+        "dataset_doi",
+        "related_identifier",
+        "repository_metadata"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The publication adapter queries dataset metadata and related references; usable files still require inspection at the repository."
+      },
+      "access": [
+        {
+          "type": "api",
+          "url": "https://api.datacite.org/dois",
+          "label": "DataCite REST DOI records"
+        },
+        {
+          "type": "documentation",
+          "url": "https://support.datacite.org/docs/api",
+          "label": "DataCite API"
+        }
+      ],
+      "references": [
+        "https://support.datacite.org/docs/api"
+      ],
+      "limitations": [
+        "Resource type and relation metadata are supplied by depositors. A DOI record may link a paper, collection or version rather than a source time series."
+      ],
+      "check_ids": [
+        "check-2d7e3969f6eb9ec7",
+        "check-b0a1c9050f7d56ae"
+      ]
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo public research deposits",
+      "operator": "CERN / OpenAIRE",
+      "methods": [
+        "validation",
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "direct_imaging",
+        "timing",
+        "radio"
+      ],
+      "roles": [
+        "independent_followup",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "published_file",
+        "dataset_version",
+        "software",
+        "supplement"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "The publication adapter expands identifiable Zenodo records and their available file links."
+      },
+      "access": [
+        {
+          "type": "api",
+          "url": "https://zenodo.org/api/records/",
+          "label": "Zenodo published records"
+        },
+        {
+          "type": "documentation",
+          "url": "https://developers.zenodo.org/",
+          "label": "Zenodo developer documentation"
+        }
+      ],
+      "references": [
+        "https://developers.zenodo.org/"
+      ],
+      "limitations": [
+        "Check version DOI, license, actor-provided documentation, uncertainty and measurement-vs-model status. Repositories also contain synthetic data."
+      ],
+      "check_ids": [
+        "check-d109870b8856571f",
+        "check-278fa09921f26cde"
+      ]
+    },
+    {
+      "id": "dryad",
+      "name": "Dryad research data",
+      "operator": "Dryad",
+      "methods": [
+        "validation",
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "direct_imaging",
+        "timing",
+        "radio"
+      ],
+      "roles": [
+        "independent_followup",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "published_file",
+        "dataset_version",
+        "supplement"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "DataCite can surface repository deposits through publication relations; the desk has no dedicated Dryad file reducer."
+      },
+      "access": [
+        {
+          "type": "api",
+          "url": "https://datadryad.org/api/v2/datasets",
+          "label": "Dryad datasets endpoint"
+        },
+        {
+          "type": "documentation",
+          "url": "https://datadryad.org/api/v2/docs/",
+          "label": "Dryad API"
+        }
+      ],
+      "references": [
+        "https://datadryad.org/api/v2/docs/"
+      ],
+      "limitations": [
+        "Use dataset versions and file descriptions. Archive deposits can be posterior chains, model grids or duplicate supplementary tables."
+      ],
+      "check_ids": [
+        "check-a797bec51aaa3563",
+        "check-ce20df1f15d3d8a5"
+      ]
+    },
+    {
+      "id": "ivoa-services",
+      "name": "International Virtual Observatory Alliance services",
+      "operator": "IVOA registry operators / contributing archives",
+      "methods": [
+        "transit",
+        "radial_velocity",
+        "astrometry",
+        "microlensing",
+        "direct_imaging",
+        "interferometry",
+        "timing",
+        "radio",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "registry_record",
+        "catalog_row",
+        "observation_metadata",
+        "datalink"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "RegTAP discovers ObsCore, image, spectrum and subject-selected Simple Cone Search services. Associated data still require source identification and reduction."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://dc.g-vo.org/tap",
+          "label": "GAVO RegTAP registry"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.ivoa.net/documents/RegTAP/",
+          "label": "RegTAP standard"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.ivoa.net/documents/latest/ConeSearch.html",
+          "label": "Simple Cone Search standard"
+        }
+      ],
+      "references": [
+        "https://www.ivoa.net/documents/RegTAP/",
+        "https://www.ivoa.net/documents/latest/ConeSearch.html"
+      ],
+      "limitations": [
+        "Registration, metadata quality, spatial footprints, proprietary access and query limits differ by service. Catalog positions and sky-overlap rows can describe unrelated objects."
+      ],
+      "check_ids": [
+        "check-d2e1194d8149601f",
+        "check-e3699c2219cff5df",
+        "check-59b07aea3b4f518c",
+        "check-68b2be0158dc46e4",
+        "check-e751a44fa6935d4b"
+      ]
+    },
+    {
+      "id": "tess-ebs",
+      "name": "TESS Eclipsing Binary Catalog",
+      "operator": "TESS Eclipsing Binary Working Group / MAST",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "known_object_check",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "eclipsing_binary_catalog",
+        "ephemeris",
+        "morphology"
+      ],
+      "site_support": {
+        "mode": "registry",
+        "detail": "The MAST release and published catalog can support false-positive and ephemeris checks."
+      },
+      "access": [
+        {
+          "type": "release",
+          "url": "https://archive.stsci.edu/hlsp/tess-ebs",
+          "label": "TESS-EBs high-level science product"
+        }
+      ],
+      "references": [
+        "https://archive.stsci.edu/hlsp/tess-ebs"
+      ],
+      "limitations": [
+        "Catalog coverage follows the published sample; an absent match does not rule out a binary. Compare period, harmonics, position, morphology and nearby sources."
+      ],
+      "check_ids": [
+        "check-4c154df2e0111b5b"
+      ]
+    },
+    {
+      "id": "phase-curves",
+      "name": "Kepler and CoRoT optical phase-curve analyses",
+      "operator": "Kepler / CoRoT mission archives and published BEER analyses",
+      "methods": [
+        "orbital_brightness_modulation",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "optical_phase_curve",
+        "phase_model"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The mission archives supply photometry; an orbital harmonics search and interpretation require a specialist model."
+      },
+      "access": [
+        {
+          "type": "publication",
+          "url": "https://doi.org/10.1088/0004-637X/800/1/73",
+          "label": "Published phase-curve measurements and interpretation"
+        },
+        {
+          "type": "portal",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/overview/HAT-P-7",
+          "label": "Example system and discovery/characterization references"
+        }
+      ],
+      "references": [
+        "https://doi.org/10.1088/0004-637X/800/1/73",
+        "https://exoplanetarchive.ipac.caltech.edu/overview/HAT-P-7"
+      ],
+      "limitations": [
+        "Beaming, ellipsoidal response and reflected/emitted light are degenerate with stellar variability and binary companions. Validate phase conventions and seek independent observations."
+      ],
+      "check_ids": [
+        "check-990e987ad4d68d0b",
+        "check-f6588fb2e8c4a462"
+      ]
+    },
+    {
+      "id": "dsharp",
+      "name": "Disk Substructures at High Angular Resolution Project",
+      "operator": "DSHARP Collaboration / ALMA",
+      "methods": [
+        "disk_kinematics",
+        "radio",
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "measurement_context"
+      ],
+      "data_types": [
+        "continuum_image",
+        "molecular_line_cube",
+        "interferometric_visibility"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "The ALMA large-program release supplies disk images, line products and available visibility data for specialist modeling."
+      },
+      "access": [
+        {
+          "type": "release",
+          "url": "https://almascience.nao.ac.jp/almadata/lp/DSHARP/",
+          "label": "DSHARP public data release"
+        }
+      ],
+      "references": [
+        "https://almascience.nao.ac.jp/almadata/lp/DSHARP/"
+      ],
+      "limitations": [
+        "Dust structure alone is not a dynamical detection. Model gas velocities, disk geometry, beam convolution and alternative physical mechanisms."
+      ],
+      "check_ids": [
+        "check-984f9eb51ccb4707"
+      ]
+    },
+    {
+      "id": "planet-hunters",
+      "name": "Planet Hunters TESS community classifications",
+      "operator": "Planet Hunters / Zooniverse",
+      "methods": [
+        "transit",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "known_object_check",
+        "measurement_context"
+      ],
+      "data_types": [
+        "visual_classification",
+        "candidate_report"
+      ],
+      "site_support": {
+        "mode": "external",
+        "detail": "Published project results can identify manually flagged events for re-examination in original TESS pixels."
+      },
+      "access": [
+        {
+          "type": "portal",
+          "url": "https://science.nasa.gov/citizen-science/planet-hunters-tess/",
+          "label": "NASA project overview"
+        },
+        {
+          "type": "release",
+          "url": "https://www.zooniverse.org/projects/zookeeper/planet-hunters-tessting/about/results",
+          "label": "Community project results"
+        }
+      ],
+      "references": [
+        "https://science.nasa.gov/citizen-science/planet-hunters-tess/",
+        "https://www.zooniverse.org/projects/zookeeper/planet-hunters-tessting/about/results"
+      ],
+      "limitations": [
+        "Classifications and vote counts are leads. TESS reanalysis reuses the project’s observing data and is not independent follow-up."
+      ],
+      "check_ids": [
+        "check-56ee42a919823656",
+        "check-4fefcda82f521460"
+      ]
+    },
+    {
+      "id": "keck-kpf",
+      "name": "Keck Planet Finder",
+      "operator": "W. M. Keck Observatory / NASA Exoplanet Science Institute",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "spectrum",
+        "pipeline_product",
+        "observing_metadata"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "Native KOA searches inventory KPF observations and the reduced-product index. The client reads stellar, barycentric L2 velocities and formal errors after checking FITS identity, time, frame and calibration. Both published Tau Ceti measurements failed wavelength-solution checks and come from one night. They are excluded from planet searches."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://koa.ipac.caltech.edu/TAP",
+          "label": "KOA native exposure-level TAP"
+        },
+        {
+          "type": "portal",
+          "url": "https://koa.ipac.caltech.edu/",
+          "label": "KOA instrument and observation search"
+        }
+      ],
+      "references": [
+        "https://nexsci.caltech.edu/archives/koa/",
+        "https://koa.ipac.caltech.edu/UserGuide/access.html",
+        "https://koa.ipac.caltech.edu/UserGuide/KPF/reduced_data.html",
+        "https://kpf-pipeline.readthedocs.io/en/stable/info/data_format.html"
+      ],
+      "limitations": [
+        "Use the release policy, data level, observing mode, pipeline version and spectral source. A spectrum may lack a calibrated RV."
+      ],
+      "check_ids": [
+        "check-e6477d54c923c620",
+        "check-4caa9dc70804791f"
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/kpf/velocity-report.json",
+          "sha256": "b67e72470fdc3cd60238298b104f157dd9df5848d6dddf38cfda517c27e19256",
+          "reviewed_on": "2026-11-29",
+          "recorded_at": "2026-11-29T15:27:41.924311+00:00",
+          "summary": "865 all-date input exposures, 17 with reduced FITS products, 2 with stellar velocity measurements on 2025-11-06. Both fail wavelength calibration QC, and neither has a verified drift correction. The report includes the original FITS links, hashes, formal errors and per-detector velocities."
+        },
+        {
+          "path": "/research/kpf/pipeline-velocities.csv",
+          "sha256": "04f61602ac84dfeb462afa70fcc308c65c1e6c64385069a30bc14239ddac395e",
+          "reviewed_on": "2026-11-29",
+          "recorded_at": "2026-11-29T15:27:41.924311+00:00",
+          "summary": "Two archived pipeline velocity measurements, each marked ineligible for a planet search. The quoted errors describe internal precision only."
+        }
+      ]
+    },
+    {
+      "id": "keck-nirspec",
+      "name": "Keck NIRSPEC",
+      "operator": "W. M. Keck Observatory / NASA Exoplanet Science Institute",
+      "methods": [
+        "radial_velocity",
+        "direct_imaging",
+        "validation"
+      ],
+      "roles": [
+        "independent_followup",
+        "measurement_context"
+      ],
+      "data_types": [
+        "infrared_spectrum",
+        "observing_metadata"
+      ],
+      "site_support": {
+        "mode": "inventory",
+        "detail": "Native KOA queries inventory NIRSPEC pointings and released files. High-resolution near-IR spectroscopy and cross-correlation require specialist reduction."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://koa.ipac.caltech.edu/TAP",
+          "label": "KOA native exposure-level TAP"
+        },
+        {
+          "type": "portal",
+          "url": "https://koa.ipac.caltech.edu/",
+          "label": "KOA instrument and observation search"
+        }
+      ],
+      "references": [
+        "https://nexsci.caltech.edu/archives/koa/",
+        "https://koa.ipac.caltech.edu/UserGuide/access.html"
+      ],
+      "limitations": [
+        "Slit placement, telluric absorption, wavelength calibration and observing mode affect companion constraints. Field-centered metadata do not attribute a spectrum."
+      ],
+      "check_ids": [
+        "check-e6477d54c923c620",
+        "check-3fcdee0e04b964fe"
+      ]
+    },
+    {
+      "id": "superwasp",
+      "name": "SuperWASP DR1 archive light curves",
+      "operator": "NASA Exoplanet Archive / WASP Consortium",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "quality_flags",
+        "survey_photometry"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Native resumable sky partitions query superwasptimeseries, fetch real archive products and run box-least-squares searches with a chronologically locked holdout. Timing and reduction: HJD UTC; per-point TAMFLUX2/FLAG checks."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP",
+          "label": "NASA TAP table superwasptimeseries"
+        },
+        {
+          "type": "api",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+superwasptimeseries&FORMAT=json",
+          "label": "Live archive product-row count"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/SuperWASPProcessing.html",
+          "label": "Archive clock / product documentation"
+        },
+        {
+          "type": "release",
+          "url": "https://doi.org/10.26133/NEA9",
+          "label": "NASA archive release DOI"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/docs/SuperWASPProcessing.html",
+        "https://doi.org/10.26133/NEA9",
+        "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/"
+      ],
+      "limitations": [
+        "Multi-star apertures, irregular ground sampling and one-day aliases can mimic transits. Use native quality flags, independent nights and nearby sources."
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/ground-survey-inventory.json",
+          "sha256": "a3ba37271b45b3104a48999977e2f06ebb155c4a2d3315cee13556d8b3cd055c",
+          "reviewed_on": "2026-11-29",
+          "summary": "17,971,001 archive product rows in 31,209 nonempty sky partitions. Counts describe inventory coverage; each reduction/variant can contribute a separate row.",
+          "recorded_at": "2026-11-29T15:05:41.932717+00:00"
+        },
+        {
+          "path": "/research/ground-surveys/superwasp-r019-d042.json",
+          "sha256": "538923ac5c798562e847d58f2c53a2f9c2c55e1e47c165a79b469235374df693",
+          "reviewed_on": "2026-11-29",
+          "summary": "8 recorded product checks. Example 1SWASP J011602.46-470249.2; screened, 868 held-out samples. See the report for each product, flags and period bounds.",
+          "recorded_at": "2026-11-29T15:18:58.524830+00:00"
+        }
+      ],
+      "archive_snapshot": {
+        "checked_at": "2026-11-29T15:19:54.908512+00:00",
+        "archive_product_rows": 17971001,
+        "unit": "provider table rows; not unique stars or independent epochs",
+        "count_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+superwasptimeseries&FORMAT=json"
+      },
+      "check_ids": [
+        "check-0d685f7b9b7851aa"
+      ]
+    },
+    {
+      "id": "kelt",
+      "name": "KELT archive light curves",
+      "operator": "NASA Exoplanet Archive / KELT Collaboration",
+      "methods": [
+        "transit",
+        "timing",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "light_curve",
+        "quality_flags",
+        "survey_photometry"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "Native resumable sky partitions query kelttimeseries, fetch real archive products and run box-least-squares searches with a chronologically locked holdout. Timing and reduction: archive BJD convention with documented precision; camera orientation and reduction version preserved."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP",
+          "label": "NASA TAP table kelttimeseries"
+        },
+        {
+          "type": "api",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+kelttimeseries&FORMAT=json",
+          "label": "Live archive product-row count"
+        },
+        {
+          "type": "documentation",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_kelt_columns.html",
+          "label": "Archive clock / product documentation"
+        },
+        {
+          "type": "release",
+          "url": "https://doi.org/10.26133/NEA8",
+          "label": "NASA archive release DOI"
+        }
+      ],
+      "references": [
+        "https://exoplanetarchive.ipac.caltech.edu/docs/API_kelt_columns.html",
+        "https://doi.org/10.26133/NEA8",
+        "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/"
+      ],
+      "limitations": [
+        "Raw and trend-filtered series and east/west orientations can represent the same observations. Account for exposure times, clock uncertainty, blends and trends removed by reduction."
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/ground-survey-inventory.json",
+          "sha256": "a3ba37271b45b3104a48999977e2f06ebb155c4a2d3315cee13556d8b3cd055c",
+          "reviewed_on": "2026-11-29",
+          "summary": "7,670,549 archive product rows in 19,810 nonempty sky partitions. Counts describe inventory coverage; each reduction/variant can contribute a separate row.",
+          "recorded_at": "2026-11-29T15:05:41.932717+00:00"
+        },
+        {
+          "path": "/research/ground-surveys/kelt-r000-d025.json",
+          "sha256": "e51b842f42b5bd4452e08e375f6696674ccf6803f1c8ba7e9b14f2eec9066cda",
+          "reviewed_on": "2026-11-29",
+          "summary": "2 recorded product checks. Example KELT_S17_lc_055224_V01_east; screened, 722 held-out samples. See the report for each product, flags and period bounds.",
+          "recorded_at": "2026-11-29T15:19:00.091863+00:00"
+        },
+        {
+          "path": "/research/ground-surveys/kelt-n02-source.json",
+          "sha256": "24cd357673a719549d16937dcd7e944d23211cec59809a0dda2aef40e6e1c24a",
+          "reviewed_on": "2026-11-29",
+          "summary": "4 recorded product checks. Example KELT_N02_lc_000001_V01_east; screened, 687 held-out samples. See the report for each product, flags and period bounds.",
+          "recorded_at": "2026-11-29T15:18:59.203294+00:00"
+        }
+      ],
+      "archive_snapshot": {
+        "checked_at": "2026-11-29T15:19:54.906803+00:00",
+        "archive_product_rows": 7670549,
+        "unit": "provider table rows; not unique stars or independent epochs",
+        "count_url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+kelttimeseries&FORMAT=json"
+      },
+      "check_ids": [
+        "check-402b98662442b713"
+      ]
+    },
+    {
+      "id": "feros-152m",
+      "name": "FEROS at the ESO 1.52-m telescope",
+      "operator": "ESO / FEROS Consortium / Heidelberg and GAVO",
+      "methods": [
+        "radial_velocity",
+        "validation"
+      ],
+      "roles": [
+        "discovery",
+        "independent_followup",
+        "false_positive_vetting"
+      ],
+      "data_types": [
+        "reduced_object_fibre_spectrum",
+        "relative_radial_velocity",
+        "telluric_drift_diagnostic"
+      ],
+      "site_support": {
+        "mode": "numerical",
+        "detail": "The native reducer deduplicates original object-fibre FITS, checks source and wavelength metadata, measures relative velocity by cross-correlation, applies barycentric and telluric-drift checks, and screens independent nights."
+      },
+      "access": [
+        {
+          "type": "tap",
+          "url": "https://dc.g-vo.org/tap",
+          "label": "GAVO table feros.data"
+        },
+        {
+          "type": "api",
+          "url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+feros.data",
+          "label": "Live table row count"
+        },
+        {
+          "type": "documentation",
+          "url": "https://dc.g-vo.org/feros/q/ssa/info",
+          "label": "GAVO spectral service and collection"
+        },
+        {
+          "type": "product",
+          "url": "https://dc.g-vo.org/getproduct/feros/data/f11881.fits",
+          "label": "Original Tau Ceti reference spectrum"
+        }
+      ],
+      "references": [
+        "https://dc.g-vo.org/feros/q/ssa/info",
+        "https://www.lsw.uni-heidelberg.de/projects/instrumentation/Feros/ferosDB/search.html",
+        "https://www.eso.org/sci/facilities/lasilla/instruments/feros/doc/manual/FEROSII-UserManual-1.4.pdf",
+        "https://www.eso.org/sci/publications/messenger/archive/no.102-dec00/messenger-no102.pdf",
+        "https://doi.org/10.1093/mnras/stv1144",
+        "https://www.eso.org/sci/facilities/lasilla/site/aboutls.html"
+      ],
+      "limitations": [
+        "This collection covers early FEROS observations with the ESO 1.52-m. It does not represent the full later MPG/ESO 2.2-m archive. Relative velocities share a reference exposure and lack a simultaneous comparison-fibre calibration in this path."
+      ],
+      "site_evidence": [
+        {
+          "path": "/research/feros/tau-ceti-summary.json",
+          "sha256": "662e720e8defcf490ae04e5e7237e0bd3fced94dbbf9627aef70e89b50e139f0",
+          "reviewed_on": "2026-11-29",
+          "summary": "Tau Ceti: 123 original FITS; 117 measured, 111 screened, 17 independent nights over 93.8 days; exploratory periodogram."
+        },
+        {
+          "path": "/research/feros/tau-ceti-inputs.json",
+          "sha256": "a1a2bf088f25d73420e926dda7a1180830ed80172a88c3fd0757149ebc2c36ec",
+          "reviewed_on": "2026-11-29",
+          "summary": "Archive representation input manifest used by the Tau Ceti reduction."
+        }
+      ],
+      "archive_snapshot": {
+        "checked_at": "2026-11-29T15:19:54.909533+00:00",
+        "archive_product_rows": 4718,
+        "unit": "provider table rows; not unique stars or independent epochs",
+        "count_url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+feros.data"
+      },
+      "check_ids": [
+        "check-3a1e15798b253015",
+        "check-149ff8cdcb8d4a11"
+      ]
+    }
+  ],
+  "live_checks": [
+    {
+      "source_ids": [
+        "aavso"
+      ],
+      "url": "https://aavso.org/exoplanet-photometry/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Exoplanet Photometry &#8211; AAVSO",
+      "checked_at": "2026-11-29T15:11:54.020551+00:00",
+      "id": "check-3690642a641256fa"
+    },
+    {
+      "source_ids": [
+        "aavso"
+      ],
+      "url": "https://aavso.org/search-and-download-data/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Search and Download Data &#8211; AAVSO",
+      "checked_at": "2026-11-29T15:11:53.985935+00:00",
+      "id": "check-0e32bc0f08ae146a"
+    },
+    {
+      "source_ids": [
+        "alma"
+      ],
+      "url": "https://almascience.nrao.edu/alma-data",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data — ALMA Science Portal at NRAO",
+      "checked_at": "2026-11-29T15:12:13.324651+00:00",
+      "id": "check-df1bd8673834304f"
+    },
+    {
+      "source_ids": [
+        "apf-cls",
+        "ivoa-services",
+        "vizier"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/conesearch/J/ApJS/255/8/table2?RA=26.017&DEC=-15.938&SR=0.00555555555556&VERB=3",
+      "check_type": "catalog_cone_query",
+      "status_code": 200,
+      "verified": true,
+      "result_votable_sha256": "b9bd81c43bab15770c30b33eeaa12fb86a79fbf37dac2be3c2dd9e71fc35cf7d",
+      "response_type": "application/x-votable+xml",
+      "detail": "Live RegTAP-discovered Simple Cone Search. Catalog source 10700 lies 1.873 arcsec from the search center; no planetary association is inferred.",
+      "checked_at": "2026-11-29T15:09:06.562588+00:00",
+      "id": "check-d2e1194d8149601f"
+    },
+    {
+      "source_ids": [
+        "apf-cls",
+        "ivoa-services",
+        "vizier"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/conesearch/J/ApJS/274/35/table2?RA=26.017&DEC=-15.938&SR=0.00555555555556&VERB=3",
+      "check_type": "catalog_cone_query",
+      "status_code": 200,
+      "verified": true,
+      "result_votable_sha256": "f2bcd84681e7d1b6413804ad20450744ee7db98b2e2e26fdab7cb5414aba2943",
+      "response_type": "application/x-votable+xml",
+      "detail": "Live RegTAP-discovered Simple Cone Search. Catalog source HD 10700 lies 1.873 arcsec from the search center; no planetary association is inferred.",
+      "checked_at": "2026-11-29T15:09:14.971820+00:00",
+      "id": "check-e3699c2219cff5df"
+    },
+    {
+      "source_ids": [
+        "apf-cls"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/255/8/table6&-out.max=1",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "text/tab-separated-values",
+      "verified": true,
+      "detail": "Expected field or target observed: Rosenthal",
+      "checked_at": "2026-11-29T15:12:24.471951+00:00",
+      "id": "check-23ddf69707d182b2"
+    },
+    {
+      "source_ids": [
+        "apf-cls"
+      ],
+      "url": "https://apf.ucolick.org/",
+      "check_type": "documentation_or_portal",
+      "checked_at": "2026-11-29T15:15:32.560782+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/html",
+      "detail": "Expected archive or instrument marker observed: APF",
+      "id": "check-f978c84f49bd7138"
+    },
+    {
+      "source_ids": [
+        "apf-cls"
+      ],
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/255/8",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:11:56.161521+00:00",
+      "id": "check-6641686eb2332eef"
+    },
+    {
+      "source_ids": [
+        "apf-cls"
+      ],
+      "url": "https://quarry.ucolick.org/index.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Mt. Hamilton Data Repository Search",
+      "checked_at": "2026-11-29T15:11:58.092546+00:00",
+      "id": "check-466471b9f0c07ff5"
+    },
+    {
+      "source_ids": [
+        "asas-sn"
+      ],
+      "url": "https://asas-sn.github.io/skypatrol/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ASAS-SN Sky Patrol &#8212; skypatrol",
+      "checked_at": "2026-11-29T15:11:46.892962+00:00",
+      "id": "check-01a388f9329a7e37"
+    },
+    {
+      "source_ids": [
+        "asas-sn"
+      ],
+      "url": "https://asas-sn.osu.edu/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ASAS-SN Sky Patrol",
+      "checked_at": "2026-11-29T15:11:46.768705+00:00",
+      "id": "check-34bc0961528eac6d"
+    },
+    {
+      "source_ids": [
+        "atlas-forced"
+      ],
+      "url": "https://fallingstar-data.com/forcedphot/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ATLAS Forced Photometry",
+      "checked_at": "2026-11-29T15:11:51.652562+00:00",
+      "id": "check-bcdfb667b66c910b"
+    },
+    {
+      "source_ids": [
+        "atlas-forced"
+      ],
+      "url": "https://tom-toolkit.readthedocs.io/en/stable/managing_data/single_target_data_service.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Integrating Single-Target Data Service Queries - TOM Toolkit documentation",
+      "checked_at": "2026-11-29T15:11:46.428927+00:00",
+      "id": "check-bd0b69d9f3b21922"
+    },
+    {
+      "source_ids": [
+        "carmenes-dr1"
+      ],
+      "url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+carmenes_id%2Cra%2Cdec%2Cnobs+FROM+carmenes.objects",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "text/csv",
+      "verified": true,
+      "detail": "Expected field or target observed: carmenes_id",
+      "checked_at": "2026-11-29T15:12:26.065375+00:00",
+      "id": "check-7667f00a3b2075ac"
+    },
+    {
+      "source_ids": [
+        "carmenes-dr1"
+      ],
+      "url": "https://carmenes.cab.inta-csic.es/gto/",
+      "effective_url": "http://carmenes.cab.inta-csic.es/gto/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Carmenes Data Server",
+      "checked_at": "2026-11-29T15:12:05.052996+00:00",
+      "id": "check-85ff3ecf37767a26"
+    },
+    {
+      "source_ids": [
+        "carmenes-dr1"
+      ],
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/670/A139",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:11:56.161221+00:00",
+      "id": "check-e4e93c3f766c7559"
+    },
+    {
+      "source_ids": [
+        "cheops"
+      ],
+      "url": "https://cheops-archive.astro.unige.ch/archive_browser/",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:11:51.300035+00:00",
+      "id": "check-1094bfcfbfcbec4a"
+    },
+    {
+      "source_ids": [
+        "cheops"
+      ],
+      "url": "https://cheops-archive.ssdc.asi.it/archive_browser/",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:11:47.616345+00:00",
+      "id": "check-b7b8b57751994bb7"
+    },
+    {
+      "source_ids": [
+        "cheops"
+      ],
+      "url": "https://cheops.space.unibe.ch/science/publications",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Publications and Data - CHEOPS",
+      "checked_at": "2026-11-29T15:11:49.768568+00:00",
+      "id": "check-72b27262a8f81146"
+    },
+    {
+      "source_ids": [
+        "corot"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/applications/ETSS/CoRoT_exo_index.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NASA Exoplanet Archive: Exoplanet Transit Survey Service",
+      "checked_at": "2026-11-29T15:11:46.745657+00:00",
+      "id": "check-05057cd3ab258a1c"
+    },
+    {
+      "source_ids": [
+        "corot"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/datasethelp/ETSS_CoRoT.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data Set Help: CoRoT Summary",
+      "checked_at": "2026-11-29T15:11:46.740708+00:00",
+      "id": "check-2d3f013093b462a3"
+    },
+    {
+      "source_ids": [
+        "dace-rv"
+      ],
+      "url": "https://dace-query.readthedocs.io/en/latest/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Welcome to dace-query’s documentation! &#8212; dace-query 3.0.1 documentation",
+      "checked_at": "2026-11-29T15:12:00.005478+00:00",
+      "id": "check-96cdff746a9d3bf5"
+    },
+    {
+      "source_ids": [
+        "dace-rv"
+      ],
+      "url": "https://dace.unige.ch/radialVelocities/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:00.831552+00:00",
+      "id": "check-a7b552757052a7e3"
+    },
+    {
+      "source_ids": [
+        "datacite"
+      ],
+      "url": "https://support.datacite.org/docs/api",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: DataCite REST API",
+      "checked_at": "2026-11-29T15:12:16.025072+00:00",
+      "id": "check-2d7e3969f6eb9ec7"
+    },
+    {
+      "source_ids": [
+        "datacite"
+      ],
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.14773896",
+      "status_code": 200,
+      "check_type": "doi_metadata",
+      "response_type": "application/json",
+      "verified": true,
+      "detail": "Expected field or target observed: NANOGrav",
+      "checked_at": "2026-11-29T15:12:23.981281+00:00",
+      "id": "check-b0a1c9050f7d56ae"
+    },
+    {
+      "source_ids": [
+        "dryad"
+      ],
+      "url": "https://datadryad.org/api/v2/docs/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ",
+      "checked_at": "2026-11-29T15:12:17.801993+00:00",
+      "id": "check-a797bec51aaa3563"
+    },
+    {
+      "source_ids": [
+        "dryad"
+      ],
+      "url": "https://datadryad.org/api/v2/datasets?per_page=1",
+      "status_code": 200,
+      "check_type": "repository_query",
+      "response_type": "application/json",
+      "verified": true,
+      "detail": "Expected field or target observed: _links",
+      "checked_at": "2026-11-29T15:12:24.360761+00:00",
+      "id": "check-ce20df1f15d3d8a5"
+    },
+    {
+      "source_ids": [
+        "dsharp"
+      ],
+      "url": "https://almascience.nao.ac.jp/almadata/lp/DSHARP/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: DSHARP DATA RELEASE",
+      "checked_at": "2026-11-29T15:12:19.203709+00:00",
+      "id": "check-984f9eb51ccb4707"
+    },
+    {
+      "source_ids": [
+        "espresso"
+      ],
+      "url": "https://www.eso.org/cms/eso-data/eso-data-products.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ESO - Data Products",
+      "checked_at": "2026-11-29T15:11:56.019698+00:00",
+      "id": "check-aba89e0fb13b7738"
+    },
+    {
+      "source_ids": [
+        "espresso"
+      ],
+      "url": "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+dp_id%2Cinstrument+FROM+dbo.raw+WHERE+instrument%3D%27ESPRESSO%27",
+      "status_code": 200,
+      "check_type": "observation_query",
+      "response_type": "text/csv",
+      "verified": true,
+      "detail": "Expected field or target observed: ESPRESSO",
+      "checked_at": "2026-11-29T15:12:22.282035+00:00",
+      "id": "check-36a60b777ce06176"
+    },
+    {
+      "source_ids": [
+        "etd"
+      ],
+      "url": "https://var.astro.cz/en/Home/ETD",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ETD - Exoplanet Transit Database",
+      "checked_at": "2026-11-29T15:11:55.076498+00:00",
+      "id": "check-bd6bc1888c83bd70"
+    },
+    {
+      "source_ids": [
+        "exoclock"
+      ],
+      "url": "https://www.exoclock.space/database/observations_by_observer",
+      "check_type": "documentation_or_portal",
+      "status_code": null,
+      "verified": false,
+      "detail": "The read operation timed out",
+      "checked_at": "2026-11-29T15:12:09.497933+00:00",
+      "id": "check-d231df58fffb9d4a"
+    },
+    {
+      "source_ids": [
+        "exoclock"
+      ],
+      "url": "https://www.exoclock.space/database/planets",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ExoClock - a project to monitor transiting exoplanets",
+      "checked_at": "2026-11-29T15:12:01.657267+00:00",
+      "id": "check-e616cee0d632382c"
+    },
+    {
+      "source_ids": [
+        "exofop"
+      ],
+      "url": "https://exofop.ipac.caltech.edu/tess/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ExoFOP",
+      "checked_at": "2026-11-29T15:11:52.385378+00:00",
+      "id": "check-880a01f10af9b22b"
+    },
+    {
+      "source_ids": [
+        "exofop"
+      ],
+      "url": "https://exofop.ipac.caltech.edu/tess/Introduction_to_ExoFOP_php_functions.php",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ExoFOP",
+      "checked_at": "2026-11-29T15:11:52.027157+00:00",
+      "id": "check-9810df81ef861522"
+    },
+    {
+      "source_ids": [
+        "exofop"
+      ],
+      "url": "https://exofop.ipac.caltech.edu/tess/download_tseries.php?output=pipe&target=TOI506",
+      "status_code": 200,
+      "check_type": "observation_query",
+      "response_type": "text/plain",
+      "verified": true,
+      "detail": "Expected field or target observed: TIC",
+      "checked_at": "2026-11-29T15:12:23.333223+00:00",
+      "id": "check-c8e88f2af751731c"
+    },
+    {
+      "source_ids": [
+        "exoplanet-eu"
+      ],
+      "url": "https://exoplanet.eu/catalog/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Catalogue of Exoplanets",
+      "checked_at": "2026-11-29T15:12:15.536985+00:00",
+      "id": "check-b3b88c9ff1a15fb2"
+    },
+    {
+      "source_ids": [
+        "exoplanet-watch"
+      ],
+      "url": "https://science.nasa.gov/citizen-science/exoplanet-watch/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Exoplanet Watch - NASA Science",
+      "checked_at": "2026-11-29T15:11:51.647029+00:00",
+      "id": "check-47ec3c9788f9dafe"
+    },
+    {
+      "source_ids": [
+        "exoplanet-watch"
+      ],
+      "url": "https://science.nasa.gov/citizen-science/exoplanet-watch/results/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Results - NASA Science",
+      "checked_at": "2026-11-29T15:11:51.630109+00:00",
+      "id": "check-d86e5ee69ae39ec9"
+    },
+    {
+      "source_ids": [
+        "gaia"
+      ],
+      "url": "https://gaia.aip.de/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id%2Cra%2Cdec%2Cparallax+FROM+gaiadr3.gaia_source+WHERE+source_id%3D5853498713190525696",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "application/xml",
+      "verified": true,
+      "detail": "Expected field or target observed: 5853498713190525696",
+      "checked_at": "2026-11-29T15:12:20.200738+00:00",
+      "id": "check-45d8e7c17512e069"
+    },
+    {
+      "source_ids": [
+        "gaia"
+      ],
+      "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_non--single_stars_tables/ssec_dm_nss_two_body_orbit.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Gaia Science Archive — DR1 Release",
+      "checked_at": "2026-11-29T15:12:00.760679+00:00",
+      "id": "check-5c4f2404ae8a0a69"
+    },
+    {
+      "source_ids": [
+        "gemini-imaging"
+      ],
+      "url": "https://archive.gemini.edu/help/index.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Gemini Observatory Archive - Help",
+      "checked_at": "2026-11-29T15:12:09.340475+00:00",
+      "id": "check-4e2e0e3464f86722"
+    },
+    {
+      "source_ids": [
+        "gemini-imaging"
+      ],
+      "url": "https://archive.gemini.edu/searchform",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Gemini Observatory Archive Search",
+      "checked_at": "2026-11-29T15:12:09.424573+00:00",
+      "id": "check-0b63268cbbd2b4ad"
+    },
+    {
+      "source_ids": [
+        "gemini-imaging"
+      ],
+      "url": "https://www2.gemini.edu/instrumentation/alopeke-zorro/data-reduction",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data reduction | Gemini Observatory",
+      "checked_at": "2026-11-29T15:12:09.942925+00:00",
+      "id": "check-a353b93071d7f09d"
+    },
+    {
+      "source_ids": [
+        "harps",
+        "espresso"
+      ],
+      "url": "https://archive.eso.org/scienceportal/home",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ESO Archive Science Portal",
+      "checked_at": "2026-11-29T15:11:56.315031+00:00",
+      "id": "check-e741e301955efe3d"
+    },
+    {
+      "source_ids": [
+        "harps"
+      ],
+      "url": "https://www.eso.org/sci/publications/announcements/sciann17609.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: ESO - First Data Release of HARPS Radial Velocity Catalog",
+      "checked_at": "2026-11-29T15:11:56.268766+00:00",
+      "id": "check-05ff2fd253284643"
+    },
+    {
+      "source_ids": [
+        "harps"
+      ],
+      "url": "https://archive.eso.org/tap_obs/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+dp_id%2Cinstrument+FROM+dbo.raw+WHERE+instrument%3D%27HARPS%27",
+      "status_code": 200,
+      "check_type": "observation_query",
+      "response_type": "text/csv",
+      "verified": true,
+      "detail": "Expected field or target observed: HARPS",
+      "checked_at": "2026-11-29T15:12:22.424509+00:00",
+      "id": "check-c86cfdd7963560b4"
+    },
+    {
+      "source_ids": [
+        "hgca"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/ApJS/254/42&-out.max=1",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "text/tab-separated-values",
+      "verified": true,
+      "detail": "Expected field or target observed: Brandt",
+      "checked_at": "2026-11-29T15:12:24.560564+00:00",
+      "id": "check-884f0a179a480b54"
+    },
+    {
+      "source_ids": [
+        "hgca"
+      ],
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/ApJS/254/42?format=html&tex=true",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:12:00.905989+00:00",
+      "id": "check-4b201be2e0040f82"
+    },
+    {
+      "source_ids": [
+        "hgca"
+      ],
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/254/42",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:12:00.163513+00:00",
+      "id": "check-bd879dd2b4f4a83a"
+    },
+    {
+      "source_ids": [
+        "hipparcos"
+      ],
+      "url": "https://hipparcos-tools.cosmos.esa.int/pstex/sect2_08.pdf",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "application/pdf",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:00.817191+00:00",
+      "id": "check-b539475fc3ad7ef8"
+    },
+    {
+      "source_ids": [
+        "hipparcos"
+      ],
+      "url": "https://www.cosmos.esa.int/web/hipparcos",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: COSMOS Home - Hipparcos - Cosmos",
+      "checked_at": "2026-11-29T15:12:00.650858+00:00",
+      "id": "check-b853d3a822cf7020"
+    },
+    {
+      "source_ids": [
+        "ivoa-services"
+      ],
+      "url": "https://www.ivoa.net/documents/RegTAP/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: IVOA Recommendation - IVOA Registry Relational Schema",
+      "checked_at": "2026-11-29T15:12:22.792717+00:00",
+      "id": "check-59b07aea3b4f518c"
+    },
+    {
+      "source_ids": [
+        "ivoa-services"
+      ],
+      "url": "https://www.ivoa.net/documents/latest/ConeSearch.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: IVOA Recommendation - Simple Cone Search",
+      "checked_at": "2026-11-29T15:12:22.654545+00:00",
+      "id": "check-68b2be0158dc46e4"
+    },
+    {
+      "source_ids": [
+        "ivoa-services"
+      ],
+      "url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=26&QUERY=SELECT+TOP+26+c.ivoid%2Cc.cap_index%2Ci.intf_index%2Ci.access_url%2Ci.authenticated_only%2Cr.res_title%2Cr.reference_url+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+JOIN+rr.resource+AS+r+ON+c.ivoid%3Dr.ivoid+WHERE+c.standard_id%3D%27ivo%3A%2F%2Fivoa.net%2Fstd%2Fconesearch%27+AND+i.intf_role%3D%27std%27+AND+%281%3Divo_nocasematch%28r.res_title%2C%27%25california+legacy+survey%25%27%29+OR+c.ivoid+IN+%28SELECT+ivoid+FROM+rr.res_subject+WHERE+1%3Divo_nocasematch%28res_subject%2C%27%25california+legacy+survey%25%27%29%29%29+ORDER+BY+c.ivoid%2Cc.cap_index%2Ci.intf_index",
+      "check_type": "registry_query",
+      "status_code": 200,
+      "verified": true,
+      "detail": "California Legacy Survey title/subject search identified six standard Cone Search interfaces. All six returned a response; two had rows for this 20-arcsec cone.",
+      "checked_at": "2026-11-29T15:09:06.557037+00:00",
+      "id": "check-e751a44fa6935d4b"
+    },
+    {
+      "source_ids": [
+        "keck-hires"
+      ],
+      "url": "https://ebps.carnegiescience.edu/data/hireskeck-data",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:11:56.614283+00:00",
+      "id": "check-a53ca68d2cbd9a77"
+    },
+    {
+      "source_ids": [
+        "keck-hires",
+        "keck-nirc2"
+      ],
+      "url": "https://koa.ipac.caltech.edu/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Keck Observatory Archive",
+      "checked_at": "2026-11-29T15:11:56.060575+00:00",
+      "id": "check-9dc702cdbbb43390"
+    },
+    {
+      "source_ids": [
+        "keck-hires",
+        "keck-nirc2"
+      ],
+      "url": "https://nexsci.caltech.edu/archives/koa/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NASA Exoplanet Science Institute",
+      "checked_at": "2026-11-29T15:11:56.148820+00:00",
+      "id": "check-0f707f2a82488344"
+    },
+    {
+      "source_ids": [
+        "keck-hires"
+      ],
+      "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+koaid%2Cinstrume+FROM+koa_hires+WHERE+koaimtyp%3D%27object%27",
+      "check_type": "observation_query",
+      "checked_at": "2026-11-29T15:15:32.552783+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/plain",
+      "detail": "Expected archive or instrument marker observed: HIRES",
+      "id": "check-41e425767521a5cb"
+    },
+    {
+      "source_ids": [
+        "keck-kpf",
+        "keck-nirspec"
+      ],
+      "url": "https://koa.ipac.caltech.edu/UserGuide/access.html",
+      "check_type": "documentation_or_portal",
+      "checked_at": "2026-11-29T15:15:32.557264+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/html",
+      "detail": "Expected archive or instrument marker observed: Data",
+      "id": "check-e6477d54c923c620"
+    },
+    {
+      "source_ids": [
+        "keck-kpf"
+      ],
+      "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+koaid%2Cinstrume+FROM+koa_kpf+WHERE+koaimtyp%3D%27object%27",
+      "check_type": "observation_query",
+      "checked_at": "2026-11-29T15:15:32.554763+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/plain",
+      "detail": "Expected archive or instrument marker observed: KPF",
+      "id": "check-4caa9dc70804791f"
+    },
+    {
+      "source_ids": [
+        "keck-nirc2"
+      ],
+      "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+koaid%2Cinstrume+FROM+koa_nirc2+WHERE+koaimtyp%3D%27object%27",
+      "check_type": "observation_query",
+      "checked_at": "2026-11-29T15:15:32.553897+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/plain",
+      "detail": "Expected archive or instrument marker observed: NIRC2",
+      "id": "check-5e25b8699bdd7997"
+    },
+    {
+      "source_ids": [
+        "keck-nirspec"
+      ],
+      "url": "https://koa.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+koaid%2Cinstrume+FROM+koa_nirspec+WHERE+koaimtyp%3D%27object%27",
+      "check_type": "observation_query",
+      "checked_at": "2026-11-29T15:15:32.555577+00:00",
+      "verified": true,
+      "status_code": 200,
+      "response_type": "text/plain",
+      "detail": "Expected archive or instrument marker observed: NIRSPEC",
+      "id": "check-3fcdee0e04b964fe"
+    },
+    {
+      "source_ids": [
+        "kepler-eb"
+      ],
+      "url": "https://keplerebs.villanova.edu/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Kepler Eclipsing Binaries",
+      "checked_at": "2026-11-29T15:12:05.369492+00:00",
+      "id": "check-d7d5a994e2e5c099"
+    },
+    {
+      "source_ids": [
+        "kepler-eb"
+      ],
+      "url": "https://keplerebs.villanova.edu/about",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Kepler Eclipsing Binaries",
+      "checked_at": "2026-11-29T15:12:04.999514+00:00",
+      "id": "check-c9ccf683c783da71"
+    },
+    {
+      "source_ids": [
+        "kepler-k2"
+      ],
+      "url": "https://archive.stsci.edu/missions-and-data/k2",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: K2 | MAST",
+      "checked_at": "2026-11-29T15:11:47.028763+00:00",
+      "id": "check-d330488127007d38"
+    },
+    {
+      "source_ids": [
+        "kepler-k2"
+      ],
+      "url": "https://archive.stsci.edu/missions-and-data/kepler",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: KEPLER | MAST",
+      "checked_at": "2026-11-29T15:11:47.068591+00:00",
+      "id": "check-25a3e8c84e913261"
+    },
+    {
+      "source_ids": [
+        "kepler-k2"
+      ],
+      "url": "https://doi.org/10.1051/0004-6361/201731473",
+      "check_type": "documentation_or_portal",
+      "status_code": 403,
+      "verified": false,
+      "detail": "HTTP Error 403: Forbidden",
+      "checked_at": "2026-11-29T15:11:50.786051+00:00",
+      "id": "check-c8e9ff7bc82771a3"
+    },
+    {
+      "source_ids": [
+        "kepler-k2"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Kepler Data Products Overview",
+      "checked_at": "2026-11-29T15:11:46.744589+00:00",
+      "id": "check-6b4132dbde2450b0"
+    },
+    {
+      "source_ids": [
+        "kmtnet"
+      ],
+      "url": "https://data.kasi.re.kr/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Home | KASI Science Data Portal",
+      "checked_at": "2026-11-29T15:12:05.843021+00:00",
+      "id": "check-893cc0e05f9ab51c"
+    },
+    {
+      "source_ids": [
+        "kmtnet"
+      ],
+      "url": "https://kmtnet.kasi.re.kr/ulens/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: KMTNet",
+      "checked_at": "2026-11-29T15:12:05.037046+00:00",
+      "id": "check-d1469bbf0d20e650"
+    },
+    {
+      "source_ids": [
+        "lofar"
+      ],
+      "url": "https://science.astron.nl/telescopes/lofar/access-to-lofar-data/lofar-data-archive/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:13.862478+00:00",
+      "id": "check-9e966d8896be7385"
+    },
+    {
+      "source_ids": [
+        "mast-high-contrast"
+      ],
+      "url": "https://archive.stsci.edu/missions-and-data/jwst",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: JWST | MAST",
+      "checked_at": "2026-11-29T15:12:09.944194+00:00",
+      "id": "check-b09877bc081d9e76"
+    },
+    {
+      "source_ids": [
+        "mast-high-contrast"
+      ],
+      "url": "https://www.stsci.edu/stsci-research/research-topics-and-programs/exoplanet-and-planetary-science/archives-and-high-level-data-products",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Archives and High Level Data Products | STScI",
+      "checked_at": "2026-11-29T15:12:10.025324+00:00",
+      "id": "check-3577e5d164c3a2d8"
+    },
+    {
+      "source_ids": [
+        "moa"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/MOAMission.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: MOA Mission and Dataset Information",
+      "checked_at": "2026-11-29T15:12:04.080726+00:00",
+      "id": "check-1079f59f1047c857"
+    },
+    {
+      "source_ids": [
+        "moa"
+      ],
+      "url": "https://moaprime.massey.ac.nz/moaarchive",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:12:08.255988+00:00",
+      "id": "check-21ba5dc6f55e8ece"
+    },
+    {
+      "source_ids": [
+        "nasa-exoplanet-archive"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+pl_name%2Chostname%2Cdiscoverymethod+FROM+ps+WHERE+default_flag%3D1+AND+pl_name%3D%2751+Peg+b%27",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "text/plain",
+      "verified": true,
+      "detail": "Expected field or target observed: 51 Peg b",
+      "checked_at": "2026-11-29T15:12:19.738887+00:00",
+      "id": "check-e14e50e45a1fe0c0"
+    },
+    {
+      "source_ids": [
+        "nasa-exoplanet-archive"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Planetary Systems and Planetary Systems Composite Parameters Data Column Definitions",
+      "checked_at": "2026-11-29T15:12:14.144442+00:00",
+      "id": "check-a7d88961e01b5bac"
+    },
+    {
+      "source_ids": [
+        "nasa-exoplanet-archive"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/KSCI-19093-003.pdf",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "application/pdf",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:14.226229+00:00",
+      "id": "check-5032e3bbe5a2c5b7"
+    },
+    {
+      "source_ids": [
+        "nasa-exoplanet-archive"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Retrieving Exoplanet Archive Data With Table Access Protocol",
+      "checked_at": "2026-11-29T15:12:14.140411+00:00",
+      "id": "check-7c63346a94bd9170"
+    },
+    {
+      "source_ids": [
+        "nasa-exoplanet-archive"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/data.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data Resources in the Exoplanet Archive",
+      "checked_at": "2026-11-29T15:12:14.096486+00:00",
+      "id": "check-c0a20d02b240a143"
+    },
+    {
+      "source_ids": [
+        "nasa-transit-surveys"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/bulk_data_download/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Bulk Data Download",
+      "checked_at": "2026-11-29T15:11:51.553432+00:00",
+      "id": "check-023e0f5959084df3"
+    },
+    {
+      "source_ids": [
+        "nasa-transit-surveys"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/intro.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NASA Exoplanet Archive Overview and Holdings",
+      "checked_at": "2026-11-29T15:11:51.552789+00:00",
+      "id": "check-7ed2ecba94c837ea"
+    },
+    {
+      "source_ids": [
+        "neid"
+      ],
+      "url": "https://caltech-ipac.github.io/nexsci-rv/concepts/instruments.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Archives at NExScI &mdash; nexsci-rv",
+      "checked_at": "2026-11-29T15:11:55.372560+00:00",
+      "id": "check-032e6565553fd98e"
+    },
+    {
+      "source_ids": [
+        "neid"
+      ],
+      "url": "https://neid.ipac.caltech.edu/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:11:57.013297+00:00",
+      "id": "check-a9ea2616d20d7bc6"
+    },
+    {
+      "source_ids": [
+        "nrao-vla"
+      ],
+      "url": "https://data.nrao.edu/portal/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NRAO Archive Interface",
+      "checked_at": "2026-11-29T15:12:10.401497+00:00",
+      "id": "check-3762b0259a54e282"
+    },
+    {
+      "source_ids": [
+        "nrao-vla"
+      ],
+      "url": "https://science.nrao.edu/facilities/vla/archive/index",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NRAO Data Archive — NRAO Science Site",
+      "checked_at": "2026-11-29T15:12:12.252649+00:00",
+      "id": "check-cc5ad8a44dd78a14"
+    },
+    {
+      "source_ids": [
+        "ogle"
+      ],
+      "url": "https://ogle.astrouw.edu.pl/",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:12:05.389423+00:00",
+      "id": "check-476534c104ca868e"
+    },
+    {
+      "source_ids": [
+        "ogle"
+      ],
+      "url": "https://ogle.astrouw.edu.pl/ogle4/ews/ews.html",
+      "check_type": "documentation_or_portal",
+      "status_code": 503,
+      "verified": false,
+      "detail": "HTTP Error 503: Service Unavailable",
+      "checked_at": "2026-11-29T15:12:05.388613+00:00",
+      "id": "check-9fcb29fa92baac61"
+    },
+    {
+      "source_ids": [
+        "optical-interferometry"
+      ],
+      "url": "https://oidb.jmmc.fr/",
+      "effective_url": "https://oidb.jmmc.fr/index.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: OIData portal",
+      "checked_at": "2026-11-29T15:12:17.883610+00:00",
+      "id": "check-70ee5acbe3988a8e"
+    },
+    {
+      "source_ids": [
+        "optical-interferometry"
+      ],
+      "url": "https://oifits.org/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: OIFITS",
+      "checked_at": "2026-11-29T15:12:10.512438+00:00",
+      "id": "check-a9eb9b7b58d9ced2"
+    },
+    {
+      "source_ids": [
+        "phase-curves"
+      ],
+      "url": "https://doi.org/10.1088/0004-637X/800/1/73",
+      "effective_url": "https://iopscience.iop.org/article/10.1088/0004-637X/800/1/73",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: BEER ANALYSIS OF KEPLER AND CoRoT LIGHT CURVES. II. EVIDENCE FOR SUPERROTATION IN THE PHASE CURVES OF THREE KEPLER HOT JUPITERS - ",
+      "checked_at": "2026-11-29T15:12:22.760709+00:00",
+      "id": "check-990e987ad4d68d0b"
+    },
+    {
+      "source_ids": [
+        "phase-curves"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/overview/HAT-P-7",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: HAT-P-7 | NASA Exoplanet Archive",
+      "checked_at": "2026-11-29T15:12:18.888445+00:00",
+      "id": "check-f6588fb2e8c4a462"
+    },
+    {
+      "source_ids": [
+        "planet-hunters"
+      ],
+      "url": "https://science.nasa.gov/citizen-science/planet-hunters-tess/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Planet Hunters TESS - NASA Science",
+      "checked_at": "2026-11-29T15:12:18.812568+00:00",
+      "id": "check-56ee42a919823656"
+    },
+    {
+      "source_ids": [
+        "planet-hunters"
+      ],
+      "url": "https://www.zooniverse.org/projects/zookeeper/planet-hunters-tessting/about/results",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Results | Planet Hunters TESSting | Zooniverse - People-powered research",
+      "checked_at": "2026-11-29T15:12:21.627181+00:00",
+      "id": "check-4fefcda82f521460"
+    },
+    {
+      "source_ids": [
+        "pulsar-timing"
+      ],
+      "url": "https://ipta4gw.org/data-release/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: IPTA Data Releases - International Pulsar Timing Array",
+      "checked_at": "2026-11-29T15:12:09.064838+00:00",
+      "id": "check-58b6bc0f53b15cfc"
+    },
+    {
+      "source_ids": [
+        "pulsar-timing"
+      ],
+      "url": "https://nanograv.org/science/data",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data | NANOGrav",
+      "checked_at": "2026-11-29T15:12:05.752891+00:00",
+      "id": "check-6637d209a71738af"
+    },
+    {
+      "source_ids": [
+        "pulsar-timing"
+      ],
+      "url": "https://www.epta.eu.org/epta-dr2.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data Release 2 - The European Pulsar Timing Array - EPTA",
+      "checked_at": "2026-11-29T15:12:09.527161+00:00",
+      "id": "check-9a36add94810215c"
+    },
+    {
+      "source_ids": [
+        "pulsar-timing",
+        "zenodo"
+      ],
+      "url": "https://zenodo.org/api/records/14773896",
+      "status_code": 200,
+      "check_type": "released_dataset_metadata",
+      "response_type": "application/json",
+      "verified": true,
+      "detail": "Expected field or target observed: NANOGrav",
+      "checked_at": "2026-11-29T15:12:23.136701+00:00",
+      "id": "check-d109870b8856571f"
+    },
+    {
+      "source_ids": [
+        "scix"
+      ],
+      "url": "https://scixplorer.org/",
+      "status_code": 202,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:14.981421+00:00",
+      "id": "check-db8bf8e80e7e1ef1"
+    },
+    {
+      "source_ids": [
+        "scix"
+      ],
+      "url": "https://ui.adsabs.harvard.edu/help/api/",
+      "status_code": 202,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Received response bytes; individual products were not validated.",
+      "checked_at": "2026-11-29T15:12:14.955021+00:00",
+      "id": "check-012960619fd60d2b"
+    },
+    {
+      "source_ids": [
+        "simbad"
+      ],
+      "url": "https://simbad.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+main_id+FROM+basic+WHERE+main_id%3D%27HD+189733%27+OR+main_id%3D%27V%2A+V452+Vul%27",
+      "status_code": 200,
+      "check_type": "catalog_query",
+      "response_type": "text/csv",
+      "verified": true,
+      "detail": "Expected field or target observed: main_id",
+      "checked_at": "2026-11-29T15:12:26.363319+00:00",
+      "id": "check-39b0e28ce540d9fd"
+    },
+    {
+      "source_ids": [
+        "simbad"
+      ],
+      "url": "https://simbad.harvard.edu/simbad/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: SIMBAD Astronomical Database - CDS (Strasbourg)",
+      "checked_at": "2026-11-29T15:12:14.540723+00:00",
+      "id": "check-aab4b8197c3afb6d"
+    },
+    {
+      "source_ids": [
+        "sophie"
+      ],
+      "url": "http://atlas.obs-hp.fr/sophie/",
+      "check_type": "documentation_or_portal",
+      "status_code": 403,
+      "verified": false,
+      "detail": "HTTP Error 403: Forbidden",
+      "checked_at": "2026-11-29T15:12:05.072647+00:00",
+      "id": "check-edc34b9372c6f921"
+    },
+    {
+      "source_ids": [
+        "sophie"
+      ],
+      "url": "https://ohp.osupytheas.fr/sophie-data-products/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: SOPHIE data products &#8211; Observatoire de Haute Provence",
+      "checked_at": "2026-11-29T15:11:59.353223+00:00",
+      "id": "check-81eb5fea200a1a15"
+    },
+    {
+      "source_ids": [
+        "sphere"
+      ],
+      "url": "https://hc-dc.cnrs.fr/access-to-data/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Data Portals &#8211; hc-dc.cnrs.fr",
+      "checked_at": "2026-11-29T15:12:09.425369+00:00",
+      "id": "check-5fb03565bd48aca3"
+    },
+    {
+      "source_ids": [
+        "sphere"
+      ],
+      "url": "https://hc-dc.cnrs.fr/data-center-processing/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Processing protocole &#8211; hc-dc.cnrs.fr",
+      "checked_at": "2026-11-29T15:12:09.216498+00:00",
+      "id": "check-850e693794a1962f"
+    },
+    {
+      "source_ids": [
+        "tess"
+      ],
+      "url": "https://archive.stsci.edu/missions-and-data/tess",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: TESS | MAST",
+      "checked_at": "2026-11-29T15:11:49.196850+00:00",
+      "id": "check-8cc4bcaea454e628"
+    },
+    {
+      "source_ids": [
+        "tess"
+      ],
+      "url": "https://astrocut.readthedocs.io/en/latest/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Astrocut",
+      "checked_at": "2026-11-29T15:11:46.632017+00:00",
+      "id": "check-06c7c987b664124f"
+    },
+    {
+      "source_ids": [
+        "tess"
+      ],
+      "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+obsid%2Cobs_collection+FROM+dbo.ObsPointing+WHERE+obs_collection%3D%27TESS%27",
+      "status_code": 200,
+      "check_type": "observation_query",
+      "response_type": "text/csv",
+      "verified": true,
+      "detail": "Expected field or target observed: TESS",
+      "checked_at": "2026-11-29T15:12:27.760683+00:00",
+      "id": "check-fac59b445ac9ee55"
+    },
+    {
+      "source_ids": [
+        "tess-ebs"
+      ],
+      "url": "https://archive.stsci.edu/hlsp/tess-ebs",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: TESS-EBs | MAST",
+      "checked_at": "2026-11-29T15:12:19.556327+00:00",
+      "id": "check-4c154df2e0111b5b"
+    },
+    {
+      "source_ids": [
+        "ukirt"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTBulkDownload.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: UKIRT Bulk Download",
+      "checked_at": "2026-11-29T15:12:04.124381+00:00",
+      "id": "check-3bc7983bd4daa1fa"
+    },
+    {
+      "source_ids": [
+        "ukirt"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/UKIRTMission.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: UKIRT Microlensing Survey Information",
+      "checked_at": "2026-11-29T15:12:04.125070+00:00",
+      "id": "check-a5181a86ced1841a"
+    },
+    {
+      "source_ids": [
+        "vizier"
+      ],
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: VizieR",
+      "checked_at": "2026-11-29T15:12:15.821696+00:00",
+      "id": "check-258d9a21626d5271"
+    },
+    {
+      "source_ids": [
+        "wise"
+      ],
+      "url": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/NEOWISE/expsup/sec2_2.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: NEOWISE Data Release Explanatory Supplement: Single-exposure Source Database",
+      "checked_at": "2026-11-29T15:12:13.092704+00:00",
+      "id": "check-2f30b3ec7ed14b83"
+    },
+    {
+      "source_ids": [
+        "zenodo"
+      ],
+      "url": "https://developers.zenodo.org/",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: Developers | Zenodo",
+      "checked_at": "2026-11-29T15:12:17.387956+00:00",
+      "id": "check-278fa09921f26cde"
+    },
+    {
+      "source_ids": [
+        "ztf"
+      ],
+      "url": "https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html",
+      "status_code": 200,
+      "check_type": "documentation_or_portal",
+      "response_type": "text/html",
+      "verified": true,
+      "detail": "Returned HTML document: IRSA - ZTF API",
+      "checked_at": "2026-11-29T15:11:52.104450+00:00",
+      "id": "check-955b5f8d70a33583"
+    },
+    {
+      "source_ids": [
+        "ztf"
+      ],
+      "url": "https://irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves?POS=CIRCLE+290.801979+10.581678+0.0014&FORMAT=csv",
+      "check_type": "observation_query",
+      "status_code": null,
+      "verified": false,
+      "detail": "The read operation timed out",
+      "checked_at": "2026-11-29T15:12:45.477791+00:00",
+      "id": "check-ab2349e2451db3ea"
+    },
+    {
+      "source_ids": [
+        "kelt"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+kelttimeseries&FORMAT=json",
+      "check_type": "archive_row_count",
+      "checked_at": "2026-11-29T15:19:54.906803+00:00",
+      "id": "check-402b98662442b713",
+      "status_code": 200,
+      "response_type": "application/json",
+      "verified": true,
+      "count": 7670549,
+      "detail": "7,670,549 rows returned by this provider's exact count query."
+    },
+    {
+      "source_ids": [
+        "superwasp"
+      ],
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+superwasptimeseries&FORMAT=json",
+      "check_type": "archive_row_count",
+      "checked_at": "2026-11-29T15:19:54.908512+00:00",
+      "id": "check-0d685f7b9b7851aa",
+      "status_code": 200,
+      "response_type": "application/json",
+      "verified": true,
+      "count": 17971001,
+      "detail": "17,971,001 rows returned by this provider's exact count query."
+    },
+    {
+      "source_ids": [
+        "feros-152m"
+      ],
+      "url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+COUNT%28%2A%29+AS+n+FROM+feros.data",
+      "check_type": "archive_row_count",
+      "checked_at": "2026-11-29T15:19:54.909533+00:00",
+      "id": "check-3a1e15798b253015",
+      "status_code": 200,
+      "response_type": "text/csv",
+      "verified": true,
+      "count": 4718,
+      "detail": "4,718 rows returned by this provider's exact count query."
+    },
+    {
+      "source_ids": [
+        "feros-152m"
+      ],
+      "url": "https://dc.g-vo.org/getproduct/feros/data/f11881.fits",
+      "check_type": "original_spectrum",
+      "checked_at": "2026-11-29T15:19:54.911655+00:00",
+      "id": "check-149ff8cdcb8d4a11",
+      "status_code": 200,
+      "response_type": "application/fits",
+      "verified": true,
+      "file_sha256": "16d0eed02993466ed6bdd6adf2faf38aadc8313c5ac8f3b14fd0612f3de5c94e",
+      "bytes": 771840,
+      "detail": "Original FITS bytes match the reference digest used in the public Tau Ceti reduction."
+    }
+  ],
+  "check_notes": "A documentation_or_portal check establishes reachability of the linked page. A catalog_query or observation_query checks the indicated response marker or source. An unavailable or timed-out request describes that dated attempt. A successful request does not imply global archive coverage."
+}
