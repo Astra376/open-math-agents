@@ -8,14 +8,14 @@ python sky-observations.py sync --out work --import-region --dry-run
 ATLAS_KEY=... python sky-observations.py sync --out work --import-region
 # Attach to a bounded existing blind field with --target FIELD_ID instead.
 
-Use Python 3.11+ and vo_registry.py beside this script. Install the public
+Use Python 3.11+ and the science client bundle. Install the public
 science requirements (NumPy, SciPy and Astropy) for binary archive tables,
 the desk client and published TESS tile geometry. Stage and associate use
 the Python standard library.
 
 Scan writes manifest.json, observations.jsonl, source-status.jsonl and a
-resumable SQLite index. The default scope includes every discovered ObsCore
-product type and spans all archive dates. Repeat the scan to advance to new
+resumable SQLite index. The default scope queries ObsCore tables and registered image and spectrum interfaces
+across all archive dates. Repeat the scan to advance to new
 cells. Use --retry-partial to continue pending services and archive pages.
 Use a new output directory to take a fresh archive snapshot.
 
@@ -40,6 +40,7 @@ import contextlib
 import functools
 import hashlib
 import ipaddress
+import itertools
 import json
 import math
 import os
@@ -49,6 +50,7 @@ import sys
 import tempfile
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -254,7 +256,7 @@ def within_region(row, scope, cell):
         and separation(scope["ra"], scope["dec"], a, d) <= scope["radius"]
     ):
         return "observation_center_inside"
-    if cell[4] + cell[3] <= scope["radius"] + 1e-10:
+    if row.get("protocol") != "sia1" and cell[4] + cell[3] <= scope["radius"] + 1e-10:
         return "provider_overlap_in_requested_region"
     shape = str(row.get("s_region") or "").replace(",", " ").split()
     if shape and shape[0].lower() == "circle":
@@ -274,6 +276,8 @@ def within_region(row, scope, cell):
 
 
 def identity(row):
+    if row.get("asset_id"):
+        return "obs-" + stable_id(["archive-asset", row["asset_id"]])
     did = row.get("obs_publisher_did") or row.get("publisher_did")
     if did:
         return "obs-" + stable_id(["publisher-dataset", did])
@@ -354,6 +358,8 @@ def direct_products(row):
 
 
 def packet(row, scope, cell):
+    if row.get("is_simulation"):
+        return None
     relation = (
         tile_overlap(row, scope["field_geometry"])
         if scope.get("field_geometry")
@@ -361,7 +367,8 @@ def packet(row, scope, cell):
     )
     if relation == "outside":
         return None
-    start, end = number(row.get("t_min")), number(row.get("t_max"))
+    start = number(row.get("t_min", row.get("time_min_mjd")))
+    end = number(row.get("t_max", row.get("time_max_mjd")))
     if (
         scope["start_mjd"] is not None and end is not None and end < scope["start_mjd"]
     ) or (
@@ -438,9 +445,9 @@ def record_cell(db, scope, cell, response):
         if response.get("status") == "complete"
         and registry.get("status") in ("complete", "explicit")
         and services
-        and any(s.get("status") == "complete" for s in services)
         and all(
-            s.get("status") in ("complete", "unsupported") and not s.get("truncated")
+            s.get("status") in ("complete", "outside_footprint", "excluded_type")
+            and not s.get("truncated")
             for s in services
         )
         else "partial"
@@ -487,6 +494,7 @@ def record_cell(db, scope, cell, response):
         "registry": registry,
         "services": services,
         "backend_scope": response.get("scope"),
+        "archive_pass": response.get("archive_pass", 0),
         "error": response.get("error"),
         "archive_response_rows": returned,
         "accepted_rows_before_deduplication": accepted,
@@ -548,15 +556,74 @@ def export(db, out, scope, total, budget):
     return result
 
 
+def regional_archives(target, cache, *, archive_pass=1, **options):
+    import vo_dal
+    import vo_registry
+
+    def query(family, module, folder, cap, workers):
+        kwargs = {
+            **options,
+            "max_services": cap,
+            "concurrency": workers,
+            "include_observations": False,
+        }
+        if family == "image_spectrum":
+            kwargs.pop("expand_datalinks", None)
+        try:
+            report = module.gather_observations(target, folder, **kwargs)
+            return report, module.iter_observations(report)
+        except (OSError, RuntimeError, ValueError) as exc:
+            return {
+                "status": "partial",
+                "registry": {"status": "unavailable", "error": str(exc)},
+                "services": [],
+            }, ()
+
+    cap, workers = options["max_services"], options["concurrency"]
+    if options.get("service_urls"):
+        result, rows = query("tap", vo_registry, cache, cap, workers)
+        return {**result, "observations": rows}
+    caps = [None, None] if cap is None else [cap // 2, cap // 2]
+    if cap is not None and cap % 2:
+        caps[(archive_pass - 1) % 2] += 1
+    families = [
+        ("tap", vo_registry, cache, caps[0], (workers + 1) // 2),
+        (
+            "image_spectrum",
+            vo_dal,
+            cache / "image-spectrum",
+            caps[1],
+            max(1, workers // 2),
+        ),
+    ]
+    with ThreadPoolExecutor(max_workers=min(2, workers)) as pool:
+        futures = [pool.submit(query, *params) for params in families]
+        pairs = [future.result() for future in futures]
+    reports = [report for report, _ in pairs]
+    details = {
+        family[0]: report["registry"] for family, report in zip(families, reports)
+    }
+    return {
+        "archive_pass": archive_pass,
+        "status": "complete"
+        if all(r["status"] == "complete" for r in reports)
+        else "partial",
+        "registry": {
+            "status": "complete"
+            if all(r["status"] in ("complete", "explicit") for r in details.values())
+            else "partial",
+            "families": details,
+        },
+        "services": [service for r in reports for service in r["services"]],
+        "scope": {family[0]: r.get("scope") for family, r in zip(families, reports)},
+        "observations": itertools.chain.from_iterable(rows for _, rows in pairs),
+    }
+
+
 def scan(args, gather=None):
-    stream = None
+    federated = gather is None and not args.service
     if gather is None:
-        from vo_registry import (
-            gather_observations as gather,
-        )
-        from vo_registry import (
-            iter_observations as stream,
-        )
+        gather = regional_archives
     types = sorted({x.strip().lower() for x in args.types.split(",") if x.strip()})
     if set(types) - TYPES:
         raise ValueError(
@@ -618,7 +685,22 @@ def scan(args, gather=None):
             db.execute(
                 "INSERT OR IGNORE INTO config VALUES('scope',?)", (jsonstr(scope),)
             )
-        done = {n: s for n, s in db.execute("SELECT id,status FROM cells")}
+        # A completed TAP-only cell has never been checked against the image/spectrum registry.
+        if federated:
+            with db:
+                db.execute(
+                    "UPDATE cells SET status='partial', payload=json_set(payload,'$.status','partial') "
+                    "WHERE status='complete' AND json_extract(payload,'$.registry.families') IS NULL"
+                )
+        passes = dict(
+            db.execute(
+                "SELECT id, coalesce(json_extract(payload,'$.archive_pass'),0) FROM cells"
+            )
+        )
+        done = dict(db.execute("SELECT id,status FROM cells"))
+        # Revisit earlier snapshots once when the discovery interface expands.
+        if federated:
+            done = {n: state for n, state in done.items() if passes[n] > 0}
         retry_ids = set()
         if args.retry_partial:
             retry_ids = {
@@ -649,7 +731,12 @@ def scan(args, gather=None):
                     radius_arcsec=cell[3] * 3600,
                     max_services=args.max_services,
                     max_seconds=args.max_seconds_per_cell,
-                    include_observations=stream is None,
+                    include_observations=True,
+                    **(
+                        {"archive_pass": passes.get(cell[0], 0) + 1}
+                        if federated
+                        else {}
+                    ),
                     max_rows_per_service=args.max_rows_per_service,
                     concurrency=args.concurrency,
                     timeout=args.timeout,
@@ -660,8 +747,6 @@ def scan(args, gather=None):
                     product_types=types or None,
                     service_urls=scope["service_urls"] or None,
                 )
-                if stream is not None:
-                    raw["observations"] = stream(raw)
             except (OSError, ValueError, RuntimeError) as exc:
                 raw = {
                     "status": "partial",
@@ -1097,6 +1182,8 @@ def ledger_url(value):
 def archive_record_url(row):
     from urllib.parse import urlencode
 
+    if row.get("protocol") in ("sia1", "sia2", "ssa"):
+        return ledger_url(row.get("query_url")) or ledger_url(row.get("service_url"))
     service = ledger_url(row.get("service_url"))
     if not service:
         return None
@@ -1161,7 +1248,9 @@ def ledger_items(out, scope, skipped):
                     break
             o = {
                 "provider": urlsplit(origin or url).netloc[:140],
-                "origin_id": str(r.get("obs_publisher_did") or p["packet_id"])[:512],
+                "origin_id": str(
+                    r.get("asset_id") or r.get("obs_publisher_did") or p["packet_id"]
+                )[:512],
                 "url": url,
                 "classification": classes.get(p["product_type"], "other"),
                 "status": status,
@@ -1195,7 +1284,11 @@ def ledger_items(out, scope, skipped):
             c = json.loads(line)
             for s in c["services"]:
                 service = ledger_url(s.get("service_url"))
-                url = ledger_url(s.get("last_query")) or service
+                url = (
+                    ledger_url(s.get("last_query"))
+                    or ledger_url(s.get("query_url"))
+                    or service
+                )
                 if not url:
                     skipped["provider_without_public_archive_url"] += 1
                     continue
@@ -1204,10 +1297,14 @@ def ledger_items(out, scope, skipped):
                     "complete": "complete",
                     "partial": "partial",
                     "unavailable": "failed",
-                    "unsupported": "not_queried",
+                    "unsupported": "partial",
+                    "outside_footprint": "not_queried",
+                    "excluded_type": "not_queried",
+                    "restricted": "failed",
                     "pending": "not_queried",
                 }.get(state, "partial")
                 detail = f"VO sky cell {c['cell']} at ICRS RA {c['center_ra_deg']}, Dec {c['center_dec_deg']}, radius {c['radius_deg']} degrees; spatial mode {s.get('spatial_coverage', 'archive declared')}. MJD limits {scope['start_mjd']} to {scope['end_mjd']}; product types {scope['product_types'] or 'all'}. Service status {state}. {s.get('error') or ''}"
+                attempt = number(s.get("last_attempt")) or number(s.get("checked_at"))
                 if scope.get("field_geometry"):
                     detail += f" Enclosing query for {scope['field_geometry']['field_id']}; edge matches require detector footprint verification."
                 yield (
@@ -1216,10 +1313,8 @@ def ledger_items(out, scope, skipped):
                         "provider": urlsplit(service or url).netloc[:140],
                         "query_url": url,
                         "status": query_status,
-                        "checked_at": datetime.fromtimestamp(
-                            s["last_attempt"], UTC
-                        ).isoformat()
-                        if number(s.get("last_attempt")) is not None
+                        "checked_at": datetime.fromtimestamp(attempt, UTC).isoformat()
+                        if attempt is not None
                         else c["queried_at"],
                         "row_count": s.get("rows") or 0,
                         "detail": detail[:2400],

@@ -1033,9 +1033,11 @@ def gather_observations(
         ("max_rows_per_service", max_rows_per_service),
     ):
         if budget is not None and (
-            isinstance(budget, bool) or int(budget) != budget or budget < 1
+            isinstance(budget, bool)
+            or int(budget) != budget
+            or budget < (0 if name == "max_services" else 1)
         ):
-            raise ValueError(name + " must be a positive integer or None")
+            raise ValueError(f"Invalid {name} budget")
     if max_seconds is not None and not float(max_seconds) > 0:
         raise ValueError("max_seconds must be positive")
     if (start_mjd is not None and number(start_mjd) is None) or (

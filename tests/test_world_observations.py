@@ -16,6 +16,40 @@ from history_products import fresh_exposures, occupied_intervals
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_registry_status_and_asset_identity(self):
+        base = {
+            "service_url": "http://archive.example.org:8080/sia",
+            "checked_at": 1750000000,
+        }
+        reports = [
+            next(w.provider_records([{**base, "status": status}], "VO", None))
+            for status in ("unsupported", "outside_footprint", "overflow")
+        ]
+        self.assertEqual(
+            [r["status"] for r in reports], ["partial", "not_queried", "partial"]
+        )
+        self.assertEqual(reports[0]["checked_at"], "2025-06-15T15:06:40+00:00")
+        self.assertEqual(reports[0]["query_url"], base["service_url"])
+        for url in (
+            "http://127.0.0.1:8080/tap",
+            "http://u:p@archive.example.org:8080/",
+        ):
+            self.assertIsNone(w.link(url))
+        self.assertEqual(w.classification({"dataproduct_type": "timeseries"}), "other")
+        self.assertEqual(
+            w.classification({"dataproduct_type": "timeseries", "o_ucd": "phot.flux"}),
+            "photometry",
+        )
+        records = [
+            w.observation(
+                {**base, "asset_id": x, "publisher_did": "ivo://archive.org/exposure"},
+                {},
+                "SIA",
+            )
+            for x in ("asset:fits", "asset:table")
+        ]
+        self.assertEqual(len(w.deduplicate(records)), 2)
+
     def test_original_urls_and_publisher_ids(self):
         raw = {
             "kind": "spectroscopy",

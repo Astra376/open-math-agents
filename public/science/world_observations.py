@@ -26,6 +26,7 @@ PROVIDERS = {
         "https://gea.esac.esa.int/tap-server/tap",
     ),
     "vo_registry": ("IVOA ObsCore registry", "https://dc.g-vo.org/tap"),
+    "vo_dal": ("IVOA image and spectrum services", "https://dc.g-vo.org/tap"),
     "publications_inventory": (
         "Publication and dataset archives",
         "https://api.datacite.org/dois",
@@ -297,7 +298,15 @@ def classification(o):
         return "microlensing"
     if k in ("rv", "radial_velocity", "velocities"):
         return "radial_velocity"
-    if k in ("timeseries", "lightcurve", "light_curve", "photometry", "time_series"):
+    if k in ("timeseries", "time_series"):
+        # Generic archive time series can be event counts, velocities or fluxes.
+        ucd = str(o.get("o_ucd") or "").lower()
+        if "spect.dopplerveloc" in ucd:
+            return "radial_velocity"
+        if not ("phot.flux" in ucd or "phot.mag" in ucd):
+            return "other"
+        return "photometry"
+    if k in ("lightcurve", "light_curve", "photometry"):
         return "photometry"
     if "spect" in k:
         return "spectrum"
@@ -320,16 +329,15 @@ def link(*values):
             try:
                 u = parse.urlsplit(value)
                 if (
-                    u.scheme == "http"
-                    and not u.username
-                    and not u.password
+                    u.scheme in ("http", "https")
                     and u.hostname
-                    and "." in u.hostname
-                    and u.port in (None, 80)
+                    and u.username is None
+                    and u.password is None
+                    and u.port in (None, 80, 443, 8080, 8443)
                 ):
+                    # A citation may use a port the HTTPS download client does not fetch.
                     public_url("https://" + u.hostname)
-                    return value
-                return public_url(value)
+                    return parse.urlunsplit((u.scheme, u.netloc, u.path, u.query, ""))
             except ValueError:
                 pass
     return None
@@ -337,7 +345,12 @@ def link(*values):
 
 def observation(raw, target, provider):
     access = link(raw.get("access_url"))
-    url = access or link(raw.get("url"), raw.get("service_url"), raw.get("source_url"))
+    url = access or link(
+        raw.get("url"),
+        raw.get("query_url"),
+        raw.get("service_url"),
+        raw.get("source_url"),
+    )
     if not url:
         return None
     provider = str(
@@ -370,7 +383,9 @@ def observation(raw, target, provider):
     sep = raw.get("separation_arcsec")
     if isinstance(sep, (int, float)) and math.isfinite(sep) and 0 <= sep <= 648000:
         identity["separation_arcsec"] = sep
-    origin = first(raw, ["publisher_did", "obs_id", "product_id", "origin_id"])
+    origin = first(
+        raw, ["asset_id", "publisher_did", "obs_id", "product_id", "origin_id"]
+    )
     state = "needs_reduction" if category != "other" else "found"
     if raw.get("data_rights") in ("proprietary", "secure", "private") or (
         access and not access.startswith("https:")
@@ -390,7 +405,9 @@ def observation(raw, target, provider):
         "classification": category,
         "status": state,
         "identity": identity,
-        "provenance_url": link(raw.get("url"), raw.get("service_url"), url),
+        "provenance_url": link(
+            raw.get("url"), raw.get("query_url"), raw.get("service_url"), url
+        ),
         "note": str(first(raw, ["title", "collection", "kind"]) or association)[:900],
     }
     if origin:
@@ -431,13 +448,17 @@ def provider_records(entries, default_name, endpoint):
             "not_applicable": "not_queried",
             "skipped": "not_queried",
             "pending": "not_queried",
-            "unsupported": "complete",
+            "unsupported": "partial",
+            "outside_footprint": "not_queried",
+            "excluded": "not_queried",
+            "excluded_type": "not_queried",
+            "restricted": "failed",
             "explicit": "complete",
         }.get(raw, raw)
         if status not in ("complete", "partial", "failed", "not_queried"):
             status = "partial"
         for query in q:
-            url = link(query, endpoint)
+            url = link(query, s.get("service_url"), s.get("registry_url"), endpoint)
             if not url:
                 continue
             count = first(s, ["row_count", "rows", "reported_rows", "count"])
@@ -455,12 +476,16 @@ def provider_records(entries, default_name, endpoint):
                 or s.get("last_attempt")
                 or s.get("at")
             )
+            if isinstance(when, (int, float)):
+                epoch, when = when, None
             if isinstance(epoch, (int, float)) and epoch > 0:
                 when = datetime.fromtimestamp(epoch, UTC).isoformat()
             detail = str(
                 first(s, ["detail", "errors", "error", "reason", "scope", "message"])
                 or ("Query scope: " + raw)
             )
+            if raw == "unsupported":
+                detail = "This interface could not search these holdings. " + detail
             if status == "not_queried":
                 detail = (
                     "Inventory evaluation only; no archive request was made. " + detail
@@ -505,7 +530,7 @@ def collect(target, cache, nominations=(), max_services=None, adapters=None):
             mod = importlib.import_module(name)
             kwargs = (
                 {"max_services": max_services}
-                if name == "vo_registry" and max_services is not None
+                if name in ("vo_registry", "vo_dal") and max_services is not None
                 else {}
             )
             out = mod.gather_observations(target, Path(cache) / name, **kwargs)
@@ -552,6 +577,8 @@ def collect(target, cache, nominations=(), max_services=None, adapters=None):
             ]
         providers.extend(provider_records(sources, label, endpoint))
         for o in data.get("observations", []):
+            if o.get("is_simulation"):
+                continue
             o = dict(o)
             o["_catalog_adapter_alias"] = (
                 o.get("verified_catalog_alias")

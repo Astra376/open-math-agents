@@ -1069,6 +1069,7 @@ def full_run(dossier, override, args):
             "world_observations.py",
             "catalog_observations.py",
             "vo_registry.py",
+            "vo_dal.py",
             "publications_inventory.py",
             "specialist_archives.py",
             "vo_timeseries.py",
@@ -1377,48 +1378,70 @@ def compact_history(report):
     return packet
 
 
-def upload_history(site, key, lease, report):
-    packet = compact_history(report)
-    if not report["products"]:
-        packet.update(outcome="insufficient", products=[], complete_for_profile=False)
-        return packet
-    run = report["run_id"]
-    digests = []
+def history_batches(report):
     batch = []
     length = 2
-
-    def upload(items):
-        response = desk(
-            site,
-            key,
-            "coverage_batch",
-            {
-                "lease": lease,
-                "run_id": run,
-                "search_family": "full_history_v2",
-                "batch_index": len(digests),
-                "products": items,
-            },
-        )
-        digests.append(response["sha256"])
-
     for entry in report["products"]:
         size = len(json.dumps(entry, ensure_ascii=True).encode()) + 1
         if batch and (len(batch) == 100 or length + size > 68000):
-            upload(batch)
+            yield batch
             batch = []
             length = 2
         batch.append(entry)
         length += size
     if batch:
-        upload(batch)
+        yield batch
+
+
+def finalize_history(report, acknowledgments):
+    packet = compact_history(report)
+    if not report["products"]:
+        if acknowledgments:
+            raise ValueError("Unexpected acknowledgments for an empty manifest")
+        packet.update(outcome="insufficient", products=[], complete_for_profile=False)
+        return packet
+    batches = list(history_batches(report))
+    if len(acknowledgments) != len(batches):
+        raise ValueError("Supply every batch acknowledgment in order")
+    digests = []
+    for i, (ack, batch) in enumerate(zip(acknowledgments, batches)):
+        if (
+            ack.get("run_id") != report["run_id"]
+            or ack.get("batch_index") != i
+            or ack.get("product_count") != len(batch)
+            or not re.fullmatch("[a-f0-9]{64}", str(ack.get("sha256")))
+            or not ack.get("manifest")
+            or ack["manifest"] != acknowledgments[0]["manifest"]
+        ):
+            raise ValueError(f"Invalid desk acknowledgment for batch {i}")
+        digests.append(ack["sha256"])
     packet.update(
-        run_id=run,
+        run_id=report["run_id"],
         product_count=len(report["products"]),
         batch_count=len(digests),
         manifest_sha256=hashlib.sha256("\n".join(digests).encode()).hexdigest(),
     )
     return packet
+
+
+def upload_history(site, key, lease, report):
+    acknowledgments = []
+    for i, products in enumerate(history_batches(report)):
+        acknowledgments.append(
+            desk(
+                site,
+                key,
+                "coverage_batch",
+                {
+                    "lease": lease,
+                    "run_id": report["run_id"],
+                    "search_family": "full_history_v2",
+                    "batch_index": i,
+                    "products": products,
+                },
+            )
+        )
+    return finalize_history(report, acknowledgments)
 
 
 def submission_history(report, receipt):

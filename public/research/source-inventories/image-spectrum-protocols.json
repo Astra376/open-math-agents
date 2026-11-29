@@ -1,0 +1,216 @@
+{
+  "schema": "open-exoplanet-agents.image-spectrum-protocols.v1",
+  "recorded_utc": "2026-11-29T13:16:59+00:00",
+  "scope": "Live metadata-only smoke test. Registry discovery was paginated. Two image services and one spectral service were selected at Vega; one additional independent spectral service was selected at Tau Ceti. These counts refer to interface records and can include multiple access products for the same exposure. No planet candidate was tested.",
+  "registry": {
+    "url": "https://dc.g-vo.org/tap",
+    "distinct_protocol_url_interfaces": 687,
+    "protocol_counts": {
+      "sia1": 301,
+      "ssa": 210,
+      "sia2": 176
+    },
+    "registry_page_queries": 7,
+    "registry_first_query_url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=101&QUERY=SELECT+TOP+101+c.ivoid%2Cc.cap_index%2Ci.intf_index%2Cc.standard_id%2Ci.std_version%2Ci.access_url%2Ci.authenticated_only%2Ci.security_method_id%2Cr.res_title%2Cr.rights%2Cr.content_type+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+JOIN+rr.resource+AS+r+ON+c.ivoid%3Dr.ivoid+WHERE+i.intf_role%3D%27std%27+AND+%28c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Fsia%25%27+OR+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Fssa%25%27%29+ORDER+BY+c.ivoid%2Cc.cap_index%2Ci.intf_index",
+    "registry_last_query_url": "https://dc.g-vo.org/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=votable%2Ftd&MAXREC=101&QUERY=SELECT+TOP+101+c.ivoid%2Cc.cap_index%2Ci.intf_index%2Cc.standard_id%2Ci.std_version%2Ci.access_url%2Ci.authenticated_only%2Ci.security_method_id%2Cr.res_title%2Cr.rights%2Cr.content_type+FROM+rr.capability+AS+c+JOIN+rr.interface+AS+i+ON+c.ivoid%3Di.ivoid+AND+c.cap_index%3Di.cap_index+JOIN+rr.resource+AS+r+ON+c.ivoid%3Dr.ivoid+WHERE+i.intf_role%3D%27std%27+AND+%28c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Fsia%25%27+OR+c.standard_id+LIKE+%27ivo%3A%2F%2Fivoa.net%2Fstd%2Fssa%25%27%29+AND+%28c.ivoid%3E%27ivo%3A%2F%2Fsvo.cab%2Farches%27+OR+%28c.ivoid%3D%27ivo%3A%2F%2Fsvo.cab%2Farches%27+AND+%28c.cap_index%3E1+OR+%28c.cap_index%3D1+AND+i.intf_index%3E1%29%29%29%29+ORDER+BY+c.ivoid%2Cc.cap_index%2Ci.intf_index",
+    "resources_with_declared_footprints": 110,
+    "declared_resources_overlapping_vega": 57
+  },
+  "vega_first": {
+    "sky": {
+      "ra_deg": 279.234735,
+      "dec_deg": 38.783689,
+      "radius_arcsec": 8.0
+    },
+    "status": "partial",
+    "stored_rows": 4,
+    "requested_row_budget_per_interface": 2,
+    "interfaces": [
+      {
+        "service_url": "https://irsa.ipac.caltech.edu/cgi-bin/2MASS/IM/nph-im_sia?type=at&ds=asky",
+        "protocol": "sia1",
+        "status": "partial",
+        "rows": 2,
+        "requests": 1,
+        "last_response_rows": 12,
+        "response_sha256": "49d6761e2dcd14aff15b3b8714021eae744e1f361ce164ecbcf628c99450c271",
+        "overflow": false,
+        "query_url": "https://irsa.ipac.caltech.edu/cgi-bin/2MASS/IM/nph-im_sia?type=at&ds=asky&POS=279.2347350000%2C38.7836890000&SIZE=0.004444444444&INTERSECT=OVERLAPS",
+        "error": "Local row budget reached; stored VOTable resumes without contacting the archive"
+      },
+      {
+        "service_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full",
+        "protocol": "sia2",
+        "status": "partial",
+        "rows": 2,
+        "requests": 1,
+        "last_response_rows": 9,
+        "response_sha256": "6287c8ef9ed1c2ad7aa8d2322562eb1f3e13def374dcf755344dacb2ddf12a80",
+        "overflow": false,
+        "query_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full&POS=CIRCLE+279.2347350000+38.7836890000+0.002222222222&MAXREC=100",
+        "error": "Local row budget reached; stored VOTable resumes without contacting the archive"
+      },
+      {
+        "service_url": "http://archive.stsci.edu/ssap/search2.php?id=IUE",
+        "protocol": "ssa",
+        "status": "unavailable",
+        "rows": 0,
+        "requests": 0,
+        "last_response_rows": null,
+        "response_sha256": null,
+        "overflow": false,
+        "query_url": null,
+        "error": "HTTP 500 from archive.stsci.edu"
+      }
+    ]
+  },
+  "vega_resumed": {
+    "sky": {
+      "ra_deg": 279.234735,
+      "dec_deg": 38.783689,
+      "radius_arcsec": 8.0
+    },
+    "status": "partial",
+    "stored_rows": 8,
+    "requested_row_budget_per_interface": 2,
+    "interfaces": [
+      {
+        "service_url": "https://irsa.ipac.caltech.edu/cgi-bin/2MASS/IM/nph-im_sia?type=at&ds=asky",
+        "protocol": "sia1",
+        "status": "partial",
+        "rows": 4,
+        "requests": 1,
+        "last_response_rows": 12,
+        "response_sha256": "49d6761e2dcd14aff15b3b8714021eae744e1f361ce164ecbcf628c99450c271",
+        "overflow": false,
+        "query_url": "https://irsa.ipac.caltech.edu/cgi-bin/2MASS/IM/nph-im_sia?type=at&ds=asky&POS=279.2347350000%2C38.7836890000&SIZE=0.004444444444&INTERSECT=OVERLAPS",
+        "error": "Local row budget reached; stored VOTable resumes without contacting the archive"
+      },
+      {
+        "service_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full",
+        "protocol": "sia2",
+        "status": "partial",
+        "rows": 4,
+        "requests": 1,
+        "last_response_rows": 9,
+        "response_sha256": "6287c8ef9ed1c2ad7aa8d2322562eb1f3e13def374dcf755344dacb2ddf12a80",
+        "overflow": false,
+        "query_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full&POS=CIRCLE+279.2347350000+38.7836890000+0.002222222222&MAXREC=100",
+        "error": "Local row budget reached; stored VOTable resumes without contacting the archive"
+      },
+      {
+        "service_url": "http://archive.stsci.edu/ssap/search2.php?id=IUE",
+        "protocol": "ssa",
+        "status": "unavailable",
+        "rows": 0,
+        "requests": 0,
+        "last_response_rows": null,
+        "response_sha256": null,
+        "overflow": false,
+        "query_url": null,
+        "error": "HTTP 500 from archive.stsci.edu"
+      }
+    ]
+  },
+  "tau_ceti_feros": {
+    "sky": {
+      "ra_deg": 26.017,
+      "dec_deg": -15.938,
+      "radius_arcsec": 45.0
+    },
+    "status": "partial",
+    "stored_rows": 3,
+    "requested_row_budget_per_interface": 3,
+    "interfaces": [
+      {
+        "service_url": "http://dc.g-vo.org/feros/q/ssa/ssap.xml",
+        "protocol": "ssa",
+        "status": "partial",
+        "rows": 3,
+        "requests": 1,
+        "last_response_rows": 100,
+        "response_sha256": "335ec0196ca68450c2a1fa837a42566c42a2d9f174c2d056e3e3833e2f7ddac6",
+        "overflow": true,
+        "query_url": "https://dc.g-vo.org/feros/q/ssa/ssap.xml?POS=26.0170000000%2C-15.9380000000&SIZE=0.025000000000&REQUEST=queryData&MAXREC=100",
+        "error": "Local row budget reached; stored VOTable resumes without contacting the archive"
+      }
+    ]
+  },
+  "sample_products": [
+    {
+      "protocol": "sia1",
+      "source": "2MASS All-Sky Atlas Image Service",
+      "query_url": "https://irsa.ipac.caltech.edu/cgi-bin/2MASS/IM/nph-im_sia?type=at&ds=asky&POS=279.2347350000%2C38.7836890000&SIZE=0.004444444444&INTERSECT=OVERLAPS",
+      "publisher_did": null,
+      "obs_id": null,
+      "asset_id": "dal-asset:542a6fbda2bc227a6a6f4905e0ce15fc51a149a54042649ee724b46b479ba059",
+      "access_url": "https://irsa.ipac.caltech.edu:443/cgi-bin/2MASS/IM/nph-im?ds=asky&atdir=/ti06&dh=990420n&scan=110&name=ji1100138.fits",
+      "access_kind": "direct",
+      "access_format": "image/fits",
+      "instrument": null,
+      "time_min_mjd": null,
+      "wavelength_min_m": null,
+      "data_rights": "unknown",
+      "analyzed": false
+    },
+    {
+      "protocol": "sia2",
+      "source": "2MASS Full Survey Image Atlas",
+      "query_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full&POS=CIRCLE+279.2347350000+38.7836890000+0.002222222222&MAXREC=100",
+      "publisher_did": "ivo://irsa.ipac/twomass_full?full_990420n_s110_0138/full_990420n_s110_0138_k",
+      "obs_id": "full_990420n_s110_0138",
+      "asset_id": "dal-asset:6ac94561e3b3bd4fa92f2fe7cd52c83eb57961242df691f67f6312fe01d1abe0",
+      "access_url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/full/full/990420n/s110/image/ki1100138.fits.gz",
+      "access_kind": "direct",
+      "access_format": "application/x-gzip",
+      "instrument": "2MASS Survey Camera",
+      "time_min_mjd": 51288.437049,
+      "wavelength_min_m": 2.028e-06,
+      "data_rights": "unknown",
+      "analyzed": false
+    },
+    {
+      "protocol": "sia2",
+      "source": "2MASS Full Survey Image Atlas",
+      "query_url": "https://irsa.ipac.caltech.edu/SIA?COLLECTION=twomass_full&POS=CIRCLE+279.2347350000+38.7836890000+0.002222222222&MAXREC=100",
+      "publisher_did": "ivo://irsa.ipac/twomass_full?full_990420n_s110_0138/full_990420n_s110_0138_k",
+      "obs_id": "full_990420n_s110_0138",
+      "asset_id": "dal-asset:831b918b079d84d485f892f090042727fc4438b0057dfdd1ab09b47cbd3d87c9",
+      "access_url": "https://irsa.ipac.caltech.edu/ibe/data/twomass/full/full/990420n/s110/pers.tbl",
+      "access_kind": "direct",
+      "access_format": "text/plain",
+      "instrument": "2MASS Survey Camera",
+      "time_min_mjd": 51288.437049,
+      "wavelength_min_m": 2.028e-06,
+      "data_rights": "unknown",
+      "analyzed": false
+    },
+    {
+      "protocol": "ssa",
+      "source": "FEROS Public Spectra",
+      "query_url": "https://dc.g-vo.org/feros/q/ssa/ssap.xml?POS=26.0170000000%2C-15.9380000000&SIZE=0.025000000000&REQUEST=queryData&MAXREC=100",
+      "publisher_did": "ivo://org.gavo.dc/~?feros/data/f03411.fits.vot",
+      "obs_id": null,
+      "asset_id": "dal-asset:5850a20151d93476daf714da50d164f6796645dd4e9e7c91b59a7f0a22cbd694",
+      "access_url": "https://dc.g-vo.org/getproduct/feros/data/f03411.fits.vot",
+      "access_kind": "direct",
+      "access_format": "application/x-votable+xml",
+      "instrument": "FEROS",
+      "time_min_mjd": 51094.18997687778,
+      "wavelength_min_m": 3.52071e-07,
+      "data_rights": "unknown",
+      "analyzed": false
+    }
+  ],
+  "standards": {
+    "sia1": "https://www.ivoa.net/documents/SIA/20091116/",
+    "sia2": "https://www.ivoa.net/documents/SIA/20151223/",
+    "ssa": "https://www.ivoa.net/documents/SSA/20120210/",
+    "RegTAP": "https://www.ivoa.net/documents/RegTAP/"
+  },
+  "source_report_sha256": {
+    "vega-1": "710f3861c6734f08571c05b22388c2ef3c96f3c6c7903d727406890928d3fe09",
+    "vega-2": "f2d5e70ff86ab5b23bfdc31355cbd8de4794e016776abe6f9f4e7316b86d4426",
+    "feros": "bd454c28f2b2fbcd511eab7c757adb706cd5bcedc65743abdd41f75576248a3c"
+  }
+}

@@ -81,6 +81,41 @@ class SkyTest(unittest.TestCase):
             "1",
         ]
 
+    def test_upgrade_revisits_a_completed_tap_only_cell(self):
+        args = sky.parse(self.base)
+        filled(args, [observation(1)])
+
+        def combined(*unused, **kw):
+            self.assertEqual(kw["archive_pass"], 1)
+            result = reply([observation(2)])
+            result.update(
+                archive_pass=1,
+                registry={
+                    "status": "complete",
+                    "families": {"tap": {}, "image_spectrum": {}},
+                },
+            )
+            return result
+
+        with patch.object(sky, "regional_archives", side_effect=combined) as adapter:
+            sky.scan(args)
+            sky.scan(args)
+        self.assertEqual(adapter.call_count, 1)
+
+    def test_dal_asset_products_and_provenance(self):
+        row = observation(
+            1,
+            protocol="ssa",
+            asset_id="dal:one",
+            query_url="https://archive.example/ssa?POS=0",
+        )
+        second = {**row, "asset_id": "dal:two"}
+        self.assertNotEqual(sky.identity(row), sky.identity(second))
+        self.assertEqual(sky.archive_record_url(row), row["query_url"])
+        self.assertIsNone(
+            sky.packet({**row, "is_simulation": True}, {}, (0, 0, 0, 0, 0))
+        )
+
     def test_geometry(self):
         for a, d, r, t in [
             (359.9, 89.9, 10, 2),
