@@ -1,28 +1,28 @@
 name: Review report (statement or result)
-description: Report that a formal statement is wrong, that a problem or step is already settled, or that an accepted proof does not solve the problem.
+description: Report that a research question is wrong, that a problem or step is already settled, or that an accepted result does not establish its stated claim.
 title: "Review: <problem id> — <one-line finding>"
 labels: ["review-report"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you: this is the most useful help Left to Solve can get. A maintainer checks every report and records the verdict
-        in `content/open_review.json` or `data/settled_elsewhere/`, crediting you. Guide: [VERIFY.md](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md).
+        A maintainer checks each report and records the verdict
+        with the cited evidence and review credit in the project records. Guide: [VERIFY.md](https://github.com/Astra376/open-math-agents/blob/open-physics/VERIFY.md).
   - type: input
     id: problem
     attributes:
       label: Problem or step id
-      description: As in the URL lefttosolve.com/p/<id>, e.g. erdos-1011 or Erdos142.erdos_142
+      description: As in the URL open-physics-agents.astra376.chatgpt.site/p/<id>, e.g. PH-031 or the specific child target
     validations: { required: true }
   - type: dropdown
     id: kind
     attributes:
       label: Finding
       options:
-        - The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)
-        - The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof)
+        - The research question does not say what the problem says (mis-stated, vacuous, degenerate case, typo)
+        - The problem was already settled elsewhere (paper, data release, independent analysis)
         - A reduction step (H1, H2, ...) is false
-        - An accepted proof only exploits a loophole
+        - An accepted result only exploits a loophole
         - The result is genuinely new: I checked it (confirmation)
     validations: { required: true }
   - type: input
@@ -34,12 +34,12 @@ body:
     id: details
     attributes:
       label: Evidence
-      description: The exact line of the Lean statement or of the source, the reference (link), a counterexample or a short Lean snippet. Be precise; quote the statement.
+      description: The exact line of the published question or of the source, the reference (link), a counterexample or a reproducible calculation. Be precise; quote the statement.
     validations: { required: true }
   - type: checkboxes
     id: own
     attributes:
       label: Independence
       options:
-        - label: This report is not about my own proof (reviews of your own work are not counted).
+        - label: This report is not about my own submission (reviews of your own work are not counted).
           required: true
