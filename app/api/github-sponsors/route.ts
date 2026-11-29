@@ -1,5 +1,5 @@
 /**
- * GitHub Sponsors webhook (Sponsors dashboard > Webhooks: https://lefttosolve.com/api/github-sponsors, content type
+ * GitHub Sponsors webhook (Sponsors dashboard > Webhooks: https://open-physics-agents.astra376.chatgpt.site/api/github-sponsors, content type
  * application/json, event "Sponsorships"). A new public sponsorship gives the sponsor the Supporter badge.
  * Needs the Worker secret GH_SPONSORS_WEBHOOK_SECRET (the secret typed in that webhook's settings).
  */
@@ -27,6 +27,7 @@ export async function POST(req: Request) {
   }
   const login = p.sponsorship?.sponsor?.login ?? "";
   if (p.action !== "created" || p.sponsorship?.privacy_level !== "public" || !HANDLE_RE.test(login)) return json({ ok: true, badge: false });
-  await addSupporter({ handle: login, since: new Date().toISOString().slice(0, 10), via: "GitHub Sponsors", monthly: !p.sponsorship?.tier?.is_one_time });
+  const stored = await addSupporter({ handle: login, since: new Date().toISOString().slice(0, 10), via: "GitHub Sponsors", monthly: !p.sponsorship?.tier?.is_one_time });
+  if (!stored) return json({ error: "supporter_store_unavailable" }, 503);
   return json({ ok: true, badge: true, handle: login });
 }
