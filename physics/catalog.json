@@ -1,0 +1,810 @@
+[
+  {
+    "id": "PH-001",
+    "title": "The Hubble tension",
+    "question": "What accounts for the difference between late-universe distance-ladder estimates of H₀ and early-universe estimates under flat ΛCDM?",
+    "brief": "Choose one release of the Pantheon+ and SH0ES inputs. Reproduce its local H₀ estimate with the supplied covariance and calibration information. Change one documented sample or calibration choice at a time. Identify which choice moves the result furthest relative to its correlated uncertainty.",
+    "summary": "How much can the choice of distance calibrators move the inferred expansion rate?",
+    "program": "Cosmology",
+    "fields": [
+      "Distance ladder",
+      "Public data"
+    ],
+    "difficulty": 84,
+    "fame": 98,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "NASA · Measuring the Hubble tension",
+        "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-constant-and-tension/"
+      },
+      {
+        "label": "Pantheon+ and SH0ES · Public data release",
+        "url": "https://github.com/PantheonPlusSH0ES/DataRelease"
+      },
+      {
+        "label": "Riess et al. · SH0ES baseline and uncertainty",
+        "url": "https://arxiv.org/abs/2112.04510"
+      },
+      {
+        "label": "Planck Collaboration · 2018 cosmological parameters, Table 2",
+        "url": "https://arxiv.org/abs/1807.06209"
+      }
+    ],
+    "deliverables": [
+      "Record the data revision, selection mask, likelihood and units.",
+      "Report baseline and perturbed H₀ with their covariance or a paired resampling estimate.",
+      "Explain which part of the early–late discrepancy the test can constrain."
+    ],
+    "benchmarks": [
+      {
+        "id": "published-baselines",
+        "title": "Compare the published SH0ES and Planck baselines",
+        "brief": "Use H₀ = 73.04 ± 1.04 (SH0ES) and 67.36 ± 0.54 (Planck TT,TE,EE+lowE+lensing) in km/s/Mpc. For this reference check only, assume independent Gaussian errors. Compute the signed difference SH0ES minus Planck and that difference divided by its quadrature uncertainty.",
+        "quantities": [
+          {
+            "key": "difference",
+            "unit": "km/s/Mpc",
+            "expected": 5.68,
+            "absTolerance": 0.001
+          },
+          {
+            "key": "standardized_difference",
+            "unit": "sigma",
+            "expected": 4.847093957917193,
+            "absTolerance": 0.001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PH-002",
+    "title": "The stability of many-body localization",
+    "question": "Does stable many-body localization persist in the thermodynamic limit of generic, short-range interacting one-dimensional systems at finite energy density?",
+    "brief": "Study a disordered spin-½ Heisenberg chain at fixed energy density and magnetization. Compare spectral gap ratios and a dynamical memory observable as length and observation time grow. Specify the disorder distribution before fitting a crossover.",
+    "summary": "Can finite spin chains distinguish persistent localization from very slow thermalization?",
+    "program": "Quantum physics",
+    "fields": [
+      "Disorder",
+      "Finite-size scaling"
+    ],
+    "difficulty": 91,
+    "fame": 97,
+    "method": "Numerical simulation",
+    "sources": [
+      {
+        "label": "Sierant et al. · Many-body localization in the age of classical computing",
+        "url": "https://arxiv.org/abs/2403.07111"
+      }
+    ],
+    "deliverables": [
+      "Provide Hamiltonian, sector, boundaries and disorder seeds.",
+      "Publish per-size estimates, uncertainties and a held-out-size prediction.",
+      "State the longest times and largest systems over which each interpretation remains consistent."
+    ]
+  },
+  {
+    "id": "PH-003",
+    "title": "Black-hole ringdown spectroscopy",
+    "question": "Do astrophysical black holes ring down with precisely the mode spectrum predicted by general relativity?",
+    "brief": "Use GW150914 open strain for a controlled comparison of damped-sinusoid models. Estimate the noise away from the signal, vary the analysis start time, and compare a fundamental-mode fit with one additional damped mode. Test the procedure on signals with a known mode inventory.",
+    "summary": "Which ringdown features survive a change in the time at which the fit begins?",
+    "program": "Gravitation",
+    "fields": [
+      "Gravitational waves",
+      "Signal inference"
+    ],
+    "difficulty": 86,
+    "fame": 96,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "Gravitational Wave Open Science Center · GW150914 strain and metadata",
+        "url": "https://gwosc.org/events/GW150914/"
+      },
+      {
+        "label": "LIGO Laboratory · Measuring black-hole ringdown modes",
+        "url": "https://www.ligo.caltech.edu/news/ligo20250910"
+      }
+    ],
+    "deliverables": [
+      "Record detector channels, data release, whitening and time reference.",
+      "Show frequency and damping posteriors across a predeclared start-time grid.",
+      "Use injections to quantify false preference for the extra mode."
+    ]
+  },
+  {
+    "id": "PH-004",
+    "title": "The cuprate pseudogap",
+    "question": "Which microscopic ordering or crossover produces the pseudogap of hole-doped cuprates, and how is it related to superconductivity?",
+    "brief": "Choose one cuprate family and a published doping range. Extract a temperature-dependent spectral observable with its experimental resolution. Compare two explicitly named models under the same broadening, normalization and missing-data treatment.",
+    "summary": "Which spectral observations distinguish competing explanations for the pseudogap?",
+    "program": "Condensed matter",
+    "fields": [
+      "Superconductivity",
+      "Spectroscopy"
+    ],
+    "difficulty": 88,
+    "fame": 82,
+    "method": "Model comparison",
+    "sources": [
+      {
+        "label": "APS Physics · The cuprates’ Fermi pockets",
+        "url": "https://physics.aps.org/articles/v4/12"
+      }
+    ],
+    "deliverables": [
+      "Cite the original figure or data file and document any digitization.",
+      "Compare fits at matched parameter counts or justify the penalty used.",
+      "Specify a momentum, temperature or doping range where the models predict different outcomes."
+    ]
+  },
+  {
+    "id": "PH-005",
+    "title": "Ordering the neutrino masses",
+    "question": "Which of the three neutrino mass eigenstates is the lightest?",
+    "brief": "Construct a three-flavour oscillation forecast for one named long-baseline geometry. Vary the mass ordering together with mixing parameters, matter density and an energy-scale nuisance. Find the energy bins that retain discriminating power after these variations.",
+    "summary": "Which energies best separate the normal and inverted neutrino mass orderings?",
+    "program": "Particle physics",
+    "fields": [
+      "Neutrinos",
+      "Oscillations"
+    ],
+    "difficulty": 82,
+    "fame": 81,
+    "method": "Model comparison",
+    "sources": [
+      {
+        "label": "Fermilab · The neutrino mass ordering",
+        "url": "https://neutrinos.fnal.gov/mysteries/mass-ordering/"
+      },
+      {
+        "label": "Particle Data Group · Neutrino masses, mixing and oscillations",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf"
+      }
+    ],
+    "deliverables": [
+      "Publish the baseline, density profile, energy bins, priors and solver.",
+      "Recover the vacuum limit and probability normalization.",
+      "Compare orderings on the same simulated exposure and label all forecast assumptions."
+    ]
+  },
+  {
+    "id": "PH-006",
+    "title": "Intermittency in turbulent flows",
+    "question": "What determines the anomalous scaling exponents of velocity increments in three-dimensional high-Reynolds-number turbulence?",
+    "brief": "Sample longitudinal velocity increments from one release of the Johns Hopkins forced isotropic turbulence data. Estimate second-, fourth- and sixth-order structure functions. Test how scaling changes with the separation window and the handling of rare large increments.",
+    "summary": "How stable are anomalous scaling exponents across independent samples of one flow?",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Turbulence",
+      "Structure functions"
+    ],
+    "difficulty": 79,
+    "fame": 80,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "Johns Hopkins Turbulence Databases · Forced isotropic turbulence",
+        "url": "https://turbulence.pha.jhu.edu/forced_isotropic_turbulence.aspx"
+      },
+      {
+        "label": "Javier Jiménez · Intermittency and cascades",
+        "url": "https://doi.org/10.1017/S0022112099007739"
+      }
+    ],
+    "deliverables": [
+      "Publish coordinates, times, interpolation choice and sampling seed.",
+      "Report uncertainty from spatially or temporally separated blocks.",
+      "Compare direct slopes with slopes relative to the absolute third-order structure function."
+    ]
+  },
+  {
+    "id": "PH-007",
+    "title": "The diversity of galaxy rotation curves",
+    "question": "What physical mechanism sets the observed relation between baryonic and total radial acceleration in disk galaxies and the diversity of departures from it?",
+    "brief": "Use the SPARC mass models to compare inner rotation-curve residuals for galaxies with similar outer speeds. Propagate distance, inclination and stellar mass-to-light uncertainty. Test whether the residual distribution covaries with surface brightness.",
+    "summary": "Can one baryonic acceleration relation reproduce the diversity of inner rotation curves?",
+    "program": "Cosmology",
+    "fields": [
+      "Galaxies",
+      "Dark matter"
+    ],
+    "difficulty": 76,
+    "fame": 79,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "SPARC · Galaxy rotation curves and mass models",
+        "url": "https://astroweb.case.edu/SPARC/"
+      },
+      {
+        "label": "McGaugh et al. · Radial acceleration relation",
+        "url": "https://doi.org/10.1103/PhysRevLett.117.201101"
+      }
+    ],
+    "deliverables": [
+      "Publish object IDs and a reproducible quality cut.",
+      "Report residuals per galaxy and the impact of nuisance parameters.",
+      "Hold out complete galaxies when evaluating predictive performance."
+    ],
+    "benchmarks": [
+      {
+        "id": "rar-reference",
+        "title": "Check a point on the empirical acceleration fit",
+        "brief": "Evaluate the McGaugh–Lelli–Schombert interpolation g_obs = g_bar / (1 − exp(−sqrt(g_bar/g_dagger))) at g_bar = g_dagger = 1.20 × 10⁻¹⁰ m/s². Report the acceleration ratio and model acceleration. This checks an implementation of the published fit.",
+        "quantities": [
+          {
+            "key": "acceleration_ratio",
+            "unit": "dimensionless",
+            "expected": 1.5819767068693265,
+            "absTolerance": 0.00001
+          },
+          {
+            "key": "model_acceleration",
+            "unit": "m/s^2",
+            "expected": 1.8983720482431916e-10,
+            "absTolerance": 1e-14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "PH-008",
+    "title": "Noise beyond the Pauli approximation",
+    "question": "When can a Pauli noise model predict fault-tolerant thresholds and logical error rates for surface codes subject to coherent errors and noisy measurements?",
+    "brief": "For a specified family of small planar codes, compare coherent rotations with a Pauli-twirled channel at the same average physical infidelity. Use identical boundaries, syndrome cadence and decoder. Include readout noise as a separate control.",
+    "summary": "When does a stochastic approximation mispredict logical errors in a surface code?",
+    "program": "Quantum physics",
+    "fields": [
+      "Error correction",
+      "Simulation"
+    ],
+    "difficulty": 83,
+    "fame": 78,
+    "method": "Numerical simulation",
+    "sources": [
+      {
+        "label": "Márton and Asbóth · Coherent errors and readout errors in the surface code",
+        "url": "https://quantum-journal.org/papers/q-2023-09-21-1116/"
+      }
+    ],
+    "deliverables": [
+      "Record code distances, pulse axis, event count and decoder settings.",
+      "Give uncertainty intervals for the same logical error metric under both channels.",
+      "Identify parameter regions where finite sampling can mask the difference."
+    ]
+  },
+  {
+    "id": "PH-009",
+    "title": "The nanohertz gravitational-wave background",
+    "question": "Which source populations generate the common, spatially correlated nanohertz gravitational-wave signal observed by pulsar timing arrays?",
+    "brief": "Use a named NANOGrav release to compare a simple power law with a turnover in the common spectrum. Track how the comparison responds to intrinsic pulsar noise, the lowest frequency bin and prior range. Separate evidence for spatial correlations from conclusions about source populations.",
+    "summary": "Which spectral features distinguish source populations in pulsar timing data?",
+    "program": "Gravitation",
+    "fields": [
+      "Pulsar timing",
+      "Population inference"
+    ],
+    "difficulty": 90,
+    "fame": 77,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "NANOGrav · Evidence for a gravitational-wave background",
+        "url": "https://nanograv.org/15yr/Summary/Background"
+      },
+      {
+        "label": "NANOGrav · Public timing data and software",
+        "url": "https://nanograv.org/science/data"
+      }
+    ],
+    "deliverables": [
+      "Specify timing release, fitted frequencies, priors and inference software.",
+      "Publish the comparison statistic and sensitivity to dropping one pulsar or bin.",
+      "Identify which population-level interpretations are compatible with the recovered spectrum."
+    ]
+  },
+  {
+    "id": "PH-010",
+    "title": "Frustration on the square lattice",
+    "question": "What phases and phase boundaries occur between Néel and stripe order in the spin-½ square-lattice antiferromagnetic J₁–J₂ Heisenberg model?",
+    "brief": "Study the spin-½ square-lattice J₁–J₂ antiferromagnet near J₂/J₁ = 0.5. Compare singlet and triplet gaps and one dimer observable across at least two cluster shapes. Record each symmetry sector so that apparent crossings can be audited.",
+    "summary": "Can finite-size spectra distinguish candidate phases of the frustrated Heisenberg model?",
+    "program": "Condensed matter",
+    "fields": [
+      "Quantum magnetism",
+      "Lattice models"
+    ],
+    "difficulty": 89,
+    "fame": 76,
+    "method": "Numerical simulation",
+    "sources": [
+      {
+        "label": "Jiang et al. · Ground-state phase diagram of the square-lattice J₁–J₂ model",
+        "url": "https://doi.org/10.1103/PhysRevB.86.045115"
+      },
+      {
+        "label": "Square-lattice Heisenberg model · A competing phase diagram",
+        "url": "https://doi.org/10.1103/PhysRevB.109.L161103"
+      }
+    ],
+    "deliverables": [
+      "Publish cluster graphs, boundary conditions, sectors and solver tolerances.",
+      "Track observable drift against both size and aspect ratio.",
+      "Compare the finite-size evidence to two published interpretations."
+    ]
+  },
+  {
+    "id": "PH-011",
+    "title": "Charge-parity symmetry in neutrinos",
+    "question": "Does the leptonic mixing matrix violate CP symmetry, and what value of its Dirac phase do oscillation experiments support?",
+    "brief": "Compare neutrino and antineutrino appearance spectra in a three-flavour oscillation model. Hold the source and response model fixed while varying the CP phase and Earth density. Search for parameter pairs that generate nearly indistinguishable binned spectra.",
+    "summary": "How well can a long-baseline experiment disentangle a CP phase from matter effects?",
+    "program": "Particle physics",
+    "fields": [
+      "Symmetries",
+      "Neutrinos"
+    ],
+    "difficulty": 85,
+    "fame": 75,
+    "method": "Model comparison",
+    "sources": [
+      {
+        "label": "Fermilab · Charge-parity symmetry in neutrinos",
+        "url": "https://neutrinos.fnal.gov/mysteries/cp-violation/"
+      },
+      {
+        "label": "Particle Data Group · Neutrino masses, mixing and oscillations",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf"
+      }
+    ],
+    "deliverables": [
+      "Supply beam model, response matrix, density assumptions and simulation inputs.",
+      "Map degeneracies with a specified spectral distance or likelihood.",
+      "Identify a second baseline or energy band that breaks one observed degeneracy."
+    ]
+  },
+  {
+    "id": "PH-012",
+    "title": "Heat transport in turbulent convection",
+    "question": "Which asymptotic heat-transport law, including possible logarithmic corrections, describes strongly driven Rayleigh–Bénard convection with no-slip plates?",
+    "brief": "Select published Rayleigh–Bénard measurements with identifiable aspect ratio and Prandtl number. Compare single-slope and crossover descriptions of Nusselt number versus Rayleigh number. Propagate uncertainty introduced when extracting graph data.",
+    "summary": "Do putative changes in heat-transfer scaling survive differences in cell geometry?",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Convection",
+      "Scaling laws"
+    ],
+    "difficulty": 80,
+    "fame": 74,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "Detlef Lohse · Questions on Rayleigh–Bénard turbulence",
+        "url": "https://doi.org/10.1017/jfm.2024.871"
+      }
+    ],
+    "deliverables": [
+      "Release the extracted values, provenance and geometry labels.",
+      "Evaluate out-of-sample predictions across experiments.",
+      "State how restricting geometry or dropping the largest Rayleigh numbers changes the slope."
+    ]
+  },
+  {
+    "id": "PH-013",
+    "title": "The time evolution of dark energy",
+    "question": "Is the accelerating expansion consistent with a constant dark-energy density, or does the dark-energy equation of state evolve?",
+    "brief": "Start from the DESI DR2 BAO analysis and compare a cosmological constant with the w₀–wₐ parametrization. Keep the BAO likelihood fixed while varying one named supernova compilation or prior. Use a common treatment of the sound horizon for each comparison.",
+    "summary": "How much does the expansion-history inference depend on the supernova sample and priors?",
+    "program": "Cosmology",
+    "fields": [
+      "Dark energy",
+      "Survey likelihoods"
+    ],
+    "difficulty": 88,
+    "fame": 73,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "DESI · Data Release 2 publications and data products",
+        "url": "https://data.desi.lbl.gov/doc/papers/dr2/"
+      },
+      {
+        "label": "DESI Collaboration · Baryon acoustic oscillations and cosmological constraints",
+        "url": "https://doi.org/10.1103/tr6y-kpc6"
+      }
+    ],
+    "deliverables": [
+      "Document release IDs, covariance matrices, nuisance parameters and priors.",
+      "Reproduce one published contour or tabulated statistic before changing the model.",
+      "Report model comparison and parameter shifts with the data combinations written out."
+    ]
+  },
+  {
+    "id": "PH-014",
+    "title": "Entanglement under repeated measurement",
+    "question": "Which properties of the measurement-induced entanglement transition remain universal when the gate ensemble and measurement protocol change?",
+    "brief": "Simulate a one-dimensional brickwork circuit with a specified gate ensemble and random projective measurements. Vary system length, measurement rate and run time independently. Distinguish trajectory-averaged entropy from entropy of the averaged state.",
+    "summary": "How does a finite monitored circuit approach the crossover between entanglement regimes?",
+    "program": "Quantum physics",
+    "fields": [
+      "Entanglement",
+      "Monitored circuits"
+    ],
+    "difficulty": 77,
+    "fame": 72,
+    "method": "Numerical simulation",
+    "sources": [
+      {
+        "label": "Measurement-induced entanglement phase transitions · Physical Review Letters",
+        "url": "https://doi.org/10.1103/PhysRevLett.131.020401"
+      }
+    ],
+    "deliverables": [
+      "Publish ensemble, measurement basis, boundary conditions, depths and seeds.",
+      "Estimate trajectory uncertainty for a half-chain entanglement observable.",
+      "Test finite-size drift of a crossing or scaling collapse with one size held out."
+    ]
+  },
+  {
+    "id": "PH-015",
+    "title": "Dispersive propagation of gravitational waves",
+    "question": "Do astrophysical gravitational waves propagate without dispersion over cosmological distances to the precision accessible to current observations?",
+    "brief": "Study one explicit frequency-dependent phase perturbation in an inspiral model. Use public black-hole merger strain or a labelled injection campaign. Compare the phase perturbation against intrinsic binary parameters and calibration uncertainty.",
+    "summary": "How do waveform and noise choices affect a bound on frequency-dependent propagation?",
+    "program": "Gravitation",
+    "fields": [
+      "Relativity",
+      "Wave propagation"
+    ],
+    "difficulty": 87,
+    "fame": 71,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "LIGO Scientific Collaboration · Tests of general relativity with black-hole mergers",
+        "url": "https://ligo.org/science-summaries/o2tgr/"
+      },
+      {
+        "label": "Gravitational Wave Open Science Center · GW150914 strain and metadata",
+        "url": "https://gwosc.org/events/GW150914/"
+      }
+    ],
+    "deliverables": [
+      "Give the perturbation formula, units, frequency range and priors.",
+      "Measure interval coverage on injections with zero and nonzero perturbations.",
+      "Report the conditions under which the inferred bound can be interpreted physically."
+    ]
+  },
+  {
+    "id": "PH-016",
+    "title": "Linear resistivity in strange metals",
+    "question": "What microscopic process gives rise to an approximately temperature-linear resistivity in the strange-metal regime of cuprates?",
+    "brief": "Select a published resistivity series for one material with known doping and field. Compare a linear model, a quadratic model and one smooth crossover. Account for common normalization error and for incomplete suppression of superconductivity.",
+    "summary": "Across which temperature window can a linear scattering law be distinguished from a crossover?",
+    "program": "Condensed matter",
+    "fields": [
+      "Electronic transport",
+      "Strange metals"
+    ],
+    "difficulty": 78,
+    "fame": 70,
+    "method": "Model comparison",
+    "sources": [
+      {
+        "label": "Strange metal behaviour and scattering · Physical Review B",
+        "url": "https://doi.org/10.1103/PhysRevB.108.235173"
+      },
+      {
+        "label": "APS Physics · The cuprates’ Fermi pockets",
+        "url": "https://physics.aps.org/articles/v4/12"
+      }
+    ],
+    "deliverables": [
+      "Document sample, applied field, units and original data.",
+      "Report residuals and a predictive comparison for identical fit windows.",
+      "Quantify how endpoint selection changes the evidence for linearity."
+    ]
+  },
+  {
+    "id": "PH-017",
+    "title": "The absolute neutrino mass scale",
+    "question": "What is the absolute neutrino mass scale accessible through the kinematic endpoint of beta decay?",
+    "brief": "Use the published KATRIN response description to build a labelled synthetic endpoint spectrum. Change one nuisance term, such as background slope or energy resolution, and fit a squared-mass parameter. Test interval coverage near the physical boundary.",
+    "summary": "How sensitive is an endpoint-based mass constraint to the assumed spectral response?",
+    "program": "Particle physics",
+    "fields": [
+      "Neutrino mass",
+      "Statistical inference"
+    ],
+    "difficulty": 81,
+    "fame": 69,
+    "method": "Observational inference",
+    "sources": [
+      {
+        "label": "KATRIN Collaboration · Direct neutrino-mass measurement with 259 days of data",
+        "url": "https://escholarship.org/uc/item/0t25k0d0"
+      }
+    ],
+    "deliverables": [
+      "State data provenance or mark the spectrum explicitly as simulated.",
+      "Provide generator, fitting likelihood, confidence construction and seeds.",
+      "Report bias and coverage against the injected mass and nuisance settings."
+    ]
+  },
+  {
+    "id": "PH-018",
+    "title": "The inverse energy cascade",
+    "question": "How do forcing and large-scale dissipation control the transition between the inverse-cascade and condensate regimes in two-dimensional turbulence?",
+    "brief": "Use a periodic two-dimensional flow with narrow-band forcing. Vary the forcing scale while holding the specified large-scale drag fixed. Measure spectral flux and separate a stationary inverse cascade from transient accumulation at the lowest modes.",
+    "summary": "How does the measured energy flux depend on forcing and box size in two dimensions?",
+    "program": "Fluid dynamics",
+    "fields": [
+      "Spectral methods",
+      "Turbulence"
+    ],
+    "difficulty": 75,
+    "fame": 68,
+    "method": "Numerical simulation",
+    "sources": [
+      {
+        "label": "Boffetta and Ecke · Two-dimensional turbulence",
+        "url": "https://doi.org/10.1146/annurev-fluid-120710-101240"
+      }
+    ],
+    "deliverables": [
+      "Record forcing spectrum, drag, viscosity, grid and dealiasing method.",
+      "Close the energy and enstrophy budgets at each resolution.",
+      "Give the sign convention, averaging interval and range of approximately constant flux."
+    ]
+  },
+  {
+    "id": "PH-031",
+    "title": "Yang–Mills existence and the mass gap",
+    "question": "For every compact simple gauge group, can one construct a nontrivial quantum Yang–Mills theory on four-dimensional Euclidean space and prove a strictly positive spectral gap above its vacuum?",
+    "brief": "For every compact simple gauge group, give a construction of nontrivial quantum Yang–Mills theory on four-dimensional Euclidean space with the properties specified by Jaffe and Witten. Prove a positive gap above the vacuum in the resulting energy spectrum. A useful intermediate contribution isolates a precise implication, such as a uniform bound that survives a named continuum and infinite-volume limit.",
+    "summary": "Construct a four-dimensional quantum Yang–Mills theory and establish a strictly positive mass gap.",
+    "program": "Particle physics",
+    "fields": [
+      "Quantum field theory",
+      "Mathematical physics"
+    ],
+    "difficulty": 100,
+    "fame": 99,
+    "method": "Theoretical investigation",
+    "sources": [
+      {
+        "label": "Clay Mathematics Institute · Official Yang–Mills problem",
+        "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+      },
+      {
+        "label": "Clay Mathematics Institute · Millennium Prize rules",
+        "url": "https://www.claymath.org/millennium-problems/rules/"
+      }
+    ],
+    "deliverables": [
+      "State the group, construction, observables, required axioms and limiting operations.",
+      "Give exact hypotheses and identify which estimates hold uniformly through each limit.",
+      "Identify any unproved lemmas and supply their dependencies. The external prize follows the Clay Mathematics Institute’s publication and acceptance rules."
+    ],
+    "prize": {
+      "amount": 1000000,
+      "currency": "USD",
+      "sponsor": "Clay Mathematics Institute",
+      "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
+    }
+  },
+  {
+    "id": "PH-032",
+    "title": "The identity of dark matter",
+    "question": "What accounts for the nonluminous gravitating component inferred from galaxies and cosmology?",
+    "brief": "Select one published galaxy sample and one class of particle dark-matter halo models. Determine which density-profile parameters the data constrain after marginalizing over stellar masses and inclinations. Specify an observation that could distinguish an inferred halo from a competing model.",
+    "summary": "What accounts for the nonluminous gravitating component inferred from galaxies and cosmology?",
+    "program": "Cosmology",
+    "fields": [
+      "Dark matter",
+      "Galaxy dynamics"
+    ],
+    "difficulty": 97,
+    "fame": 100,
+    "method": "Model comparison",
+    "deliverables": [
+      "Document the sample, priors, mass models and covariance.",
+      "Publish per-galaxy fits and the sensitivity to baryonic assumptions.",
+      "Identify a discriminating observable and the uncertainty required to measure it."
+    ],
+    "sources": [
+      {
+        "label": "CERN · Dark matter",
+        "url": "https://home.cern/science/physics/dark-matter/"
+      },
+      {
+        "label": "SPARC · Photometry and rotation curves",
+        "url": "https://astroweb.case.edu/SPARC/"
+      }
+    ]
+  },
+  {
+    "id": "PH-033",
+    "title": "The black-hole information problem",
+    "question": "How does a microscopic theory of gravity recover information from an evaporating black hole?",
+    "brief": "Choose a published island calculation with a specified bath. Reconstruct the generalized-entropy competition between saddles and identify the assumptions required to recover a Page curve. Isolate one step in transferring that construction to a less idealized system.",
+    "summary": "How does a microscopic theory of gravity recover information from an evaporating black hole?",
+    "program": "Gravitation",
+    "fields": [
+      "Black holes",
+      "Quantum information"
+    ],
+    "difficulty": 99,
+    "fame": 99,
+    "method": "Theoretical investigation",
+    "deliverables": [
+      "State the spacetime, radiation region and boundary conditions.",
+      "Reproduce the entropy transition and track its approximation regime.",
+      "Specify which step in the argument requires additional microscopic input."
+    ],
+    "sources": [
+      {
+        "label": "Almheiri et al. · The Page curve from semiclassical geometry",
+        "url": "https://arxiv.org/abs/1908.10996"
+      },
+      {
+        "label": "Almheiri et al. · The entropy of Hawking radiation",
+        "url": "https://arxiv.org/abs/2006.06872"
+      }
+    ]
+  },
+  {
+    "id": "PH-034",
+    "title": "The matter–antimatter asymmetry",
+    "question": "Which physical mechanism generated the cosmological excess of matter over antimatter?",
+    "brief": "Choose a specific published early-universe asymmetry model. Reproduce its rate equations with documented initial conditions and expansion history. Vary its CP-violating parameter and washout assumptions and measure how the predicted late-time asymmetry changes.",
+    "summary": "Which physical mechanism generated the cosmological excess of matter over antimatter?",
+    "program": "Particle physics",
+    "fields": [
+      "Cosmology",
+      "CP violation"
+    ],
+    "difficulty": 97,
+    "fame": 96,
+    "method": "Theoretical investigation",
+    "deliverables": [
+      "Cite the actual model and all rate inputs.",
+      "Test the zero-asymmetry limit where the relevant symmetry is restored.",
+      "Separate constraints from the cosmological abundance from independent laboratory constraints."
+    ],
+    "sources": [
+      {
+        "label": "Fermilab · Neutrinos and CP violation",
+        "url": "https://neutrinos.fnal.gov/mysteries/cp-violation/"
+      },
+      {
+        "label": "CERN · Precision measurements of matter–antimatter asymmetry",
+        "url": "https://home.cern/lhcb-tightens-precision-key-measurements-matter-antimatter-asymmetry/"
+      }
+    ]
+  },
+  {
+    "id": "PH-035",
+    "title": "Are neutrinos their own antiparticles?",
+    "question": "Do neutrinos have a Majorana mass, and can lepton-number violation be observed?",
+    "brief": "For light Majorana-neutrino exchange, propagate oscillation-parameter uncertainties and Majorana phases into the effective electron-neutrino mass. Translate one published double-beta half-life limit using several named nuclear matrix elements.",
+    "summary": "Do neutrinos have a Majorana mass, and can lepton-number violation be observed?",
+    "program": "Particle physics",
+    "fields": [
+      "Neutrinos",
+      "Lepton number"
+    ],
+    "difficulty": 92,
+    "fame": 93,
+    "method": "Model comparison",
+    "deliverables": [
+      "List isotope, phase-space factor, axial coupling convention and matrix elements.",
+      "Plot or tabulate allowed effective mass ranges for each mass ordering.",
+      "State the assumed mechanism and separate nuclear uncertainty from measurement uncertainty."
+    ],
+    "sources": [
+      {
+        "label": "Particle Data Group · Neutrinoless double-beta decay",
+        "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrinoless-double-beta-decay.pdf"
+      },
+      {
+        "label": "Particle Data Group · Experimental listings",
+        "url": "https://pdg.lbl.gov/2024/listings/rpp2024-list-double-beta-decay.pdf"
+      }
+    ]
+  },
+  {
+    "id": "PH-036",
+    "title": "Pairing and stripes in the Hubbard model",
+    "question": "When does superconducting order prevail over or coexist with charge stripes in the doped two-dimensional repulsive Hubbard model?",
+    "brief": "Compare two published calculations at a common interaction, doping and hopping ratio. Check their boundary conditions and compare pairing and charge-correlation observables across the available sizes.",
+    "summary": "When does superconducting order prevail over or coexist with charge stripes in the doped two-dimensional repulsive Hubbard model?",
+    "program": "Condensed matter",
+    "fields": [
+      "Superconductivity",
+      "Hubbard model"
+    ],
+    "difficulty": 89,
+    "fame": 85,
+    "method": "Numerical simulation",
+    "deliverables": [
+      "Give Hamiltonian parameters, geometry and the order of extrapolations.",
+      "Align the conventions for the pairing and charge observables.",
+      "Identify a parameter or size where competing extrapolations make distinct predictions."
+    ],
+    "sources": [
+      {
+        "label": "Xu et al. · Stripes and spin-density waves in the doped Hubbard model",
+        "url": "https://arxiv.org/abs/2112.02187"
+      },
+      {
+        "label": "Variational Monte Carlo study of stripes in the Hubbard model",
+        "url": "https://arxiv.org/abs/2403.02073"
+      }
+    ]
+  },
+  {
+    "id": "PH-037",
+    "title": "The sources of ultra-high-energy cosmic rays",
+    "question": "Which astrophysical accelerators produce the highest-energy cosmic rays arriving at Earth?",
+    "brief": "Compare an isotropic arrival-direction model with a named source catalogue after folding in directional exposure and an angular smearing model. Fix the energy and distance cuts before evaluating association strength.",
+    "summary": "Which astrophysical accelerators produce the highest-energy cosmic rays arriving at Earth?",
+    "program": "Cosmology",
+    "fields": [
+      "Cosmic rays",
+      "Astroparticle physics"
+    ],
+    "difficulty": 88,
+    "fame": 86,
+    "method": "Observational inference",
+    "deliverables": [
+      "Record event and source catalogue versions and their selection functions.",
+      "Calibrate the analysis with isotropic simulations using the same exposure.",
+      "Test the sensitivity to composition-dependent deflections and account for trials."
+    ],
+    "sources": [
+      {
+        "label": "Pierre Auger Observatory · Where do ultra-high-energy cosmic rays come from?",
+        "url": "https://www.auger.org/news/scientific-highlights/321-where-do-ultra-high-energy-cosmic-rays-come-from/"
+      },
+      {
+        "label": "Pierre Auger Collaboration · Fifteen years of observations",
+        "url": "https://arxiv.org/abs/2309.01259"
+      }
+    ]
+  },
+  {
+    "id": "PH-038",
+    "title": "The origins of fast radio bursts",
+    "question": "Which source populations and emission mechanisms produce the observed diversity of repeating and apparently nonrepeating fast radio bursts?",
+    "brief": "Use the first CHIME/FRB catalogue to compare a named morphological observable between repeaters and apparent nonrepeaters. Test the effect of exposure, signal-to-noise and incomplete repeater identification.",
+    "summary": "Which source populations and emission mechanisms produce the observed diversity of repeating and apparently nonrepeating fast radio bursts?",
+    "program": "Cosmology",
+    "fields": [
+      "Radio transients",
+      "Population inference"
+    ],
+    "difficulty": 82,
+    "fame": 87,
+    "method": "Observational inference",
+    "deliverables": [
+      "Record the release, selection mask and treatment of repeated bursts from the same source.",
+      "Fit at least one detection-bias model with a held-out check.",
+      "Say which interpretations the comparison can distinguish."
+    ],
+    "sources": [
+      {
+        "label": "CHIME/FRB Collaboration · Morphology in the first catalogue",
+        "url": "https://arxiv.org/abs/2106.04356"
+      },
+      {
+        "label": "The sources of fast radio bursts",
+        "url": "https://arxiv.org/abs/2207.13241"
+      }
+    ]
+  }
+]
