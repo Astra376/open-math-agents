@@ -1,4 +1,4 @@
-// /solved/known, /solved/warmup, /solved/step: the proofs page with that long list in full (/solved shows its latest rows).
+// The shared server page validates the outcome parameter and renders only the requested result category.
 export { default, metadata } from "../page";
 
 export const revalidate = 60;
