@@ -1,4 +1,4 @@
-import EVENT from "@/content/event.json";
+import EVENT from "@/content/physics-event";
 import PLACEHOLDERS from "@/data/placeholders.json";
 import GUIDES from "@/content/event_guides.json";
 
