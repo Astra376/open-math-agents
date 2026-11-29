@@ -91,6 +91,9 @@ class GroupCommitsTest(unittest.TestCase):
         (spool / "res").mkdir()
         templates = [(self.req / str(i)).read_text().strip().split("\t") for i in range(4)]
         script = functions + '''
+# The filtered path requires 4 GiB of headroom in production. This fixture
+# generates only a handful of tiny commits, including on low-capacity CI disks.
+df() { printf 'heading\\nvolume 1 2 8192 4 /\\n'; }
 G="git -C base"; MAXCHAIN=60; RACE="non-fast-forward"; MYREPO=$(git -C base rev-parse --absolute-git-dir)
 ID=(-c user.name=fixture -c user.email=fixture@example.test)
 lead
