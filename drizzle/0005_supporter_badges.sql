@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS oma_supporters (
+  handle TEXT PRIMARY KEY COLLATE NOCASE,
+  since TEXT NOT NULL,
+  via TEXT NOT NULL,
+  monthly INTEGER NOT NULL DEFAULT 0 CHECK (monthly IN (0, 1))
+);
