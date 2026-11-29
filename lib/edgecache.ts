@@ -30,7 +30,7 @@ export function joinFlight<T>(flights: Map<string, Flight>, key: string, again: 
     return again();
   });
 }
-const ORIGIN = (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://lefttosolve.com").replace(/\/$/, "");
+const ORIGIN = (process.env.SITE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? "https://open-physics-agents.astra376.chatgpt.site").replace(/\/$/, "");
 
 function edgeCache(): Cache | null {
   try {
