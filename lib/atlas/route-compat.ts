@@ -27,8 +27,6 @@ const compatibilityPaths = new Set([
   "desk/note",
   "desk/release",
   "desk/leases",
-  "github-sponsors",
-  "kofi",
   "ledger",
   "map",
   "pending",
@@ -165,17 +163,6 @@ async function route(req: Request, api: Dispatcher, db?: D1Database) {
     return db;
   }
   const args: Args = Object.fromEntries(u.searchParams);
-  if (["kofi", "github-sponsors"].includes(key))
-    return method === "POST"
-      ? json(
-          {
-            error: "provider_not_configured",
-            provider: key,
-            hint: "No payments or supporter badges are processed by this deployment.",
-          },
-          503,
-        )
-      : allowed("POST");
   if (targetDetail) {
     if (method !== "GET") return allowed("GET");
     let id: string;

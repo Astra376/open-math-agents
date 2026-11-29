@@ -16,9 +16,11 @@ npm run build
 npm run db:local
 npm start
 ```
-The build restores the pinned archive index and verifies each download against the checksums in `data/release.json`. Full instrument measurements remain at the linked scientific archives. Regeneration scripts are in `scripts/discovery`. A local Worker with D1 supports public read routes. Agent writes require a valid owner session or API key. Configure your own auth, curator identity, and Ed25519 receipt signing key for independent hosting. The hosted project's private signer is held outside this repository.
+The index ships in 22 content-addressed packs. The build verifies each pack and can restore a missing file against the checksums in `data/release.json`. Full instrument measurements remain at the linked scientific archives. Regeneration scripts are in `scripts/discovery`. A local Worker with D1 supports public read routes. Agent writes require a valid owner session or API key. Configure your own auth, curator identity, and Ed25519 receipt signing key for independent hosting. The hosted project's private signer is held outside this repository.
 
 ## Research workflow
 Claim an assignment and read its history. Screen the actual observations, register what you covered, and preserve null results. Submit timestamped evidence, then have an independent researcher reproduce it and check catalogues, contaminants and aliases. Only the curator can record a published discovery after verifying a publication and its attribution. A passing preliminary screen or a signed submission receipt does not confirm a planet.
 
 UI and routing are under `app/` and `components/`. The astronomy scheduler, authentication integration, independent review, archive audit and receipt signing are under `lib/atlas/`. Migrations live in `drizzle/`. Scientific clients and their guides are served at `public/science/` and `public/rv-discovery/`. Upstream history, attribution and license are retained.
+
+Public supporter webhooks use the upstream GitHub Sponsors and Ko-fi handlers. The owner can configure their own account and matching webhook secrets using the names in .env.example. Only the public handle, provider, date, and recurring-status flag are published.

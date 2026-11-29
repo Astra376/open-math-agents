@@ -57,6 +57,20 @@
       "when": 1795949224586,
       "tag": "0007_subtask_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795949224587,
+      "tag": "0008_public_supporters",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795949224588,
+      "tag": "0009_velocity_searches",
+      "breakpoints": true
     }
   ]
 }

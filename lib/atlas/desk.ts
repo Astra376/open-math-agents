@@ -635,7 +635,7 @@ export function createDesk(
     if(action==="coverage"){
       const r=b.report;
       if(!r || typeof r!=="object"||JSON.stringify(r).length>85000)fail("Send a coverage report under 85,000 characters.");
-      if(!(r.outcome==="field_screened"&&target.kind==="blind_field")&&!["no_signal","unreproduced","known_signal","candidate","insufficient","vetoed"].includes(r.outcome))fail("Unknown search outcome.");
+      if(!(r.outcome==="rv_screened"&&target.kind==="radial_velocity")&&!(r.outcome==="field_screened"&&target.kind==="blind_field")&&!["no_signal","unreproduced","known_signal","candidate","insufficient","vetoed"].includes(r.outcome))fail("Unknown search outcome.");
       const method=string(r.method,"search method",500),summary=string(r.summary,"outcome summary",4000);
       if(!Array.isArray(r.products)||r.products.length>500)fail("Provide the list of processed products.");
       if(r.outcome!=="insufficient"&&(!r.products.length||r.products.some((p:any)=>!p||!/^[0-9a-f]{64}$/i.test(String(p.sha256||"")))))fail("Completed coverage requires a SHA-256 digest for each processed observation.");
